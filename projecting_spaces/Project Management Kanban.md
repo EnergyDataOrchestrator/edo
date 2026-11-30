@@ -4,101 +4,161 @@ kanban-plugin: board
 
 ---
 
-## 🗂️ EDO — Project Advancement Board
+## EDO — EPICS
+
+- [ ] 🔴 [[CF1]] Access available source of Information
+- [ ] 🔵 [[CF2]] Present information in suitable form to system subcomponents
+- [ ] 🟢 [[CF3]] Present an easy way to edit metadata for the author
+- [ ] 🟡 [[CF4]] Use programming interfaces of target platforms to publish and search metadata
 
 
+## Features
 
-## Backlog
-
-- [ ] [[Topic]] @{2026-12-31}
-- [ ] [[CF1]] Access available source of Information @{2027-01-29}
-- [ ] [[CF2]] Present information in suitable form to system subcomponents @{2027-04-16}
-- [ ] [[CF3]] Present an easy way to edit metadata for the author @{2027-05-14}
-- [ ] [[CF4]] Use programming interfaces of target platforms to publish and search metadata @{2027-06-11}
-- [ ] [[12_High_Level_Wiederholung]] Auth Projekt (QDMP / Instanzen) — High Level Beispiel (Projektantrag) @{2027-07-09}
-- [ ] Dissertation: RQ01 Epistemological Challenges in Interoperability
-- [ ] Dissertation: RQ02 Standardisation Frameworks and Tacit Knowledge
-- [ ] Dissertation: RQ03 The Erosion of Human Agency in Standardisation
-- [ ] Dissertation: RQ04 FDOs, RO-Crates, and Reconciling Human Agency
+- [ ] 🔵 [[FEAT-001]] RDMO Questionary Install & Pigeon Catalog Toolchain — ~22% (4/18 subtasks done) · branch `feat/rdmo-questionary-install`
+- [ ] 🔴 [[FEAT-002]] Subject Search
+- [ ] 🔴 [[FEAT-003]] Complete the maDMP Export
+- [ ] 🟢 [[FEAT-004]] Pigeon to maDMP Mapping
+- [ ] 🟢 [[FEAT-005]] NovaCrate RO-Crate Editing
+- [ ] 🟢 [[FEAT-006]] UI Uplift
+- [ ] 🟢 [[FEAT-009]] Suggestion Engine and Knowledge Base
+- [ ] 🟡 [[FEAT-007]] OEP Publishing
+- [ ] 🟡 [[FEAT-008]] OEP LinkML Map
 
 
-## CF1 — Access Available Sources of Information
+## CF1 · Backlog
 
-- [ ] 🟡 [[CF1-002]] Implement the [[Databus]] within Pigeon / [[Search subject]] function
-- [ ] 🟡 [[CF1-008]] 06a ● maDMP Kostenabbildung (Group 5, 18 `project/costs/**`) @{2027-01-08}
-- [ ] 🟡 [[CF1-009]] 06b ● maDMP Restabbildung (Group 6, ~49 answered-but-unmapped values) @{2027-01-22}
-
-
-## CF2 — Present Information in Suitable Form
-
-- [ ] 🔵 [[FEAT-001]] RDMO Questionary Install & Pigeon Catalog Toolchain (branch `feat/rdmo-questionary-install`)
-- [ ] 🟡 [[CF2-001]] Create a questionary for RDMO [[Pigeon questionar]]y @{2027-01-29}
-- [ ] 🔵 ├ [[CF2-001-T01]] Author Pigeon domain attributes @{2026-12-29}
-- [ ] 🔵 ├ [[CF2-001-T02]] Author Pigeon option sets @{2026-12-29}
-- [ ] 🔵 ├ [[CF2-001-T03]] Author Pigeon sections + catalog @{2026-12-29}
-- [ ] 🟡 ├ [[CF2-001-T04]] Ground in Dublin-Core schema @{2026-12-29}
-- [ ] 🟡 ├ [[CF2-001-T05]] Scenario verification @{2027-02-12}
-- [ ] 🟡 [[CF2-0011]] Manage a workflow to add/update [[Questionar]]ies in [[RDMO]] @{2027-02-05}
-- [ ] 🔵 ├ [[CF2-0011-T01]] Automated catalog import (`import_pigeon.py`) @{2026-12-29}
-- [ ] 🔵 ├ [[CF2-0011-T02]] Verify imported components @{2026-12-29}
-- [ ] 🔵 ├ [[CF2-0011-T03]] Clean / replace `kit.edu` terms @{2027-01-22}
-- [ ] 🟡 ├ [[CF2-0011-T04]] Automate add/update into `edo-infra` @{2027-02-05}
-- [ ] 🟡 [[CF2-002]] Create an internal data model [[maDMP-lightmodel]] for a project based on [[maDMP]] @{2027-02-12}
-- [ ] 🟡 [[CF2-0021]] Make the software ready for RAiD (Research Activity Identifier) @{2027-02-19}
-- [ ] 🟡 [[CF2-003]] 06 ● Transformationen (DMP & SMS → internes Format) @{2027-03-05}
-- [ ] 🟡 [[CF2-004]] 07 ● LinkML Map für Transformation ins interne Format @{2027-03-19}
-- [ ] 🟡 [[CF2-005]] 08 ● Verknüpfung DMP & SMS @{2027-04-02}
-- [ ] 🟡 [[CF2-006]] 09 ● Generierung RO Crate aus internem Format @{2027-04-16}
-- [ ] 🟡 [[CF2-008]] Databus ● Semantische Suche & Gruppierung über Databus-Messages @{2027-01-14}
-
-
-## CF3 — Easy Metadata Editing
-
-- [ ] 🟡 [[CF3-001]] Create and implement a [[Mapping]] procedure from [[Pigeon questionar]]y into [[maDMP-lightmodel]] @{2027-04-30}
-- [ ] 🟡 [[CF3-002]] 10 ● NovaCrate: RO Crate laden, bearbeiten & Rücktransformation @{2027-05-14}
-
-
-## CF4 — Publish & Search via Target Platforms
-
-- [ ] 🟡 [[CF4-001]] 11 ● Veröffentlichung in Zielrepository (OEP) @{2027-05-28}
-- [ ] 🟡 [[CF4-002]] 11b ● LinkML Map für OEP-Transformation @{2027-06-11}
+- [ ] 🔴 [[CF1-002-T01]] Define subject-search requirements & query model
+	  - [ ] 🔴 [[CF1-002-T01-S01]] Restate search flows + tooling decision (Pigeon/Python)
+	  - [ ] 🔴 [[CF1-002-T01-S02]] Define the ontology-aware query/index model over the databus
+- [ ] 🔴 [[CF1-002-T02]] Implement subject-search backend & query API
+	  - [ ] 🔴 [[CF1-002-T02-S01]] Expose the subject-search query API over the databus
+	  - [ ] 🔴 [[CF1-002-T02-S02]] Add subject ranking + auth (JWT, spec v2) + missing-source fallback
+- [ ] 🔴 [[CF1-002-T03]] Build the subject-search user interface
+	  - [ ] 🔴 [[CF1-002-T03-S01]] Search input + elastic candidate-dataset result listing
+	  - [ ] 🔴 [[CF1-002-T03-S02]] Link results to reuse / describe / enrich entry points
+- [ ] 🔴 [[CF1-002-T04]] Validate the subject-search scenario end-to-end
+	  - [ ] 🔴 [[CF1-002-T04-S01]] Run the search flows against populated candidate data
+- [ ] 🔴 [[CF1-008-T01]] Verify cost mapping + renderer cover all 18 `project/costs/**` items
+	  - [ ] 🔴 [[CF1-008-T01-S01]] Audit cost mapping entries vs the 18 `project/costs/**` questions
+	  - [ ] 🔴 [[CF1-008-T01-S02]] Confirm `get_cost()` render + validator emit/check cost when answered
+- [ ] 🔴 [[CF1-008-T02]] Decide & answer the 18 cost questions in RDMO project #4
+	  - [ ] 🔴 [[CF1-008-T02-S01]] Answer each cost item with an amount (value + currency)
+	  - [ ] 🔴 [[CF1-008-T02-S02]] Mark explicit "no costs" items as `0` for decided-omitted cases
+- [ ] 🔴 [[CF1-008-T03]] Re-export + validate cost + close register gap #13
+	  - [ ] 🔴 [[CF1-008-T03-S01]] Validate fresh UI export: `dmp/cost[0..17]` trace rows OK, IDENTICAL
+	  - [ ] 🔴 [[CF1-008-T03-S02]] Close gap-register item #13 + mark walkthrough Group 5 done
+- [ ] 🔴 [[CF1-009-T01]] Re-generate & review the answered-but-not-exported gap list
+	  - [ ] 🔴 [[CF1-009-T01-S01]] Re-run validation to regenerate the candidate-gaps report
+	  - [ ] 🔴 [[CF1-009-T01-S02]] Triage the gap list into the six decision clusters
+- [ ] 🔴 [[CF1-009-T02]] Decide clusters (a) dates & phases, (b) storage & versioning
+	  - [ ] 🔴 [[CF1-009-T02-S01]] Cluster (a) dates & phases: mapped or EDO-internal
+	  - [ ] 🔴 [[CF1-009-T02-S02]] Cluster (b) storage & versioning: mapped or EDO-internal
+- [ ] 🔴 [[CF1-009-T03]] Decide clusters (c) reuse & usage, (d) metadata & quality
+	  - [ ] 🔴 [[CF1-009-T03-S01]] Cluster (c) reuse & usage: mapped or EDO-internal
+	  - [ ] 🔴 [[CF1-009-T03-S02]] Cluster (d) metadata & quality: mapped or EDO-internal
+- [ ] 🔴 [[CF1-009-T04]] Decide clusters (e) people & funders, (f) sharing & legal
+	  - [ ] 🔴 [[CF1-009-T04-S01]] Cluster (e) people & funders: mapped or EDO-internal
+	  - [ ] 🔴 [[CF1-009-T04-S02]] Cluster (f) sharing & legal: mapped or EDO-internal
+- [ ] 🔴 [[CF1-009-T05]] Apply mapping decisions + verify no unmapped gap remains
+	  - [ ] 🔴 [[CF1-009-T05-S01]] Apply `03_P03_S03_madmp-export.mapping.yaml` edits + sync bundled `cp`
+	  - [ ] 🔴 [[CF1-009-T05-S02]] Verify fresh UI export IDENTICAL; register EDO-internal decisions
 
 
-## UI Uplift
+## CF2 · Backlog
 
-- [ ] 🟡 [[UPL-001]] UI Uplift ● Optimistische Nebenläufigkeitskontrolle (Revision Tokens, If-Match/409, SSE-Invalidation) @{2027-01-15}
-- [ ] 🟡 [[UPL-002]] UI Uplift ● RBAC — Rollen guest/fellow/steward/admin über alle Domains @{2027-02-12}
-- [ ] 🟡 [[UPL-003]] UI Uplift ● CCA-Workbench — Datenseeds + NovaCrate-Highlight-Verknüpfung @{2027-02-12}
-- [ ] 🟡 [[UPL-004]] UI Uplift ● CCA Spalten- & Zell-Ebene — Seeds, Eigentum & Review-Workflow @{2027-02-12}
+- [ ] 🔵 [[CF2-001-T04]] Ground in Dublin-Core schema
+	  - [ ] 🔵 [[CF2-001-T04-S01]] Document Pigeon → Dublin-Core mapping
+- [ ] 🔵 [[CF2-001-T05]] Scenario verification (Pigeon selectable + Dataset-by-DOI)
+	  - [ ] 🔵 [[CF2-001-T05-S01]] Verify Scenario 1 (selectable Pigeon questionary)
+	  - [ ] 🔵 [[CF2-001-T05-S02]] Verify Scenario 2 (Dataset description by DOI)
+- [ ] 🔵 [[CF2-0011-T03-S02]]
+- [ ] 🔵 [[CF2-0011-T04]] Automate add/update into `edo-infra`
+	  - [ ] 🔵 [[CF2-0011-T04-S01]] Add an `edo-infra install-pigeon-questionary` command
+	  - [ ] 🔵 [[CF2-0011-T04-S02]] Wire import → verify (+optional cleanup) into the command
+	  - [ ] 🔵 [[CF2-0011-T04-S03]] Add `--dry-run` / `--verify-only` modes + tests
+
+
+## CF3 · Backlog
+
+- [ ] 🟢 [[CF3-003-T01]] Define the iKG data model (RO-Crate based)
+	  - [ ] 🟢 [[CF3-003-T01-S01]] Specify entities / relationships from RO-Crate
+	  - [ ] 🟢 [[CF3-003-T01-S02]] Specify provenance + semantic rules layer
+- [ ] 🟢 [[CF3-003-T02]] Load / canonicalise RO-Crate into the iKG
+	  - [ ] 🟢 [[CF3-003-T02-S01]] Implement RO-Crate → iKG ingestion pipeline
+	  - [ ] 🟢 [[CF3-003-T02-S02]] Incremental update + provenance retention + tests
+- [ ] 🟢 [[CF3-003-T03]] Ranked semantic query API for recommendations
+- [ ] 🟢 [[CF3-003-T04]] Seed iKG from external knowledge graphs (ORKG / HKG)
+- [ ] 🟢 [[CF3-004-T01]] Options-list generation from iKG + scientific context
+- [ ] 🟢 [[CF3-004-T02]] Dynamic context augmentation of options lists
+- [ ] 🟢 [[CF3-004-T03]] Suggestion presentation + accept/modify/reject UI
+	  - [ ] 🟢 [[CF3-004-T03-S01]] Wire Suggestion Engine output into the metadata UI
+	  - [ ] 🟢 [[CF3-004-T03-S02]] Implement accept / modify / reject interaction + refinement
+- [ ] 🟢 [[CF3-004-T04]] Validation engine + real-time completeness scoring
+	  - [ ] 🟢 [[CF3-004-T04-S01]] Completeness scoring + per-step feedback
+	  - [ ] 🟢 [[CF3-004-T04-S02]] Value-format / mandatory-field validation rules
+- [ ] 🟢 [[CF3-004-T05]] Cross-reference validation (ORCiD / PIDINST / ROR)
+
+
+## CF4 · Backlog
+
+- [ ] 🟡 [[CF4-001-T01]] Research OEP requirements (format, mandatory metadata, auth, API)
+	  - [ ] 🟡 [[CF4-001-T01-S01]] Investigate OEP format + mandatory metadata
+	  - [ ] 🟡 [[CF4-001-T01-S02]] Resolve OEP authentication + publication API
+- [ ] 🟡 [[CF4-001-T02]] Define internal-format → OEP transformation & publishing process
+	  - [ ] 🟡 [[CF4-001-T02-S01]] Specify transformation steps using the [[FEAT-008]] LinkML map
+	  - [ ] 🟡 [[CF4-001-T02-S02]] Document the end-to-end publishing workflow
+- [ ] 🟡 [[CF4-001-T03]] Implement the OEP publishing client (API + auth)
+	  - [ ] 🟡 [[CF4-001-T03-S01]] Implement the API client with authentication
+	  - [ ] 🟡 [[CF4-001-T03-S02]] Publish call + error handling / retries
+- [ ] 🟡 [[CF4-001-T04]] Execute + document the test publication
+	  - [ ] 🟡 [[CF4-001-T04-S01]] Test-publish a sample object to OEP
+	  - [ ] 🟡 [[CF4-001-T04-S02]] Document the result on OEP (screenshots, links)
+- [ ] 🟡 [[CF4-002-T01]] Determine the OEP target schema & required fields
+	  - [ ] 🟡 [[CF4-002-T01-S01]] Research the OEP schema + required fields
+	  - [ ] 🟡 [[CF4-002-T01-S02]] Inventory internal-format fields → OEP field mapping
+- [ ] 🟡 [[CF4-002-T02]] Write the LinkML Map internal-format → OEP
+	  - [ ] 🟡 [[CF4-002-T02-S01]] Author the LinkML Map file
+	  - [ ] 🟡 [[CF4-002-T02-S02]] Align the internal-format source referencing with the map
+- [ ] 🟡 [[CF4-002-T03]] Test & validate the map on instance data
+	  - [ ] 🟡 [[CF4-002-T03-S01]] Transform test instances through the map
+	  - [ ] 🟡 [[CF4-002-T03-S02]] Run validation + iterate until instances conform
+
+
+## In Progress
+
+- [ ] 🔵 [[CF2-001-T01]] Author Pigeon domain attributes
+- [ ] 🔵 [[CF2-001-T02]] Author Pigeon option sets
+- [ ] 🔵 [[CF2-001-T03]] Author Pigeon sections + catalog
+	  - [ ] 🔵 [[CF2-001-T03-S01]] Define the section/page/question structure for Assay planning
+	  - [ ] 🔵 [[CF2-001-T03-S02]] Wrap sections into pigeon_catalog.xml (Pigeon: OEP Catalog)
+- [ ] 🔵 [[CF2-0011-T01]] Automated catalog import (`import_pigeon.py`)
+	  - [ ] 🔵 [[CF2-0011-T01-S01]] Port `import_pigeon.py` to current component paths / edo-infra
+	  - [ ] 🔵 [[CF2-0011-T01-S02]] Confirm dependency order + idempotency of the import
+- [ ] 🔵 [[CF2-0011-T02]] Verify imported components
+	  - [ ] 🔵 [[CF2-0011-T02-S01]] Port verify_pigeon.py / display.py to a callable task
+	  - [ ] 🔵 [[CF2-0011-T02-S02]] Assert the catalog/pigeon URI + component links after import
+- [ ] 🔵 [[CF2-0011-T03]] Clean / replace `kit.edu` terms
+	  - [ ] 🔵 [[CF2-0011-T03-S01]] Verify dependency-safe deletion order in delete_kit.py
+
+
+## Done
+
+- [x] 🔵 [[CF2-001-T01-S01]] Audit `pigeon_attributes.xml` vs question set
+- [x] 🔵 [[CF2-001-T01-S02]] Add missing `project/dataset` attributes for OEP
+- [x] 🔵 [[CF2-001-T02-S01]] Audit existing option sets
+- [x] 🔵 [[CF2-001-T02-S02]] Add missing options to match questions
 
 
 ## Review & Feedback
 
-- [ ] 🟠 [[REV-001]] 12 ● High Level Wiederholung: Skalierbarkeitsanalyse & Lessons Learned @{2027-06-25}
+- [ ] [[REV-001]] 12 — High Level Wiederholung: Skalierbarkeitsanalyse & Lessons Learned
 - [ ] Dissertation advisor review & feedback
-
-
-## ✅ Done
-
-- [x] 🟢 [[CF1-004]] 02 ● DMP Erstellung @{2026-11-20} @{2026-11-17}
-- [x] 🟢 [[CF1-001]] Implement the [[Databus]] as a separated Kafka-Broker @{2026-11-27} @{2026-11-18}
-- [x] 🟢 [[CF1-003]] 01 ● Definition low level Beispiel (Messreihe) @{2026-11-20} @{2026-11-19}
-- [x] 🟢 [[CF1-005]] 03 ● SMS Beschreibung @{2026-12-11} @{2026-11-19}
-- [x] 🟢 [[CF1-006]] 04 ● Internes Format Beschreibung @{2026-12-18} @{2026-11-19}
-- [x] 🟢 [[CF1-010]] F7 ● SMS Device-Properties vollständig exportieren (157–161) @{2027-02-05} @{2026-11-19}
-- [x] 🟢 [[CF1-007]] 05 ● LinkML Beschreibung (DMP, SMS, internes Format) @{2027-01-15} @{2026-11-19}
-- [x] 🟢 [[CF2-007]] F1 ● hasContact SHACL-Entscheidung @{2027-03-26} @{2026-11-23}
-- [x] 🟢 [[CF1-011]] edo-infra ● Definitionen für das Infrastruktur-Script-Modul @{2026-11-22} @{2026-11-23}
-- [x] 🟢 [[CF1-012]] Databus ● Kafka-Messages in der UI (Databus-Bridge in socket-ux) @{2026-12-17} @{2026-11-23}
-- [x] 🟢 [[CF1-013]] No demo data — graceful empty states (Weatherstation removal) @{2026-11-23} @{2026-11-23}
-- [x] 🟢 [[REL-001]] Release v0.1.0 — first verified end-to-end chain (tags in allen 6 Repos + CHANGELOGs) @{2026-11-23} @{2026-11-23}
-- [x] 🟢 [[REL-002]] Release v0.2.0 — observable bus (CF1-012) + no-demo-data UI (CF1-013) — follow-up verification run @{2026-11-23} @{2026-11-23}
 
 
 
 
 %% kanban:settings
 ```
-{"kanban-plugin":"board","list-collapse":[false,false,false,false,false,false,false]}
+{"kanban-plugin":"board","list-collapse":[true,false,false,false,false,false,false,null]}
 ```
 %%

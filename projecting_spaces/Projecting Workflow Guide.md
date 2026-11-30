@@ -60,16 +60,42 @@ projecting_spaces/
 
 ## Kanban Board Columns Explained
 
-The kanban (Obsidian **Kanban plugin** board) is the **single interactive board for advancing work**. It is organised into **lanes by EDO core functionality (CF1–CF4)**, plus Backlog, Review, and Done. Each card carries a **status badge** 🟡 backlog · 🔵 in-progress / active · 🟠 review · 🟢 done, and each lane shows an **advancement summary** line.
+The kanban (Obsidian **Kanban plugin** board) is the **single interactive board for advancing work**. Its columns are:
+
+1. **EDO — EPICS** — the Epic cards (`EDO/CF<n>.md`), one per core function (CF1–CF4).
+2. **Features** — all Feature cards (`EDO/Features/<FEAT-nnn>.md`), each with a measure of advancement; epics are *not* listed here, only Features.
+3. **One Backlog column per Epic (CF1 · Backlog … CF4 · Backlog)** — holds that epic's **Task / Subtask** cards that are not yet started. Each column contains **exclusively Task cards with their Subtask cards nested beneath them**. Features and User Stories are *not* listed here — they live in **Features** (features) and in their card files (stories).
+4. **In Progress** — **Task / Subtask** cards currently being worked.
+5. **Done** — **Task / Subtask** cards completed.
+6. **Review & Feedback** — items awaiting review / feedback.
+
+**Colour dots express EPIC membership, not status.** Every work item is prefixed with its epic's dot, so it is still identifiable when it moves into a column holding cards from multiple epics:
+
+| Epic | Dot |
+|---|---|
+| CF1 | 🔴 |
+| CF2 | 🔵 |
+| CF3 | 🟢 |
+| CF4 | 🟡 |
+
+(Assign an unused dot to any new Epic; update this legend when you do.) Status is conveyed purely by **which column** a card sits in — a card's `status` frontmatter (`backlog | in-progress | review | done`) stays in sync as you move it between columns. The `🟡 / 🔵 / 🟠 / 🟢` **status** badge convention from earlier is superseded: only epic dots are used inline; the live status lives in the card frontmatter.
 
 For a live, computed Jira-style overview (status distribution, per-epic/feature advancement, workload, priorities, due/overdue), open the **[[EDO Dashboard]]**. Board and dashboard stay in sync because both read the cards' `status` frontmatter.
 
-### **Backlog**
-- **Purpose**: Long-term planning for EDO
-- **Content**:
-  - High-level EDO functional requirement cards (CF1, CF2, CF3, CF4)
-  - The high-level feasibility example (`[[12_High_Level_Wiederholung]]`)
-- **When to add**: When you have an idea that needs further development before it is prioritised into a functional lane
+### **Backlog (per Epic)**
+- **Purpose**: Long-term planning for EDO, organised by epic
+- **Content**: For each epic (CF1–CF4), the backlog holds that epic's **Task / Subtask** cards that are backlogged. Each column contains **only Task cards, with their Subtask cards nested beneath them** — no Features, no User Stories. When an epic's stories are not yet decomposed into Task/Subtask cards, its backlog column is simply empty until the work is broken down.
+- **When to add**: When a Task / Subtask is created but not yet started
+
+### **EDO — EPICS**
+- **Purpose**: Top-level view of the four core functions of the system
+- **Content**: The Epic cards `[[CF1]]` `[[CF2]]` `[[CF3]]` `[[CF4]]` (files `EDO/CF<n>.md`). Epics are never moved between columns; they anchor the board.
+
+### **Features**
+- **Purpose**: The shippable capabilities, each naming a git branch
+- **Content**: All Feature cards (`EDO/Features/<FEAT-nnn>.md`, FEAT-001…FEAT-009), each with a measure of advancement. Individual **User Story** cards are *not* listed here and *not* in the per-epic backlogs — they are referenced from their Feature's card and live in `EDO/Artefacts/05_Cards/`.
+
+(Historically each per-epic backlog column grouped its Feature and User Story cards; now Features have their own column, Epics their own column, and each per-epic backlog holds only Task / Subtask cards.)
 
 ### **CF1 — Access Available Sources of Information**
 - **Purpose**: Work contributing to the ability to access and retrieve data from all relevant sources (RDMO, databases, registries, semantic resources)
@@ -98,8 +124,8 @@ For a live, computed Jira-style overview (status distribution, per-epic/feature 
 
 ### **Done**
 - **Purpose**: Completed work ready for archiving
-- **Content**: Completed EDO features/milestones, released versions, delivered feasibility steps
-- **When to add**: After work is completed, reviewed, and finalised
+- **Content**: **Task / Subtask** cards that are fully completed. Completed **Features** are marked `done` in the Features column (with 100% advancement) and released versions are tracked under `EDO/Releases/` rather than here.
+- **When to add**: After a Task / Subtask is completed, reviewed, and finalised
 
 ## Actions Are Cards
 
