@@ -63,7 +63,7 @@ projecting_spaces/
 The kanban (Obsidian **Kanban plugin** board) is the **single interactive board for advancing work**. Its columns are:
 
 1. **Features** — the Feature cards (`EDO/Features/<FEAT-nnn>.md`), each with a measure of advancement.
-2. **One Backlog column per Epic (CF1–CF4)** — each holds that epic's **Task / Subtask** cards in backlog.
+2. **One Backlog column per Epic (CF1–CF4)** — each holds that epic's work in backlog, grouped under its **Feature** cards: once an epic's stories are decomposed into Task/Subtask cards those fill the column; until then the grouped Feature cards + User Story cards themselves are shown.
 3. **In Progress** — only **Task / Subtask** cards being worked.
 4. **Done** — only **Task / Subtask** cards completed.
 5. **Review & Feedback** — items awaiting review / feedback.
@@ -82,11 +82,11 @@ The kanban (Obsidian **Kanban plugin** board) is the **single interactive board 
 For a live, computed Jira-style overview (status distribution, per-epic/feature advancement, workload, priorities, due/overdue), open the **[[EDO Dashboard]]**. Board and dashboard stay in sync because both read the cards' `status` frontmatter.
 
 ### **Backlog (per Epic)**
-- **Purpose**: Long-term planning for EDO, organised by epic
-- **Content**: The **Task / Subtask** cards for each epic (CF1–CF4) that are not yet started. If an epic has no Task/Subtask decomposition yet, its column is empty — see the epic's Story cards in `Artefacts/05_Cards/`.
+- **Purpose**: Long-term planning for EDO, organised by epic and grouped under Feature cards
+- **Content**: For each epic (CF1–CF4), the backlog shows its **Feature** cards (in `EDO/Features/`) with their **User Story** cards nested beneath. If an epic's stories are further decomposed, the **Task / Subtask** cards appear here (as in CF2). An epic with no open work has an empty backlog column.
 - **When to add**: When a Task / Subtask is created but not yet started
 
-(Historically the board had a single Backlog holding feature/story card lines; those now live in the **Features** column or as Story cards under `05_Cards/`, and the per-epic columns hold only Tasks / Subtasks.)
+(Historically the board had a single Backlog holding feature/story card lines; those are now grouped under **Features** in each per-epic backlog column, with the User Story cards nested beneath.)
 
 ### **CF1 — Access Available Sources of Information**
 - **Purpose**: Work contributing to the ability to access and retrieve data from all relevant sources (RDMO, databases, registries, semantic resources)

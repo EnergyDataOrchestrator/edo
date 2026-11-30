@@ -15,6 +15,11 @@ kanban-plugin: board
 
 ## CF1 · Backlog
 
+- [ ] 🔴 [[FEAT-002]] Subject Search
+  - [ ] 🔴 [[CF1-002]] Implement the Search subject function
+- [ ] 🔴 [[FEAT-003]] Complete the maDMP Export
+  - [ ] 🔴 [[CF1-008]] maDMP Kostenabbildung (Group 5)
+  - [ ] 🔴 [[CF1-009]] maDMP Restabbildung (Group 6)
 
 
 ## CF2 · Backlog
@@ -33,10 +38,23 @@ kanban-plugin: board
 
 ## CF3 · Backlog
 
+- [ ] 🟢 [[FEAT-004]] Pigeon to maDMP Mapping
+  - [ ] 🟢 [[CF3-001]] Create and implement a Mapping procedure from Pigeon questionary into maDMP-lightmodel
+- [ ] 🟢 [[FEAT-005]] NovaCrate RO-Crate Editing
+  - [ ] 🟢 [[CF3-002]] NovaCrate: RO Crate laden, bearbeiten und Rücktransformation
+- [ ] 🟢 [[FEAT-006]] UI Uplift
+  - [ ] 🟢 [[UPL-001]] Optimistische Nebenläufigkeitskontrolle (Revision Tokens, If-Match/409, SSE-Invalidation)
+  - [ ] 🟢 [[UPL-002]] RBAC: Rollen guest/fellow/steward/admin über alle Domains
+  - [ ] 🟢 [[UPL-003]] CCA-Workbench: Datenseeds + NovaCrate-Highlight-Verknüpfung
+  - [ ] 🟢 [[UPL-004]] CCA Spalten- & Zell-Ebene: Seeds, Eigentum & Review-Workflow
 
 
 ## CF4 · Backlog
 
+- [ ] 🟡 [[FEAT-007]] OEP Publishing
+  - [ ] 🟡 [[CF4-001]] Veröffentlichung im Zielrepository (OEP)
+- [ ] 🟡 [[FEAT-008]] OEP LinkML Map
+  - [ ] 🟡 [[CF4-002]] LinkML Map für OEP-Transformation
 
 
 ## In Progress
@@ -74,6 +92,6 @@ kanban-plugin: board
 
 %% kanban:settings
 ```
-{"kanban-plugin":"board","list-collapse":[false,true,true,true,false,true,true,false,null]}
+{"kanban-plugin":"board","list-collapse":[false,true,true,false,true,true,false,false,null]}
 ```
 %%
