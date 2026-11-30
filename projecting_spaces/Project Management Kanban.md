@@ -26,7 +26,7 @@ kanban-plugin: board
 - [x] 🔴 [[FEAT-010]] Support the Datasteward Adapting RDMO — done · merged via PR #3 (`c097c36`)
 - [ ] 🔵 [[FEAT-011]] edo-infra Textual Admin TUI — planned · branch `feat/edo-infra-admin-tui` (post Sprint 1)
 - [ ] 🔵 [[FEAT-012]] Schema Unification and Term Linking — backlog · branch `feat/schema-term-unification`
-- [ ] 🔴 [[FEAT-013]] DOI Drop-in via the Questionary TUI — active (R2 / [[REL-004]]) · T01 done, T02–T04 backlog · branch `feat/doi-dropin-tui`
+- [ ] 🔴 [[FEAT-013]] DOI Drop-in via the Questionary TUI — active (R2 / [[REL-004]]) · T01+T02+T05 done, T03–T04 backlog · branch `feat/doi-dropin-tui`
 
 
 ## Releases
@@ -78,9 +78,6 @@ kanban-plugin: board
 - [ ] 🔴 [[CF1-009-T05]] Apply mapping decisions + verify no unmapped gap remains
 	  - [ ] 🔴 [[CF1-009-T05-S01]] Apply `03_P03_S03_madmp-export.mapping.yaml` edits + sync bundled `cp`
 	  - [ ] 🔴 [[CF1-009-T05-S02]] Verify fresh UI export IDENTICAL; register EDO-internal decisions
-- [ ] 🔴 [[CF1-015-T02]] Feasibility evaluation of the drop-in
-	  - [ ] 🔴 [[CF1-015-T02-S01]] Resolve the plan against the selected catalog → coverage report
-	  - [ ] 🔴 [[CF1-015-T02-S02]] Feasibility verdict (thresholds) + not-feasible report
 - [ ] 🔴 [[CF1-015-T03]] Drop-in UX in CLI + TUI
 	  - [ ] 🔴 [[CF1-015-T03-S01]] CLI `add-project` command with feasibility-only dry-run
 	  - [ ] 🔴 [[CF1-015-T03-S02]] TUI DOI drop-in screen (catalog picker, feasibility preview, confirm-create)
@@ -202,6 +199,13 @@ kanban-plugin: board
 - [x] 🔴 [[CF1-015-T01]] Port the DOI value-plan into the TUI package (catalog-agnostic)
 	  - [x] 🔴 [[CF1-015-T01-S01]] Move/copy DataCite fetch + extract + value-plan into the TUI package (`doi_plan.py`, offline mode)
 	  - [x] 🔴 [[CF1-015-T01-S02]] Per-variant mapping table (plan intent → catalog attributes/questions/options) — grounded in each variant's `xml/attributes.xml`
+- [x] 🔴 [[CF1-015-T02]] Feasibility evaluation of the drop-in — done (live smoke: all four catalogs FEASIBLE, read-only; verdict rules with documented deviations in T02-S02)
+	  - [x] 🔴 [[CF1-015-T02-S01]] Resolve the plan against the selected catalog → coverage report
+	  - [x] 🔴 [[CF1-015-T02-S02]] Feasibility verdict (thresholds) + not-feasible report
+- [x] 🔴 [[CF1-015-T05]] Catalog-agnostic DOI drop-in: per-catalog mapping files — done (mapping moved from hardcoded tables to declarative `doi_mapping.yaml` per variant folder)
+	  - [x] 🔴 [[CF1-015-T05-S01]] Define and document the `doi_mapping.yaml` format
+	  - [x] 🔴 [[CF1-015-T05-S02]] Author `doi_mapping.yaml` for oep, kit, dublin-core, zenodo
+	  - [x] 🔴 [[CF1-015-T05-S03]] Load the mapping from the per-variant file in `doi_plan.py`
 
 
 ## Review & Feedback
