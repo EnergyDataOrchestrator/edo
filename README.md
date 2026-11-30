@@ -89,7 +89,7 @@ cd infrastructure/Servers/rdmo-app && source env/bin/activate && python manage.p
 
 # One-time (idempotent): install the maDMP export plugin into RDMO
 # (package + registration + GET /api/v1/madmp/projects/{pk}/ API route)
-python3 infrastructure/scripts/install_madmp_exporter.py
+uv run edo-infra install-exporter
 ```
 
 Running the semantic layer components **from source** instead of the compose

@@ -804,7 +804,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "edo-infra", editable = "infrastructure/scripts" },
+    { name = "edo-infra", editable = "infrastructure/edo_infra" },
     { name = "fuseki-proto-tool", editable = "infrastructure/fuseki-proto/tool" },
     { name = "graphviz", specifier = ">=0.21" },
     { name = "ipykernel", specifier = ">=7.3.0" },
@@ -820,7 +820,7 @@ requires-dist = [
 [[package]]
 name = "edo-infra"
 version = "0.1.0"
-source = { editable = "infrastructure/scripts" }
+source = { editable = "infrastructure/edo_infra" }
 dependencies = [
     { name = "click" },
 ]
