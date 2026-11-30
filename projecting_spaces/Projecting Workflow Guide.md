@@ -2,6 +2,24 @@
 
 This document outlines the unified workflow for managing **EDO project development** through a single kanban board, with every backlog action represented as a card file.
 
+## Work Hierarchy
+
+Work is organised into a standard **four-level agile hierarchy** so each item is independently understandable at a fine granularity:
+
+| Level | Scope | Typical timeframe | Where it lives |
+|---|---|---|---|
+| **Epic** | A major strategic outcome spanning multiple Features | Months / quarters | `EDO/CF<n>.md` |
+| **Feature** | A shippable user capability; **names a git branch** | Weeks / multiple sprints | `EDO/Features/<FEAT-xxx>.md` |
+| **User Story** | A small user-facing slice deliverable in one sprint | Days / one sprint | `EDO/Artefacts/05_Cards/<CFn-nnn>.md` |
+| **Task / Subtask** | Concrete work item needed to finish a Story | Hours / 1–2 days | own card files, visible on the board |
+
+**Rules that keep the hierarchy clean:**
+
+- A **Feature** maps 1:1 to a git branch — `feat/<short-dashed-slug>`. All its User Story and Task/Subtask cards are developed on that branch.
+- **Tasks and Subtasks are NOT inlined** into a User Story. Every Task and every Subtask gets **its own card file** that is visible on the kanban.
+- Going deeper than Task → Subtask means a Story is too big and should be split into smaller Stories.
+- Track production defects as **Bugs** and time-boxed research as **Spikes** (linked to the relevant Story/Feature/Epic), not as a separate level.
+
 ## Vision
 
 The projecting workflow tracks EDO software development — and specifically its **feasibility study** — so that research, design and implementation decisions are made in one place. The feasibility study (`EDO/Artefacts/07_Fragments/`) acts as the concrete, step-by-step plan that implements the four EDO core functionalities (CF1–CF4). Its actions are promoted into individual **cards** and managed through the kanban.
@@ -11,27 +29,40 @@ The projecting workflow tracks EDO software development — and specifically its
 ```
 projecting_spaces/
 ├── .obsidian/                          # Obsidian configuration (kanban plugin settings)
-├── Project Management Kanban.md        # SINGLE unified kanban
+├── Project Management Kanban.md        # SINGLE unified kanban (interactive advancement board)
+├── EDO Dashboard.md                    # ★ Jira-style advancement dashboard (Dataview, auto-generated)
 ├── Projecting Workflow Guide.md        # This guide
 └── EDO/                               # EDO project space
     ├── CF1.md                          # Core Function 1 — Access available source of Information
     ├── CF2.md                          # Core Function 2 — Present information in suitable form
     ├── CF3.md                          # Core Function 3 — Easy way to edit metadata
     ├── CF4.md                          # Core Function 4 — Publish & search via target platforms
+    ├── Sprints/                        # ★ Sprint planning notes (instantiated from the Sprint Planning template)
+    ├── Organisation/                   # ★ Templates for the work hierarchy (Obsidian template folder)
+    │   ├── Epic template.md            #   Epic template
+    │   ├── Feature template.md         #   Feature template
+    │   ├── User Story template.md      #   User Story template
+    │   ├── Task template.md            #   Task template
+    │   ├── Subtask template.md         #   Subtask template
+    │   └── Sprint Planning template.md #   Sprint planning (process note, not a work card)
     └── Artefacts/                      # EDO artefacts (feature-type documents)
         ├── 01_Constructs/              # Constructs
         ├── 02_Models/                  # Data models (e.g. mduid abstract model trees)
         ├── 03_Methods/                 # Methods (e.g. Databus, RDMO questionaries)
         ├── 04_Instantiations/          # Instantiations
-        ├── 05_Cards/                   # ★ Action cards (linked from the kanban)
-        ├── 06_Terms/                   # Terms
+        ├── 05_Cards/                   # ★ User Story cards (linked from the kanban)
+        ├── 06_Tasks/                   # ★ Task / Subtask cards
         ├── 07_Fragments/               # ★ Feasibility study steps (01–12)
         └── 08_Images/                  # Image assets
 ```
 
+> **Template location:** Obsidian's Templates plugin is configured to read from `EDO/Organisation/` (see `.obsidian/templates.json`). Create new Epics, Features, User Stories, Tasks and Subtasks from these templates.
+
 ## Kanban Board Columns Explained
 
-The kanban (Obsidian **Kanban plugin** board) is organised into **lanes by EDO core functionality (CF1–CF4)**, plus Backlog, Review, and Done.
+The kanban (Obsidian **Kanban plugin** board) is the **single interactive board for advancing work**. It is organised into **lanes by EDO core functionality (CF1–CF4)**, plus Backlog, Review, and Done. Each card carries a **status badge** 🟡 backlog · 🔵 in-progress / active · 🟠 review · 🟢 done, and each lane shows an **advancement summary** line.
+
+For a live, computed Jira-style overview (status distribution, per-epic/feature advancement, workload, priorities, due/overdue), open the **[[EDO Dashboard]]**. Board and dashboard stay in sync because both read the cards' `status` frontmatter.
 
 ### **Backlog**
 - **Purpose**: Long-term planning for EDO
@@ -70,12 +101,23 @@ The kanban (Obsidian **Kanban plugin** board) is organised into **lanes by EDO c
 - **Content**: Completed EDO features/milestones, released versions, delivered feasibility steps
 - **When to add**: After work is completed, reviewed, and finalised
 
-## 🏷️ Actions Are Cards
+## Actions Are Cards
 
-Every actionable item in the kanban is backed by a **card file** in `EDO/Artefacts/05_Cards/`. The kanban links each card via a wiki-link (`[[CF1-003]]`).
+Every actionable item in the project is backed by a **card file**. The hierarchy maps to files as follows:
+
+| Level | Card file | Example |
+|---|---|---|
+| Epic | `EDO/CF<n>.md` | `CF1.md` |
+| Feature | `EDO/Features/<FEAT-nnn>.md` | `FEAT-001.md` |
+| User Story | `EDO/Artefacts/05_Cards/<CFn-nnn>.md` | `CF1-003.md` |
+| Task | `EDO/Artefacts/06_Tasks/<CFn-nnn-Txx>.md` | `CF1-003-T01.md` |
+| Subtask | `EDO/Artefacts/06_Tasks/<CFn-nnn-Txx-Saa>.md` | `CF1-003-T01-S01.md` |
+
+The kanban links each card via a wiki-link (`[[CF1-003]]`, `[[FEAT-001]]`, `[[CF1-003-T01]]`).
 
 ### Card Naming Convention
-Cards follow an ID scheme that groups them by functional requirement:
+
+User Story cards follow an ID scheme that groups them by core function:
 
 ```
 CF1-001     CF2-001   CF2-0011   CF3-001   CF4-001   REV-001
@@ -83,25 +125,42 @@ CF1-002     CF2-002   CF2-0021   CF3-002   CF4-002
 CF1-003 …   CF2-003 …
 ```
 
-- **`CF<n>-<###>`** — actions under core function *n*
-- **`REV-###`** — review / synthesis tasks (e.g. the high-level repetition)
+- **`CF<n>-<###>`** — User Stories under core function *n*
+- **`REV-###`** — review / synthesis stories (e.g. the high-level repetition)
+- **`FEAT-<nnn>`** — Features (grouped by core function; the branch is `feat/<slug>`)
+- **`T<xx>`** — Tasks under a User Story (`<CFn-<###>-T<xx>`)
+- **`S<aa>`** — Subtasks under a Task (`<CFn-<###>-T<xx>-S<aa>`)
 
-> **Keep IDs unique.** Before creating a card, check `05_Cards/` so you don't reuse an existing ID. New feasibility-study steps were given the next free IDs in their group (e.g. `CF1-003`, `CF2-003`, `CF3-002`, `CF4-001`).
+> **Keep IDs unique.** Before creating a card, check the relevant folder so you don't reuse an existing ID. New feasibility-study steps were given the next free IDs in their group (e.g. `CF1-003`, `CF2-003`, `CF3-002`, `CF4-001`).
 
 ### Card Template
-Each card uses YAML frontmatter plus structured sections:
+
+A ready-to-use template exists for **each level** under `EDO/Organisation/` (also Obsidian's configured template folder):
+
+| Template file | Level |
+|---|---|
+| `Epic template.md` | Epic (`EDO/CF<n>.md`) |
+| `Feature template.md` | Feature (`EDO/Features/<FEAT-nnn>.md`, sets `branch:`) |
+| `User Story template.md` | User Story (`05_Cards/<CFn-nnn>.md`) |
+| `Task template.md` | Task (`06_Tasks/<CFn-nnn-Txx>.md`) |
+| `Subtask template.md` | Subtask (`06_Tasks/<CFn-nnn-Txx-Saa>.md`) |
+
+All levels use YAML frontmatter plus structured body sections. **User Stories** carry the business/acceptance fields; **Task/Subtask** cards additionally carry `story:`, `feature:`, `epic:` (and `task:` for subtasks) so their place in the hierarchy stays clear:
 
 ```yaml
 ---
 id: <Short action title>
-type: feature            # or review
+type: user-story        # epic | feature | user-story | task | subtask
 priority: high           # high / medium / low
 assignee: "@me"
+status: backlog          # backlog | in-progress | review | done
+epic: "[[<CFn>]]"        # parent epic
+feature: "[[<FEAT-nnn>]]" # parent feature (names the branch)
 created: YYYY-MM-DD
 due: DD.MM.YYYY
 tags:
   - priority/<value>
-  - feado/<step>         # links to feasibility-study fragment
+  - cf/<n>
 ---
 ```
 
@@ -110,6 +169,7 @@ Body sections (as used by existing cards):
 - **Acceptance Criteria** — Given/When/Then scenarios
 - **Technical Context & Resources** — links to fragments, tools, specs, branches
 - **Activity Log / Notes** — dated `*YYYY-MM-DD:*` entries
+- **Tasks / Subtasks** — *references* to child cards (never inline bodies)
 
 ### Linking Cards to the Feasibility Study
 Each feasibility step in `EDO/Artefacts/07_Fragments/` (files `01_…` through `12_…`) maps to one card. The card's **Technical Context** links the fragment wiki-link. Conversely, the kanban card links back to the step.
@@ -127,21 +187,38 @@ Each feasibility step in `EDO/Artefacts/07_Fragments/` (files `01_…` through `
 ## Best Practices
 
 ### Creating New Work
-1. Add a card file in `05_Cards/` with a unique `CF<n>-<###>` / `REV-###` ID
-2. Link the card into the appropriate kanban lane (Backlog initially, then move to a CF lane when prioritised)
-3. Add the due date in the card frontmatter **and** (optionally) as `{{due::YYYY-MM-DD}}` on the kanban card
+
+Work flows **top-down** through the hierarchy. Each level is created from its template and linked to its parent:
+
+1. **Epic** (`EDO/CF<n>.md`) exists first, defining the outcome.
+2. **Feature** — create a card under `EDO/Features/` that **names the branch** (`branch: feat/<slug>`); list its User Stories.
+3. **User Story** — add a card file in `05_Cards/` with a unique `CF<n>-<###>` / `REV-###` ID, referencing its `feature`/`epic`.
+4. **Task / Subtask** — for work that completes a Story, create **separate** card files in `06_Tasks/` (`<CFn-nnn-Txx>` and `-S<aa>`), each linked on the board. Do **not** inline them in the Story.
+5. Link each card into the appropriate kanban lane (Backlog initially, then move to a CF lane when prioritised).
+6. Add the due date in the card frontmatter **and** (optionally) as `{{due::YYYY-MM-DD}}` on the kanban card.
+
+### Feature Branches
+
+Each **Feature** is developed on its own branch:
+
+- Create the branch when the Feature is started: `git checkout -b feat/<short-dashed-slug>` (from `main`).
+- Do all User Story / Task / Subtask work for that Feature on that branch.
+- Merge back to `main` when the Feature's Done-Means is met, then delete/archive the branch.
 
 ### Moving Work Through the Board
-- **Backlog → CF lane**: when an action is prioritised/started
-- **Within a CF lane**: work-in-progress; track state via the card's acceptance criteria checkboxes
-- **CF lane → Review**: when ready for advisor/peer feedback
-- **Review → Done**: when completed and finalised (optionally tag as `{{done::YYYY-MM-DD}}`)
+- **Backlog → CF lane**: when an action is prioritised/started; update the card's `status` frontmatter (`backlog → in-progress`)
+- **Within a CF lane**: work-in-progress; track state via the card's acceptance criteria checkboxes and the 🔵 in-progress badge
+- **CF lane → Review**: when ready for advisor/peer feedback; set `status: review` (🟠)
+- **Review → Done**: when completed and finalised; set `status: done` (🟢) and (optionally) tag as `{{done::YYYY-MM-DD}}`
 - **Archive**: when a card's work is long complete, keep the card file (history) but clear it from the active lanes
 
+> Advance the card's **`status` frontmatter** as you move it — the [[EDO Dashboard]] derives every progress metric from it.
+
 ### For EDO Feasibility Study Work
-1. Each feasibility step lives as a fragment in `07_Fragments/` **and** a card in `05_Cards/`
+1. Each feasibility step lives as a fragment in `07_Fragments/` and maps to a User Story card in `05_Cards/`
 2. Link the fragment and card to each other
-3. Track each step's checkbox progress in the fragment; track the overall state in the kanban card
+3. Track each step's checkbox progress in the fragment; track the overall state in the User Story / Task cards
+4. Where a step needs separate implementation chunks, split it into Task / Subtask cards in `06_Tasks/`
 
 ## Workflow Integration
 
@@ -150,26 +227,52 @@ The EDO feasibility study is the concrete execution plan for CF1–CF4. Implemen
 ```mermaid
 flowchart TD
     A[Idea / Requirement Identified] --> B[Add to Backlog]
-    B --> C{Prioritised?}
-    C -->|Yes| D["Create Card in 05_Cards + add to CF lane"]
-    D --> E["Execute feasibility step<br>(07_Fragments)"]
-    E --> F[Get advisor feedback]
+    B --> C{Epic exists?}
+    C -->|No| E1[Create Epic card from template]
+    C -->|Yes| E2[Create Feature: names branch feat/slug]
+    E1 --> E2
+    E2 --> D["Create User Story card in 05_Cards"]
+    D --> D2["Create Task / Subtask cards in 06_Tasks"]
+    D2 --> BR["Start branch feat/slug"]
+    BR --> W[Execute work, tick Task ACs]
+    W --> F[Get advisor feedback]
     F --> G[Revise & improve]
-    G --> H[Finalise / archive to Done]
+    G --> H[Merge branch, finalise / archive to Done]
 ```
+
+## Advancement Dashboard (EDO Dashboard.md)
+
+The **[[EDO Dashboard]]** is a Jira-style, read-only overview generated by Dataview from card frontmatter. It is computed live in Obsidian and needs no manual upkeep.
+
+Widgets it provides:
+- **Type pyramid** — counts by hierarchy level (Epics / Features / Stories / Tasks / Subtasks / Releases)
+- **Status distribution** — backlog · in-progress · review · done, per card type, with an overall %-done bar
+- **Advancement per Epic (CF1–CF4)** — % done per core function (Stories + Tasks + Subtasks)
+- **Feature advancement** — per-branch completion (each Feature names a git branch)
+- **Workload per assignee** — open vs done per person
+- **Priority breakdown** — high / medium / low with % done
+- **Due soon / overdue** — best-effort on ISO dates (see note below)
+- **Sprint focus** — cards currently in-progress or review
+- **Full card inventory** — a detailed export-style grid for audit
+
+> ⚠️ **Date format caution:** existing cards store `due:` in European `DD.MM.YYYY`, which Dataview parses unreliably. For the due/overdue widgets to be exact, prefer storing dates as ISO `YYYY-MM-DD` on new cards. `created:` is already ISO.
+>
+> 📎 **Money frontmatter:** the dashboard reads `status` (all cards), `epic` (stories/tasks), `feature` (stories/tasks), `priority` and `assignee`. Where a card lacks `epic`, the dashboard infers it from the ID prefix (`CF1-…` → CF1, etc.), so per-`Epic` advancement still works for legacy cards. On new cards, always set `epic`/`feature` explicitly in frontmatter.
 
 ## Work Management Tips
 
 1. **Use due dates** on cards (`due:` in frontmatter) and on the kanban (`{{due::YYYY-MM-DD}}`) to track deadlines
-2. **Keep card IDs unique** — check `05_Cards/` before adding a new card
-3. **Tag feasibility steps** with `feado/<step>` for filtering
-4. **Schedule regular reviews** to assess progress
-5. **Update frequently** — move cards between lanes as work progresses
-6. **Archive regularly** — clean up the `Done` lane to maintain clarity (keep the card files)
+2. **Keep card IDs unique** — check `05_Cards/` and `06_Tasks/` before adding a new card
+3. **Create cards from templates** in `EDO/Organisation/` to keep every level consistent
+4. **Tag each card with its level** (`epic`, `feature`, `user-story`, `task`, `subtask`) and core function (`cf/<n>`) for filtering
+5. **Schedule regular reviews** to assess progress
+6. **Update frequently** — move cards between lanes as work progresses
+7. **Archive regularly** — clean up the `Done` lane to maintain clarity (keep the card files)
 
 ## Tracking Progress
 
-- Use the **Project Management Kanban** as your single source of truth
+- Use the **Project Management Kanban** as your single source of truth for **moving** work (backlog → in-progress → review → done)
+- Open the **[[EDO Dashboard]]** for a live Jira-style advancement status (per epic / feature / assignee / priority)
 - Review weekly to update progress and re-prioritise
 
 ---
@@ -178,4 +281,4 @@ flowchart TD
 - Contact: EDO project lead
 - Reference: This guide is located at `projecting_spaces/Projecting Workflow Guide.md`
 
-Last Updated: 2025-11-09
+Last Updated: 2026-11-30

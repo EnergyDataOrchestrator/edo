@@ -1,0 +1,155 @@
+---
+type: sprint-plan
+sprint: "Sprint 1"
+status: planned              # planned | active | review | done
+period: "2026-11-30 → 2026-12-04"
+goal: "Finish FEAT-001 — install & wire the Pigeon questionary into RDMO reproducibly"
+owner: "@me"
+created: 2026-11-30
+tags:
+  - sprint
+  - planning
+  - cf/2
+related:
+  - "[[FEAT-001]]"
+---
+
+# Sprint 1 — Planning
+
+**Period:** 2026-11-30 → 2026-12-04
+**Sprint Goal:** Deliver **[[FEAT-001]] (RDMO Questionary Install & Pigeon Catalog Toolchain)** — the Pigeon questionary is installable/updatable repeatably and a user can select it at Assay planning and describe a Dataset by DOI.
+
+> **Sizing honesty:** this sprint attempts to finish an entire **Feature** (2 Stories, 9 Tasks, ~16 Subtasks) alone in one week. That is large for a single-person sprint. The plan below sequences the work and marks the **must-have** completion path vs. the stretch items. If mid-week the velocity doesn't fit, the highest-value outcome is **CF2-001 Scenario 1 (Pigeon selectable)** + a working `edo-infra install-pigeon-questionary` command.
+
+---
+
+## 1 · Sprint Goal & Commit
+
+- **Goal:** Finish FEAT-001 end-to-end: Pigeon questionary (attributes+options+sections+catalog) installable & updatable via one `edo-infra` command, house terms cleaned, and Scenario 1 + Scenario 2 verified on the RDMO instance.
+- **Definition of Done (sprint level):**
+  - [ ] All Task/Subtask cards in scope are `done`, their acceptance criteria ticked
+  - [ ] [[CF2-001]] Scenario 1 (Pigeon questionary **selectable** at Assay planning) verified
+  - [ ] [[CF2-001]] Scenario 2 (Dataset description **by DOI**) verified (or explicitly de-scoped with stated reason)
+  - [ ] `edo-infra install-pigeon-questionary` exists, idempotent, with `--dry-run`/`--verify-only`
+  - [ ] Merged on `feat/rdmo-questionary-install` → [[FEAT-001]] set to `done` in frontmatter and on the [[Project Management Kanban]]
+  - [ ] Cards moved + [[EDO Dashboard]] reflects the new statuses
+
+### Branch & Feature state
+- **Branch:** `feat/rdmo-questionary-install` (base `main`) — create now if not present.
+- [[FEAT-001]] currently `status: active` on the board hub.
+
+---
+
+## 2 · Scope (planned)
+
+> Pull existing cards from the backlog/active work. Sequence reflects hard dependencies (authoring → verify → install/automate → verify scenarios).
+
+### Story [[CF2-001]] — Create the Pigeon questionary
+- [ ] [[CF2-001-T01]] *Author domain attributes* — **in-progress**
+  - [ ] [[CF2-001-T01-S01]] Audit `pigeon_attributes.xml` vs question set — **in-progress**
+  - [ ] [[CF2-001-T01-S02]] Add missing `project/dataset` attributes for OEP — **backlog**
+- [ ] [[CF2-001-T02]] *Author option sets* — **in-progress**
+  - [ ] [[CF2-001-T02-S01]] Audit existing option sets — **in-progress**
+  - [ ] [[CF2-001-T02-S02]] Add missing options to match questions — **backlog**
+- [ ] [[CF2-001-T03]] *Author sections + catalog* — **in-progress**
+  - [ ] [[CF2-001-T03-S01]] — **in-progress**
+  - [ ] [[CF2-001-T03-S02]] — **in-progress**
+- [ ] [[CF2-001-T04]] *Ground in Dublin-Core schema* — **backlog**
+  - [ ] [[CF2-001-T04-S01]] Document Pigeon → Dublin-Core mapping — **backlog**
+- [ ] [[CF2-001-T05]] *Scenario verification (Pigeon selectable + Dataset-by-DOI)* — **backlog**
+  - [ ] [[CF2-001-T05-S01]] — **backlog**
+  - [ ] [[CF2-001-T05-S02]] — **backlog**
+
+### Story [[CF2-0011]] — Manage workflow to add/update questionaries
+- [ ] [[CF2-0011-T01]] *Automated catalog import (`import_pigeon.py`)* — **in-progress**
+  - [ ] [[CF2-0011-T01-S01]] — **in-progress**
+  - [ ] [[CF2-0011-T01-S02]] — **in-progress**
+- [ ] [[CF2-0011-T02]] *Verify imported components* — **in-progress**
+  - [ ] [[CF2-0011-T02-S01]] — **in-progress**
+  - [ ] [[CF2-0011-T02-S02]] — **in-progress**
+- [ ] [[CF2-0011-T03]] *Clean / replace `kit.edu` terms* — **in-progress**
+  - [ ] [[CF2-0011-T03-S01]] — **in-progress**
+  - [ ] [[CF2-0011-T03-S02]] — **backlog**
+- [ ] [[CF2-0011-T04]] *Automate add/update into `edo-infra`* — **backlog**
+  - [ ] [[CF2-0011-T04-S01]] Add `edo-infra install-pigeon-questionary` command — **backlog**
+  - [ ] [[CF2-0011-T04-S02]] Wire import→verify(+cleanup) into the command — **backlog**
+  - [ ] [[CF2-0011-T04-S03]] `--dry-run` / `--verify-only` + tests — **backlog**
+
+### Estimated velocity
+> Single person ("@me"), full-time on this feature this week.
+
+- **Committed cards in scope:** 2 Stories · 9 Tasks · ~16 Subtasks
+- **Capacity:** ~5 working days
+- **Buffer for unplanned work (RDMO/DOI/cleanup surprises):** ~0.75 day
+
+---
+
+### Daily plan — proposed sequence (dependency-ordered)
+
+| Day | Focus | Deliverable / exit signal |
+|---|---|---|
+| **Mon 11-30** | **Close the authoring long-tail.** Finish T01–T03 subtasks: complete the attributes/options/sections/catalog so `import_pigeon.py` runs clean on a clean DB. | `pigeon_attributes/options/sections/catalog.xml` complete; `import_pigeon.py` imports with **0 errors** |
+| **Tue 12-01** | **Workflow & housekeeping.** Finish CF2-0011-T01/T02/T03 (import→verify→clean `kit.edu`). Confirm `verify_pigeon.py` shows a coherent tree. | `verify_pigeon.py` lists the Pigeon components; `delete_kit.py` removes legacy `kit.edu` terms cleanly |
+| **Wed 12-02** | **Automation.** Build CF2-0011-T04: `edo-infra install-pigeon-questionary` mirroring `install_questionary.py`, wired into `cli.py`, idempotent + `--dry-run`/`--verify-only`. | Command works on the RDMO instance; subtasks S01–S03 done |
+| **Thu 12-03** | **Dublin-Core grounding + Scenario 1.** Finish CF2-001-T04 (mapping doc) and verify **CF2-001 Scenario 1** — user can select the Pigeon questionary at Assay planning. | Mapping doc done; Scenario 1 AC ticked on [[CF2-001]] |
+| **Fri 12-04** | **Scenario 2 + close-out.** Verify Dataset-description-by-DOI (CF2-001 Scenario 2) or de-scope explicitly; merge to `main`; tick Feature Done-Means; set [[FEAT-001]] `done`; move cards to Done; review against [[EDO Dashboard]]. | Everything in scope done **or** a written de-scope note; Feature merged |
+
+**Dependency notes**
+- CF2-001-T05 (verification) **cannot start** until T01–T03 authoring + install are green.
+- Scenario 2 (by DOI) is the **most uncertain** — it touches the exporter/DOI flow and CF2-0011-T04; if it stalls, keep Scenario 1 as the sprint's must-have.
+- Keep the import order **attributes → options → sections → catalog** intact (`import_pigeon.py` encodes it). Do **not** conflate the Pigeon catalog with the standard `edo-infra install-questionary` (rdmo-catalog) — separate concern.
+
+---
+
+## 3 · Out of Scope / Deferred
+> Conscious pushes so this week's commitment stays honest.
+
+- [ ] [[CF2-002]] maDMP-lightmodel internal data model — deferred to a later sprint (≠ questionary install)
+- [ ] Standard rdmo-catalog automation refactor — unrelated to Pigeon; only reused as a **pattern**
+- [ ] Any Dataset-by-DOI export integrations beyond Scenario 2 verification
+
+**If scope is too large for the week, cut order (stretch first):**
+1. CF2-0011-T04 `--verify-only`/`--dry-run` niceties → ship the plain command
+2. CF2-001-T04 Dublin-Core mapping → capture as a follow-up task if Scenario 2 depends on it late
+
+---
+
+## 4 · Risks & Dependencies
+- **Risk:** Scenario 2 (Dataset-by-DOI) is high-uncertainty and may not fit one week — **Mitigation:** treat Scenario 1 as the must-have; de-scope Scenario 2 with a written note if needed — **Owner:** @me
+- **Risk:** RDMO instance state / leftover `kit.edu` data breaks imports — **Mitigation:** clean-DB import test early (Mon), `verify_pigeon.py` as the health check — **Owner:** @me
+- **Depends on:** `components/socket-rdmo/pigeon-questionary/` XML sources + scripts exist; RDMO instance + docker reachable; RDMO standard questionary installed (so the instance serves the base catalog)
+- **Pattern to mirror:** `infrastructure/scripts/src/edo_infra/install_questionary.py` → CLI group `edo_infra/cli.py`
+
+Ensure RDMO on this machine is the one under `infrastructure/Servers/rdmo-app`.
+
+---
+
+## 5 · Daily / Stand-up Checkpoints
+> Update while **active**. Keep the [[EDO Dashboard]] *Sprint focus* section as your live signal.
+
+| Day | Date | Cards advanced | Blockers / notes |
+|---|---|---|---|
+| 1 | 11-30 | | |
+| 2 | 12-01 | | |
+| 3 | 12-02 | | |
+| 4 | 12-03 | | |
+| 5 | 12-04 | | |
+
+---
+
+## 6 · End-of-Sprint Review / Retrospective
+> Fill in on the **review/done** day.
+
+- **Completed vs committed:** <n> / <n> (+ <n> unplanned)
+- **FEAT-001 Done-Means met?:** <yes / no — which scenario was de-scoped>
+- **What went well:** <...>
+- **What to improve (next sprint action):** <...>
+- **Outstanding work carried to sprint <n+1>:** [[CF2-002]] and/or <de-scoped Scenario 2>
+
+---
+
+## References
+- **Board:** [[Project Management Kanban]] · **Dashboard:** [[EDO Dashboard]] · **Guide:** [[Projecting Workflow Guide]]
+- **Feature:** [[FEAT-001]] · **Stories:** [[CF2-001]], [[CF2-0011]]
+- **Working copies:** `components/socket-rdmo/pigeon-questionary/`, `infrastructure/scripts/src/edo_infra/`
+- Observable: cards currently `in-progress` / `review` are surfaced live on the Dashboard (*Sprint focus*).
