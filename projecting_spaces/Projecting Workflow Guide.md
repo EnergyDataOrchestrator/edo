@@ -60,16 +60,33 @@ projecting_spaces/
 
 ## Kanban Board Columns Explained
 
-The kanban (Obsidian **Kanban plugin** board) is the **single interactive board for advancing work**. It is organised into **lanes by EDO core functionality (CF1–CF4)**, plus Backlog, Review, and Done. Each card carries a **status badge** 🟡 backlog · 🔵 in-progress / active · 🟠 review · 🟢 done, and each lane shows an **advancement summary** line.
+The kanban (Obsidian **Kanban plugin** board) is the **single interactive board for advancing work**. Its columns are:
+
+1. **Features** — the Feature cards (`EDO/Features/<FEAT-nnn>.md`), each with a measure of advancement.
+2. **One Backlog column per Epic (CF1–CF4)** — each holds that epic's **Task / Subtask** cards in backlog.
+3. **In Progress** — only **Task / Subtask** cards being worked.
+4. **Done** — only **Task / Subtask** cards completed.
+5. **Review & Feedback** — items awaiting review / feedback.
+
+**Colour dots express EPIC membership, not status.** Every work item is prefixed with its epic's dot, so it is still identifiable when it moves into a column holding cards from multiple epics:
+
+| Epic | Dot |
+|---|---|
+| CF1 | 🔴 |
+| CF2 | 🔵 |
+| CF3 | 🟢 |
+| CF4 | 🟡 |
+
+(Assign an unused dot to any new Epic; update this legend when you do.) Status is conveyed purely by **which column** a card sits in — a card's `status` frontmatter (`backlog | in-progress | review | done`) stays in sync as you move it between columns. The `🟡 / 🔵 / 🟠 / 🟢` **status** badge convention from earlier is superseded: only epic dots are used inline; the live status lives in the card frontmatter.
 
 For a live, computed Jira-style overview (status distribution, per-epic/feature advancement, workload, priorities, due/overdue), open the **[[EDO Dashboard]]**. Board and dashboard stay in sync because both read the cards' `status` frontmatter.
 
-### **Backlog**
-- **Purpose**: Long-term planning for EDO
-- **Content**:
-  - High-level EDO functional requirement cards (CF1, CF2, CF3, CF4)
-  - The high-level feasibility example (`[[12_High_Level_Wiederholung]]`)
-- **When to add**: When you have an idea that needs further development before it is prioritised into a functional lane
+### **Backlog (per Epic)**
+- **Purpose**: Long-term planning for EDO, organised by epic
+- **Content**: The **Task / Subtask** cards for each epic (CF1–CF4) that are not yet started. If an epic has no Task/Subtask decomposition yet, its column is empty — see the epic's Story cards in `Artefacts/05_Cards/`.
+- **When to add**: When a Task / Subtask is created but not yet started
+
+(Historically the board had a single Backlog holding feature/story card lines; those now live in the **Features** column or as Story cards under `05_Cards/`, and the per-epic columns hold only Tasks / Subtasks.)
 
 ### **CF1 — Access Available Sources of Information**
 - **Purpose**: Work contributing to the ability to access and retrieve data from all relevant sources (RDMO, databases, registries, semantic resources)
@@ -98,8 +115,8 @@ For a live, computed Jira-style overview (status distribution, per-epic/feature 
 
 ### **Done**
 - **Purpose**: Completed work ready for archiving
-- **Content**: Completed EDO features/milestones, released versions, delivered feasibility steps
-- **When to add**: After work is completed, reviewed, and finalised
+- **Content**: **Task / Subtask** cards that are fully completed. Completed **Features** are marked `done` in the Features column (with 100% advancement) and released versions are tracked under `EDO/Releases/` rather than here.
+- **When to add**: After a Task / Subtask is completed, reviewed, and finalised
 
 ## Actions Are Cards
 
