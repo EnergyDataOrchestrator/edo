@@ -25,6 +25,7 @@ kanban-plugin: board
 - [ ] 🟡 [[FEAT-008]] OEP LinkML Map
 - [x] 🔴 [[FEAT-010]] Support the Datasteward Adapting RDMO — done · merged via PR #3 (`c097c36`)
 - [ ] 🔵 [[FEAT-011]] edo-infra Textual Admin TUI — planned · branch `feat/edo-infra-admin-tui` (post Sprint 1)
+- [ ] 🔵 [[FEAT-012]] Schema Unification and Term Linking — backlog · branch `feat/schema-term-unification`
 
 
 ## CF1 · Backlog
