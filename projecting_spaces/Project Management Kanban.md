@@ -14,7 +14,7 @@ kanban-plugin: board
 
 ## Features
 
-- [ ] 🔵 [[FEAT-001]] RDMO Questionary Install & Pigeon Catalog Toolchain — ~78% (14/18 subtasks done) · branch `feat/rdmo-questionary-install`
+- [ ] 🔵 [[FEAT-001]] RDMO Questionary Install & Pigeon Catalog Toolchain — 100% (27/27 subtasks done) · Scenario 1 + 2 verified · branch `feat/rdmo-questionary-install` (merged)
 - [ ] 🔴 [[FEAT-002]] Subject Search
 - [ ] 🔴 [[FEAT-003]] Complete the maDMP Export
 - [ ] 🟢 [[FEAT-004]] Pigeon to maDMP Mapping
@@ -81,11 +81,6 @@ kanban-plugin: board
 
 ## CF2 · Backlog
 
-- [ ] 🔵 [[CF2-001-T04]] Ground in Dublin-Core schema
-	  - [ ] 🔵 [[CF2-001-T04-S01]] Document Pigeon → Dublin-Core mapping
-- [ ] 🔵 [[CF2-001-T05]] Scenario verification (Pigeon selectable + Dataset-by-DOI)
-	  - [ ] 🔵 [[CF2-001-T05-S01]] Verify Scenario 1 (selectable Pigeon questionary)
-	  - [ ] 🔵 [[CF2-001-T05-S02]] Verify Scenario 2 (Dataset description by DOI)
 - [x] 🔵 [[CF2-0011-T03-S02]] — done (with deviation) — absorbed into [[CF2-0011-T04-S02]]: pre-import cleanup dropped (idempotent import); opt-in removal via `rdmo-questionary-tui remove`
 
 
@@ -151,6 +146,23 @@ kanban-plugin: board
 - [x] 🔵 [[CF2-001-T03]] Author Pigeon sections + catalog
 	  - [x] 🔵 [[CF2-001-T03-S01]] Define the section/page/question structure for Assay planning
 	  - [x] 🔵 [[CF2-001-T03-S02]] Wrap sections into pigeon_catalog.xml (Pigeon: OEP Catalog)
+- [x] 🔵 [[CF2-001-T04]] Ground in Dublin-Core schema
+	  - [x] 🔵 [[CF2-001-T04-S01]] Document Pigeon → Dublin-Core mapping
+- [x] 🔵 [[CF2-001-T05]] Scenario verification (Pigeon selectable + Dataset-by-DOI) — Scenario 1 confirmed by user (UI), Scenario 2 verified live (DOI → project #7)
+	  - [x] 🔵 [[CF2-001-T05-S01]] Verify Scenario 1 (selectable Pigeon questionary)
+	  - [x] 🔵 [[CF2-001-T05-S02]] Verify Scenario 2 (Dataset description by DOI)
+- [x] 🔵 [[CF2-001-T06]] Restructure the questionary artifacts into per-variant folders
+	  - [x] 🔵 [[CF2-001-T06-S01]] Per-variant folder structure (schema / xml / rdmo_mapping.md)
+	  - [x] 🔵 [[CF2-001-T06-S02]] rdmo-questionary-tui per-variant XML resolution + de-Pigeoned labels
+	  - [x] 🔵 [[CF2-001-T06-S03]] Live verification (add/list round-trip on the instance)
+- [x] 🔵 [[CF2-001-T07]] Ask the OEP Iron & Bronze metadata in the OEP Catalog
+	  - [x] 🔵 [[CF2-001-T07-S01]] Ground the OEP variant in the OEMetadata schema (Iron & Bronze XML artifacts + docs)
+	  - [x] 🔵 [[CF2-001-T07-S02]] Recursive preview rendering with required/optional markers (CLI, TUI, tests)
+	  - [x] 🔵 [[CF2-001-T07-S03]] Live verification: oep remove/add round-trip incl. nested questionsets
+- [x] 🔵 [[CF2-001-T08]] Ask the Zenodo deposit metadata in the Zenodo Deposit Catalog
+	  - [x] 🔵 [[CF2-001-T08-S01]] Ground the Zenodo variant in the deposit metadata docs (XML artifacts + mapping docs)
+	  - [x] 🔵 [[CF2-001-T08-S02]] Register the zenodo variant in the TUI with preview rendering and tests
+	  - [x] 🔵 [[CF2-001-T08-S03]] Live verification: zenodo add/remove round-trip incl. attribute-URI derivation fix
 - [x] 🔵 [[CF2-0011-T01]] Automated catalog import (`import_pigeon.py`) — superseded by FEAT-010
 	  - [x] 🔵 [[CF2-0011-T01-S01]] Port `import_pigeon.py` to current component paths / edo-infra
 	  - [x] 🔵 [[CF2-0011-T01-S02]] Confirm dependency order + idempotency of the import

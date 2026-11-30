@@ -57,9 +57,9 @@ related:
 	- [x] [[CF2-001-T03-S02]] Wrap sections into pigeon_catalog.xml (Pigeon: OEP Catalog) — **done**
 - [ ] [[CF2-001-T04]] *Ground in Dublin-Core schema* — **backlog**
   - [ ] [[CF2-001-T04-S01]] Document Pigeon → Dublin-Core mapping — **backlog**
-- [ ] [[CF2-001-T05]] *Scenario verification (Pigeon selectable + Dataset-by-DOI)* — **backlog**
-  - [ ] [[CF2-001-T05-S01]] — **backlog**
-  - [ ] [[CF2-001-T05-S02]] — **backlog**
+- [x] [[CF2-001-T05]] *Scenario verification (Pigeon selectable + Dataset-by-DOI)* — **done**
+  - [x] [[CF2-001-T05-S01]] — **done**
+  - [x] [[CF2-001-T05-S02]] — **done**
 
 ### Story [[CF2-0011]] — Manage workflow to add/update questionaries
 - [x] [[CF2-0011-T01]] *Automated catalog import (`import_pigeon.py`)* — **done** (superseded by [[FEAT-010]])
@@ -154,6 +154,7 @@ Ensure RDMO on this machine is the one under `infrastructure/Servers/rdmo-app`.
 | 1 | 11-30 | **[[FEAT-010]] merged to `main` via PR #3** (squash `c097c36`); board hygiene: CF1-014 + CF2-001-T01..T03 + CF2-0011-T01..T03 cards flipped to `done`, board columns reconciled; decision recorded — `edo-infra install-pigeon-questionary` ([[CF2-0011-T04]]) delegates to `rdmo-questionary-tui` | |
 | 1 | 11-30 | **CF2-0011-T04 done**: `edo-infra install-pigeon-questionary` implemented — delegates to `rdmo-questionary-tui` (`orm_ops` payloads via `HostRdmoConnection`); `--variant/--dry-run/--verify-only`; 13 unit tests green; live `--verify-only` smoke: OEP INSTALLED. **Restructure:** `infrastructure/scripts` → `infrastructure/edo_infra` (src-layout, own tests, future admin-TUI home) | submodule on `feat/install-pigeon-questionary` (not yet merged) |
 | 2 | 12-01 | Release train planned: [[REL-003]]..[[REL-008]] cards + [[Release Plan]] (weekly Wednesdays, R1 = `v0.3.0` on 12-02); [[FEAT-012]] Schema Unification and Term Linking created (CF2, backlog); **CF2-001-T05 Scenario 2 verified live** — `edo-infra create-project-from-doi --doi 10.5445/IR/1000162908` → project #7 (21 values, OEP catalog); T05-S02 → review, T05 → in-progress; T04 third AC closed | Scenario 1 UI click-through pending human confirmation ([[CF2-001-T05-S01]] in review) |
+| 2 | 12-01 | **T05 Scenario 1 confirmed by user** (UI click-through on http://127.0.0.1:8000); T05/S01/S02 → done; story [[CF2-001]] → done; FEAT-001 subtask count reconciled on the board (27/27 done) | FEAT-001 Done-Means fully met — REL-003 cut pending |
 | 3 | 12-02 | | |
 | 4 | 12-03 | | |
 | 5 | 12-04 | | |
