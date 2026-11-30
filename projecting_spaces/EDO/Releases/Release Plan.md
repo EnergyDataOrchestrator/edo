@@ -28,7 +28,7 @@ related:
 | Release | Date (Wed) | Proposed tag | Card | Features | Theme / user-visible outcome |
 |---|---|---|---|---|---|
 | **R1** | **2026-12-02** | `v0.3.0` | [[REL-003]] | [[FEAT-001]] (+ [[FEAT-010]] already merged) | **Foundation.** The four questionary variants (OEP, KIT/RADAR, Dublin-Core, Zenodo) are installable/updatable on a running RDMO via `edo-infra install-pigeon-questionary` + the `rdmo-questionary-tui`; Pigeon selectable at Assay planning (Scenario 1); Dataset-by-DOI verified or de-scoped. |
-| **R2** | **2026-12-09** | `v0.4.0` | [[REL-004]] | [[FEAT-011]], [[FEAT-003]] | **Admin & export.** Administrator runs local-instance administration (questionaries, projects, plugins, instance setup) interactively in the `edo-infra` Textual TUI; maDMP export is semantically complete (Groups 5 & 6 mapped/validated). |
+| **R2** | **2026-12-09** | `v0.4.0` | [[REL-004]] | [[FEAT-011]], [[FEAT-003]], [[FEAT-013]] | **Admin & export.** Administrator runs local-instance administration (questionaries, projects, plugins, instance setup) interactively in the `edo-infra` Textual TUI; maDMP export is semantically complete (Groups 5 & 6 mapped/validated); a DOI can be dropped into a user-selected installed catalog after a feasibility check. |
 | **R3** | **2026-12-16** | `v0.5.0` | [[REL-005]] | [[FEAT-004]], [[FEAT-012]] | **Semantic layer.** Repeatable Pigeon→maDMP-lightmodel mapping (first end-to-end RDMO→maDMP data flow); data steward can unify schemas and link their elements to existent terms. |
 | **R4** | **2026-12-23** | `v0.6.0` | [[REL-006]] | [[FEAT-009]], [[FEAT-005]] | **Assistance & curation** *(holiday-slim)*. Suggestion Engine + Knowledge Base consume the R3 unified terms to suggest metadata while editing; curators load/inspect/enrich/correct an RO-Crate in NovaCrate with a documented round-trip. |
 | **R5** | **2026-12-30** | `v0.7.0` | [[REL-007]] | [[FEAT-006]], [[FEAT-002]] | **Workbench & discovery** *(holiday-slim)*. CCA data-editing workbench modernised (safe concurrent editing, RBAC, seed/highlight linking); subject search returns an elastic candidate-dataset set to reuse or enrich. |
@@ -42,7 +42,7 @@ After R6 all features are covered; the train continues only for new features or 
 
 ```mermaid
 graph TD
-    R1[R1 12-02<br/>FEAT-001 questionary toolchain] --> R2[R2 12-09<br/>FEAT-011 admin TUI + FEAT-003 maDMP export]
+    R1[R1 12-02<br/>FEAT-001 questionary toolchain] --> R2[R2 12-09<br/>FEAT-011 admin TUI + FEAT-003 maDMP export + FEAT-013 DOI drop-in]
     R1 --> R3[R3 12-16<br/>FEAT-004 Pigeon-maDMP mapping + FEAT-012 schema/term unification]
     R3 --> R4[R4 12-23<br/>FEAT-009 SE + KB + FEAT-005 NovaCrate editing]
     R4 --> R5[R5 12-30<br/>FEAT-006 UI uplift + FEAT-002 subject search]

@@ -26,7 +26,7 @@ kanban-plugin: board
 - [x] 🔴 [[FEAT-010]] Support the Datasteward Adapting RDMO — done · merged via PR #3 (`c097c36`)
 - [ ] 🔵 [[FEAT-011]] edo-infra Textual Admin TUI — planned · branch `feat/edo-infra-admin-tui` (post Sprint 1)
 - [ ] 🔵 [[FEAT-012]] Schema Unification and Term Linking — backlog · branch `feat/schema-term-unification`
-- [ ] 🔴 [[FEAT-013]] DOI Drop-in via the Questionary TUI — backlog · branch `feat/doi-dropin-tui`
+- [ ] 🔴 [[FEAT-013]] DOI Drop-in via the Questionary TUI — active (R2 / [[REL-004]]) · branch `feat/doi-dropin-tui`
 
 
 ## Releases
@@ -34,7 +34,7 @@ kanban-plugin: board
 > Weekly Wednesday train — plan & cut rules: [[Release Plan]]
 
 - [ ] **R1 `v0.3.0` — Wed 2026-12-02** — Foundation: [[FEAT-001]] (+ [[FEAT-010]]) · [[REL-003]]
-- [ ] **R2 `v0.4.0` — Wed 2026-12-09** — Admin & export: [[FEAT-011]], [[FEAT-003]] · [[REL-004]]
+- [ ] **R2 `v0.4.0` — Wed 2026-12-09** — Admin & export: [[FEAT-011]], [[FEAT-003]], [[FEAT-013]] · [[REL-004]]
 - [ ] **R3 `v0.5.0` — Wed 2026-12-16** — Semantic layer: [[FEAT-004]], [[FEAT-012]] · [[REL-005]]
 - [ ] **R4 `v0.6.0` — Wed 2026-12-23** — Assistance & curation *(holiday-slim)*: [[FEAT-009]], [[FEAT-005]] · [[REL-006]]
 - [ ] **R5 `v0.7.0` — Wed 2026-12-30** — Workbench & discovery *(holiday-slim)*: [[FEAT-006]], [[FEAT-002]] · [[REL-007]]

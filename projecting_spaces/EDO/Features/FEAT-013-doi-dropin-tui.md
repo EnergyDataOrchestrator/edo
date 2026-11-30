@@ -1,7 +1,7 @@
 ---
 id: "FEAT-013 — DOI Drop-in: Add an RDMO Project from a DOI via the Questionary TUI"
 type: feature
-status: backlog            # backlog | active | on-hold | done
+status: active             # backlog | active | on-hold | done
 epic: "[[CF1]]"
 branch: "feat/doi-dropin-tui"   # ⚠️ the git branch this Feature is developed on
 owner: "@me"
@@ -44,3 +44,4 @@ This Feature is complete when the [[CF1-015]] story (and its Task/Subtask cards)
 
 ## Activity Log / Notes (Feature)
 - *2026-11-30:* Feature requested by the user ("add a project from a DOI to the rdmo via the TUI, user selects one of the present catalogs, system evaluates feasibility, then drops in"). Card created; decomposed into story [[CF1-015]] + tasks T01–T04. Status: backlog (candidate for the post-R1 sprint / R2 train).
+- *2026-11-30:* Slotted into the release train: **R2 / [[REL-004]]** (`v0.4.0`, Wed 2026-12-09) per user decision. Status → active; branch `feat/doi-dropin-tui` opened in `components/socket-rdmo`; work starts on [[CF1-015-T01]].
