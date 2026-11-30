@@ -46,15 +46,15 @@ related:
 > Pull existing cards from the backlog/active work. Sequence reflects hard dependencies (authoring → verify → install/automate → verify scenarios).
 
 ### Story [[CF2-001]] — Create the Pigeon questionary
-- [ ] [[CF2-001-T01]] *Author domain attributes* — **in-progress**
-  - [ ] [[CF2-001-T01-S01]] Audit `pigeon_attributes.xml` vs question set — **in-progress**
-  - [ ] [[CF2-001-T01-S02]] Add missing `project/dataset` attributes for OEP — **backlog**
-- [ ] [[CF2-001-T02]] *Author option sets* — **in-progress**
-  - [ ] [[CF2-001-T02-S01]] Audit existing option sets — **in-progress**
-  - [ ] [[CF2-001-T02-S02]] Add missing options to match questions — **backlog**
-- [ ] [[CF2-001-T03]] *Author sections + catalog* — **in-progress**
-  - [ ] [[CF2-001-T03-S01]] — **in-progress**
-  - [ ] [[CF2-001-T03-S02]] — **in-progress**
+- [x] [[CF2-001-T01]] *Author domain attributes* — **done**
+	- [x] [[CF2-001-T01-S01]] Audit `pigeon_attributes.xml` vs question set — **done**
+	- [x] [[CF2-001-T01-S02]] Add missing `project/dataset` attributes for OEP — **done**
+- [x] [[CF2-001-T02]] *Author option sets* — **done**
+	- [x] [[CF2-001-T02-S01]] Audit existing option sets — **done**
+	- [x] [[CF2-001-T02-S02]] Add missing options to match questions — **done**
+- [x] [[CF2-001-T03]] *Author sections + catalog* — **done** (merged via PR #2)
+	- [x] [[CF2-001-T03-S01]] Define the section/page/question structure for Assay planning — **done**
+	- [x] [[CF2-001-T03-S02]] Wrap sections into pigeon_catalog.xml (Pigeon: OEP Catalog) — **done**
 - [ ] [[CF2-001-T04]] *Ground in Dublin-Core schema* — **backlog**
   - [ ] [[CF2-001-T04-S01]] Document Pigeon → Dublin-Core mapping — **backlog**
 - [ ] [[CF2-001-T05]] *Scenario verification (Pigeon selectable + Dataset-by-DOI)* — **backlog**
@@ -62,36 +62,36 @@ related:
   - [ ] [[CF2-001-T05-S02]] — **backlog**
 
 ### Story [[CF2-0011]] — Manage workflow to add/update questionaries
-- [ ] [[CF2-0011-T01]] *Automated catalog import (`import_pigeon.py`)* — **in-progress**
-  - [ ] [[CF2-0011-T01-S01]] — **in-progress**
-  - [ ] [[CF2-0011-T01-S02]] — **in-progress**
-- [ ] [[CF2-0011-T02]] *Verify imported components* — **in-progress**
-  - [ ] [[CF2-0011-T02-S01]] — **in-progress**
-  - [ ] [[CF2-0011-T02-S02]] — **in-progress**
-- [ ] [[CF2-0011-T03]] *Clean / replace `kit.edu` terms* — **in-progress**
-  - [ ] [[CF2-0011-T03-S01]] — **in-progress**
-  - [ ] [[CF2-0011-T03-S02]] — **backlog**
-- [ ] [[CF2-0011-T04]] *Automate add/update into `edo-infra`* — **backlog**
-  - [ ] [[CF2-0011-T04-S01]] Add `edo-infra install-pigeon-questionary` command — **backlog**
-  - [ ] [[CF2-0011-T04-S02]] Wire import→verify(+cleanup) into the command — **backlog**
-  - [ ] [[CF2-0011-T04-S03]] `--dry-run` / `--verify-only` + tests — **backlog**
+- [x] [[CF2-0011-T01]] *Automated catalog import (`import_pigeon.py`)* — **done** (superseded by [[FEAT-010]])
+	- [x] [[CF2-0011-T01-S01]] — **done** (superseded: logic lives in `rdmo-questionary-tui` `orm_ops.import_script`)
+	- [x] [[CF2-0011-T01-S02]] — **done** (superseded: order + idempotency covered in the package)
+- [x] [[CF2-0011-T02]] *Verify imported components* — **done** (superseded by [[FEAT-010]])
+	- [x] [[CF2-0011-T02-S01]] — **done** (superseded: `inspect_script` + `list`/`preview` CLI)
+	- [x] [[CF2-0011-T02-S02]] — **done** (superseded: URI/link assertions live in the inspect script)
+- [x] [[CF2-0011-T03]] *Clean / replace `kit.edu` terms* — **done** (superseded by [[FEAT-010]])
+	- [x] [[CF2-0011-T03-S01]] — **done** (superseded: variant-scoped `remove_script` with ancestor-aware GC)
+	- [ ] [[CF2-0011-T03-S02]] — **absorbed by [[CF2-0011-T04-S02]]** (stays open there)
+- [ ] [[CF2-0011-T04]] *Automate add/update into `edo-infra`* — **backlog** — **delegates to `rdmo-questionary-tui`** (`orm_ops.import_script`/`inspect_script`/`remove_script` via `HostRdmoConnection`); `--dry-run`/`--verify-only` per S03
+	- [ ] [[CF2-0011-T04-S01]] Add `edo-infra install-pigeon-questionary` command — **backlog**
+	- [ ] [[CF2-0011-T04-S02]] Wire import→verify(+cleanup) into the command — **backlog**
+	- [ ] [[CF2-0011-T04-S03]] `--dry-run` / `--verify-only` + tests — **backlog**
 
 ### Feature [[FEAT-010]] — Support the Datasteward Adapting RDMO
 > Added to the sprint plan **2026-11-30** after the [[FEAT-001]] CF2-T03 work was merged to `main`. New branch `feat/rdmo-questionary-tui` based on `main`. Files: `components/socket-rdmo/pigeon-questionary/scripts/` → new **src-layout Python module + Textual TUI**.
 
 ### Story [[CF1-014]] — Datasteward tool: Python module + Textual TUI to manage RDMO questionaries
-- [ ] [[CF1-014-T01]] *Refactor the ad-hoc scripts into a src-layout Python package* — **in-progress**
-  - [x] [[CF1-014-T01-S01]] Extract import/verify/delete/display operations into a package API — **in-progress**
-  - [x] [[CF1-014-T01-S02]] Scaffold src-layout package (pyproject, entry points, RDMO-connection abstraction) — **done**
-- [ ] [[CF1-014-T02]] *Model the three questionary variants (OEP / KIT / Dublin-Core)* — **in-progress**
-  - [x] [[CF1-014-T02-S01]] Define each variant's file set + URI namespace + add/remove procedure — **done**
-  - [x] [[CF1-014-T02-S02]] Implement idempotent add + safe delete per variant — **done**
-- [ ] [[CF1-014-T03]] *Build the Textual TUI (add/remove + preview view)* — **in-progress**
-  - [x] [[CF1-014-T03-S01]] Main TUI view: list variants + add/remove actions — **in-progress**
-  - [x] [[CF1-014-T03-S02]] Preview view: display a questionary before it is added — **in-progress**
-- [ ] [[CF1-014-T04]] *Make the module testable* — **in-progress**
-  - [x] [[CF1-014-T04-S01]] Unit tests (import/verify/delete, variants, dry-run) — **done**
-  - [x] [[CF1-014-T04-S02]] TUI tests + documented integration/smoke test — **done**
+- [x] [[CF1-014-T01]] *Refactor the ad-hoc scripts into a src-layout Python package* — **done**
+	- [x] [[CF1-014-T01-S01]] Extract import/verify/delete/display operations into a package API — **done**
+	- [x] [[CF1-014-T01-S02]] Scaffold src-layout package (pyproject, entry points, RDMO-connection abstraction) — **done**
+- [x] [[CF1-014-T02]] *Model the three questionary variants (OEP / KIT / Dublin-Core)* — **done**
+	- [x] [[CF1-014-T02-S01]] Define each variant's file set + URI namespace + add/remove procedure — **done**
+	- [x] [[CF1-014-T02-S02]] Implement idempotent add + safe delete per variant — **done** (KIT/DC are catalog-only no-ops over the shared XML; documented in the variants docstring)
+- [x] [[CF1-014-T03]] *Build the Textual TUI (add/remove + preview view)* — **done**
+	- [x] [[CF1-014-T03-S01]] Main TUI view: list variants + add/remove actions — **done**
+	- [x] [[CF1-014-T03-S02]] Preview view: display a questionary before it is added — **done** (deviation: add offered from main view via `Enter`, not inside preview)
+- [x] [[CF1-014-T04]] *Make the module testable* — **done**
+	- [x] [[CF1-014-T04-S01]] Unit tests (import/verify/delete, variants, dry-run) — **done** (30 unit tests green)
+	- [x] [[CF1-014-T04-S02]] TUI tests + documented integration/smoke test — **done** (3 live tests; add → list → preview → remove round-trip verified on the instance)
 
 ### Estimated velocity
 > Single person ("@me"), full-time on this feature this week.
@@ -150,6 +150,7 @@ Ensure RDMO on this machine is the one under `infrastructure/Servers/rdmo-app`.
 | 1 | 11-30 | Sprint activated (status: planned → active); `main` pushed; `feat/rdmo-questionary-install` re-pointed to `78d1f37` | |
 | 1 | 11-30 | CF2-T03 (**[[FEAT-001]]**) merged to `main` via PR #2; created branch `feat/rdmo-questionary-tui` for **[[FEAT-010]]** (CF1: Datasteward TUI) and added its tasks to this plan | |
 | 1 | 11-30 | **[[FEAT-010]]** first code landed on `feat/rdmo-questionary-tui` (committed + pushed in `components/socket-rdmo`): src-layout `rdmo-questionary-tui` package, Textual TUI, RDMO bridge + ORM payloads, source-XML preview, CLI, unit tests (25 passing). T01-S02 / T02-S01 / T04-S01 **done**; rest **in-progress**. [[CF1-014]] → in-progress | live RDMO validation (T02-S02 / T04-S02) not yet run |
+| 1 | 11-30 | **[[FEAT-010]] merged to `main` via PR #3** (squash `c097c36`); board hygiene: CF1-014 + CF2-001-T01..T03 + CF2-0011-T01..T03 cards flipped to `done`, board columns reconciled; decision recorded — `edo-infra install-pigeon-questionary` ([[CF2-0011-T04]]) delegates to `rdmo-questionary-tui` | |
 | 2 | 12-01 | | |
 | 3 | 12-02 | | |
 | 4 | 12-03 | | |

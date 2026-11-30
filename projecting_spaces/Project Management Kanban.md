@@ -14,7 +14,7 @@ kanban-plugin: board
 
 ## Features
 
-- [ ] 🔵 [[FEAT-001]] RDMO Questionary Install & Pigeon Catalog Toolchain — ~33% (6/18 subtasks done) · branch `feat/rdmo-questionary-install`
+- [ ] 🔵 [[FEAT-001]] RDMO Questionary Install & Pigeon Catalog Toolchain — ~61% (11/18 subtasks done) · branch `feat/rdmo-questionary-install`
 - [ ] 🔴 [[FEAT-002]] Subject Search
 - [ ] 🔴 [[FEAT-003]] Complete the maDMP Export
 - [ ] 🟢 [[FEAT-004]] Pigeon to maDMP Mapping
@@ -23,7 +23,7 @@ kanban-plugin: board
 - [ ] 🟢 [[FEAT-009]] Suggestion Engine and Knowledge Base
 - [ ] 🟡 [[FEAT-007]] OEP Publishing
 - [ ] 🟡 [[FEAT-008]] OEP LinkML Map
-- [ ] 🔴 [[FEAT-010]] Support the Datasteward Adapting RDMO — branch `feat/rdmo-questionary-tui`
+- [x] 🔴 [[FEAT-010]] Support the Datasteward Adapting RDMO — done · merged via PR #3 (`c097c36`)
 
 
 ## CF1 · Backlog
@@ -63,18 +63,6 @@ kanban-plugin: board
 - [ ] 🔴 [[CF1-009-T05]] Apply mapping decisions + verify no unmapped gap remains
 	  - [ ] 🔴 [[CF1-009-T05-S01]] Apply `03_P03_S03_madmp-export.mapping.yaml` edits + sync bundled `cp`
 	  - [ ] 🔴 [[CF1-009-T05-S02]] Verify fresh UI export IDENTICAL; register EDO-internal decisions
-- [ ] 🔴 [[CF1-014-T01]] Refactor the ad-hoc scripts into a src-layout Python package
-	  - [ ] 🔴 [[CF1-014-T01-S01]] Extract import/verify/delete/display operations from the scripts into a package API
-	  - [ ] 🔴 [[CF1-014-T01-S02]] Scaffold the src-layout package (pyproject, package dir, entry points, RDMO-connection abstraction)
-- [ ] 🔴 [[CF1-014-T02]] Model the three questionary variants (OEP / KIT / Dublin-Core)
-	  - [ ] 🔴 [[CF1-014-T02-S01]] Define each variant's XML file set + URI namespace and its add/remove procedure
-	  - [x] 🔴 [[CF1-014-T02-S02]] Implement idempotent add + safe delete per variant against a running RDMO
-- [ ] 🔴 [[CF1-014-T03]] Build the Textual TUI (add/remove + preview view)
-	  - [ ] 🔴 [[CF1-014-T03-S01]] Main TUI view: list variants + add/remove actions
-	  - [ ] 🔴 [[CF1-014-T03-S02]] Preview view: display a questionary before it is added to RDMO
-- [ ] 🔴 [[CF1-014-T04]] Make the module testable
-	  - [ ] 🔴 [[CF1-014-T04-S01]] Unit tests for package logic (import/verify/delete, variants, dry-run)
-	  - [x] 🔴 [[CF1-014-T04-S02]] TUI tests + documented integration/smoke test against a running RDMO
 
 
 ## CF2 · Backlog
@@ -84,8 +72,8 @@ kanban-plugin: board
 - [ ] 🔵 [[CF2-001-T05]] Scenario verification (Pigeon selectable + Dataset-by-DOI)
 	  - [ ] 🔵 [[CF2-001-T05-S01]] Verify Scenario 1 (selectable Pigeon questionary)
 	  - [ ] 🔵 [[CF2-001-T05-S02]] Verify Scenario 2 (Dataset description by DOI)
-- [ ] 🔵 [[CF2-0011-T03-S02]]
-- [ ] 🔵 [[CF2-0011-T04]] Automate add/update into `edo-infra`
+- [ ] 🔵 [[CF2-0011-T03-S02]] — absorbed by [[CF2-0011-T04-S02]]
+- [ ] 🔵 [[CF2-0011-T04]] Automate add/update into `edo-infra` (delegates to `rdmo-questionary-tui`)
 	  - [ ] 🔵 [[CF2-0011-T04-S01]] Add an `edo-infra install-pigeon-questionary` command
 	  - [ ] 🔵 [[CF2-0011-T04-S02]] Wire import → verify (+optional cleanup) into the command
 	  - [ ] 🔵 [[CF2-0011-T04-S03]] Add `--dry-run` / `--verify-only` modes + tests
@@ -139,27 +127,41 @@ kanban-plugin: board
 
 ## In Progress
 
-- [ ] 🔵 [[CF2-001-T01]] Author Pigeon domain attributes
-- [ ] 🔵 [[CF2-001-T02]] Author Pigeon option sets
-- [ ] 🔵 [[CF2-0011-T01]] Automated catalog import (`import_pigeon.py`)
-	  - [ ] 🔵 [[CF2-0011-T01-S01]] Port `import_pigeon.py` to current component paths / edo-infra
-	  - [ ] 🔵 [[CF2-0011-T01-S02]] Confirm dependency order + idempotency of the import
-- [ ] 🔵 [[CF2-0011-T02]] Verify imported components
-	  - [ ] 🔵 [[CF2-0011-T02-S01]] Port verify_pigeon.py / display.py to a callable task
-	  - [ ] 🔵 [[CF2-0011-T02-S02]] Assert the catalog/pigeon URI + component links after import
-- [ ] 🔵 [[CF2-0011-T03]] Clean / replace `kit.edu` terms
-	  - [ ] 🔵 [[CF2-0011-T03-S01]] Verify dependency-safe deletion order in delete_kit.py
+
 
 
 ## Done
 
-- [x] 🔵 [[CF2-001-T01-S01]] Audit `pigeon_attributes.xml` vs question set
-- [x] 🔵 [[CF2-001-T01-S02]] Add missing `project/dataset` attributes for OEP
-- [x] 🔵 [[CF2-001-T02-S01]] Audit existing option sets
-- [x] 🔵 [[CF2-001-T02-S02]] Add missing options to match questions
+- [x] 🔵 [[CF2-001-T01]] Author Pigeon domain attributes
+	  - [x] 🔵 [[CF2-001-T01-S01]] Audit `pigeon_attributes.xml` vs question set
+	  - [x] 🔵 [[CF2-001-T01-S02]] Add missing `project/dataset` attributes for OEP
+- [x] 🔵 [[CF2-001-T02]] Author Pigeon option sets
+	  - [x] 🔵 [[CF2-001-T02-S01]] Audit existing option sets
+	  - [x] 🔵 [[CF2-001-T02-S02]] Add missing options to match questions
 - [x] 🔵 [[CF2-001-T03]] Author Pigeon sections + catalog
-      - [x] 🔵 [[CF2-001-T03-S01]] Define the section/page/question structure for Assay planning
-      - [x] 🔵 [[CF2-001-T03-S02]] Wrap sections into pigeon_catalog.xml (Pigeon: OEP Catalog)
+	  - [x] 🔵 [[CF2-001-T03-S01]] Define the section/page/question structure for Assay planning
+	  - [x] 🔵 [[CF2-001-T03-S02]] Wrap sections into pigeon_catalog.xml (Pigeon: OEP Catalog)
+- [x] 🔵 [[CF2-0011-T01]] Automated catalog import (`import_pigeon.py`) — superseded by FEAT-010
+	  - [x] 🔵 [[CF2-0011-T01-S01]] Port `import_pigeon.py` to current component paths / edo-infra
+	  - [x] 🔵 [[CF2-0011-T01-S02]] Confirm dependency order + idempotency of the import
+- [x] 🔵 [[CF2-0011-T02]] Verify imported components — superseded by FEAT-010
+	  - [x] 🔵 [[CF2-0011-T02-S01]] Port verify_pigeon.py / display.py to a callable task
+	  - [x] 🔵 [[CF2-0011-T02-S02]] Assert the catalog/pigeon URI + component links after import
+- [x] 🔵 [[CF2-0011-T03]] Clean / replace `kit.edu` terms — superseded by FEAT-010
+	  - [x] 🔵 [[CF2-0011-T03-S01]] Verify dependency-safe deletion order in delete_kit.py
+	  - [ ] 🔵 [[CF2-0011-T03-S02]] — absorbed by [[CF2-0011-T04-S02]] (remains open there)
+- [x] 🔴 [[CF1-014-T01]] Refactor the ad-hoc scripts into a src-layout Python package
+	  - [x] 🔴 [[CF1-014-T01-S01]] Extract import/verify/delete/display operations from the scripts into a package API
+	  - [x] 🔴 [[CF1-014-T01-S02]] Scaffold the src-layout package (pyproject, package dir, entry points, RDMO-connection abstraction)
+- [x] 🔴 [[CF1-014-T02]] Model the three questionary variants (OEP / KIT / Dublin-Core)
+	  - [x] 🔴 [[CF1-014-T02-S01]] Define each variant's XML file set + URI namespace and its add/remove procedure
+	  - [x] 🔴 [[CF1-014-T02-S02]] Implement idempotent add + safe delete per variant against a running RDMO
+- [x] 🔴 [[CF1-014-T03]] Build the Textual TUI (add/remove + preview view)
+	  - [x] 🔴 [[CF1-014-T03-S01]] Main TUI view: list variants + add/remove actions
+	  - [x] 🔴 [[CF1-014-T03-S02]] Preview view: display a questionary before it is added to RDMO (deviation: add offered from main view via `Enter`, not inside preview)
+- [x] 🔴 [[CF1-014-T04]] Make the module testable
+	  - [x] 🔴 [[CF1-014-T04-S01]] Unit tests for package logic (import/verify/delete, variants, dry-run)
+	  - [x] 🔴 [[CF1-014-T04-S02]] TUI tests + documented integration/smoke test against a running RDMO
 
 
 ## Review & Feedback
@@ -172,6 +174,6 @@ kanban-plugin: board
 
 %% kanban:settings
 ```
-{"kanban-plugin":"board","list-collapse":[true,false,false,false,false,false,false,null]}
+{"kanban-plugin":"board","list-collapse":[false,false,false,false,false,false,false,false,true,null]}
 ```
 %%
