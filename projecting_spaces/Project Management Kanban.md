@@ -28,6 +28,18 @@ kanban-plugin: board
 - [ ] 🔵 [[FEAT-012]] Schema Unification and Term Linking — backlog · branch `feat/schema-term-unification`
 
 
+## Releases
+
+> Weekly Wednesday train — plan & cut rules: [[Release Plan]]
+
+- [ ] **R1 `v0.2.0` — Wed 2026-12-02** — Foundation: [[FEAT-001]] (+ [[FEAT-010]])
+- [ ] **R2 `v0.3.0` — Wed 2026-12-09** — Admin & export: [[FEAT-011]], [[FEAT-003]]
+- [ ] **R3 `v0.4.0` — Wed 2026-12-16** — Semantic layer: [[FEAT-004]], [[FEAT-012]]
+- [ ] **R4 `v0.5.0` — Wed 2026-12-23** — Assistance & curation *(holiday-slim)*: [[FEAT-009]], [[FEAT-005]]
+- [ ] **R5 `v0.6.0` — Wed 2026-12-30** — Workbench & discovery *(holiday-slim)*: [[FEAT-006]], [[FEAT-002]]
+- [ ] **R6 `v0.7.0` — Wed 2027-01-06** — Publishing capstone: [[FEAT-007]], [[FEAT-008]]
+
+
 ## CF1 · Backlog
 
 - [ ] 🔴 [[CF1-002-T01]] Define subject-search requirements & query model
