@@ -59,6 +59,12 @@ The Pigeon questionary for RDMO lives under
 edo_infra/install_questionary.py`) installs the **standard rdmo-catalog**, which is a
 > separate concern from the **Pigeon** questionary tracked here. Do not conflate them.
 
+> *2026-11-30 update:* the artifacts are restructured into **per-variant folders**
+> (`oep/`, `kit/`, `dublin-core/`, each with `schema/`, `xml/`, `rdmo_mapping.md`) and
+> user-facing labels no longer say “Pigeon” (internal codename only, kept in URIs).
+> Install/update runs through `rdmo-questionary-tui` / `edo-infra
+> install-pigeon-questionary`; see [[CF2-001-T06]].
+
 ## Done Means…
 This Feature is complete when:
 - The Pigeon questionary (attributes/options/sections/catalog) can be installed and
