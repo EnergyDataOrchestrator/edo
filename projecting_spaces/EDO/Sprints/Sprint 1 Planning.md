@@ -1,7 +1,7 @@
 ---
 type: sprint-plan
 sprint: "Sprint 1"
-status: planned              # planned | active | review | done
+status: active              # planned | active | review | done
 period: "2026-11-30 → 2026-12-04"
 goal: "Finish FEAT-001 — install & wire the Pigeon questionary into RDMO reproducibly"
 owner: "@me"
@@ -35,8 +35,8 @@ related:
   - [ ] Cards moved + [[EDO Dashboard]] reflects the new statuses
 
 ### Branch & Feature state
-- **Branch:** `feat/rdmo-questionary-install` (base `main`) — create now if not present.
-- [[FEAT-001]] currently `status: active` on the board hub.
+- **Branch:** `feat/rdmo-questionary-install` (base `main`) — exists, re-pointed onto the refactor commit `78d1f37`.
+- [[FEAT-001]] `status: active` on the board hub.
 
 ---
 
@@ -129,7 +129,7 @@ Ensure RDMO on this machine is the one under `infrastructure/Servers/rdmo-app`.
 
 | Day | Date | Cards advanced | Blockers / notes |
 |---|---|---|---|
-| 1 | 11-30 | | |
+| 1 | 11-30 | Sprint activated (status: planned → active); `main` pushed; `feat/rdmo-questionary-install` re-pointed to `78d1f37` | |
 | 2 | 12-01 | | |
 | 3 | 12-02 | | |
 | 4 | 12-03 | | |
