@@ -24,14 +24,14 @@ related:
 
 ## Release train
 
-| Release | Date (Wed) | Proposed tag | Features | Theme / user-visible outcome |
-|---|---|---|---|---|
-| **R1** | **2026-12-02** | `v0.2.0` | [[FEAT-001]] (+ [[FEAT-010]] already merged) | **Foundation.** The four questionary variants (OEP, KIT/RADAR, Dublin-Core, Zenodo) are installable/updatable on a running RDMO via `edo-infra install-pigeon-questionary` + the `rdmo-questionary-tui`; Pigeon selectable at Assay planning (Scenario 1); Dataset-by-DOI verified or de-scoped. |
-| **R2** | **2026-12-09** | `v0.3.0` | [[FEAT-011]], [[FEAT-003]] | **Admin & export.** Administrator runs local-instance administration (questionaries, projects, plugins, instance setup) interactively in the `edo-infra` Textual TUI; maDMP export is semantically complete (Groups 5 & 6 mapped/validated). |
-| **R3** | **2026-12-16** | `v0.4.0` | [[FEAT-004]], [[FEAT-012]] | **Semantic layer.** Repeatable Pigeon→maDMP-lightmodel mapping (first end-to-end RDMO→maDMP data flow); data steward can unify schemas and link their elements to existent terms. |
-| **R4** | **2026-12-23** | `v0.5.0` | [[FEAT-009]], [[FEAT-005]] | **Assistance & curation** *(holiday-slim)*. Suggestion Engine + Knowledge Base consume the R3 unified terms to suggest metadata while editing; curators load/inspect/enrich/correct an RO-Crate in NovaCrate with a documented round-trip. |
-| **R5** | **2026-12-30** | `v0.6.0` | [[FEAT-006]], [[FEAT-002]] | **Workbench & discovery** *(holiday-slim)*. CCA data-editing workbench modernised (safe concurrent editing, RBAC, seed/highlight linking); subject search returns an elastic candidate-dataset set to reuse or enrich. |
-| **R6** | **2027-01-06** | `v0.7.0` | [[FEAT-007]], [[FEAT-008]] | **Publishing capstone.** OEP LinkML map transforms the internal format into the OEP target format (automated + validated); (edited) RO-Crates/records publish to the Open Energy Platform — end-to-end findable/reusable. |
+| Release | Date (Wed) | Proposed tag | Card | Features | Theme / user-visible outcome |
+|---|---|---|---|---|---|
+| **R1** | **2026-12-02** | `v0.2.0` | [[REL-001]] | [[FEAT-001]] (+ [[FEAT-010]] already merged) | **Foundation.** The four questionary variants (OEP, KIT/RADAR, Dublin-Core, Zenodo) are installable/updatable on a running RDMO via `edo-infra install-pigeon-questionary` + the `rdmo-questionary-tui`; Pigeon selectable at Assay planning (Scenario 1); Dataset-by-DOI verified or de-scoped. |
+| **R2** | **2026-12-09** | `v0.3.0` | [[REL-002]] | [[FEAT-011]], [[FEAT-003]] | **Admin & export.** Administrator runs local-instance administration (questionaries, projects, plugins, instance setup) interactively in the `edo-infra` Textual TUI; maDMP export is semantically complete (Groups 5 & 6 mapped/validated). |
+| **R3** | **2026-12-16** | `v0.4.0` | [[REL-003]] | [[FEAT-004]], [[FEAT-012]] | **Semantic layer.** Repeatable Pigeon→maDMP-lightmodel mapping (first end-to-end RDMO→maDMP data flow); data steward can unify schemas and link their elements to existent terms. |
+| **R4** | **2026-12-23** | `v0.5.0` | [[REL-004]] | [[FEAT-009]], [[FEAT-005]] | **Assistance & curation** *(holiday-slim)*. Suggestion Engine + Knowledge Base consume the R3 unified terms to suggest metadata while editing; curators load/inspect/enrich/correct an RO-Crate in NovaCrate with a documented round-trip. |
+| **R5** | **2026-12-30** | `v0.6.0` | [[REL-005]] | [[FEAT-006]], [[FEAT-002]] | **Workbench & discovery** *(holiday-slim)*. CCA data-editing workbench modernised (safe concurrent editing, RBAC, seed/highlight linking); subject search returns an elastic candidate-dataset set to reuse or enrich. |
+| **R6** | **2027-01-06** | `v0.7.0` | [[REL-006]] | [[FEAT-007]], [[FEAT-008]] | **Publishing capstone.** OEP LinkML map transforms the internal format into the OEP target format (automated + validated); (edited) RO-Crates/records publish to the Open Energy Platform — end-to-end findable/reusable. |
 
 After R6 all features are covered; the train continues only for new features or follow-up releases (e.g. `v0.7.x` fixes).
 
