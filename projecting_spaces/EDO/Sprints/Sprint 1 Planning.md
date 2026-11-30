@@ -80,18 +80,18 @@ related:
 > Added to the sprint plan **2026-11-30** after the [[FEAT-001]] CF2-T03 work was merged to `main`. New branch `feat/rdmo-questionary-tui` based on `main`. Files: `components/socket-rdmo/pigeon-questionary/scripts/` → new **src-layout Python module + Textual TUI**.
 
 ### Story [[CF1-014]] — Datasteward tool: Python module + Textual TUI to manage RDMO questionaries
-- [ ] [[CF1-014-T01]] *Refactor the ad-hoc scripts into a src-layout Python package* — **backlog**
-  - [ ] [[CF1-014-T01-S01]] Extract import/verify/delete/display operations into a package API — **backlog**
-  - [ ] [[CF1-014-T01-S02]] Scaffold src-layout package (pyproject, entry points, RDMO-connection abstraction) — **backlog**
-- [ ] [[CF1-014-T02]] *Model the three questionary variants (OEP / KIT / Dublin-Core)* — **backlog**
-  - [ ] [[CF1-014-T02-S01]] Define each variant's file set + URI namespace + add/remove procedure — **backlog**
-  - [ ] [[CF1-014-T02-S02]] Implement idempotent add + safe delete per variant — **backlog**
-- [ ] [[CF1-014-T03]] *Build the Textual TUI (add/remove + preview view)* — **backlog**
-  - [ ] [[CF1-014-T03-S01]] Main TUI view: list variants + add/remove actions — **backlog**
-  - [ ] [[CF1-014-T03-S02]] Preview view: display a questionary before it is added — **backlog**
-- [ ] [[CF1-014-T04]] *Make the module testable* — **backlog**
-  - [ ] [[CF1-014-T04-S01]] Unit tests (import/verify/delete, variants, dry-run) — **backlog**
-  - [ ] [[CF1-014-T04-S02]] TUI tests + documented integration/smoke test — **backlog**
+- [ ] [[CF1-014-T01]] *Refactor the ad-hoc scripts into a src-layout Python package* — **in-progress**
+  - [x] [[CF1-014-T01-S01]] Extract import/verify/delete/display operations into a package API — **in-progress**
+  - [x] [[CF1-014-T01-S02]] Scaffold src-layout package (pyproject, entry points, RDMO-connection abstraction) — **done**
+- [ ] [[CF1-014-T02]] *Model the three questionary variants (OEP / KIT / Dublin-Core)* — **in-progress**
+  - [x] [[CF1-014-T02-S01]] Define each variant's file set + URI namespace + add/remove procedure — **done**
+  - [x] [[CF1-014-T02-S02]] Implement idempotent add + safe delete per variant — **in-progress**
+- [ ] [[CF1-014-T03]] *Build the Textual TUI (add/remove + preview view)* — **in-progress**
+  - [x] [[CF1-014-T03-S01]] Main TUI view: list variants + add/remove actions — **in-progress**
+  - [x] [[CF1-014-T03-S02]] Preview view: display a questionary before it is added — **in-progress**
+- [ ] [[CF1-014-T04]] *Make the module testable* — **in-progress**
+  - [x] [[CF1-014-T04-S01]] Unit tests (import/verify/delete, variants, dry-run) — **done**
+  - [x] [[CF1-014-T04-S02]] TUI tests + documented integration/smoke test — **in-progress**
 
 ### Estimated velocity
 > Single person ("@me"), full-time on this feature this week.
@@ -149,6 +149,7 @@ Ensure RDMO on this machine is the one under `infrastructure/Servers/rdmo-app`.
 |---|---|---|---|
 | 1 | 11-30 | Sprint activated (status: planned → active); `main` pushed; `feat/rdmo-questionary-install` re-pointed to `78d1f37` | |
 | 1 | 11-30 | CF2-T03 (**[[FEAT-001]]**) merged to `main` via PR #2; created branch `feat/rdmo-questionary-tui` for **[[FEAT-010]]** (CF1: Datasteward TUI) and added its tasks to this plan | |
+| 1 | 11-30 | **[[FEAT-010]]** first code landed on `feat/rdmo-questionary-tui` (committed + pushed in `components/socket-rdmo`): src-layout `rdmo-questionary-tui` package, Textual TUI, RDMO bridge + ORM payloads, source-XML preview, CLI, unit tests (25 passing). T01-S02 / T02-S01 / T04-S01 **done**; rest **in-progress**. [[CF1-014]] → in-progress | live RDMO validation (T02-S02 / T04-S02) not yet run |
 | 2 | 12-01 | | |
 | 3 | 12-02 | | |
 | 4 | 12-03 | | |

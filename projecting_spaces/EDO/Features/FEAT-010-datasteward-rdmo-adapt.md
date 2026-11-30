@@ -43,3 +43,4 @@ This Feature is complete when the [[CF1-014]] story (and its Task/Subtask cards)
 
 ## Activity Log / Notes (Feature)
 - *2026-11-30:* Card created during decomposition; branch `feat/rdmo-questionary-tui` opened from `main` (CF2-T03 merged via PR #2) and FEAT-010 added to the [[Sprint 1 Planning]] — status set to `active`.
+- *2026-11-30:* First code landed on the branch (committed + pushed in `components/socket-rdmo`): src-layout `rdmo-questionary-tui` package with Textual TUI, RDMO bridge + ORM payloads, source-XML preview, CLI, and unit tests. Story [[CF1-014]] moved to `in-progress`.
