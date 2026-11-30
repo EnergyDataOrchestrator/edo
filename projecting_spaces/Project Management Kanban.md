@@ -14,7 +14,7 @@ kanban-plugin: board
 
 ## Features
 
-- [ ] 🔵 [[FEAT-001]] RDMO Questionary Install & Pigeon Catalog Toolchain — ~22% (4/18 subtasks done) · branch `feat/rdmo-questionary-install`
+- [ ] 🔵 [[FEAT-001]] RDMO Questionary Install & Pigeon Catalog Toolchain — ~33% (6/18 subtasks done) · branch `feat/rdmo-questionary-install`
 - [ ] 🔴 [[FEAT-002]] Subject Search
 - [ ] 🔴 [[FEAT-003]] Complete the maDMP Export
 - [ ] 🟢 [[FEAT-004]] Pigeon to maDMP Mapping
@@ -128,9 +128,6 @@ kanban-plugin: board
 
 - [ ] 🔵 [[CF2-001-T01]] Author Pigeon domain attributes
 - [ ] 🔵 [[CF2-001-T02]] Author Pigeon option sets
-- [ ] 🔵 [[CF2-001-T03]] Author Pigeon sections + catalog
-	  - [ ] 🔵 [[CF2-001-T03-S01]] Define the section/page/question structure for Assay planning
-	  - [ ] 🔵 [[CF2-001-T03-S02]] Wrap sections into pigeon_catalog.xml (Pigeon: OEP Catalog)
 - [ ] 🔵 [[CF2-0011-T01]] Automated catalog import (`import_pigeon.py`)
 	  - [ ] 🔵 [[CF2-0011-T01-S01]] Port `import_pigeon.py` to current component paths / edo-infra
 	  - [ ] 🔵 [[CF2-0011-T01-S02]] Confirm dependency order + idempotency of the import
@@ -147,6 +144,9 @@ kanban-plugin: board
 - [x] 🔵 [[CF2-001-T01-S02]] Add missing `project/dataset` attributes for OEP
 - [x] 🔵 [[CF2-001-T02-S01]] Audit existing option sets
 - [x] 🔵 [[CF2-001-T02-S02]] Add missing options to match questions
+- [x] 🔵 [[CF2-001-T03]] Author Pigeon sections + catalog
+      - [x] 🔵 [[CF2-001-T03-S01]] Define the section/page/question structure for Assay planning
+      - [x] 🔵 [[CF2-001-T03-S02]] Wrap sections into pigeon_catalog.xml (Pigeon: OEP Catalog)
 
 
 ## Review & Feedback
