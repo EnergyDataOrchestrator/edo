@@ -23,6 +23,7 @@ kanban-plugin: board
 - [ ] 🟢 [[FEAT-009]] Suggestion Engine and Knowledge Base
 - [ ] 🟡 [[FEAT-007]] OEP Publishing
 - [ ] 🟡 [[FEAT-008]] OEP LinkML Map
+- [ ] 🔴 [[FEAT-010]] Support the Datasteward Adapting RDMO — branch `feat/rdmo-questionary-tui`
 
 
 ## CF1 · Backlog
@@ -62,6 +63,18 @@ kanban-plugin: board
 - [ ] 🔴 [[CF1-009-T05]] Apply mapping decisions + verify no unmapped gap remains
 	  - [ ] 🔴 [[CF1-009-T05-S01]] Apply `03_P03_S03_madmp-export.mapping.yaml` edits + sync bundled `cp`
 	  - [ ] 🔴 [[CF1-009-T05-S02]] Verify fresh UI export IDENTICAL; register EDO-internal decisions
+- [ ] 🔴 [[CF1-014-T01]] Refactor the ad-hoc scripts into a src-layout Python package
+	  - [ ] 🔴 [[CF1-014-T01-S01]] Extract import/verify/delete/display operations from the scripts into a package API
+	  - [ ] 🔴 [[CF1-014-T01-S02]] Scaffold the src-layout package (pyproject, package dir, entry points, RDMO-connection abstraction)
+- [ ] 🔴 [[CF1-014-T02]] Model the three questionary variants (OEP / KIT / Dublin-Core)
+	  - [ ] 🔴 [[CF1-014-T02-S01]] Define each variant's XML file set + URI namespace and its add/remove procedure
+	  - [ ] 🔴 [[CF1-014-T02-S02]] Implement idempotent add + safe delete per variant against a running RDMO
+- [ ] 🔴 [[CF1-014-T03]] Build the Textual TUI (add/remove + preview view)
+	  - [ ] 🔴 [[CF1-014-T03-S01]] Main TUI view: list variants + add/remove actions
+	  - [ ] 🔴 [[CF1-014-T03-S02]] Preview view: display a questionary before it is added to RDMO
+- [ ] 🔴 [[CF1-014-T04]] Make the module testable
+	  - [ ] 🔴 [[CF1-014-T04-S01]] Unit tests for package logic (import/verify/delete, variants, dry-run)
+	  - [ ] 🔴 [[CF1-014-T04-S02]] TUI tests + documented integration/smoke test against a running RDMO
 
 
 ## CF2 · Backlog
