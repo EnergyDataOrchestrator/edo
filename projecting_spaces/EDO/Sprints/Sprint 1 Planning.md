@@ -85,13 +85,13 @@ related:
   - [x] [[CF1-014-T01-S02]] Scaffold src-layout package (pyproject, entry points, RDMO-connection abstraction) — **done**
 - [ ] [[CF1-014-T02]] *Model the three questionary variants (OEP / KIT / Dublin-Core)* — **in-progress**
   - [x] [[CF1-014-T02-S01]] Define each variant's file set + URI namespace + add/remove procedure — **done**
-  - [x] [[CF1-014-T02-S02]] Implement idempotent add + safe delete per variant — **in-progress**
+  - [x] [[CF1-014-T02-S02]] Implement idempotent add + safe delete per variant — **done**
 - [ ] [[CF1-014-T03]] *Build the Textual TUI (add/remove + preview view)* — **in-progress**
   - [x] [[CF1-014-T03-S01]] Main TUI view: list variants + add/remove actions — **in-progress**
   - [x] [[CF1-014-T03-S02]] Preview view: display a questionary before it is added — **in-progress**
 - [ ] [[CF1-014-T04]] *Make the module testable* — **in-progress**
   - [x] [[CF1-014-T04-S01]] Unit tests (import/verify/delete, variants, dry-run) — **done**
-  - [x] [[CF1-014-T04-S02]] TUI tests + documented integration/smoke test — **in-progress**
+  - [x] [[CF1-014-T04-S02]] TUI tests + documented integration/smoke test — **done**
 
 ### Estimated velocity
 > Single person ("@me"), full-time on this feature this week.
