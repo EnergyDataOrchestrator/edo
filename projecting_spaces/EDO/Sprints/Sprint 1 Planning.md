@@ -123,6 +123,7 @@ related:
 > Conscious pushes so this week's commitment stays honest.
 
 - [ ] [[CF2-002]] maDMP-lightmodel internal data model — deferred to a later sprint (≠ questionary install)
+- [ ] [[FEAT-011]] edo-infra Textual Admin TUI — deferred to a later sprint (card: [[FEAT-011]])
 - [ ] Standard rdmo-catalog automation refactor — unrelated to Pigeon; only reused as a **pattern**
 - [ ] Any Dataset-by-DOI export integrations beyond Scenario 2 verification
 
