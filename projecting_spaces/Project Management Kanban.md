@@ -26,6 +26,7 @@ kanban-plugin: board
 - [x] 🔴 [[FEAT-010]] Support the Datasteward Adapting RDMO — done · merged via PR #3 (`c097c36`)
 - [ ] 🔵 [[FEAT-011]] edo-infra Textual Admin TUI — planned · branch `feat/edo-infra-admin-tui` (post Sprint 1)
 - [ ] 🔵 [[FEAT-012]] Schema Unification and Term Linking — backlog · branch `feat/schema-term-unification`
+- [ ] 🔴 [[FEAT-013]] DOI Drop-in via the Questionary TUI — backlog · branch `feat/doi-dropin-tui`
 
 
 ## Releases
@@ -77,6 +78,19 @@ kanban-plugin: board
 - [ ] 🔴 [[CF1-009-T05]] Apply mapping decisions + verify no unmapped gap remains
 	  - [ ] 🔴 [[CF1-009-T05-S01]] Apply `03_P03_S03_madmp-export.mapping.yaml` edits + sync bundled `cp`
 	  - [ ] 🔴 [[CF1-009-T05-S02]] Verify fresh UI export IDENTICAL; register EDO-internal decisions
+- [ ] 🔴 [[CF1-015-T01]] Port the DOI value-plan into the TUI package (catalog-agnostic)
+	  - [ ] 🔴 [[CF1-015-T01-S01]] Move/copy DataCite fetch + extract + value-plan into the TUI package
+	  - [ ] 🔴 [[CF1-015-T01-S02]] Per-variant mapping table (plan intent → catalog attributes/questions/options)
+- [ ] 🔴 [[CF1-015-T02]] Feasibility evaluation of the drop-in
+	  - [ ] 🔴 [[CF1-015-T02-S01]] Resolve the plan against the selected catalog → coverage report
+	  - [ ] 🔴 [[CF1-015-T02-S02]] Feasibility verdict (thresholds) + not-feasible report
+- [ ] 🔴 [[CF1-015-T03]] Drop-in UX in CLI + TUI
+	  - [ ] 🔴 [[CF1-015-T03-S01]] CLI `add-project` command with feasibility-only dry-run
+	  - [ ] 🔴 [[CF1-015-T03-S02]] TUI DOI drop-in screen (catalog picker, feasibility preview, confirm-create)
+- [ ] 🔴 [[CF1-015-T04]] Create the project and verify end-to-end
+	  - [ ] 🔴 [[CF1-015-T04-S01]] Project creation on the selected catalog (values, owner, XML export)
+	  - [ ] 🔴 [[CF1-015-T04-S02]] Unit tests for plan / mapping / feasibility / creation
+	  - [ ] 🔴 [[CF1-015-T04-S03]] Live verification: Semantico DOI into ≥2 catalogs + one infeasible case
 
 
 ## CF2 · Backlog
