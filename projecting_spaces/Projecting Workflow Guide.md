@@ -62,11 +62,12 @@ projecting_spaces/
 
 The kanban (Obsidian **Kanban plugin** board) is the **single interactive board for advancing work**. Its columns are:
 
-1. **Features** — the Feature cards (`EDO/Features/<FEAT-nnn>.md`), each with a measure of advancement.
-2. **One Backlog column per Epic (CF1–CF4)** — each holds that epic's work in backlog, grouped under its **Feature** cards: once an epic's stories are decomposed into Task/Subtask cards those fill the column; until then the grouped Feature cards + User Story cards themselves are shown.
-3. **In Progress** — only **Task / Subtask** cards being worked.
-4. **Done** — only **Task / Subtask** cards completed.
-5. **Review & Feedback** — items awaiting review / feedback.
+1. **EDO — EPICS** — the Epic cards (`EDO/CF<n>.md`), one per core function (CF1–CF4).
+2. **Features** — all Feature cards (`EDO/Features/<FEAT-nnn>.md`), each with a measure of advancement; epics are *not* listed here, only Features.
+3. **One Backlog column per Epic (CF1 · Backlog … CF4 · Backlog)** — holds that epic's **Task / Subtask** cards that are not yet started. Each column contains **exclusively Task cards with their Subtask cards nested beneath them**. Features and User Stories are *not* listed here — they live in **Features** (features) and in their card files (stories).
+4. **In Progress** — **Task / Subtask** cards currently being worked.
+5. **Done** — **Task / Subtask** cards completed.
+6. **Review & Feedback** — items awaiting review / feedback.
 
 **Colour dots express EPIC membership, not status.** Every work item is prefixed with its epic's dot, so it is still identifiable when it moves into a column holding cards from multiple epics:
 
@@ -82,11 +83,19 @@ The kanban (Obsidian **Kanban plugin** board) is the **single interactive board 
 For a live, computed Jira-style overview (status distribution, per-epic/feature advancement, workload, priorities, due/overdue), open the **[[EDO Dashboard]]**. Board and dashboard stay in sync because both read the cards' `status` frontmatter.
 
 ### **Backlog (per Epic)**
-- **Purpose**: Long-term planning for EDO, organised by epic and grouped under Feature cards
-- **Content**: For each epic (CF1–CF4), the backlog shows its **Feature** cards (in `EDO/Features/`) with their **User Story** cards nested beneath. If an epic's stories are further decomposed, the **Task / Subtask** cards appear here (as in CF2). An epic with no open work has an empty backlog column.
+- **Purpose**: Long-term planning for EDO, organised by epic
+- **Content**: For each epic (CF1–CF4), the backlog holds that epic's **Task / Subtask** cards that are backlogged. Each column contains **only Task cards, with their Subtask cards nested beneath them** — no Features, no User Stories. When an epic's stories are not yet decomposed into Task/Subtask cards, its backlog column is simply empty until the work is broken down.
 - **When to add**: When a Task / Subtask is created but not yet started
 
-(Historically the board had a single Backlog holding feature/story card lines; those are now grouped under **Features** in each per-epic backlog column, with the User Story cards nested beneath.)
+### **EDO — EPICS**
+- **Purpose**: Top-level view of the four core functions of the system
+- **Content**: The Epic cards `[[CF1]]` `[[CF2]]` `[[CF3]]` `[[CF4]]` (files `EDO/CF<n>.md`). Epics are never moved between columns; they anchor the board.
+
+### **Features**
+- **Purpose**: The shippable capabilities, each naming a git branch
+- **Content**: All Feature cards (`EDO/Features/<FEAT-nnn>.md`, FEAT-001…FEAT-009), each with a measure of advancement. Individual **User Story** cards are *not* listed here and *not* in the per-epic backlogs — they are referenced from their Feature's card and live in `EDO/Artefacts/05_Cards/`.
+
+(Historically each per-epic backlog column grouped its Feature and User Story cards; now Features have their own column, Epics their own column, and each per-epic backlog holds only Task / Subtask cards.)
 
 ### **CF1 — Access Available Sources of Information**
 - **Purpose**: Work contributing to the ability to access and retrieve data from all relevant sources (RDMO, databases, registries, semantic resources)

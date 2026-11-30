@@ -4,22 +4,28 @@ kanban-plugin: board
 
 ---
 
-## 🗂️ EDO — Project Advancement Board
+## EDO — EPICS
 
+- [ ] 🔴 [[CF1]] Access available source of Information
+- [ ] 🔵 [[CF2]] Present information in suitable form to system subcomponents
+- [ ] 🟢 [[CF3]] Present an easy way to edit metadata for the author
+- [ ] 🟡 [[CF4]] Use programming interfaces of target platforms to publish and search metadata
 
 
 ## Features
 
 - [ ] 🔵 [[FEAT-001]] RDMO Questionary Install & Pigeon Catalog Toolchain — ~22% (4/18 subtasks done) · branch `feat/rdmo-questionary-install`
+- [ ] 🔴 [[FEAT-002]] Subject Search
+- [ ] 🔴 [[FEAT-003]] Complete the maDMP Export
+- [ ] 🟢 [[FEAT-004]] Pigeon to maDMP Mapping
+- [ ] 🟢 [[FEAT-005]] NovaCrate RO-Crate Editing
+- [ ] 🟢 [[FEAT-006]] UI Uplift
+- [ ] 🟢 [[FEAT-009]] Suggestion Engine and Knowledge Base
+- [ ] 🟡 [[FEAT-007]] OEP Publishing
+- [ ] 🟡 [[FEAT-008]] OEP LinkML Map
 
 
 ## CF1 · Backlog
-
-- [ ] 🔴 [[FEAT-002]] Subject Search
-	  - [ ] 🔴 [[CF1-002]] Implement the Search subject function
-- [ ] 🔴 [[FEAT-003]] Complete the maDMP Export
-	  - [ ] 🔴 [[CF1-008]] maDMP Kostenabbildung (Group 5)
-	  - [ ] 🔴 [[CF1-009]] maDMP Restabbildung (Group 6)
 
 
 ## CF2 · Backlog
@@ -27,46 +33,37 @@ kanban-plugin: board
 - [ ] 🔵 [[CF2-001-T04]] Ground in Dublin-Core schema
 	  - [ ] 🔵 [[CF2-001-T04-S01]] Document Pigeon → Dublin-Core mapping
 - [ ] 🔵 [[CF2-001-T05]] Scenario verification (Pigeon selectable + Dataset-by-DOI)
-	  - [ ] 🔵 [[CF2-001-T05-S01]]
-	  - [ ] 🔵 [[CF2-001-T05-S02]]
-- [ ] 🔵 [[CF2-0011-T04]] Automate add/update into `edo-infra`
-	  - [ ] 🔵 [[CF2-0011-T04-S01]] Add `edo-infra install-pigeon-questionary` command
-	  - [ ] 🔵 [[CF2-0011-T04-S02]] Wire import→verify(+cleanup) into the command
-	  - [ ] 🔵 [[CF2-0011-T04-S03]] `--dry-run` / `--verify-only` + tests
+	  - [ ] 🔵 [[CF2-001-T05-S01]] Verify Scenario 1 (selectable Pigeon questionary)
+	  - [ ] 🔵 [[CF2-001-T05-S02]] Verify Scenario 2 (Dataset description by DOI)
 - [ ] 🔵 [[CF2-0011-T03-S02]]
+- [ ] 🔵 [[CF2-0011-T04]] Automate add/update into `edo-infra`
+	  - [ ] 🔵 [[CF2-0011-T04-S01]] Add an `edo-infra install-pigeon-questionary` command
+	  - [ ] 🔵 [[CF2-0011-T04-S02]] Wire import → verify (+optional cleanup) into the command
+	  - [ ] 🔵 [[CF2-0011-T04-S03]] Add `--dry-run` / `--verify-only` modes + tests
 
 
 ## CF3 · Backlog
 
-- [ ] 🟢 [[FEAT-004]] Pigeon to maDMP Mapping
-	  - [ ] 🟢 [[CF3-001]] Create and implement a Mapping procedure from Pigeon questionary into maDMP-lightmodel
-- [ ] 🟢 [[FEAT-005]] NovaCrate RO-Crate Editing
-	  - [ ] 🟢 [[CF3-002]] NovaCrate: RO Crate laden, bearbeiten und Rücktransformation
-- [ ] 🟢 [[FEAT-006]] UI Uplift
-	  - [ ] 🟢 [[UPL-001]] Optimistische Nebenläufigkeitskontrolle (Revision Tokens, If-Match/409, SSE-Invalidation)
-	  - [ ] 🟢 [[UPL-002]] RBAC: Rollen guest/fellow/steward/admin über alle Domains
-	  - [ ] 🟢 [[UPL-003]] CCA-Workbench: Datenseeds + NovaCrate-Highlight-Verknüpfung
-	  - [ ] 🟢 [[UPL-004]] CCA Spalten- & Zell-Ebene: Seeds, Eigentum & Review-Workflow
-- [ ] 🟢 [[FEAT-009]] Suggestion Engine and Knowledge Base
-	  - [ ] 🟢 [[CF3-003]] Internal Knowledge Base (iKG) semantic layer
-		    - [ ] 🟢 [[CF3-003-T01]] Define the iKG data model (RO-Crate based)
-		    - [ ] 🟢 [[CF3-003-T02]] Load / canonicalise RO-Crate into the iKG
-		    - [ ] 🟢 [[CF3-003-T03]] Ranked semantic query API for recommendations
-		    - [ ] 🟢 [[CF3-003-T04]] Seed iKG from external knowledge graphs (ORKG / HKG)
-	  - [ ] 🟢 [[CF3-004]] Suggestion Engine: context-aware recommendations + UI interactions
-		    - [ ] 🟢 [[CF3-004-T01]] Options-list generation from iKG + scientific context
-		    - [ ] 🟢 [[CF3-004-T02]] Dynamic context augmentation of options lists
-		    - [ ] 🟢 [[CF3-004-T03]] Suggestion presentation + accept/modify/reject UI
-		    - [ ] 🟢 [[CF3-004-T04]] Validation engine + real-time completeness scoring
-		    - [ ] 🟢 [[CF3-004-T05]] Cross-reference validation (ORCiD / PIDINST / ROR)
+- [ ] 🟢 [[CF3-003-T01]] Define the iKG data model (RO-Crate based)
+	  - [ ] 🟢 [[CF3-003-T01-S01]] Specify entities / relationships from RO-Crate
+	  - [ ] 🟢 [[CF3-003-T01-S02]] Specify provenance + semantic rules layer
+- [ ] 🟢 [[CF3-003-T02]] Load / canonicalise RO-Crate into the iKG
+	  - [ ] 🟢 [[CF3-003-T02-S01]] Implement RO-Crate → iKG ingestion pipeline
+	  - [ ] 🟢 [[CF3-003-T02-S02]] Incremental update + provenance retention + tests
+- [ ] 🟢 [[CF3-003-T03]] Ranked semantic query API for recommendations
+- [ ] 🟢 [[CF3-003-T04]] Seed iKG from external knowledge graphs (ORKG / HKG)
+- [ ] 🟢 [[CF3-004-T01]] Options-list generation from iKG + scientific context
+- [ ] 🟢 [[CF3-004-T02]] Dynamic context augmentation of options lists
+- [ ] 🟢 [[CF3-004-T03]] Suggestion presentation + accept/modify/reject UI
+	  - [ ] 🟢 [[CF3-004-T03-S01]] Wire Suggestion Engine output into the metadata UI
+	  - [ ] 🟢 [[CF3-004-T03-S02]] Implement accept / modify / reject interaction + refinement
+- [ ] 🟢 [[CF3-004-T04]] Validation engine + real-time completeness scoring
+	  - [ ] 🟢 [[CF3-004-T04-S01]] Completeness scoring + per-step feedback
+	  - [ ] 🟢 [[CF3-004-T04-S02]] Value-format / mandatory-field validation rules
+- [ ] 🟢 [[CF3-004-T05]] Cross-reference validation (ORCiD / PIDINST / ROR)
 
 
 ## CF4 · Backlog
-
-- [ ] 🟡 [[FEAT-007]] OEP Publishing
-	  - [ ] 🟡 [[CF4-001]] Veröffentlichung im Zielrepository (OEP)
-- [ ] 🟡 [[FEAT-008]] OEP LinkML Map
-	  - [ ] 🟡 [[CF4-002]] LinkML Map für OEP-Transformation
 
 
 ## In Progress
@@ -74,16 +71,16 @@ kanban-plugin: board
 - [ ] 🔵 [[CF2-001-T01]] Author Pigeon domain attributes
 - [ ] 🔵 [[CF2-001-T02]] Author Pigeon option sets
 - [ ] 🔵 [[CF2-001-T03]] Author Pigeon sections + catalog
-	  - [ ] 🔵 [[CF2-001-T03-S01]]
-	  - [ ] 🔵 [[CF2-001-T03-S02]]
+	  - [ ] 🔵 [[CF2-001-T03-S01]] Define the section/page/question structure for Assay planning
+	  - [ ] 🔵 [[CF2-001-T03-S02]] Wrap sections into pigeon_catalog.xml (Pigeon: OEP Catalog)
 - [ ] 🔵 [[CF2-0011-T01]] Automated catalog import (`import_pigeon.py`)
-	  - [ ] 🔵 [[CF2-0011-T01-S01]]
-	  - [ ] 🔵 [[CF2-0011-T01-S02]]
+	  - [ ] 🔵 [[CF2-0011-T01-S01]] Port `import_pigeon.py` to current component paths / edo-infra
+	  - [ ] 🔵 [[CF2-0011-T01-S02]] Confirm dependency order + idempotency of the import
 - [ ] 🔵 [[CF2-0011-T02]] Verify imported components
-	  - [ ] 🔵 [[CF2-0011-T02-S01]]
-	  - [ ] 🔵 [[CF2-0011-T02-S02]]
+	  - [ ] 🔵 [[CF2-0011-T02-S01]] Port verify_pigeon.py / display.py to a callable task
+	  - [ ] 🔵 [[CF2-0011-T02-S02]] Assert the catalog/pigeon URI + component links after import
 - [ ] 🔵 [[CF2-0011-T03]] Clean / replace `kit.edu` terms
-	  - [ ] 🔵 [[CF2-0011-T03-S01]]
+	  - [ ] 🔵 [[CF2-0011-T03-S01]] Verify dependency-safe deletion order in delete_kit.py
 
 
 ## Done
