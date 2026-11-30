@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.12"
 resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32'",
@@ -11,6 +11,15 @@ resolution-markers = [
     "python_full_version < '3.13' and sys_platform == 'win32'",
     "python_full_version < '3.13' and sys_platform == 'emscripten'",
     "python_full_version < '3.13' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+]
+
+[manifest]
+members = [
+    "edo",
+    "edo-infra",
+    "fuseki-proto-tool",
+    "rdmo-madmp-exporter",
+    "regimo-core",
 ]
 
 [[package]]
@@ -776,9 +785,10 @@ wheels = [
 
 [[package]]
 name = "edo"
-version = "0.1.0"
+version = "0.2.0"
 source = { virtual = "." }
 dependencies = [
+    { name = "edo-infra" },
     { name = "fuseki-proto-tool" },
     { name = "graphviz" },
     { name = "ipykernel" },
@@ -792,6 +802,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
+    { name = "edo-infra", editable = "infrastructure/scripts" },
     { name = "fuseki-proto-tool", editable = "infrastructure/fuseki-proto/tool" },
     { name = "graphviz", specifier = ">=0.21" },
     { name = "ipykernel", specifier = ">=7.3.0" },
@@ -802,6 +813,17 @@ requires-dist = [
     { name = "regimo-core", editable = "core" },
     { name = "schema-automator", specifier = ">=0.5.5" },
 ]
+
+[[package]]
+name = "edo-infra"
+version = "0.1.0"
+source = { editable = "infrastructure/scripts" }
+dependencies = [
+    { name = "click" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "click", specifier = ">=8.1" }]
 
 [[package]]
 name = "email-validator"
@@ -936,7 +958,7 @@ wheels = [
 
 [[package]]
 name = "fuseki-proto-tool"
-version = "0.1.0"
+version = "0.2.0"
 source = { editable = "infrastructure/fuseki-proto/tool" }
 dependencies = [
     { name = "click" },
@@ -2956,6 +2978,26 @@ wheels = [
 ]
 
 [[package]]
+name = "rdmo-madmp-exporter"
+version = "0.1.0"
+source = { editable = "components/socket-rdmo/madmp-exporter" }
+dependencies = [
+    { name = "pyyaml" },
+]
+
+[package.optional-dependencies]
+test = [
+    { name = "pytest" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "pytest", marker = "extra == 'test'", specifier = ">=7.0" },
+    { name = "pyyaml", specifier = ">=6.0" },
+]
+provides-extras = ["test"]
+
+[[package]]
 name = "referencing"
 version = "0.37.0"
 source = { registry = "https://pypi.org/simple" }
@@ -2971,13 +3013,19 @@ wheels = [
 
 [[package]]
 name = "regimo-core"
-version = "0.1.0"
+version = "0.3.0"
 source = { editable = "core" }
 dependencies = [
     { name = "click" },
     { name = "confluent-kafka" },
     { name = "fuseki-proto-tool", extra = ["agnostic"] },
     { name = "httpx" },
+    { name = "rdflib" },
+]
+
+[package.optional-dependencies]
+dev = [
+    { name = "pytest" },
 ]
 
 [package.metadata]
@@ -2987,6 +3035,7 @@ requires-dist = [
     { name = "fuseki-proto-tool", extras = ["agnostic"], editable = "infrastructure/fuseki-proto/tool" },
     { name = "httpx", specifier = ">=0.27" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.0" },
+    { name = "rdflib", specifier = ">=7.0" },
 ]
 provides-extras = ["dev"]
 

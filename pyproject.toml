@@ -11,10 +11,23 @@ dependencies = [
     "openai>=3.46.0",
     "quantulum3[classifier]>=0.10.0",
     "schema-automator>=0.5.5",
-    "regimo-core",  # local submodule core/: ontology-aware Kafka bus library
-    "fuseki-proto-tool",  # local: infrastructure/fuseki-proto/tool (maDMP -> internal format)
+    "regimo-core",        # workspace member: core/ (ontology-aware Kafka bus library)
+    "fuseki-proto-tool",  # workspace member: infrastructure/fuseki-proto/tool (maDMP -> internal format)
+    "edo-infra",          # workspace member: infrastructure/scripts (maintenance CLI)
+]
+
+# uv workspace: one shared env (.venv) + one lockfile (uv.lock) for all members.
+# Deliberately NOT members: Servers/rdmo-app (RDMO instance env, pinned to rdmo),
+# frontend/qt-frontend and components/socket-ux (isolated dependency sets).
+[tool.uv.workspace]
+members = [
+    "core",
+    "infrastructure/scripts",
+    "infrastructure/fuseki-proto/tool",
+    "components/socket-rdmo/madmp-exporter",
 ]
 
 [tool.uv.sources]
-regimo-core = { path = "core", editable = true }
-fuseki-proto-tool = { path = "infrastructure/fuseki-proto/tool", editable = true }
+regimo-core = { workspace = true }
+fuseki-proto-tool = { workspace = true }
+edo-infra = { workspace = true }
