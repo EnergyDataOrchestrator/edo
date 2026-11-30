@@ -26,7 +26,7 @@ kanban-plugin: board
 - [x] 🔴 [[FEAT-010]] Support the Datasteward Adapting RDMO — done · merged via PR #3 (`c097c36`)
 - [ ] 🔵 [[FEAT-011]] edo-infra Textual Admin TUI — planned · branch `feat/edo-infra-admin-tui` (post Sprint 1)
 - [ ] 🔵 [[FEAT-012]] Schema Unification and Term Linking — backlog · branch `feat/schema-term-unification`
-- [ ] 🔴 [[FEAT-013]] DOI Drop-in via the Questionary TUI — active (R2 / [[REL-004]]) · branch `feat/doi-dropin-tui`
+- [ ] 🔴 [[FEAT-013]] DOI Drop-in via the Questionary TUI — active (R2 / [[REL-004]]) · T01 done, T02–T04 backlog · branch `feat/doi-dropin-tui`
 
 
 ## Releases
@@ -78,9 +78,6 @@ kanban-plugin: board
 - [ ] 🔴 [[CF1-009-T05]] Apply mapping decisions + verify no unmapped gap remains
 	  - [ ] 🔴 [[CF1-009-T05-S01]] Apply `03_P03_S03_madmp-export.mapping.yaml` edits + sync bundled `cp`
 	  - [ ] 🔴 [[CF1-009-T05-S02]] Verify fresh UI export IDENTICAL; register EDO-internal decisions
-- [ ] 🔴 [[CF1-015-T01]] Port the DOI value-plan into the TUI package (catalog-agnostic)
-	  - [ ] 🔴 [[CF1-015-T01-S01]] Move/copy DataCite fetch + extract + value-plan into the TUI package
-	  - [ ] 🔴 [[CF1-015-T01-S02]] Per-variant mapping table (plan intent → catalog attributes/questions/options)
 - [ ] 🔴 [[CF1-015-T02]] Feasibility evaluation of the drop-in
 	  - [ ] 🔴 [[CF1-015-T02-S01]] Resolve the plan against the selected catalog → coverage report
 	  - [ ] 🔴 [[CF1-015-T02-S02]] Feasibility verdict (thresholds) + not-feasible report
@@ -202,6 +199,9 @@ kanban-plugin: board
 - [x] 🔴 [[CF1-014-T04]] Make the module testable
 	  - [x] 🔴 [[CF1-014-T04-S01]] Unit tests for package logic (import/verify/delete, variants, dry-run)
 	  - [x] 🔴 [[CF1-014-T04-S02]] TUI tests + documented integration/smoke test against a running RDMO
+- [x] 🔴 [[CF1-015-T01]] Port the DOI value-plan into the TUI package (catalog-agnostic)
+	  - [x] 🔴 [[CF1-015-T01-S01]] Move/copy DataCite fetch + extract + value-plan into the TUI package (`doi_plan.py`, offline mode)
+	  - [x] 🔴 [[CF1-015-T01-S02]] Per-variant mapping table (plan intent → catalog attributes/questions/options) — grounded in each variant's `xml/attributes.xml`
 
 
 ## Review & Feedback
