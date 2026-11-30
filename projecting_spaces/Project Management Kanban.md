@@ -27,6 +27,42 @@ kanban-plugin: board
 
 ## CF1 · Backlog
 
+- [ ] 🔴 [[CF1-002-T01]] Define subject-search requirements & query model
+	  - [ ] 🔴 [[CF1-002-T01-S01]] Restate search flows + tooling decision (Pigeon/Python)
+	  - [ ] 🔴 [[CF1-002-T01-S02]] Define the ontology-aware query/index model over the databus
+- [ ] 🔴 [[CF1-002-T02]] Implement subject-search backend & query API
+	  - [ ] 🔴 [[CF1-002-T02-S01]] Expose the subject-search query API over the databus
+	  - [ ] 🔴 [[CF1-002-T02-S02]] Add subject ranking + auth (JWT, spec v2) + missing-source fallback
+- [ ] 🔴 [[CF1-002-T03]] Build the subject-search user interface
+	  - [ ] 🔴 [[CF1-002-T03-S01]] Search input + elastic candidate-dataset result listing
+	  - [ ] 🔴 [[CF1-002-T03-S02]] Link results to reuse / describe / enrich entry points
+- [ ] 🔴 [[CF1-002-T04]] Validate the subject-search scenario end-to-end
+	  - [ ] 🔴 [[CF1-002-T04-S01]] Run the search flows against populated candidate data
+- [ ] 🔴 [[CF1-008-T01]] Verify cost mapping + renderer cover all 18 `project/costs/**` items
+	  - [ ] 🔴 [[CF1-008-T01-S01]] Audit cost mapping entries vs the 18 `project/costs/**` questions
+	  - [ ] 🔴 [[CF1-008-T01-S02]] Confirm `get_cost()` render + validator emit/check cost when answered
+- [ ] 🔴 [[CF1-008-T02]] Decide & answer the 18 cost questions in RDMO project #4
+	  - [ ] 🔴 [[CF1-008-T02-S01]] Answer each cost item with an amount (value + currency)
+	  - [ ] 🔴 [[CF1-008-T02-S02]] Mark explicit "no costs" items as `0` for decided-omitted cases
+- [ ] 🔴 [[CF1-008-T03]] Re-export + validate cost + close register gap #13
+	  - [ ] 🔴 [[CF1-008-T03-S01]] Validate fresh UI export: `dmp/cost[0..17]` trace rows OK, IDENTICAL
+	  - [ ] 🔴 [[CF1-008-T03-S02]] Close gap-register item #13 + mark walkthrough Group 5 done
+- [ ] 🔴 [[CF1-009-T01]] Re-generate & review the answered-but-not-exported gap list
+	  - [ ] 🔴 [[CF1-009-T01-S01]] Re-run validation to regenerate the candidate-gaps report
+	  - [ ] 🔴 [[CF1-009-T01-S02]] Triage the gap list into the six decision clusters
+- [ ] 🔴 [[CF1-009-T02]] Decide clusters (a) dates & phases, (b) storage & versioning
+	  - [ ] 🔴 [[CF1-009-T02-S01]] Cluster (a) dates & phases: mapped or EDO-internal
+	  - [ ] 🔴 [[CF1-009-T02-S02]] Cluster (b) storage & versioning: mapped or EDO-internal
+- [ ] 🔴 [[CF1-009-T03]] Decide clusters (c) reuse & usage, (d) metadata & quality
+	  - [ ] 🔴 [[CF1-009-T03-S01]] Cluster (c) reuse & usage: mapped or EDO-internal
+	  - [ ] 🔴 [[CF1-009-T03-S02]] Cluster (d) metadata & quality: mapped or EDO-internal
+- [ ] 🔴 [[CF1-009-T04]] Decide clusters (e) people & funders, (f) sharing & legal
+	  - [ ] 🔴 [[CF1-009-T04-S01]] Cluster (e) people & funders: mapped or EDO-internal
+	  - [ ] 🔴 [[CF1-009-T04-S02]] Cluster (f) sharing & legal: mapped or EDO-internal
+- [ ] 🔴 [[CF1-009-T05]] Apply mapping decisions + verify no unmapped gap remains
+	  - [ ] 🔴 [[CF1-009-T05-S01]] Apply `03_P03_S03_madmp-export.mapping.yaml` edits + sync bundled `cp`
+	  - [ ] 🔴 [[CF1-009-T05-S02]] Verify fresh UI export IDENTICAL; register EDO-internal decisions
+
 
 ## CF2 · Backlog
 
@@ -65,6 +101,28 @@ kanban-plugin: board
 
 ## CF4 · Backlog
 
+- [ ] 🟡 [[CF4-001-T01]] Research OEP requirements (format, mandatory metadata, auth, API)
+	  - [ ] 🟡 [[CF4-001-T01-S01]] Investigate OEP format + mandatory metadata
+	  - [ ] 🟡 [[CF4-001-T01-S02]] Resolve OEP authentication + publication API
+- [ ] 🟡 [[CF4-001-T02]] Define internal-format → OEP transformation & publishing process
+	  - [ ] 🟡 [[CF4-001-T02-S01]] Specify transformation steps using the [[FEAT-008]] LinkML map
+	  - [ ] 🟡 [[CF4-001-T02-S02]] Document the end-to-end publishing workflow
+- [ ] 🟡 [[CF4-001-T03]] Implement the OEP publishing client (API + auth)
+	  - [ ] 🟡 [[CF4-001-T03-S01]] Implement the API client with authentication
+	  - [ ] 🟡 [[CF4-001-T03-S02]] Publish call + error handling / retries
+- [ ] 🟡 [[CF4-001-T04]] Execute + document the test publication
+	  - [ ] 🟡 [[CF4-001-T04-S01]] Test-publish a sample object to OEP
+	  - [ ] 🟡 [[CF4-001-T04-S02]] Document the result on OEP (screenshots, links)
+- [ ] 🟡 [[CF4-002-T01]] Determine the OEP target schema & required fields
+	  - [ ] 🟡 [[CF4-002-T01-S01]] Research the OEP schema + required fields
+	  - [ ] 🟡 [[CF4-002-T01-S02]] Inventory internal-format fields → OEP field mapping
+- [ ] 🟡 [[CF4-002-T02]] Write the LinkML Map internal-format → OEP
+	  - [ ] 🟡 [[CF4-002-T02-S01]] Author the LinkML Map file
+	  - [ ] 🟡 [[CF4-002-T02-S02]] Align the internal-format source referencing with the map
+- [ ] 🟡 [[CF4-002-T03]] Test & validate the map on instance data
+	  - [ ] 🟡 [[CF4-002-T03-S01]] Transform test instances through the map
+	  - [ ] 🟡 [[CF4-002-T03-S02]] Run validation + iterate until instances conform
+
 
 ## In Progress
 
@@ -101,6 +159,6 @@ kanban-plugin: board
 
 %% kanban:settings
 ```
-{"kanban-plugin":"board","list-collapse":[false,false,false,false,false,false,false,false,null]}
+{"kanban-plugin":"board","list-collapse":[true,false,false,false,false,false,false,null]}
 ```
 %%
