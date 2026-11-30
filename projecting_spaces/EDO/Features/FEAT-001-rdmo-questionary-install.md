@@ -55,8 +55,8 @@ The Pigeon questionary for RDMO lives under
   questionary at Assay planning) and Scenario 2 (Dataset description via DOI) are
   both unchecked.
 
-> ⚠️ Note: `edo-infra install-questionary` (in `infrastructure/scripts/src/
-> edo_infra/install_questionary.py`) installs the **standard rdmo-catalog**, which is a
+> ⚠️ Note: `edo-infra install-questionary` (in `infrastructure/edo_infra/src/
+edo_infra/install_questionary.py`) installs the **standard rdmo-catalog**, which is a
 > separate concern from the **Pigeon** questionary tracked here. Do not conflate them.
 
 ## Done Means…

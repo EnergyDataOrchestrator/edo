@@ -71,10 +71,10 @@ related:
 - [x] [[CF2-0011-T03]] *Clean / replace `kit.edu` terms* — **done** (superseded by [[FEAT-010]])
 	- [x] [[CF2-0011-T03-S01]] — **done** (superseded: variant-scoped `remove_script` with ancestor-aware GC)
 	- [ ] [[CF2-0011-T03-S02]] — **absorbed by [[CF2-0011-T04-S02]]** (stays open there)
-- [ ] [[CF2-0011-T04]] *Automate add/update into `edo-infra`* — **backlog** — **delegates to `rdmo-questionary-tui`** (`orm_ops.import_script`/`inspect_script`/`remove_script` via `HostRdmoConnection`); `--dry-run`/`--verify-only` per S03
-	- [ ] [[CF2-0011-T04-S01]] Add `edo-infra install-pigeon-questionary` command — **backlog**
-	- [ ] [[CF2-0011-T04-S02]] Wire import→verify(+cleanup) into the command — **backlog**
-	- [ ] [[CF2-0011-T04-S03]] `--dry-run` / `--verify-only` + tests — **backlog**
+- [x] [[CF2-0011-T04]] *Automate add/update into `edo-infra`* — **done** — **delegates to `rdmo-questionary-tui`** (`orm_ops.import_script`/`inspect_script`/`remove_script` via `HostRdmoConnection`); `--dry-run`/`--verify-only` per S03
+	- [x] [[CF2-0011-T04-S01]] Add `edo-infra install-pigeon-questionary` command — **done**
+	- [x] [[CF2-0011-T04-S02]] Wire import→verify(+cleanup) into the command — **done** (cleanup deliberately omitted: idempotent import; removal via `rdmo-questionary-tui remove`)
+	- [x] [[CF2-0011-T04-S03]] `--dry-run` / `--verify-only` + tests — **done** (13 unit tests green, live `--verify-only` smoke INSTALLED)
 
 ### Feature [[FEAT-010]] — Support the Datasteward Adapting RDMO
 > Added to the sprint plan **2026-11-30** after the [[FEAT-001]] CF2-T03 work was merged to `main`. New branch `feat/rdmo-questionary-tui` based on `main`. Files: `components/socket-rdmo/pigeon-questionary/scripts/` → new **src-layout Python module + Textual TUI**.
@@ -136,7 +136,7 @@ related:
 - **Risk:** Scenario 2 (Dataset-by-DOI) is high-uncertainty and may not fit one week — **Mitigation:** treat Scenario 1 as the must-have; de-scope Scenario 2 with a written note if needed — **Owner:** @me
 - **Risk:** RDMO instance state / leftover `kit.edu` data breaks imports — **Mitigation:** clean-DB import test early (Mon), `verify_pigeon.py` as the health check — **Owner:** @me
 - **Depends on:** `components/socket-rdmo/pigeon-questionary/` XML sources + scripts exist; RDMO instance + docker reachable; RDMO standard questionary installed (so the instance serves the base catalog)
-- **Pattern to mirror:** `infrastructure/scripts/src/edo_infra/install_questionary.py` → CLI group `edo_infra/cli.py`
+- **Pattern to mirror:** `infrastructure/edo_infra/src/edo_infra/install_questionary.py` → CLI group `edo_infra/cli.py`
 
 Ensure RDMO on this machine is the one under `infrastructure/Servers/rdmo-app`.
 
@@ -151,6 +151,7 @@ Ensure RDMO on this machine is the one under `infrastructure/Servers/rdmo-app`.
 | 1 | 11-30 | CF2-T03 (**[[FEAT-001]]**) merged to `main` via PR #2; created branch `feat/rdmo-questionary-tui` for **[[FEAT-010]]** (CF1: Datasteward TUI) and added its tasks to this plan | |
 | 1 | 11-30 | **[[FEAT-010]]** first code landed on `feat/rdmo-questionary-tui` (committed + pushed in `components/socket-rdmo`): src-layout `rdmo-questionary-tui` package, Textual TUI, RDMO bridge + ORM payloads, source-XML preview, CLI, unit tests (25 passing). T01-S02 / T02-S01 / T04-S01 **done**; rest **in-progress**. [[CF1-014]] → in-progress | live RDMO validation (T02-S02 / T04-S02) not yet run |
 | 1 | 11-30 | **[[FEAT-010]] merged to `main` via PR #3** (squash `c097c36`); board hygiene: CF1-014 + CF2-001-T01..T03 + CF2-0011-T01..T03 cards flipped to `done`, board columns reconciled; decision recorded — `edo-infra install-pigeon-questionary` ([[CF2-0011-T04]]) delegates to `rdmo-questionary-tui` | |
+| 1 | 11-30 | **CF2-0011-T04 done**: `edo-infra install-pigeon-questionary` implemented — delegates to `rdmo-questionary-tui` (`orm_ops` payloads via `HostRdmoConnection`); `--variant/--dry-run/--verify-only`; 13 unit tests green; live `--verify-only` smoke: OEP INSTALLED. **Restructure:** `infrastructure/scripts` → `infrastructure/edo_infra` (src-layout, own tests, future admin-TUI home) | submodule on `feat/install-pigeon-questionary` (not yet merged) |
 | 2 | 12-01 | | |
 | 3 | 12-02 | | |
 | 4 | 12-03 | | |
@@ -172,5 +173,5 @@ Ensure RDMO on this machine is the one under `infrastructure/Servers/rdmo-app`.
 ## References
 - **Board:** [[Project Management Kanban]] · **Dashboard:** [[EDO Dashboard]] · **Guide:** [[Projecting Workflow Guide]]
 - **Feature:** [[FEAT-001]] · **Stories:** [[CF2-001]], [[CF2-0011]]
-- **Working copies:** `components/socket-rdmo/pigeon-questionary/`, `infrastructure/scripts/src/edo_infra/`
+- **Working copies:** `components/socket-rdmo/pigeon-questionary/`, `infrastructure/edo_infra/src/edo_infra/`
 - Observable: cards currently `in-progress` / `review` are surfaced live on the Dashboard (*Sprint focus*).
