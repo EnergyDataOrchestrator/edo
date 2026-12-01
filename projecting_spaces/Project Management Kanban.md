@@ -60,7 +60,6 @@ kanban-plugin: board
 - [ ] 🔴 [[CF1-002-T04]] Validate the subject-search scenario end-to-end
 	  - [ ] 🔴 [[CF1-002-T04-S01]] Run the search flows against populated candidate data
 - [ ] 🔴 [[CF1-008-T01]] Verify cost mapping + renderer cover all 18 `project/costs/**` items
-	  - [ ] 🔴 [[CF1-008-T01-S01]] Audit cost mapping entries vs the 18 `project/costs/**` questions
 	  - [ ] 🔴 [[CF1-008-T01-S02]] Confirm `get_cost()` render + validator emit/check cost when answered
 - [ ] 🔴 [[CF1-009-T01]] Re-generate & review the answered-but-not-exported gap list
 	  - [ ] 🔴 [[CF1-009-T01-S01]] Re-run validation to regenerate the candidate-gaps report
@@ -107,7 +106,6 @@ kanban-plugin: board
 	- [ ] 🔵 [[CF2-012-T03-S01]] Cost section derivations (answers → maDMP)
 	- [ ] 🔵 [[CF2-012-T03-S02]] Remaining sections of the export mapping (one slice per section)
 - [ ] 🔵 [[CF2-012-T04]] (stretch) Expose the registry in the edo-infra admin TUI
-- [x] 🔵 [[CF2-0011-T03-S02]] — done (with deviation) — absorbed into [[CF2-0011-T04-S02]]: pre-import cleanup dropped (idempotent import); opt-in removal via `rdmo-questionary-tui remove`
 
 
 ## CF3 · Backlog
@@ -162,14 +160,14 @@ kanban-plugin: board
 	- [x] 🔵 [[CF2-012-T01-S01]] Write the `transformations/` convention README
 	- [x] 🔵 [[CF2-012-T01-S02]] Implement TransformSpec/discover() with loud-error validation + tests
 	- [ ] 🔵 [[CF2-012-T01-S03]] Migrate the three trafos specs into the tree (update fuseki-proto references)
-- [ ] 🔵 [[CF2-012-T02]] Expose the registry in rdmo-questionary-tui (CLI + TUI) — done in working tree, pending PR
-	- [x] 🔵 [[CF2-012-T02-S01]] CLI `transforms` subcommand with roots handling
-	- [x] 🔵 [[CF2-012-T02-S02]] TUI registry view (TransformsScreen)
 
 
 
 ## Done
 
+- [x] 🔵 [[CF2-012-T02]] Expose the registry in rdmo-questionary-tui (CLI + TUI) — done (CLI `transforms` subcommand + TUI TransformsScreen; pending socket-rdmo PR)
+	- [x] 🔵 [[CF2-012-T02-S01]] CLI `transforms` subcommand with roots handling
+	- [x] 🔵 [[CF2-012-T02-S02]] TUI registry view (TransformsScreen)
 - [x] 🔴 [[CF1-008-T02]] Decide & answer the cost questions in RDMO project #14 (re-imported Measurement_02) — done (18 cost leaves answered; personnel in PM, non-personnel in Euro; "no costs" path exercised)
 	- [x] 🔴 [[CF1-008-T02-S01]] Answer each cost item with an amount (value + currency)
 	- [x] 🔴 [[CF1-008-T02-S02]] Mark explicit "no costs" items as `0` for decided-omitted cases
@@ -255,6 +253,7 @@ kanban-plugin: board
 
 ## Review & Feedback
 
+- [ ] 🔴 [[CF1-008-T01-S01]] Audit cost mapping entries vs the 18 `project/costs/**` questions
 - [ ] Dissertation advisor review & feedback
 
 
