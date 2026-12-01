@@ -48,14 +48,14 @@ def import_project(xml_path: Path, title: str, owner) -> int:
     xml = str(xml_path.resolve())
     rf = RequestFactory()
     request = rf.get("/projects/import/")
-    request.user = owner
+    request.user = owner  # type: ignore[attr-defined]  # RequestFactory requests don't carry a user until assigned
 
     plugin = RDMOXMLImport(key="xml", label="RDMO XML",
                            class_name="rdmo.projects.imports.RDMOXMLImport")
-    plugin.request = request
+    plugin.request = request  # type: ignore[attr-defined]
     plugin.current_project = None
-    plugin.file_name = xml
-    plugin.source_title = "headless seed import"
+    plugin.file_name = xml  # type: ignore[assignment]  # import mixin attributes are set by the view layer
+    plugin.source_title = "headless seed import"  # type: ignore[assignment]
 
     if not plugin.check():
         print(f"ERROR: check() failed for {xml}", file=sys.stderr)
@@ -95,7 +95,7 @@ def import_project(xml_path: Path, title: str, owner) -> int:
     save_import_values(plugin.project, plugin.values, checked)
     save_import_snapshot_values(plugin.project, plugin.snapshots, checked)
 
-    print(f"created project id: {plugin.project.id} | {plugin.project.title}")
+    print(f"created project id: {plugin.project.pk} | {plugin.project.title}")
     return 0
 
 
@@ -129,7 +129,8 @@ def ensure_project(title: str, xml_path: Path | None = None,
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser = argparse.ArgumentParser(
+        description=(__doc__ or "seed_project").splitlines()[0])
     default_xml = HERE / "project-measurement-02" / "Measurement_02.project.xml"
     parser.add_argument("--xml", type=Path, default=default_xml,
                         help=f"project XML seed (default: {default_xml})")

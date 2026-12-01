@@ -1,0 +1,51 @@
+// Editor/type-checker configuration for the EDO umbrella repo.
+//
+// The EDO code follows a two-env bridge pattern: the outer packages
+// (rdmo-questionary-tui, edo_infra, madmp-exporter) are Django-free, but their
+// scripts and tests import `django`/`rdmo` (and each other) only inside the
+// RDMO instance env or via runtime sys.path injection — invisible to a plain
+// analysis run. The extraPaths below make those imports resolvable so the
+// diagnostics reflect real errors instead of environment noise.
+//
+// Type checking runs at the "standard" level (pyright baseline): the codebase
+// deliberately works with untyped third parties (django, rdmo) and
+// runtime-built classes (PEP 562 lazy binding), so basedpyright's stricter
+// recommended-only rules (reportAny, unknown-type propagation, implicit string
+// concatenation, unused call results, …) are off — otherwise every bridge
+// module drowns in Any-warnings and the real regressions get lost.
+{
+    "typeCheckingMode": "standard",
+    "extraPaths": [
+        // django, rdmo, rest_framework — the RDMO instance env (bridge inner phase)
+        "infrastructure/Servers/rdmo-app/env/lib/python3.12/site-packages",
+        // src-layout packages under test / cross-imported by bridge scripts
+        "components/socket-rdmo/madmp-exporter/src",
+        "components/socket-rdmo/rdmo-questionary-tui/src",
+        "infrastructure/edo_infra/src",
+        // testing/rdmo/seed_project.py is exec'd by path (single seed implementation)
+        "testing/rdmo"
+    ],
+    "exclude": [
+        "**/node_modules",
+        "**/__pycache__",
+        "**/.venv",
+        "infrastructure/Servers",
+        "frontend"
+    ],
+    // django/rdmo re-export models without __all__; source libraries, not ours
+    "reportPrivateImportUsage": "none",
+    "reportMissingTypeStubs": "none",
+    // basedpyright recommended-only rules, kept off (see header)
+    "reportAny": "none",
+    "reportExplicitAny": "none",
+    "reportUnknownArgumentType": "none",
+    "reportUnknownParameterType": "none",
+    "reportUnknownMemberType": "none",
+    "reportUnknownVariableType": "none",
+    "reportUnknownLambdaType": "none",
+    "reportMissingTypeArgument": "none",
+    "reportImplicitStringConcatenation": "none",
+    "reportUnusedCallResult": "none",
+    "reportUntypedBaseClass": "none",
+    "reportUninitializedInstanceVariable": "none"
+}
