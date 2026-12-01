@@ -61,8 +61,6 @@ kanban-plugin: board
 	  - [ ] 🔴 [[CF1-002-T03-S02]] Link results to reuse / describe / enrich entry points
 - [ ] 🔴 [[CF1-002-T04]] Validate the subject-search scenario end-to-end
 	  - [ ] 🔴 [[CF1-002-T04-S01]] Run the search flows against populated candidate data
-- [ ] 🔴 [[CF1-008-T01]] Verify cost mapping + renderer cover all 18 `project/costs/**` items
-	  - [ ] 🔴 [[CF1-008-T01-S02]] Confirm `get_cost()` render + validator emit/check cost when answered
 - [ ] 🔴 [[CF1-009-T01]] Re-generate & review the answered-but-not-exported gap list
 	  - [ ] 🔴 [[CF1-009-T01-S01]] Re-run validation to regenerate the candidate-gaps report
 	  - [ ] 🔴 [[CF1-009-T01-S02]] Triage the gap list into the six decision clusters
@@ -167,6 +165,13 @@ kanban-plugin: board
 
 ## Done
 
+- [x] 🔴 [[CF1-008-T01]] Verify cost mapping + renderer cover all `project/costs/**` items — done (reconciled: audit found 20 leaves not 18 → spec fix `db69cfe`; verified via T03, 36/36 structural)
+	- [x] 🔴 [[CF1-008-T01-S01]] Audit the `dmp/cost` mapping entries vs the catalog cost questions
+	- [x] 🔴 [[CF1-008-T01-S02]] Confirm `get_cost()` render + validator emit/check cost when answered
+- [x] 🔴 [[CF1-004-T02]] Extend the exporter for socket integration (retro) — HTTP API + funding, commits `2d6e330`/`0ba0ee7`
+	- [x] 🔴 [[CF1-004-T02-S01]] Expose the maDMP export over the RDMO HTTP API
+	- [x] 🔴 [[CF1-004-T02-S02]] Export `dmp/funding` from the RDMO funder answers
+
 - [x] 🔵 [[CF2-012-T02]] Expose the registry in rdmo-questionary-tui (CLI + TUI) — done (CLI `transforms` subcommand + TUI TransformsScreen; pending socket-rdmo PR)
 	- [x] 🔵 [[CF2-012-T02-S01]] CLI `transforms` subcommand with roots handling
 	- [x] 🔵 [[CF2-012-T02-S02]] TUI registry view (TransformsScreen)
@@ -255,7 +260,6 @@ kanban-plugin: board
 
 ## Review & Feedback
 
-- [ ] 🔴 [[CF1-008-T01-S01]] Audit cost mapping entries vs the 18 `project/costs/**` questions
 - [ ] Dissertation advisor review & feedback
 
 
