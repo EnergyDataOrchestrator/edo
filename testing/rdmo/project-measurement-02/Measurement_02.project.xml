@@ -1,0 +1,482 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:dc="http://purl.org/dc/elements/1.1/" created="2026-12-01T22:25:24.164307+01:00" required="2.1.0" version="2.5.2">
+	<title>Active power generation through a photovoltaic installation in February 2023</title>
+	<description>Measured active power produced</description>
+	<catalog dc:uri="https://rdmorganiser.github.io/terms/questions/rdmo"/>
+	<values>
+		<value>
+			<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/coordination/name"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>mohamed.koubaa@kit.edu</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-11-23T04:36:20.250648+01:00</created>
+			<updated>2026-12-01T21:37:09.889412+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/costs/creation/non_personnel"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>5000</text>
+			<option/>
+			<file/>
+			<value_type>float</value_type>
+			<unit>Euro</unit>
+			<external_id/>
+			<created>2026-12-01T21:37:42.562831+01:00</created>
+			<updated>2026-12-01T21:37:42.562832+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/costs/creation/personnel"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>2.0</text>
+			<option/>
+			<file/>
+			<value_type>float</value_type>
+			<unit>PM</unit>
+			<external_id/>
+			<created>2026-12-01T21:37:42.560611+01:00</created>
+			<updated>2026-12-01T21:37:42.560754+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/costs/ipr/non_personnel"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>0</text>
+			<option/>
+			<file/>
+			<value_type>float</value_type>
+			<unit>Euro</unit>
+			<external_id/>
+			<created>2026-12-01T21:37:42.574883+01:00</created>
+			<updated>2026-12-01T21:37:42.574884+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/costs/ipr/personnel"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>0.25</text>
+			<option/>
+			<file/>
+			<value_type>float</value_type>
+			<unit>PM</unit>
+			<external_id/>
+			<created>2026-12-01T21:37:42.574093+01:00</created>
+			<updated>2026-12-01T21:37:42.574094+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/costs/metadata/non_personnel"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>1000</text>
+			<option/>
+			<file/>
+			<value_type>float</value_type>
+			<unit>Euro</unit>
+			<external_id/>
+			<created>2026-12-01T21:37:42.568144+01:00</created>
+			<updated>2026-12-01T21:37:42.568145+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/costs/metadata/personnel"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>0.5</text>
+			<option/>
+			<file/>
+			<value_type>float</value_type>
+			<unit>PM</unit>
+			<external_id/>
+			<created>2026-12-01T21:37:42.567323+01:00</created>
+			<updated>2026-12-01T21:37:42.567324+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/costs/pid/non_personnel"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>200</text>
+			<option/>
+			<file/>
+			<value_type>float</value_type>
+			<unit>Euro</unit>
+			<external_id/>
+			<created>2026-12-01T21:37:42.569532+01:00</created>
+			<updated>2026-12-01T21:37:42.569532+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/costs/pid/personnel"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>0</text>
+			<option/>
+			<file/>
+			<value_type>float</value_type>
+			<unit>PM</unit>
+			<external_id/>
+			<created>2026-12-01T21:37:42.568830+01:00</created>
+			<updated>2026-12-01T21:37:42.568831+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/costs/preservation/non_personnel"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>1800</text>
+			<option/>
+			<file/>
+			<value_type>float</value_type>
+			<unit>Euro</unit>
+			<external_id/>
+			<created>2026-12-01T21:37:42.576668+01:00</created>
+			<updated>2026-12-01T21:37:42.576669+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/costs/preservation/personnel"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>0.5</text>
+			<option/>
+			<file/>
+			<value_type>float</value_type>
+			<unit>PM</unit>
+			<external_id/>
+			<created>2026-12-01T21:37:42.575819+01:00</created>
+			<updated>2026-12-01T21:37:42.575820+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/costs/sensitive_data/anonymization/non_personnel"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>0</text>
+			<option/>
+			<file/>
+			<value_type>float</value_type>
+			<unit>Euro</unit>
+			<external_id/>
+			<created>2026-12-01T21:37:42.571526+01:00</created>
+			<updated>2026-12-01T21:37:42.571527+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/costs/sensitive_data/anonymization/personnel"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>0</text>
+			<option/>
+			<file/>
+			<value_type>float</value_type>
+			<unit>PM</unit>
+			<external_id/>
+			<created>2026-12-01T21:37:42.570552+01:00</created>
+			<updated>2026-12-01T21:37:42.570554+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/costs/sensitive_data/security/non_personnel"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>0</text>
+			<option/>
+			<file/>
+			<value_type>float</value_type>
+			<unit>Euro</unit>
+			<external_id/>
+			<created>2026-12-01T21:37:42.573263+01:00</created>
+			<updated>2026-12-01T21:37:42.573264+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/costs/sensitive_data/security/personnel"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>0</text>
+			<option/>
+			<file/>
+			<value_type>float</value_type>
+			<unit>PM</unit>
+			<external_id/>
+			<created>2026-12-01T21:37:42.572494+01:00</created>
+			<updated>2026-12-01T21:37:42.572495+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/costs/storage/non_personnel"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>2400</text>
+			<option/>
+			<file/>
+			<value_type>float</value_type>
+			<unit>Euro</unit>
+			<external_id/>
+			<created>2026-12-01T21:37:42.566464+01:00</created>
+			<updated>2026-12-01T21:37:42.566465+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/costs/storage/personnel"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>0</text>
+			<option/>
+			<file/>
+			<value_type>float</value_type>
+			<unit>PM</unit>
+			<external_id/>
+			<created>2026-12-01T21:37:42.565575+01:00</created>
+			<updated>2026-12-01T21:37:42.565576+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/costs/usage/non_personnel"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>1500</text>
+			<option/>
+			<file/>
+			<value_type>float</value_type>
+			<unit>Euro</unit>
+			<external_id/>
+			<created>2026-12-01T21:37:42.564612+01:00</created>
+			<updated>2026-12-01T21:37:42.564612+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/costs/usage/personnel"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>0</text>
+			<option/>
+			<file/>
+			<value_type>float</value_type>
+			<unit>PM</unit>
+			<external_id/>
+			<created>2026-12-01T21:37:42.563777+01:00</created>
+			<updated>2026-12-01T21:37:42.563778+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/dataset/creation_methods"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>Data published 2023-03-13, provided as an OEMetadata datapackage (OEMetadata-2.0.4).</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-11-23T04:36:20.251167+01:00</created>
+			<updated>2026-12-01T21:37:09.889950+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/dataset/description"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>Measured active power produced
+Published at: https://openenergy-platform.org/dataedit/view/model_draft/iai_active_power_pv_202303
+Temporal coverage: 2023-02-01 … 2023-02-28 (resolution 1 h, aggregation mean).
+License: CC-BY-4.0 (Creative Commons Attribution 4.0 International) — https://creativecommons.org/licenses/by/4.0/legalcode.
+Columns (3):
+- id (bigint) — unique identifier like generated for the panda data frame
+- datetime (timestamp) — Date and time in yyyy-MM-dd hh:mm:ss
+- active_power (float, unit KW) — Active power generated by the photovoltaic installation</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-11-23T04:36:20.250973+01:00</created>
+			<updated>2026-12-01T21:37:09.890346+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/dataset/format"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>CSV (672 rows x 3 columns; columns: id, datetime, active_power)</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-11-23T04:36:20.251076+01:00</created>
+			<updated>2026-12-01T21:37:09.890834+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/dataset/id"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>Active power generation through a photovoltaic installation in February 2023</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-11-23T04:36:20.250388+01:00</created>
+			<updated>2026-12-01T21:37:09.891253+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/dataset/origin"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text/>
+			<option dc:uri="https://rdmorganiser.github.io/terms/options/dataset_origin_options/148"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-11-23T04:36:20.251257+01:00</created>
+			<updated>2026-12-01T21:37:09.891657+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/dataset/sharing/conditions"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>CC-BY-4.0 (Creative Commons Attribution 4.0 International) — https://creativecommons.org/licenses/by/4.0/legalcode</text>
+			<option dc:uri="https://rdmorganiser.github.io/terms/options/dataset_license_types/233"/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-11-23T04:36:20.251541+01:00</created>
+			<updated>2026-12-01T21:37:09.892077+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/dataset/sharing/repository"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>OpenEnergy Platform</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-11-23T04:36:20.251450+01:00</created>
+			<updated>2026-12-01T21:37:09.892553+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/dataset/sharing/yesno"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text/>
+			<option dc:uri="https://rdmorganiser.github.io/terms/options/dataset_sharing_options/69"/>
+			<file/>
+			<value_type>boolean</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-11-23T04:36:20.251356+01:00</created>
+			<updated>2026-12-01T21:37:09.893039+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/funder/name"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>Helmholtz Metadata Collaboration</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-11-23T04:36:20.250875+01:00</created>
+			<updated>2026-12-01T21:37:09.893402+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/research_question/title"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>Measured active power produced</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-11-23T04:36:20.250768+01:00</created>
+			<updated>2026-12-01T21:37:09.893756+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/schedule/project_end"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>2017-07-31</text>
+			<option/>
+			<file/>
+			<value_type>datetime</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-01T22:01:20.372556+01:00</created>
+			<updated>2026-12-01T22:02:35.816682+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/schedule/project_start"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection/>
+			<collection_index>0</collection_index>
+			<text>2017-01-01</text>
+			<option/>
+			<file/>
+			<value_type>datetime</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-01T22:01:20.371250+01:00</created>
+			<updated>2026-12-01T22:02:35.815216+01:00</updated>
+		</value>
+	</values>
+	<created>2026-11-23T04:36:20.248886+01:00</created>
+	<updated>2026-12-01T21:37:09.887648+01:00</updated>
+</project>
