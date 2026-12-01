@@ -26,12 +26,10 @@ kanban-plugin: board
 - [x] 🔴 [[FEAT-010]] Support the Datasteward Adapting RDMO — done · merged via PR #3 (`c097c36`)
 - [ ] 🔵 [[FEAT-011]] edo-infra Textual Admin TUI — planned · branch `feat/edo-infra-admin-tui` (post Sprint 1)
 - [ ] 🔵 [[FEAT-012]] Schema Unification and Term Linking — backlog · branch `feat/schema-term-unification`
-- [ ] 🔴 [[FEAT-013]] DOI Drop-in via the Questionary TUI — active (R2 / [[REL-004]]) · T01+T02+T05 done, T03–T04 backlog · branch `feat/doi-dropin-tui`
+- [x] 🔴 [[FEAT-013]] DOI Drop-in via the Questionary TUI — done (R2 / [[REL-004]]) · T01–T05 done · branch `feat/doi-dropin-tui`
 
 
 ## Releases
-
-> Weekly Wednesday train — plan & cut rules: [[Release Plan]]
 
 - [ ] **R1 `v0.3.0` — Wed 2026-12-02** — Foundation: [[FEAT-001]] (+ [[FEAT-010]]) · [[REL-003]]
 - [ ] **R2 `v0.4.0` — Wed 2026-12-09** — Admin & export: [[FEAT-011]], [[FEAT-003]], [[FEAT-013]] · [[REL-004]]
@@ -78,10 +76,6 @@ kanban-plugin: board
 - [ ] 🔴 [[CF1-009-T05]] Apply mapping decisions + verify no unmapped gap remains
 	  - [ ] 🔴 [[CF1-009-T05-S01]] Apply `03_P03_S03_madmp-export.mapping.yaml` edits + sync bundled `cp`
 	  - [ ] 🔴 [[CF1-009-T05-S02]] Verify fresh UI export IDENTICAL; register EDO-internal decisions
-- [ ] 🔴 [[CF1-015-T04]] Create the project and verify end-to-end
-	  - [ ] 🔴 [[CF1-015-T04-S01]] Project creation on the selected catalog (values, owner, XML export)
-	  - [ ] 🔴 [[CF1-015-T04-S02]] Unit tests for plan / mapping / feasibility / creation
-	  - [ ] 🔴 [[CF1-015-T04-S03]] Live verification: Semantico DOI into ≥2 catalogs + one infeasible case
 
 
 ## CF2 · Backlog
@@ -139,9 +133,12 @@ kanban-plugin: board
 
 
 
-
 ## Done
 
+- [x] 🔴 [[CF1-015-T04]] Create the project and verify end-to-end — projects #9 (oep) / #10 (dc) / #11 (kit) live, infeasible probe blocked (0-writable verdict fix)
+	  - [x] 🔴 [[CF1-015-T04-S01]] Project creation on the selected catalog (values, owner, XML export)
+	  - [x] 🔴 [[CF1-015-T04-S02]] Unit tests for plan / mapping / feasibility / creation (127 passed)
+	  - [x] 🔴 [[CF1-015-T04-S03]] Live verification: Semantico DOI into ≥2 catalogs + one infeasible case
 - [x] 🔵 [[CF2-001-T01]] Author Pigeon domain attributes
 	  - [x] 🔵 [[CF2-001-T01-S01]] Audit `pigeon_attributes.xml` vs question set
 	  - [x] 🔵 [[CF2-001-T01-S02]] Add missing `project/dataset` attributes for OEP
@@ -218,6 +215,6 @@ kanban-plugin: board
 
 %% kanban:settings
 ```
-{"kanban-plugin":"board","list-collapse":[false,false,false,false,false,false,false,false,true,null]}
+{"kanban-plugin":"board","list-collapse":[false,false,false,false,false,false,false,false,false,null]}
 ```
 %%
