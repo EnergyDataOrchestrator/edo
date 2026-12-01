@@ -1,0 +1,171 @@
+---
+type: sprint-plan
+sprint: "Sprint 2"
+status: active              # planned | active | review | done
+period: "2026-12-02 → 2026-12-08"
+goal: "Ship R2 (v0.4.0): make the done work visible — the edo-infra admin TUI surfaces the toolchain, the maDMP export becomes semantically complete, and the merged DOI drop-in rides the release"
+owner: "@me"
+created: 2026-12-02
+tags:
+  - sprint
+  - planning
+  - cf/1
+  - cf/2
+related:
+  - "[[FEAT-011]]"
+  - "[[FEAT-003]]"
+  - "[[FEAT-013]]"
+  - "[[REL-004]]"
+---
+
+# Sprint 2 — Planning
+
+**Period:** 2026-12-02 → 2026-12-08 (release cut **Wed 2026-12-09**, [[REL-004]] / `v0.4.0`)
+**Sprint Goal:** **Make the work done so far visible.** [[FEAT-011]] (edo-infra Textual Admin TUI) puts the shipped toolchain (questionaries, projects, plugins — [[FEAT-001]]/[[FEAT-010]]/[[FEAT-013]]) on one interactive surface; [[FEAT-003]] closes the maDMP export so the exported DMP is semantically complete; the already-merged [[FEAT-013]] rides the release.
+
+> **Sizing honesty:** two features in one week for one person is tight (same warning as Sprint 1). **Must-have:** [[FEAT-003]] complete (both walkthrough groups closed) — it is the R2 user-visible semantic deliverable. [[FEAT-011]] T01+T02 (TUI scaffold + questionary view) is the second commitment; T03/T04 are stretch and roll to Sprint 3 if capacity drops. The cut rule applies: ship Wednesday whatever reached Done.
+
+---
+
+## 1 · Sprint Goal & Commit
+
+- **Goal:** Ship R2 `v0.4.0` on Wed 2026-12-09 with (a) the edo-infra admin TUI usable for questionary + project administration, (b) a maDMP export where Groups 5 & 6 are fully mapped and validated, (c) [[FEAT-013]]'s DOI drop-in (already merged) released.
+- **Definition of Done (sprint level):**
+  - [ ] [[CF1-008]] and [[CF1-009]] stories `done` (acceptance criteria ticked) — Groups 5 & 6 closed
+  - [ ] [[CF2-010]] T01–T02 (TUI scaffold + questionary view) `done`; T03/T04 done or explicitly rolled
+  - [ ] Fresh UI maDMP export IDENTICAL with all trace rows OK (validator)
+  - [ ] Features [[FEAT-011]]/[[FEAT-003]] `status: active` with branches open; merged by sprint end
+  - [ ] [[REL-004]] cut: tags, CHANGELOGs (parent + infrastructure + socket-rdmo if touched), board ✅, [[EDO Dashboard]]
+
+### Branch & Feature state
+- [[FEAT-003]]: branch `feat/madmp-export-complete` (socket-rdmo) — to be opened.
+- [[FEAT-011]]: branch `feat/edo-infra-admin-tui` (infrastructure) — to be opened.
+- [[FEAT-013]]: already merged (PR #3) — no branch work, only release bookkeeping.
+
+---
+
+## 2 · Scope (planned)
+
+> Pull existing cards from the backlog. Sequence reflects dependencies (cost mapping first, then cluster decisions, then mapping edits; TUI scaffold in parallel).
+
+### Story [[CF1-008]] — maDMP Kostenabbildung (Group 5) **→ [[FEAT-003]]**
+- [ ] [[CF1-008-T01]] — Verify cost mapping + renderer cover all 18 `project/costs/**` items
+	- [ ] [[CF1-008-T01-S01]] — Audit the `dmp/cost` mapping entries vs the 18 cost questions
+	- [ ] [[CF1-008-T01-S02]] — Confirm `get_cost()` render + validator emit/check cost when answered
+- [ ] [[CF1-008-T02]] — Decide & answer the 18 cost questions in RDMO project #4
+	- [ ] [[CF1-008-T02-S01]] — Answer each cost item with an amount (value + currency)
+	- [ ] [[CF1-008-T02-S02]] — Mark explicit "no costs" items as `0` for decided-omitted cases
+- [ ] [[CF1-008-T03]] — Re-export + validate cost + close register gap #13
+	- [ ] [[CF1-008-T03-S01]] — Validate fresh UI export: `dmp/cost[0..17]` trace rows OK, IDENTICAL
+	- [ ] [[CF1-008-T03-S02]] — Close gap-register item #13 + mark walkthrough Group 5 done
+
+### Story [[CF1-009]] — maDMP Restabbildung (Group 6) **→ [[FEAT-003]]**
+- [ ] [[CF1-009-T01]] — Re-generate & review the answered-but-not-exported gap list
+	- [ ] [[CF1-009-T01-S01]] — Re-run validation to regenerate the candidate-gaps report
+	- [ ] [[CF1-009-T01-S02]] — Triage the gap list into the six decision clusters
+- [ ] [[CF1-009-T02]] — Decide clusters (a) dates & phases, (b) storage & versioning
+- [ ] [[CF1-009-T03]] — Decide clusters (c) reuse & usage, (d) metadata & quality
+- [ ] [[CF1-009-T04]] — Decide clusters (e) people & funders, (f) sharing & legal
+- [ ] [[CF1-009-T05]] — Apply mapping decisions + verify no unmapped gap remains
+	- [ ] [[CF1-009-T05-S01]] — Apply `03_P03_S03_madmp-export.mapping.yaml` edits + sync bundled `cp`
+	- [ ] [[CF1-009-T05-S02]] — Verify fresh UI export IDENTICAL; register EDO-internal decisions
+
+### Story [[CF2-010]] — edo-infra Textual Admin TUI **→ [[FEAT-011]]**
+- [ ] [[CF2-010-T01]] — Scaffold the Textual app + command palette over the edo-infra CLI
+	- [ ] [[CF2-010-T01-S01]] — Scaffold the TUI app + `tui` entry point + textual extra (lazy import)
+	- [ ] [[CF2-010-T01-S02]] — Command palette/menu over the existing click commands
+- [ ] [[CF2-010-T02]] — Questionary management view (reuse `rdmo_questionary_tui`)
+	- [ ] [[CF2-010-T02-S01]] — Variant list + install state
+	- [ ] [[CF2-010-T02-S02]] — Preview + add/remove actions wired to the package API
+- [ ] [[CF2-010-T03]] — Projects & instance views with confirm gates *(stretch)*
+	- [ ] [[CF2-010-T03-S01]] — Project actions (DOI with catalog picker + feasibility reuse, datapackage, add-dataset)
+	- [ ] [[CF2-010-T03-S02]] — Instance actions + confirm screens for destructive commands
+- [ ] [[CF2-010-T04]] — Live output pane + testability *(stretch)*
+	- [ ] [[CF2-010-T04-S01]] — Streaming output pane + exit-status surface
+	- [ ] [[CF2-010-T04-S02]] — Unit tests with injected connections + headless TUI tests
+
+### Rides the release (no sprint work)
+- [x] [[FEAT-013]] / [[CF1-015]] — DOI drop-in: merged (PR #3) and shipped in `v0.3.0`; released as part of R2 per the [[Release Plan]].
+
+### Estimated velocity
+> Single person ("@me"), full-time this week.
+
+- **Committed cards in scope:** 3 Stories · 12 Tasks · 16 Subtasks
+- **Capacity:** ~5 working days (12-03 → 12-08; 12-02 is planning day)
+- **Buffer for unplanned work (validator surprises, RDMO instance state):** ~0.5 day
+
+---
+
+### Daily plan — proposed sequence (dependency-ordered)
+
+| Day | Focus | Deliverable / exit signal |
+|---|---|---|
+| **Tue 12-02** | **Plan + open branches.** Activate the sprint; open `feat/madmp-export-complete` (socket-rdmo) and `feat/edo-infra-admin-tui` (infrastructure); start [[CF1-008-T01]] audit. | Branches open; T01-S01 audit notes |
+| **Wed 12-03** | **Group 5 (costs).** [[CF1-008-T02]] answer the 18 cost questions in project #4; [[CF1-008-T03]] re-export + validate + close gap #13. | `dmp/cost[0..17]` trace rows OK, IDENTICAL; Group 5 closed |
+| **Thu 12-04** | **Group 6 triage + clusters a/b.** [[CF1-009-T01]] gap list + triage; [[CF1-009-T02]] decide dates/phases, storage/versioning. | Six-cluster decision table started; clusters a+b decided |
+| **Fri 12-05** | **Clusters c–f + FEAT-011 scaffold.** [[CF1-009-T03]]/[[CF1-009-T04]] decisions; [[CF2-010-T01]] TUI scaffold + palette. | All six clusters decided; `edo-infra tui` launches with palette |
+| **Mon 12-07** | **Apply mappings + questionary view.** [[CF1-009-T05]] mapping edits + IDENTICAL verification; [[CF2-010-T02]] questionary view. | No unmapped gap remains; questionary list/preview/add/remove works from the TUI |
+| **Tue 12-08** | **Stretch + cut prep.** [[CF2-010-T03]]/[[CF2-010-T04]] if capacity allows; else roll. CHANGELOGs, REL-004 pre-flight, board/dashboard reconciliation. | Everything Done or written roll notes; release ready |
+
+**Dependency notes**
+- [[CF1-009-T05]] (apply mappings) **cannot start** before the six cluster decisions (T02–T04); the validator gate (IDENTICAL, all rows OK) is the closing criterion for both stories.
+- [[CF2-010-T02]] depends on [[CF2-010-T01]]; reuse — do **not** duplicate — the `rdmo_questionary_tui` machinery (package stays click-only; `textual` as extra/lazy import).
+- [[FEAT-011]] work happens in `infrastructure`, [[FEAT-003]] in `socket-rdmo` — disjoint repos, so the two features can interleave without rebase conflicts.
+
+---
+
+## 3 · Out of Scope / Deferred
+
+- [ ] [[CF2-009]] / [[FEAT-014]] schema-driven questionary generation — R4 ([[REL-006]])
+- [ ] [[FEAT-012]] schema/term unification — R3 ([[REL-005]])
+- [ ] [[CF2-002]] maDMP-lightmodel internal data model — later sprint
+- [ ] Project-level TUI niceties beyond [[CF2-010-T03]] scope (e.g. project editing) — not planned
+
+**If scope is too large for the week, cut order (stretch first):**
+1. [[CF2-010-T04]] output pane/testability niceties → ship the working TUI with basic output
+2. [[CF2-010-T03]] project/instance views → roll to Sprint 3
+3. [[CF2-010-T02]] → last resort: ship T01 only and document; [[FEAT-003]] is never cut — it is the R2 deliverable
+
+---
+
+## 4 · Risks & Dependencies
+
+- **Risk:** two features in one week for one person — **Mitigation:** must-have = [[FEAT-003]]; FEAT-011 T01+T02 second; cut order above; slip rule per [[Release Plan]] — **Owner:** @me
+- **Risk:** cost answers in project #4 may be incomplete/inconsistent (data quality, not code) — **Mitigation:** T02-S02's explicit `0` convention for decided-omitted items; document decisions in the card log — **Owner:** @me
+- **Risk:** validator "IDENTICAL" gate fails on unrelated drift from the v0.3.0 pointer changes — **Mitigation:** re-baseline comparison right after T01-S02, before cluster work — **Owner:** @me
+- **Depends on:** RDMO instance reachable (`infrastructure/Servers/rdmo-app`); maDMP exporter plugin installed; `03_P03_S03_madmp-export.mapping.yaml` spec current
+- **Visibility commitment:** each finished card updates its Activity Log the same day, so the [[EDO Dashboard]] *Sprint focus* shows live progress — that is part of the sprint goal.
+
+---
+
+## 5 · Daily / Stand-up Checkpoints
+> Update while **active**. Keep the [[EDO Dashboard]] *Sprint focus* section as your live signal.
+
+| Day | Date | Cards advanced | Blockers / notes |
+|---|---|---|---|
+| 1 | 12-02 | Sprint planned + activated; [[CF2-010]] + T01–T04 (+S01/S02) cards created from [[FEAT-011]] decomposition; branches to open | |
+| 2 | 12-03 | | |
+| 3 | 12-04 | | |
+| 4 | 12-05 | | |
+| 5 | 12-07 | | |
+| 6 | 12-08 | | |
+
+---
+
+## 6 · End-of-Sprint Review / Retrospective
+> Fill in on the **review/done** day (Wed 12-09, after the cut).
+
+- **Completed vs committed:** <n> / <n> (+ <n> unplanned)
+- **FEAT-003 Done-Means met?:** <yes / no — which groups remain open>
+- **FEAT-011 shipped to which T-level:** <T01+T02 / more / rolled>
+- **What went well:** <...>
+- **What to improve (next sprint action):** <...>
+- **Outstanding work carried to sprint 3:** <[[CF2-010-T03]]/[[CF2-010-T04]] or none>
+
+---
+
+## References
+- **Board:** [[Project Management Kanban]] · **Dashboard:** [[EDO Dashboard]] · **Guide:** [[Projecting Workflow Guide]] · **Release:** [[REL-004]] / [[Release Plan]]
+- **Features:** [[FEAT-011]] · [[FEAT-003]] · (rides release: [[FEAT-013]])
+- **Working copies:** `infrastructure/edo_infra/src/edo_infra/` (FEAT-011), `components/socket-rdmo/` (FEAT-003)
+- Observable: cards currently `in-progress` / `review` are surfaced live on the Dashboard (*Sprint focus*).

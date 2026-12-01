@@ -4,6 +4,11 @@ kanban-plugin: board
 
 ---
 
+## Backlog (unscoped)
+
+- [ ] [[REV-001]] 12 — High Level Wiederholung: Skalierbarkeitsanalyse & Lessons Learned
+
+
 ## EDO — EPICS
 
 - [ ] 🔴 [[CF1]] Access available source of Information
@@ -16,7 +21,7 @@ kanban-plugin: board
 
 - [x] 🔵 [[FEAT-001]] RDMO Questionary Install & Pigeon Catalog Toolchain — 100% (27/27 subtasks done) · Scenario 1 + 2 verified · shipped in `v0.3.0` · branch `feat/rdmo-questionary-install` (merged)
 - [ ] 🔴 [[FEAT-002]] Subject Search
-- [ ] 🔴 [[FEAT-003]] Complete the maDMP Export
+- [ ] 🔴 [[FEAT-003]] Complete the maDMP Export — Sprint 2 scope · stories [[CF1-008]], [[CF1-009]] · branch `feat/madmp-export-complete`
 - [ ] 🟢 [[FEAT-004]] Pigeon to maDMP Mapping
 - [ ] 🟢 [[FEAT-005]] NovaCrate RO-Crate Editing
 - [ ] 🟢 [[FEAT-006]] UI Uplift
@@ -27,7 +32,7 @@ kanban-plugin: board
 - [ ] 🔵 [[FEAT-012]] Schema Unification and Term Linking — backlog · branch `feat/schema-term-unification`
 - [ ] 🔵 [[FEAT-014]] Schema-Driven Questionary Generation — backlog · follow-up to [[FEAT-012]] · branch `feat/schema-questionary-generation`
 - [x] 🔴 [[FEAT-013]] DOI Drop-in via the Questionary TUI — done (R2 / [[REL-004]]) · T01–T05 done · branch `feat/doi-dropin-tui`
-- [ ] 🔵 [[FEAT-011]] edo-infra Textual Admin TUI — planned · branch `feat/edo-infra-admin-tui` (post Sprint 1)
+- [ ] 🔵 [[FEAT-011]] edo-infra Textual Admin TUI — Sprint 2 scope · story [[CF2-010]] · branch `feat/edo-infra-admin-tui`
 
 
 ## Releases
@@ -81,6 +86,18 @@ kanban-plugin: board
 
 ## CF2 · Backlog
 
+- [ ] 🔵 [[CF2-010-T01]] Scaffold the Textual app + command palette over the edo-infra CLI
+	- [ ] 🔵 [[CF2-010-T01-S01]] Scaffold the TUI app + `tui` entry point + textual extra (lazy import)
+	- [ ] 🔵 [[CF2-010-T01-S02]] Command palette/menu over the existing click commands (option editing, `--rdmo-app` default)
+- [ ] 🔵 [[CF2-010-T02]] Questionary management view (reuse `rdmo_questionary_tui`)
+	- [ ] 🔵 [[CF2-010-T02-S01]] Variant list + install state (reuse inspect/list machinery)
+	- [ ] 🔵 [[CF2-010-T02-S02]] Preview + add/remove actions wired to the package API
+- [ ] 🔵 [[CF2-010-T03]] Projects & instance views with confirm gates *(stretch, Sprint 2)*
+	- [ ] 🔵 [[CF2-010-T03-S01]] Project actions (DOI with catalog picker + feasibility reuse, datapackage, add-dataset)
+	- [ ] 🔵 [[CF2-010-T03-S02]] Instance actions + confirm screens for destructive commands
+- [ ] 🔵 [[CF2-010-T04]] Live output pane + testability *(stretch, Sprint 2)*
+	- [ ] 🔵 [[CF2-010-T04-S01]] Streaming output pane + exit-status surface (two-env pattern)
+	- [ ] 🔵 [[CF2-010-T04-S02]] Unit tests with injected connections + headless TUI tests
 - [ ] 🔵 [[CF2-009]] Generate RDMO questionary artifacts from a platform schema ([[FEAT-014]])
 - [x] 🔵 [[CF2-0011-T03-S02]] — done (with deviation) — absorbed into [[CF2-0011-T04-S02]]: pre-import cleanup dropped (idempotent import); opt-in removal via `rdmo-questionary-tui remove`
 
@@ -207,10 +224,6 @@ kanban-plugin: board
 	  - [x] 🔴 [[CF1-015-T03-S02]] TUI DOI drop-in screen (catalog picker, feasibility preview, confirm-create)
 
 
-## Backlog (unscoped)
-
-- [ ] [[REV-001]] 12 — High Level Wiederholung: Skalierbarkeitsanalyse & Lessons Learned
-
 ## Review & Feedback
 
 - [ ] Dissertation advisor review & feedback
@@ -220,6 +233,6 @@ kanban-plugin: board
 
 %% kanban:settings
 ```
-{"kanban-plugin":"board","list-collapse":[false,false,false,false,false,false,false,true,true,false]}
+{"kanban-plugin":"board","list-collapse":[true,false,false,false,false,false,false,false,true,true]}
 ```
 %%
