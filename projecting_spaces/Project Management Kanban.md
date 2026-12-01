@@ -24,10 +24,10 @@ kanban-plugin: board
 - [ ] 🟡 [[FEAT-007]] OEP Publishing
 - [ ] 🟡 [[FEAT-008]] OEP LinkML Map
 - [x] 🔴 [[FEAT-010]] Support the Datasteward Adapting RDMO — done · merged via PR #3 (`c097c36`)
-- [ ] 🔵 [[FEAT-011]] edo-infra Textual Admin TUI — planned · branch `feat/edo-infra-admin-tui` (post Sprint 1)
 - [ ] 🔵 [[FEAT-012]] Schema Unification and Term Linking — backlog · branch `feat/schema-term-unification`
 - [ ] 🔵 [[FEAT-014]] Schema-Driven Questionary Generation — backlog · follow-up to [[FEAT-012]] · branch `feat/schema-questionary-generation`
 - [x] 🔴 [[FEAT-013]] DOI Drop-in via the Questionary TUI — done (R2 / [[REL-004]]) · T01–T05 done · branch `feat/doi-dropin-tui`
+- [ ] 🔵 [[FEAT-011]] edo-infra Textual Admin TUI — planned · branch `feat/edo-infra-admin-tui` (post Sprint 1)
 
 
 ## Releases
@@ -207,9 +207,12 @@ kanban-plugin: board
 	  - [x] 🔴 [[CF1-015-T03-S02]] TUI DOI drop-in screen (catalog picker, feasibility preview, confirm-create)
 
 
-## Review & Feedback
+## Backlog (unscoped)
 
 - [ ] [[REV-001]] 12 — High Level Wiederholung: Skalierbarkeitsanalyse & Lessons Learned
+
+## Review & Feedback
+
 - [ ] Dissertation advisor review & feedback
 
 
@@ -217,6 +220,6 @@ kanban-plugin: board
 
 %% kanban:settings
 ```
-{"kanban-plugin":"board","list-collapse":[false,false,false,false,false,false,false,null,true]}
+{"kanban-plugin":"board","list-collapse":[false,false,false,false,false,false,false,true,true,false]}
 ```
 %%
