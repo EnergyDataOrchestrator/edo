@@ -33,12 +33,13 @@ kanban-plugin: board
 - [ ] 🔵 [[FEAT-014]] Schema-Driven Questionary Generation — backlog · follow-up to [[FEAT-012]] · branch `feat/schema-questionary-generation`
 - [x] 🔴 [[FEAT-013]] DOI Drop-in via the Questionary TUI — done (R2 / [[REL-004]]) · T01–T05 done · branch `feat/doi-dropin-tui`
 - [ ] 🔵 [[FEAT-011]] edo-infra Textual Admin TUI — Sprint 2 scope · story [[CF2-010]] · branch `feat/edo-infra-admin-tui`
+- [ ] 🔵 [[FEAT-015]] Declarative Transformation Registry (linkml-map-first) — Sprint 2 slice (T01/T02 done) · story [[CF2-012]] · branch `feat/transformation-registry`
 
 
 ## Releases
 
 - [x] **R1 `v0.3.0` — Wed 2026-12-02** — Foundation: [[FEAT-001]] (+ [[FEAT-010]]) · [[REL-003]] ✅ shipped
-- [ ] **R2 `v0.4.0` — Wed 2026-12-09** — Admin & export: [[FEAT-011]], [[FEAT-003]], [[FEAT-013]] · [[REL-004]]
+- [ ] **R2 `v0.4.0` — Wed 2026-12-09** — Admin & export: [[FEAT-011]], [[FEAT-003]], [[FEAT-013]], [[FEAT-015]] (registry slice) · [[REL-004]]
 - [ ] **R3 `v0.5.0` — Wed 2026-12-16** — Semantic layer: [[FEAT-004]], [[FEAT-012]] · [[REL-005]]
 - [ ] **R4 `v0.6.0` — Wed 2026-12-23** — Assistance & curation *(holiday-slim)*: [[FEAT-009]], [[FEAT-005]], [[FEAT-014]] · [[REL-006]]
 - [ ] **R5 `v0.7.0` — Wed 2026-12-30** — Workbench & discovery *(holiday-slim)*: [[FEAT-006]], [[FEAT-002]] · [[REL-007]]
@@ -108,6 +109,10 @@ kanban-plugin: board
 	- [ ] 🔵 [[CF2-011-T03-S01]] Wire the loader into the exporter mapping spec / renderer
 	- [ ] 🔵 [[CF2-011-T03-S02]] Verify end-to-end export of a Pigeon project (live smoke) + document EDO-internal decisions
 - [ ] 🔵 [[CF2-009]] Generate RDMO questionary artifacts from a platform schema ([[FEAT-014]])
+- [ ] 🔵 [[CF2-012-T03]] First linkml-map migration: maDMP-export mapping, cost section first
+	- [ ] 🔵 [[CF2-012-T03-S01]] Cost section derivations (answers → maDMP)
+	- [ ] 🔵 [[CF2-012-T03-S02]] Remaining sections of the export mapping (one slice per section)
+- [ ] 🔵 [[CF2-012-T04]] (stretch) Expose the registry in the edo-infra admin TUI
 - [x] 🔵 [[CF2-0011-T03-S02]] — done (with deviation) — absorbed into [[CF2-0011-T04-S02]]: pre-import cleanup dropped (idempotent import); opt-in removal via `rdmo-questionary-tui remove`
 
 
@@ -158,6 +163,14 @@ kanban-plugin: board
 
 
 ## In Progress
+
+- [ ] 🔵 [[CF2-012-T01]] Convention + registry module — S01/S02 done, S03 open
+	- [x] 🔵 [[CF2-012-T01-S01]] Write the `transformations/` convention README
+	- [x] 🔵 [[CF2-012-T01-S02]] Implement TransformSpec/discover() with loud-error validation + tests
+	- [ ] 🔵 [[CF2-012-T01-S03]] Migrate the three trafos specs into the tree (update fuseki-proto references)
+- [ ] 🔵 [[CF2-012-T02]] Expose the registry in rdmo-questionary-tui (CLI + TUI) — done in working tree, pending PR
+	- [x] 🔵 [[CF2-012-T02-S01]] CLI `transforms` subcommand with roots handling
+	- [x] 🔵 [[CF2-012-T02-S02]] TUI registry view (TransformsScreen)
 
 
 
