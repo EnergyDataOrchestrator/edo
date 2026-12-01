@@ -1,7 +1,7 @@
 ---
 id: "FEAT-013 — DOI Drop-in: Add an RDMO Project from a DOI via the Questionary TUI"
 type: feature
-status: active             # backlog | active | on-hold | done
+status: done               # backlog | active | on-hold | done
 epic: "[[CF1]]"
 branch: "feat/doi-dropin-tui"   # ⚠️ the git branch this Feature is developed on
 owner: "@me"
@@ -47,3 +47,4 @@ This Feature is complete when the [[CF1-015]] story (and its Task/Subtask cards)
 - *2026-11-30:* Slotted into the release train: **R2 / [[REL-004]]** (`v0.4.0`, Wed 2026-12-09) per user decision. Status → active; branch `feat/doi-dropin-tui` opened in `components/socket-rdmo`; work starts on [[CF1-015-T01]].
 - *2026-11-30:* **T01 + T02 done** — `doi_plan.py` (DataCite fetch/extract, intent-based value plan, fixture) and the feasibility evaluation (`orm_ops.feasibility_script` + `feasibility.py`: coverage report, verdict rules with documented deviations, `render()`); live smoke on `infrastructure/Servers/rdmo-app`: all four catalogs read-only FEASIBLE (oep 9 / kit 10 / zenodo 12 / dublin-core 2 writable values, open items listed). Suite 89 passed.
 - *2026-11-30:* **T05 added + done (user decision)** — the DOI→catalog serialisation is now **declarative and catalog-agnostic**: each variant folder carries its own `doi_mapping.yaml` (documented format in `pigeon-questionary/README.md`), loaded by `doi_plan.load_doi_mapping`; the hardcoded `VARIANT_MAPPINGS` tables are gone. Adding a catalog's DOI capability = adding one mapping file, no Python change.
+- *2026-12-02:* **Done.** T03/T04 finished, PR #3 squash-merged (`a1960d2`); shipped in parent `v0.3.0` ([[REL-003]]) — a release ahead of its planned R2 slot.

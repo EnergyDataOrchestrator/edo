@@ -1,7 +1,7 @@
 ---
 id: "FEAT-001 — RDMO Questionary Install & Pigeon Catalog Toolchain"
 type: feature
-status: active             # backlog | active | on-hold | done
+status: done               # backlog | active | on-hold | done
 epic: "[[CF2]]"
 branch: "feat/rdmo-questionary-install"
 owner: "@me"
@@ -82,3 +82,4 @@ This Feature is complete when:
   open work, not yet done.
 - Reference method description: `Artefacts/03_Methods/Add and Update Questionaries
   in RDMO.md` and `components/socket-rdmo/pigeon-questionary/workflow_add_update.md`.
+- *Update 2026-12-02:* done — merged via squash PRs and **shipped in parent `v0.3.0`** ([[REL-003]]); the "open work" automation above landed as `edo-infra install-pigeon-questionary` (infrastructure v0.3.0) delegating to `rdmo-questionary-tui`.
