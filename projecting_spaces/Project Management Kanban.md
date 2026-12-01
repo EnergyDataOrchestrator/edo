@@ -35,13 +35,14 @@ kanban-plugin: board
 - [ ] 🔵 [[FEAT-011]] edo-infra Textual Admin TUI — Sprint 2 scope · story [[CF2-010]] · branch `feat/edo-infra-admin-tui`
 - [ ] 🔵 [[FEAT-015]] Declarative Transformation Registry (linkml-map-first) — Sprint 2 slice (T01/T02 done) · story [[CF2-012]] · branch `feat/transformation-registry`
 - [ ] 🔴 [[FEAT-016]] Close the Answered-but-Not-Exported Gap — R3 scope · story [[CF1-009]] · branch `feat/gap-triage`
+- [ ] 🔵 [[FEAT-017]] Catalog-Agnostic Declarative maDMP Mapping — R3 candidate · per-catalog specs, coverage closure, traceability gate, linkml-map path · branch `feat/madmp-mapping-specs`
 
 
 ## Releases
 
 - [x] **R1 `v0.3.0` — Wed 2026-12-02** — Foundation: [[FEAT-001]] (+ [[FEAT-010]]) · [[REL-003]] ✅ shipped
 - [ ] **R2 `v0.4.0` — Wed 2026-12-09** — Admin & export: [[FEAT-011]], [[FEAT-003]], [[FEAT-013]], [[FEAT-015]] (registry slice) · [[REL-004]]
-- [ ] **R3 `v0.5.0` — Wed 2026-12-16** — Semantic layer: [[FEAT-004]], [[FEAT-012]], [[FEAT-016]] · [[REL-005]]
+- [ ] **R3 `v0.5.0` — Wed 2026-12-16** — Semantic layer: [[FEAT-004]], [[FEAT-012]], [[FEAT-016]], [[FEAT-017]] · [[REL-005]]
 - [ ] **R4 `v0.6.0` — Wed 2026-12-23** — Assistance & curation *(holiday-slim)*: [[FEAT-009]], [[FEAT-005]], [[FEAT-014]] · [[REL-006]]
 - [ ] **R5 `v0.7.0` — Wed 2026-12-30** — Workbench & discovery *(holiday-slim)*: [[FEAT-006]], [[FEAT-002]] · [[REL-007]]
 - [ ] **R6 `v0.8.0` — Wed 2027-01-06** — Publishing capstone: [[FEAT-007]], [[FEAT-008]] · [[REL-008]]
