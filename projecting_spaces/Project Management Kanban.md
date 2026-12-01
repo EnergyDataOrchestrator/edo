@@ -21,7 +21,7 @@ kanban-plugin: board
 
 - [x] 🔵 [[FEAT-001]] RDMO Questionary Install & Pigeon Catalog Toolchain — 100% (27/27 subtasks done) · Scenario 1 + 2 verified · shipped in `v0.3.0` · branch `feat/rdmo-questionary-install` (merged)
 - [ ] 🔴 [[FEAT-002]] Subject Search
-- [ ] 🔴 [[FEAT-003]] Complete the maDMP Export — Sprint 2 scope · stories [[CF1-008]], [[CF1-009]] · branch `feat/madmp-export-complete`
+- [x] 🔴 [[FEAT-003]] Complete the maDMP Export — done · shipped via socket-rdmo PR #4 (squash-merged `1e55527`) · stories [[CF1-008]] (T01–T03 done), [[CF1-009]] (gap triage open, R3 scope) · branch `feat/madmp-export-complete` (merged)
 - [ ] 🟢 [[FEAT-004]] Pigeon to maDMP Mapping
 - [ ] 🟢 [[FEAT-005]] NovaCrate RO-Crate Editing
 - [ ] 🟢 [[FEAT-006]] UI Uplift

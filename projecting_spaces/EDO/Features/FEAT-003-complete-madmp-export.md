@@ -1,7 +1,7 @@
 ---
 id: "FEAT-003 — Complete the maDMP Export"
 type: feature
-status: active             # backlog | active | on-hold | done
+status: done              # backlog | active | on-hold | done
 epic: "[[CF1]]"
 branch: "feat/madmp-export-complete"   # ⚠️ the git branch this Feature is developed on
 owner: "@me"
