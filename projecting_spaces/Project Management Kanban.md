@@ -78,9 +78,6 @@ kanban-plugin: board
 - [ ] 🔴 [[CF1-009-T05]] Apply mapping decisions + verify no unmapped gap remains
 	  - [ ] 🔴 [[CF1-009-T05-S01]] Apply `03_P03_S03_madmp-export.mapping.yaml` edits + sync bundled `cp`
 	  - [ ] 🔴 [[CF1-009-T05-S02]] Verify fresh UI export IDENTICAL; register EDO-internal decisions
-- [ ] 🔴 [[CF1-015-T03]] Drop-in UX in CLI + TUI
-	  - [ ] 🔴 [[CF1-015-T03-S01]] CLI `add-project` command with feasibility-only dry-run
-	  - [ ] 🔴 [[CF1-015-T03-S02]] TUI DOI drop-in screen (catalog picker, feasibility preview, confirm-create)
 - [ ] 🔴 [[CF1-015-T04]] Create the project and verify end-to-end
 	  - [ ] 🔴 [[CF1-015-T04-S01]] Project creation on the selected catalog (values, owner, XML export)
 	  - [ ] 🔴 [[CF1-015-T04-S02]] Unit tests for plan / mapping / feasibility / creation
@@ -206,6 +203,9 @@ kanban-plugin: board
 	  - [x] 🔴 [[CF1-015-T05-S01]] Define and document the `doi_mapping.yaml` format
 	  - [x] 🔴 [[CF1-015-T05-S02]] Author `doi_mapping.yaml` for oep, kit, dublin-core, zenodo
 	  - [x] 🔴 [[CF1-015-T05-S03]] Load the mapping from the per-variant file in `doi_plan.py`
+- [x] 🔴 [[CF1-015-T03]] Drop-in UX in CLI + TUI — done (new `dropin.py`; CLI `add-project` exit codes 0/2/1; TUI `DropinScreen` on `d` with catalog picker + feasibility preview; creation step ships with T04 — documented deviation; live smoke read-only: oep 9 / zenodo 12 writable, FEASIBLE)
+	  - [x] 🔴 [[CF1-015-T03-S01]] CLI `add-project` command with feasibility-only dry-run
+	  - [x] 🔴 [[CF1-015-T03-S02]] TUI DOI drop-in screen (catalog picker, feasibility preview, confirm-create)
 
 
 ## Review & Feedback
