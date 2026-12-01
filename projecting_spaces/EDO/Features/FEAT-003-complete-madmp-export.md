@@ -30,8 +30,8 @@ Close the remaining gaps in the maDMP export so the walkthrough's Groups 5 and 6
 ## User Stories
 The Stories that make up this Feature. Each is a card in `Artefacts/05_Cards/`.
 
-- [ ] [[CF1-008]] — maDMP Kostenabbildung (Group 5)
-- [ ] [[CF1-009]] — maDMP Restabbildung (Group 6)
+- [x] [[CF1-008]] — maDMP Kostenabbildung (Group 5) — T02/T03 done; T01 audit in Review
+- [[CF1-009]] — maDMP Restabbildung (Group 6) — **moved to [[FEAT-016]]** (R3 scope), 2026-12-02
 
 ## Done Means…
 This Feature is complete when both walkthrough groups are closed: the `cost` block exports correctly and no answered-but-unmapped value remains without a documented decision, all verified via the validator.
