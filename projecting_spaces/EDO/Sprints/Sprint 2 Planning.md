@@ -143,7 +143,7 @@ related:
 
 | Day | Date | Cards advanced | Blockers / notes |
 |---|---|---|---|
-| 1 | 12-02 | Sprint planned + activated; [[CF2-010]] + T01–T04 (+S01/S02) cards created from [[FEAT-011]] decomposition; branches to open | |
+| 1 | 12-02 | Sprint planned + activated; [[CF2-010]] + T01–T04 (+S01/S02) cards created from [[FEAT-011]] decomposition; branches opened + pushed: `feat/madmp-export-complete` (socket-rdmo), `feat/edo-infra-admin-tui` (infrastructure); [[FEAT-003]]/[[FEAT-011]] → active | |
 | 2 | 12-03 | | |
 | 3 | 12-04 | | |
 | 4 | 12-05 | | |

@@ -1,7 +1,7 @@
 ---
 id: "FEAT-011 — edo-infra Textual Admin TUI"
 type: feature
-status: backlog            # backlog | active | on-hold | done
+status: active             # backlog | active | on-hold | done
 epic: "[[CF2]]"
 branch: "feat/edo-infra-admin-tui"   # ⚠️ the git branch this Feature is developed on
 owner: "@me"
