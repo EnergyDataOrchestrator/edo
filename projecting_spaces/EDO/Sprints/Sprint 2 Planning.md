@@ -48,16 +48,16 @@ related:
 
 > Pull existing cards from the backlog. Sequence reflects dependencies (cost mapping first, then cluster decisions, then mapping edits; TUI scaffold in parallel).
 
-### Story [[CF1-008]] — maDMP Kostenabbildung (Group 5) **→ [[FEAT-003]]**
-- [ ] [[CF1-008-T01]] — Verify cost mapping + renderer cover all 18 `project/costs/**` items
-	- [ ] [[CF1-008-T01-S01]] — Audit the `dmp/cost` mapping entries vs the 18 cost questions
-	- [ ] [[CF1-008-T01-S02]] — Confirm `get_cost()` render + validator emit/check cost when answered
-- [ ] [[CF1-008-T02]] — Decide & answer the 18 cost questions in RDMO project #4
-	- [ ] [[CF1-008-T02-S01]] — Answer each cost item with an amount (value + currency)
-	- [ ] [[CF1-008-T02-S02]] — Mark explicit "no costs" items as `0` for decided-omitted cases
-- [ ] [[CF1-008-T03]] — Re-export + validate cost + close register gap #13
-	- [ ] [[CF1-008-T03-S01]] — Validate fresh UI export: `dmp/cost[0..17]` trace rows OK, IDENTICAL
-	- [ ] [[CF1-008-T03-S02]] — Close gap-register item #13 + mark walkthrough Group 5 done
+### Story [[CF1-008]] — maDMP Kostenabbildung (Group 5) **→ [[FEAT-003]]** ✅ done 2026-12-01
+- [x] [[CF1-008-T01]] — Verify cost mapping + renderer cover all 18 `project/costs/**` items
+	- [x] [[CF1-008-T01-S01]] — Audit the `dmp/cost` mapping entries vs the 18 cost questions
+	- [x] [[CF1-008-T01-S02]] — Confirm `get_cost()` render + validator emit/check cost when answered
+- [x] [[CF1-008-T02]] — Decide & answer the cost questions in RDMO project **#14** (re-imported Measurement_02)
+	- [x] [[CF1-008-T02-S01]] — Answer each cost item with an amount (value + currency)
+	- [x] [[CF1-008-T02-S02]] — Mark explicit "no costs" items as `0` for decided-omitted cases
+- [x] [[CF1-008-T03]] — Re-export + validate cost + close register gap #13
+	- [x] [[CF1-008-T03-S01]] — Validate fresh UI export: `dmp/cost[0..17]` trace rows OK, IDENTICAL
+	- [x] [[CF1-008-T03-S02]] — Close gap-register item #13 + mark walkthrough Group 5 done
 
 ### Story [[CF1-009]] — maDMP Restabbildung (Group 6) **→ [[FEAT-003]]**
 - [ ] [[CF1-009-T01]] — Re-generate & review the answered-but-not-exported gap list
@@ -67,7 +67,7 @@ related:
 - [ ] [[CF1-009-T03]] — Decide clusters (c) reuse & usage, (d) metadata & quality
 - [ ] [[CF1-009-T04]] — Decide clusters (e) people & funders, (f) sharing & legal
 - [ ] [[CF1-009-T05]] — Apply mapping decisions + verify no unmapped gap remains
-	- [ ] [[CF1-009-T05-S01]] — Apply `03_P03_S03_madmp-export.mapping.yaml` edits + sync bundled `cp`
+	- [ ] [[CF1-009-T05-S01]] — Apply mapping-spec edits (canonical `madmp-export.mapping.yaml`)
 	- [ ] [[CF1-009-T05-S02]] — Verify fresh UI export IDENTICAL; register EDO-internal decisions
 
 ### Story [[CF2-010]] — edo-infra Textual Admin TUI **→ [[FEAT-011]]**
@@ -101,7 +101,7 @@ related:
 | Day | Focus | Deliverable / exit signal |
 |---|---|---|
 | **Tue 12-02** | **Plan + open branches.** Activate the sprint; open `feat/madmp-export-complete` (socket-rdmo) and `feat/edo-infra-admin-tui` (infrastructure); start [[CF1-008-T01]] audit. | Branches open; T01-S01 audit notes |
-| **Wed 12-03** | **Group 5 (costs).** [[CF1-008-T02]] answer the 18 cost questions in project #4; [[CF1-008-T03]] re-export + validate + close gap #13. | `dmp/cost[0..17]` trace rows OK, IDENTICAL; Group 5 closed |
+| **Wed 12-03** | **Group 5 (costs) — pulled forward, done Tue 12-01 evening.** [[CF1-008-T02]] answered the 18 cost questions on project **#14** (re-imported Measurement_02; project #4 was lost in the instance rebuild); [[CF1-008-T03]] validated + closed gap #13. | `dmp/cost[0..17]` trace rows OK, IDENTICAL; Group 5 closed ✅ |
 | **Thu 12-04** | **Group 6 triage + clusters a/b.** [[CF1-009-T01]] gap list + triage; [[CF1-009-T02]] decide dates/phases, storage/versioning. | Six-cluster decision table started; clusters a+b decided |
 | **Fri 12-05** | **Clusters c–f + FEAT-011 scaffold.** [[CF1-009-T03]]/[[CF1-009-T04]] decisions; [[CF2-010-T01]] TUI scaffold + palette. | All six clusters decided; `edo-infra tui` launches with palette |
 | **Mon 12-07** | **Apply mappings + questionary view.** [[CF1-009-T05]] mapping edits + IDENTICAL verification; [[CF2-010-T02]] questionary view. | No unmapped gap remains; questionary list/preview/add/remove works from the TUI |
@@ -133,7 +133,7 @@ related:
 - **Risk:** two features in one week for one person — **Mitigation:** must-have = [[FEAT-003]]; FEAT-011 T01+T02 second; cut order above; slip rule per [[Release Plan]] — **Owner:** @me
 - **Risk:** cost answers in project #4 may be incomplete/inconsistent (data quality, not code) — **Mitigation:** T02-S02's explicit `0` convention for decided-omitted items; document decisions in the card log — **Owner:** @me
 - **Risk:** validator "IDENTICAL" gate fails on unrelated drift from the v0.3.0 pointer changes — **Mitigation:** re-baseline comparison right after T01-S02, before cluster work — **Owner:** @me
-- **Depends on:** RDMO instance reachable (`infrastructure/Servers/rdmo-app`); maDMP exporter plugin installed; `03_P03_S03_madmp-export.mapping.yaml` spec current
+- **Depends on:** RDMO instance reachable (`infrastructure/Servers/rdmo-app`); maDMP exporter plugin installed; mapping spec `madmp-export.mapping.yaml` current
 - **Visibility commitment:** each finished card updates its Activity Log the same day, so the [[EDO Dashboard]] *Sprint focus* shows live progress — that is part of the sprint goal.
 
 ---

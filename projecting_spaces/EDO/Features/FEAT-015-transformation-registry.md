@@ -15,7 +15,7 @@ tags:
 
 # FEAT-015 — Declarative transformation registry (linkml-map-first)
 
-Every EDO transformation is fully described by a **linkml-map** TransformationSpecification living in the canonical `transformations/` tree; the system recognises the specs by convention and exposes them in all TUIs — a new transformation is "installed" by dropping a folder, without code changes.
+Every EDO transformation is fully described by a **linkml-map** TransformationSpecification living in the canonical `schema/transformations/` tree; the system recognises the specs by convention and exposes them in all TUIs — a new transformation is "installed" by dropping a folder, without code changes.
 
 ## Business Context
 > **As a** data steward / EDO tool user
@@ -35,6 +35,7 @@ All stories done; the canonical tree documented; registry + `transforms` CLI + T
 
 ## Notes / Decisions
 - **Location decision (2026-12-02):** canonical tree at parent-repo root `transformations/`, sibling of `core/` and `schema/` — transformations span socket-rdmo *and* infrastructure.
+- **Location revision (2026-12-03):** per user decision the canonical tree moved **under `schema/`** (`schema/transformations/`) — transformations are schema artefacts (linkml-map specs between schemas), so they belong next to the schemas they relate.
 - Registry module is stdlib + PyYAML only (no linkml dependency at discovery time); broken specs surface as loud errors, never silently dropped (doi_plan precedent).
 - The provenance specs in `projecting_spaces/.../scripts/trafos/` stay put until T01-S03 migrates them (fuseki-proto references must be updated in the same move).
 - T03 migrates the maDMP-export mapping intelligence to linkml-map section by section, starting with the cost section (baseline: the CF1-008-T01-S01 audit, 20 cost leaves).

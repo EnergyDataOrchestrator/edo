@@ -37,5 +37,5 @@ The Stories that make up this Feature. Each is a card in `Artefacts/05_Cards/`.
 This Feature is complete when both walkthrough groups are closed: the `cost` block exports correctly and no answered-but-unmapped value remains without a documented decision, all verified via the validator.
 
 ## Notes / Decisions
-- Builds on the maDMP-exporter plugin and the declarative mapping spec `03_P03_S03_madmp-export.mapping.yaml`.
+- Builds on the maDMP-exporter plugin and the declarative mapping spec `components/socket-rdmo/madmp-exporter/src/rdmo_madmp_exporter/data/madmp-export.mapping.yaml`.
 - Validation gate: fresh UI export must be IDENTICAL and show all trace rows OK.

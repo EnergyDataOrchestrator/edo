@@ -81,7 +81,7 @@ kanban-plugin: board
 	  - [ ] 🔴 [[CF1-009-T04-S01]] Cluster (e) people & funders: mapped or EDO-internal
 	  - [ ] 🔴 [[CF1-009-T04-S02]] Cluster (f) sharing & legal: mapped or EDO-internal
 - [ ] 🔴 [[CF1-009-T05]] Apply mapping decisions + verify no unmapped gap remains
-	  - [ ] 🔴 [[CF1-009-T05-S01]] Apply `03_P03_S03_madmp-export.mapping.yaml` edits + sync bundled `cp`
+	  - [ ] 🔴 [[CF1-009-T05-S01]] Apply mapping-spec edits (canonical `madmp-export.mapping.yaml`)
 	  - [ ] 🔴 [[CF1-009-T05-S02]] Verify fresh UI export IDENTICAL; register EDO-internal decisions
 
 
@@ -176,7 +176,13 @@ kanban-plugin: board
 
 ## Done
 
-- [x] 🔴 [[CF1-015-T04]] Create the project and verify end-to-end — projects #9 (oep) / #10 (dc) / #11 (kit) live, infeasible probe blocked (0-writable verdict fix)
+- [x] 🔴 [[CF1-014-T05]] Install/de-install *-exporter plugins from the TUI — auto-detected ``components/socket-rdmo/*-exporter`` (``[tool.edo-exporter]``); ``exporters list/install/remove`` + TUI ``x``; live round-trip verified
+	- [x] 🔴 [[CF1-014-T05-S01]] Implement `exporters.py` + CLI `exporters` + TUI `x` ExportersScreen (22 mock tests)
+	- [x] 🔴 [[CF1-014-T05-S02]] Document the exporter convention and entry points
+- [x] 🔴 [[CF1-015-T06]] Seed a shared test project from the TUI/CLI — `s` in the TUI / `seed-project` CLI, reuses `testing/rdmo/seed_project.py` (single source); EXISTS path live-verified (#14 by title)
+	- [x] 🔴 [[CF1-015-T06-S01]] Implement `seed.py` + CLI `seed-project` + TUI `s` action (10 mock tests)
+	- [x] 🔴 [[CF1-015-T06-S02]] Document seed entry points (testing/README, TUI README)
+- [x] 🔴 [[CF1-015-T04]] Create the project and verify end-to-end — drop-in creation verified live per catalog (oep/dc/kit); nothing relies on pre-existing instance state (locating is by title, seeds are instantiable)
 	  - [x] 🔴 [[CF1-015-T04-S01]] Project creation on the selected catalog (values, owner, XML export)
 	  - [x] 🔴 [[CF1-015-T04-S02]] Unit tests for plan / mapping / feasibility / creation (127 passed)
 	  - [x] 🔴 [[CF1-015-T04-S03]] Live verification: Semantico DOI into ≥2 catalogs + one infeasible case
