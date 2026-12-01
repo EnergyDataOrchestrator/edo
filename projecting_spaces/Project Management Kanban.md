@@ -107,6 +107,16 @@ kanban-plugin: board
 	- [ ] 🔵 [[CF2-012-T03-S02]] Remaining sections of the export mapping (one slice per section)
 - [ ] 🔵 [[CF2-012-T04]] (stretch) Expose the registry in the edo-infra admin TUI
 - [ ] 🔵 [[CF2-013]] Mapping TUI — generate/edit/run mappings (bespoke renderer vs linkml-map), parametrised performance comparison; M1 = linkml-map renderer v2 identical on the seed · story card ([[CF2-013]])
+- [ ] 🔵 [[CF2-013-T01]] linkml-map-backed renderer v2: identical maDMP on the seed (M1)
+	- [ ] 🔵 [[CF2-013-T01-S01]] Author `rdmo-answers__to__madmp` linkml-map spec (seed parity target)
+	- [ ] 🔵 [[CF2-013-T01-S02]] Django-free engine adapter (linkml-map → maDMP document)
+	- [ ] 🔵 [[CF2-013-T01-S03]] M1 verification harness: bespoke vs v2 trace-matrix + byte-identical output on the seed
+- [ ] 🔵 [[CF2-013-T02]] TUI generate/edit screens with loud spec validation
+	- [ ] 🔵 [[CF2-013-T02-S01]] Generate screen: scaffold a mapping spec from schema/answers
+	- [ ] 🔵 [[CF2-013-T02-S02]] Edit screen: spec editing with loud validation errors
+- [ ] 🔵 [[CF2-013-T03]] TUI run + compare screens (engine parametrisation, timing + trace report)
+	- [ ] 🔵 [[CF2-013-T03-S01]] Run screen: execute either engine over a spec + seed
+	- [ ] 🔵 [[CF2-013-T03-S02]] Compare screen: parametrised timing + trace-matrix report
 
 
 ## CF3 · Backlog
