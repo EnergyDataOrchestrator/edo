@@ -62,12 +62,6 @@ kanban-plugin: board
 - [ ] 🔴 [[CF1-008-T01]] Verify cost mapping + renderer cover all 18 `project/costs/**` items
 	  - [ ] 🔴 [[CF1-008-T01-S01]] Audit cost mapping entries vs the 18 `project/costs/**` questions
 	  - [ ] 🔴 [[CF1-008-T01-S02]] Confirm `get_cost()` render + validator emit/check cost when answered
-- [ ] 🔴 [[CF1-008-T02]] Decide & answer the 18 cost questions in RDMO project #4
-	  - [ ] 🔴 [[CF1-008-T02-S01]] Answer each cost item with an amount (value + currency)
-	  - [ ] 🔴 [[CF1-008-T02-S02]] Mark explicit "no costs" items as `0` for decided-omitted cases
-- [ ] 🔴 [[CF1-008-T03]] Re-export + validate cost + close register gap #13
-	  - [ ] 🔴 [[CF1-008-T03-S01]] Validate fresh UI export: `dmp/cost[0..17]` trace rows OK, IDENTICAL
-	  - [ ] 🔴 [[CF1-008-T03-S02]] Close gap-register item #13 + mark walkthrough Group 5 done
 - [ ] 🔴 [[CF1-009-T01]] Re-generate & review the answered-but-not-exported gap list
 	  - [ ] 🔴 [[CF1-009-T01-S01]] Re-run validation to regenerate the candidate-gaps report
 	  - [ ] 🔴 [[CF1-009-T01-S02]] Triage the gap list into the six decision clusters
@@ -176,6 +170,13 @@ kanban-plugin: board
 
 ## Done
 
+- [x] 🔴 [[CF1-008-T02]] Decide & answer the cost questions in RDMO project #14 (re-imported Measurement_02) — done (18 cost leaves answered; personnel in PM, non-personnel in Euro; "no costs" path exercised)
+	- [x] 🔴 [[CF1-008-T02-S01]] Answer each cost item with an amount (value + currency)
+	- [x] 🔴 [[CF1-008-T02-S02]] Mark explicit "no costs" items as `0` for decided-omitted cases
+	- [x] 🔴 [[CF1-008-T02-S03]] Document the one-off headless import script (import_xml_once.py)
+- [x] 🔴 [[CF1-008-T03]] Re-export + validate cost + close register gap #13 — done (fresh UI export IDENTICAL, 36/36 structural; register item #13 closed)
+	- [x] 🔴 [[CF1-008-T03-S01]] Validate fresh UI export: `dmp/cost[0..17]` trace rows OK, IDENTICAL
+	- [x] 🔴 [[CF1-008-T03-S02]] Close gap-register item #13 + mark walkthrough Group 5 done
 - [x] 🔴 [[CF1-014-T05]] Install/de-install *-exporter plugins from the TUI — auto-detected ``components/socket-rdmo/*-exporter`` (``[tool.edo-exporter]``); ``exporters list/install/remove`` + TUI ``x``; live round-trip verified
 	- [x] 🔴 [[CF1-014-T05-S01]] Implement `exporters.py` + CLI `exporters` + TUI `x` ExportersScreen (22 mock tests)
 	- [x] 🔴 [[CF1-014-T05-S02]] Document the exporter convention and entry points
