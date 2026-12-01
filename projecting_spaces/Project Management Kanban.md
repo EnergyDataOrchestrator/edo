@@ -26,6 +26,7 @@ kanban-plugin: board
 - [x] 🔴 [[FEAT-010]] Support the Datasteward Adapting RDMO — done · merged via PR #3 (`c097c36`)
 - [ ] 🔵 [[FEAT-011]] edo-infra Textual Admin TUI — planned · branch `feat/edo-infra-admin-tui` (post Sprint 1)
 - [ ] 🔵 [[FEAT-012]] Schema Unification and Term Linking — backlog · branch `feat/schema-term-unification`
+- [ ] 🔵 [[FEAT-014]] Schema-Driven Questionary Generation — backlog · follow-up to [[FEAT-012]] · branch `feat/schema-questionary-generation`
 - [x] 🔴 [[FEAT-013]] DOI Drop-in via the Questionary TUI — done (R2 / [[REL-004]]) · T01–T05 done · branch `feat/doi-dropin-tui`
 
 
@@ -80,6 +81,7 @@ kanban-plugin: board
 
 ## CF2 · Backlog
 
+- [ ] 🔵 [[CF2-009]] Generate RDMO questionary artifacts from a platform schema ([[FEAT-014]])
 - [x] 🔵 [[CF2-0011-T03-S02]] — done (with deviation) — absorbed into [[CF2-0011-T04-S02]]: pre-import cleanup dropped (idempotent import); opt-in removal via `rdmo-questionary-tui remove`
 
 
