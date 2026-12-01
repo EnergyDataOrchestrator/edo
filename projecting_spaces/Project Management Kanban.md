@@ -35,7 +35,7 @@ kanban-plugin: board
 - [ ] **R1 `v0.3.0` — Wed 2026-12-02** — Foundation: [[FEAT-001]] (+ [[FEAT-010]]) · [[REL-003]]
 - [ ] **R2 `v0.4.0` — Wed 2026-12-09** — Admin & export: [[FEAT-011]], [[FEAT-003]], [[FEAT-013]] · [[REL-004]]
 - [ ] **R3 `v0.5.0` — Wed 2026-12-16** — Semantic layer: [[FEAT-004]], [[FEAT-012]] · [[REL-005]]
-- [ ] **R4 `v0.6.0` — Wed 2026-12-23** — Assistance & curation *(holiday-slim)*: [[FEAT-009]], [[FEAT-005]] · [[REL-006]]
+- [ ] **R4 `v0.6.0` — Wed 2026-12-23** — Assistance & curation *(holiday-slim)*: [[FEAT-009]], [[FEAT-005]], [[FEAT-014]] · [[REL-006]]
 - [ ] **R5 `v0.7.0` — Wed 2026-12-30** — Workbench & discovery *(holiday-slim)*: [[FEAT-006]], [[FEAT-002]] · [[REL-007]]
 - [ ] **R6 `v0.8.0` — Wed 2027-01-06** — Publishing capstone: [[FEAT-007]], [[FEAT-008]] · [[REL-008]]
 
@@ -217,6 +217,6 @@ kanban-plugin: board
 
 %% kanban:settings
 ```
-{"kanban-plugin":"board","list-collapse":[false,false,false,false,false,false,false,false,false,null]}
+{"kanban-plugin":"board","list-collapse":[false,false,false,false,false,false,false,null,true]}
 ```
 %%
