@@ -29,6 +29,7 @@ Every EDO transformation is fully described by a **linkml-map** TransformationSp
 
 ## User Stories
 - [ ] [[CF2-012]] — Transformation registry: discovery + TUI exposure
+- [ ] [[CF2-013]] — Mapping TUI: generate, edit and run transformations (renderer vs linkml-map)
 
 ## Done Means…
 All stories done; the canonical tree documented; registry + `transforms` CLI + TUI view merged; at least one real spec migrated into the tree (T01-S03).

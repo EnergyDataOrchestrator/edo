@@ -106,6 +106,7 @@ kanban-plugin: board
 	- [ ] 🔵 [[CF2-012-T03-S01]] Cost section derivations (answers → maDMP)
 	- [ ] 🔵 [[CF2-012-T03-S02]] Remaining sections of the export mapping (one slice per section)
 - [ ] 🔵 [[CF2-012-T04]] (stretch) Expose the registry in the edo-infra admin TUI
+- [ ] 🔵 [[CF2-013]] Mapping TUI — generate/edit/run mappings (bespoke renderer vs linkml-map), parametrised performance comparison; M1 = linkml-map renderer v2 identical on the seed · story card ([[CF2-013]])
 
 
 ## CF3 · Backlog
