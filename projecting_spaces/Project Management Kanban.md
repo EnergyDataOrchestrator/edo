@@ -14,7 +14,7 @@ kanban-plugin: board
 
 ## Features
 
-- [ ] 🔵 [[FEAT-001]] RDMO Questionary Install & Pigeon Catalog Toolchain — 100% (27/27 subtasks done) · Scenario 1 + 2 verified · branch `feat/rdmo-questionary-install` (merged)
+- [x] 🔵 [[FEAT-001]] RDMO Questionary Install & Pigeon Catalog Toolchain — 100% (27/27 subtasks done) · Scenario 1 + 2 verified · shipped in `v0.3.0` · branch `feat/rdmo-questionary-install` (merged)
 - [ ] 🔴 [[FEAT-002]] Subject Search
 - [ ] 🔴 [[FEAT-003]] Complete the maDMP Export
 - [ ] 🟢 [[FEAT-004]] Pigeon to maDMP Mapping
@@ -32,7 +32,7 @@ kanban-plugin: board
 
 ## Releases
 
-- [ ] **R1 `v0.3.0` — Wed 2026-12-02** — Foundation: [[FEAT-001]] (+ [[FEAT-010]]) · [[REL-003]]
+- [x] **R1 `v0.3.0` — Wed 2026-12-02** — Foundation: [[FEAT-001]] (+ [[FEAT-010]]) · [[REL-003]] ✅ shipped
 - [ ] **R2 `v0.4.0` — Wed 2026-12-09** — Admin & export: [[FEAT-011]], [[FEAT-003]], [[FEAT-013]] · [[REL-004]]
 - [ ] **R3 `v0.5.0` — Wed 2026-12-16** — Semantic layer: [[FEAT-004]], [[FEAT-012]] · [[REL-005]]
 - [ ] **R4 `v0.6.0` — Wed 2026-12-23** — Assistance & curation *(holiday-slim)*: [[FEAT-009]], [[FEAT-005]], [[FEAT-014]] · [[REL-006]]

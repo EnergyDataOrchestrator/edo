@@ -3,6 +3,19 @@
 All notable changes to the EDO umbrella repository are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/); versioning: SemVer.
 
+## [0.3.0] - 2026-12-02
+
+R1 Foundation (REL-003) — the EDO questionary toolchain is usable end-to-end on a running RDMO.
+
+### Added
+- Questionary variants OEP, KIT/RADAR, Dublin-Core and Zenodo, each in a standardised per-variant folder (`schema/`, `xml/`, `rdmo_mapping.md`, `doi_mapping.yaml`), installable/removable on a running RDMO via `edo-infra install-pigeon-questionary` and the `rdmo-questionary-tui` (preview/add/remove/list, Textual TUI).
+- DOI drop-in ([[FEAT-013]]): resolve a DOI, evaluate per-catalog feasibility and create an RDMO project with catalog-mapped answers — declarative `doi_mapping.yaml` per variant, TUI + CLI surface.
+- [[FEAT-010]] Support the Datasteward Adapting RDMO — questionary variant restructuring, variant-scoped removal, live round-trip smoke tests.
+- Scenario 1 (Pigeon selectable at Assay planning) verified in the UI; Scenario 2 (Dataset-by-DOI) delivered via [[FEAT-013]] in the same release.
+
+### Component releases
+- `socket-rdmo` v0.2.0 (questionary toolchain + DOI drop-in), `regimo-infrastructure` v0.3.0 (`edo_infra` src-layout package, `install-pigeon-questionary`, DOI fixtures); `regimo-core`, `vue-frontend`, `ontology` unchanged at v0.2.0/v0.1.0.
+
 ## [0.2.0] - 2026-11-23
 
 The observable-bus release (CF1-012 + CF1-013).
