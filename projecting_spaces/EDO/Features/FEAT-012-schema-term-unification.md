@@ -39,6 +39,7 @@ The Stories that make up this Feature. Each is a card in `Artefacts/05_Cards/`.
 - [ ] <story> — Inspect/compare the schemas present in the system and select the subset to unify
 - [ ] <story> — Create and maintain term links between unified schema elements and existent terms
 - [ ] <story> — Apply the unified mapping so downstream components (exporters, SE/KB) consume the linked terms
+- [ ] [[CF2-011]] — Map the Pigeon/regimo attribute model onto the standard RDMO domain model (decomposed: T01–T03)
 
 ## Done Means…
 This Feature is complete when all its User Stories (and their Task/Subtask cards) are done, merged on `feat/schema-term-unification`, and the data steward can unify selected schemas and link their elements to existent terms with the result usable by downstream EDO components.
@@ -47,4 +48,5 @@ This Feature is complete when all its User Stories (and their Task/Subtask cards
 - Filed under [[CF2]]: “present information in suitable form” is exactly the semantic-transformation core function — source and sink schemas known and independent yet interoperable **via mapping**.
 - Builds directly on the per-variant questionary artifacts (`components/socket-rdmo/pigeon-questionary/*/schema/` + `rdmo_mapping.md`), which already document each variant’s schema and its RDMO-domain mapping.
 - Relates to (does not replace): [[FEAT-004]] Pigeon→maDMP mapping (a concrete export mapping), [[FEAT-008]] OEP LinkML map, [[FEAT-009]] SE + Knowledge Base (the KB is a consumer of the unified terms).
+- *2026-12-02:* [[CF2-011]] added (user-identified gap): the Pigeon/regimo attribute set must be mapped onto the **standard RDMO domain model** so Pigeon metadata flows into maDMP at the model level; CF2-011-T03 makes the exporter/[[FEAT-004]] consume that mapping. Slotted into R3 / [[REL-005]] (this feature's release).
 - Term sources to consider: ontologies/vocabularies already in use per variant (e.g. DataCite, Dublin Core, OEMetadata, RADAR elements, Zenodo deposit fields).

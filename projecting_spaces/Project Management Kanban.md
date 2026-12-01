@@ -29,7 +29,7 @@ kanban-plugin: board
 - [ ] 🟡 [[FEAT-007]] OEP Publishing
 - [ ] 🟡 [[FEAT-008]] OEP LinkML Map
 - [x] 🔴 [[FEAT-010]] Support the Datasteward Adapting RDMO — done · merged via PR #3 (`c097c36`)
-- [ ] 🔵 [[FEAT-012]] Schema Unification and Term Linking — backlog · branch `feat/schema-term-unification`
+- [ ] 🔵 [[FEAT-012]] Schema Unification and Term Linking — R3 · story [[CF2-011]] (Pigeon→RDMO-standard mapping) · branch `feat/schema-term-unification`
 - [ ] 🔵 [[FEAT-014]] Schema-Driven Questionary Generation — backlog · follow-up to [[FEAT-012]] · branch `feat/schema-questionary-generation`
 - [x] 🔴 [[FEAT-013]] DOI Drop-in via the Questionary TUI — done (R2 / [[REL-004]]) · T01–T05 done · branch `feat/doi-dropin-tui`
 - [ ] 🔵 [[FEAT-011]] edo-infra Textual Admin TUI — Sprint 2 scope · story [[CF2-010]] · branch `feat/edo-infra-admin-tui`
@@ -98,6 +98,15 @@ kanban-plugin: board
 - [ ] 🔵 [[CF2-010-T04]] Live output pane + testability *(stretch, Sprint 2)*
 	- [ ] 🔵 [[CF2-010-T04-S01]] Streaming output pane + exit-status surface (two-env pattern)
 	- [ ] 🔵 [[CF2-010-T04-S02]] Unit tests with injected connections + headless TUI tests
+- [ ] 🔵 [[CF2-011-T01]] Inventory Pigeon attributes vs. the standard RDMO attribute tree (per variant)
+	- [ ] 🔵 [[CF2-011-T01-S01]] Extract the Pigeon attribute inventory (per variant) from the XML sources
+	- [ ] 🔵 [[CF2-011-T01-S02]] Match against the RDMO standard attribute tree; classify mapped / EDO-internal / unmapped
+- [ ] 🔵 [[CF2-011-T02]] Author the machine-readable Pigeon→RDMO-standard mapping artifacts
+	- [ ] 🔵 [[CF2-011-T02-S01]] Define the mapping file format + loader conventions
+	- [ ] 🔵 [[CF2-011-T02-S02]] Author the per-variant mapping files + update `rdmo_mapping.md`
+- [ ] 🔵 [[CF2-011-T03]] Make the maDMP exporter / FEAT-004 consume the mapping
+	- [ ] 🔵 [[CF2-011-T03-S01]] Wire the loader into the exporter mapping spec / renderer
+	- [ ] 🔵 [[CF2-011-T03-S02]] Verify end-to-end export of a Pigeon project (live smoke) + document EDO-internal decisions
 - [ ] 🔵 [[CF2-009]] Generate RDMO questionary artifacts from a platform schema ([[FEAT-014]])
 - [x] 🔵 [[CF2-0011-T03-S02]] — done (with deviation) — absorbed into [[CF2-0011-T04-S02]]: pre-import cleanup dropped (idempotent import); opt-in removal via `rdmo-questionary-tui remove`
 
