@@ -161,7 +161,7 @@ related:
 | 1 | 12-02 | Sprint planned + activated; [[CF2-010]] + T01–T04 (+S01/S02) cards created from [[FEAT-011]] decomposition; branches opened + pushed: `feat/madmp-export-complete` (socket-rdmo), `feat/edo-infra-admin-tui` (infrastructure); [[FEAT-003]]/[[FEAT-011]] → active. **Unplanned pull-in [[FEAT-015]]:** PR #5 merged (registry + exposure); [[CF2-012-T03-S01]] cost derivations + parity harness (infra `f0e54e7`); S02 ABC + bespoke engine (socket-rdmo `5befbf9`, parent `e31e6db`); re-plan of T03 (`6a76a9d`); S03 linkml-map engine + from_bundled + parity tests (socket-rdmo `22ac3ea`/`0f339ef`, parent `f01c5aa`); board-hygiene sweep (`d7f993e`) + dashboard boundary fix (`24d0877`) | [[FEAT-011]] not yet started — capacity moved to [[FEAT-015]]; cut order likely triggered |
 | 2 | 12-03 | | |
 | 3 | 12-04 | | |
-| 4 | 12-05 | | |
+| 4 | 12-05 | [[CF2-012-T03]] **closed**: S04 runtime engine selection + parametrisation (socket-rdmo `702ae61`, parent `0f09fba`, suite 197); S05 headless evaluation harness `transform-eval` — parity matrix + timings, CV-equivalence semantics generalised from S01 (socket-rdmo `4e15c69`); S05/T03 cards → done, board Done lines added; diagnostics hygiene: all 65 pyright errors project-wide fixed (renderer `dmp: dict[str, Any]`, resolve_identifier None-guard, YAML-load isinstance narrowing in verify_cost/linkml/eval, linkml_runtime prefixes cast, fakes-import carve-outs), 0 errors / 0 warnings; TUI 209 + exporter 75 passed, verify_cost regression guard PASS | suites must run separately (TUI tests register the linkml engine; the exporter's not-available test asserts its absence) |
 | 5 | 12-07 | | |
 | 6 | 12-08 | | |
 
