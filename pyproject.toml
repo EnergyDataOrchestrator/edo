@@ -34,3 +34,4 @@ regimo-core = { workspace = true }
 fuseki-proto-tool = { workspace = true }
 edo-infra = { workspace = true }
 rdmo-questionary-tui = { workspace = true }
+rdmo-madmp-exporter = { workspace = true }

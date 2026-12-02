@@ -17,6 +17,16 @@ kanban-plugin: board
 - [ ] 🟡 [[CF4]] Use programming interfaces of target platforms to publish and search metadata
 
 
+## Releases
+
+- [x] **R1 `v0.3.0` — Wed 2026-12-02** — Foundation: [[FEAT-001]] (+ [[FEAT-010]]) · [[REL-003]] ✅ shipped
+- [ ] **R2 `v0.4.0` — Wed 2026-12-09** — Admin & export: [[FEAT-011]], [[FEAT-003]], [[FEAT-013]], [[FEAT-015]] (registry slice) · [[REL-004]]
+- [ ] **R3 `v0.5.0` — Wed 2026-12-16** — Semantic layer: [[FEAT-004]], [[FEAT-012]], [[FEAT-016]], [[FEAT-017]] · [[REL-005]]
+- [ ] **R4 `v0.6.0` — Wed 2026-12-23** — Assistance & curation *(holiday-slim)*: [[FEAT-009]], [[FEAT-005]], [[FEAT-014]] · [[REL-006]]
+- [ ] **R5 `v0.7.0` — Wed 2026-12-30** — Workbench & discovery *(holiday-slim)*: [[FEAT-006]], [[FEAT-002]] · [[REL-007]]
+- [ ] **R6 `v0.8.0` — Wed 2027-01-06** — Publishing capstone: [[FEAT-007]], [[FEAT-008]] · [[REL-008]]
+
+
 ## Features
 
 - [x] 🔵 [[FEAT-001]] RDMO Questionary Install & Pigeon Catalog Toolchain — 100% (27/27 subtasks done) · Scenario 1 + 2 verified · shipped in `v0.3.0` · branch `feat/rdmo-questionary-install` (merged)
@@ -36,16 +46,6 @@ kanban-plugin: board
 - [ ] 🔵 [[FEAT-015]] Declarative Transformation Registry (linkml-map-first) — Sprint 2 slice (T01/T02 done) · story [[CF2-012]] · branch `feat/transformation-registry`
 - [ ] 🔴 [[FEAT-016]] Close the Answered-but-Not-Exported Gap — R3 scope · story [[CF1-009]] · branch `feat/gap-triage`
 - [ ] 🔵 [[FEAT-017]] Catalog-Agnostic Declarative maDMP Mapping — R3 candidate · per-catalog specs, coverage closure, traceability gate, linkml-map path · branch `feat/madmp-mapping-specs`
-
-
-## Releases
-
-- [x] **R1 `v0.3.0` — Wed 2026-12-02** — Foundation: [[FEAT-001]] (+ [[FEAT-010]]) · [[REL-003]] ✅ shipped
-- [ ] **R2 `v0.4.0` — Wed 2026-12-09** — Admin & export: [[FEAT-011]], [[FEAT-003]], [[FEAT-013]], [[FEAT-015]] (registry slice) · [[REL-004]]
-- [ ] **R3 `v0.5.0` — Wed 2026-12-16** — Semantic layer: [[FEAT-004]], [[FEAT-012]], [[FEAT-016]], [[FEAT-017]] · [[REL-005]]
-- [ ] **R4 `v0.6.0` — Wed 2026-12-23** — Assistance & curation *(holiday-slim)*: [[FEAT-009]], [[FEAT-005]], [[FEAT-014]] · [[REL-006]]
-- [ ] **R5 `v0.7.0` — Wed 2026-12-30** — Workbench & discovery *(holiday-slim)*: [[FEAT-006]], [[FEAT-002]] · [[REL-007]]
-- [ ] **R6 `v0.8.0` — Wed 2027-01-06** — Publishing capstone: [[FEAT-007]], [[FEAT-008]] · [[REL-008]]
 
 
 ## CF1 · Backlog
@@ -103,7 +103,6 @@ kanban-plugin: board
 	- [ ] 🔵 [[CF2-011-T03-S02]] Verify end-to-end export of a Pigeon project (live smoke) + document EDO-internal decisions
 - [ ] 🔵 [[CF2-009]] Generate RDMO questionary artifacts from a platform schema ([[FEAT-014]])
 - [ ] 🔵 [[CF2-012-T03]] Transformation abstraction: bespoke + linkml-map engines (extend, don't transform; cost slice migrated)
-	- [ ] 🔵 [[CF2-012-T03-S03]] linkml-map interpreter (registry spec → runtime execution)
 	- [ ] 🔵 [[CF2-012-T03-S04]] Runtime engine selection + parametrisation
 	- [ ] 🔵 [[CF2-012-T03-S05]] Headless evaluation harness: parity matrix + timing
 - [ ] 🔵 [[CF2-012-T04]] (stretch) Expose the registry in the edo-infra admin TUI
@@ -174,6 +173,7 @@ kanban-plugin: board
 ## Done
 
 - [x] 🔵 [[CF2-012-T03-S02]] Abstract `Transformation` base + bespoke interpreter (existing YAML = engine #1) — done (`transformation.py` in the exporter package, socket-rdmo `5befbf9`: ABC + zero-change bespoke interpreter wrapping `MaDMPRenderer`, engine registry + spec-kind-sniffing `from_file()`, loud error taxonomy; 11 mock tests, suite 74 passed; linkml-map engine registers from the outer env in S03)
+- [x] 🔵 [[CF2-012-T03-S03]] linkml-map interpreter (registry spec → runtime execution) — done (`transformation_linkml.py` in the TUI, socket-rdmo `0f339ef`: ObjectTransformer engine #2 behind the S02 ABC, registry-validated from_spec, driver-side unanswered/non-cost filter, `SECTION_CAPABILITIES` with explicit fallback to `from_bundled()` (exporter `22ac3ea`), `transform_report()` attribution; 11 tests — cost parity 18/18 ground truth + 20-leaf synthetic units; TUI 181, exporter 75 passed; TUI now depends on the exporter, outer env only)
 - [x] 🔵 [[CF2-012-T03-S01]] Cost section derivations (answers → maDMP) — done (linkml-map Cost derivation equivalent to bespoke `get_cost`: 18/18 ground truth + synthetic units PASS; registry-visible; unanswered/currency handling documented as driver capability; target schema patched, infrastructure `f0e54e7`)
 - [x] 🔴 [[CF1-008-T01]] Verify cost mapping + renderer cover all `project/costs/**` items — done (reconciled: audit found 20 leaves not 18 → spec fix `db69cfe`; verified via T03, 36/36 structural)
 	- [x] 🔴 [[CF1-008-T01-S01]] Audit the `dmp/cost` mapping entries vs the catalog cost questions
@@ -280,6 +280,6 @@ kanban-plugin: board
 
 %% kanban:settings
 ```
-{"kanban-plugin":"board","list-collapse":[true,false,false,false,false,false,false,false,true,false]}
+{"kanban-plugin":"board","list-collapse":[true,true,true,false,false,false,false,false,true,false]}
 ```
 %%
