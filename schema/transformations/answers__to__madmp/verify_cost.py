@@ -65,6 +65,13 @@ def linkml_transformer() -> ObjectTransformer:
     return tr
 
 
+def cost_derivation(tr: ObjectTransformer):
+    """Explicit Cost class derivation (the Host slice CF1-009-T02 also populates
+    from AnswerRow — map_object is ambiguous without it)."""
+    return next(c for c in tr.specification.class_derivations or []
+                if getattr(c, "name", None) == "Cost")
+
+
 def linkml_costs(rows: list[dict]) -> dict[str, dict]:
     tr = linkml_transformer()
     out: dict[str, dict] = {}
@@ -79,7 +86,7 @@ def linkml_costs(rows: list[dict]) -> dict[str, dict]:
             "unit": row.get("unit"),
             "option": row.get("option"),
         }
-        obj = tr.map_object(src, source_type="AnswerRow")
+        obj = tr.map_object(src, source_type="AnswerRow", class_derivation=cost_derivation(tr))
         if obj.get("value") is None:
             continue  # unanswered: driver-side filter (documented engine note)
         # bespoke get_cost keeps the FIRST answered row per leaf; a leaf may

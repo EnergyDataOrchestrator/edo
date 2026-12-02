@@ -1,15 +1,29 @@
-id: https://w3id.org/edo/trafos/answers__to__madmp/cost
-title: RDMO answers -> maDMP, cost section (linkml-map transformation specification, CF2-012-T03-S01)
-description: "First linkml-map migration slice of the maDMP-export mapping (bespoke baseline: madmp-exporter\
-  \ renderer.get_cost + the cost list of data/madmp-export.mapping.yaml). One Cost derivation from the\
-  \ answer-row source contract (answers-source-schema.yaml): the 20 audited cost leaves (CF1-008-T01-S01)\
-  \ become case() title branches; value coercion, description and currency_code are expressed declaratively.\n\
-  \nDriver responsibilities documented as engine capability (same pattern as rule C6 / the SMS JSON:API\
-  \ unwrap in CF2-004):\n  * unanswered rows (text empty/None) are filtered by the DRIVER before transformation\
-  \ (the bespoke get_cost returns None; this spec maps text=None -> value=None so a driver-side falsy\
-  \ filter is equivalent);\n  * currency_code carries the raw first-3-uppercase of the unit; membership\
-  \ in the ISO 4217 CV (options.currency_codes of the bespoke mapping) is applied by the DRIVER until\
-  \ the options section migrates (CF2-012-T03-S02)."
+id: https://w3id.org/edo/trafos/answers__to__madmp
+title: RDMO answers -> maDMP (linkml-map transformation specification; cost slice CF2-012-T03-S01, host slice CF1-009-T02)
+description: |
+  linkml-map migration of the maDMP-export mapping (bespoke baseline: madmp-exporter
+  renderer.get_cost + the cost list of data/madmp-export.mapping.yaml). One Cost derivation from the
+  answer-row source contract (answers-source-schema.yaml): the 20 audited cost leaves (CF1-008-T01-S01)
+  become case() title branches; value coercion, description and currency_code are expressed declaratively.
+
+  Driver responsibilities documented as engine capability (same pattern as rule C6 / the SMS JSON:API
+  unwrap in CF2-004):
+  * unanswered rows (text empty/None) are filtered by the DRIVER before transformation
+  (the bespoke get_cost returns None; this spec maps text=None -> value=None so a driver-side falsy
+  filter is equivalent);
+  * currency_code carries the raw first-3-uppercase of the unit; membership
+  in the ISO 4217 CV (options.currency_codes of the bespoke mapping) is applied by the DRIVER until
+  the options section migrates (CF2-012-T03-S02).
+
+  Second slice (CF1-009-T02, 2026-12-05): the during-distribution host. The bespoke
+  renderer emits a host ONLY on the after-project distribution (from
+  project/preservation/repository); the answered project/dataset/storage/type row
+  (e.g. 'GitLab.') is exported nowhere - the mapped decision lands it on the
+  DURING-project distribution host.title. The Host derivation below is row-level
+  (one Host candidate per AnswerRow, like Cost); WHICH distribution (during vs
+  after) and the host.url are DRIVER assembly concerns, documented here and in
+  the folder README. The bespoke baseline emits nothing for storage/type, so
+  verify_host.py compares the linkml side against the expected literal.
 source_schema: answers-source-schema.yaml
 target_schema: ../../../infrastructure/fuseki-proto/inputs/linkml/05_P05_S05_madmp-schema.yaml
 class_derivations:
@@ -74,3 +88,19 @@ class_derivations:
         description: 'Bespoke hack: first 3 uppercase chars of the unit (Euro -> EUR). CV membership (options.currency_codes)
           is a driver concern until S02 (documented engine capability).'
         expr: unit.upper()[:3] if unit else None
+  Host:
+    populated_from: AnswerRow
+    description: 'CF1-009-T02 slice: repository/storage of a distribution. Mapped decision: the answered
+      project/dataset/storage/type row (e.g. GitLab.) becomes the title of the DURING-project distribution
+      host (the bespoke baseline only fills host.title on the AFTER-project distribution, from project/preservation/repository,
+      and exports storage/type nowhere). Row-level derivation like Cost: non-storage rows yield title=None
+      and are filtered by the DRIVER; the during/after distribution assignment is driver assembly (see
+      folder README).'
+    slot_derivations:
+      title:
+        description: storage/type answer text; None for every other row (driver filters).
+        expr: text if attribute == 'project/dataset/storage/type' else None
+      url:
+        description: No RDMO answer carries a resolvable URL for the storage type yet; stays None until
+          a mapped decision provides one (gap register).
+        expr: None

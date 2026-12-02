@@ -1,9 +1,19 @@
 # answers__to__madmp — RDMO answers → maDMP
 
 **Specification:** [`map.linkml-map.yaml`](map.linkml-map.yaml) — the single
-container of the transformation logic. **First migration slice (CF2-012-T03-S01):
-the cost section** — the 20 audited cost leaves (CF1-008-T01-S01) expressed as
-linkml-map derivations.
+container of the transformation logic. **Slices:**
+
+* **cost (CF2-012-T03-S01):** the 20 audited cost leaves (CF1-008-T01-S01)
+  expressed as linkml-map derivations.
+* **host (CF1-009-T02):** the during-distribution host — the mapped decision
+  `project/dataset/storage/type` (e.g. "GitLab.") →
+  `dataset.distribution[during]/host.title`. The bespoke baseline fills
+  `host.title` only on the AFTER-project distribution (from
+  `project/preservation/repository`) and exports `storage/type` nowhere —
+  hence the mapped decision. The derivation is row-level like `Cost`
+  (non-storage rows → `title=None`, driver filters); which distribution
+  (during vs after) receives the host, and `host.url`, are **driver assembly
+  concerns**.
 
 ## Why the folder carries a source schema
 
@@ -26,8 +36,15 @@ optional.
 * **Origin:** CF2-012-T03-S01 (2026-12-04); bespoke baseline:
   `components/socket-rdmo/madmp-exporter/src/rdmo_madmp_exporter/`
   (`renderer.get_cost` + the cost list in `data/madmp-export.mapping.yaml`).
-* **Feeds:** [[CF2-013-T01]] (renderer v2 / M1), [[CF1-009-T02]] (pilot cluster
-  derivations follow this pattern).
+* **Host slice:** CF1-009-T02 (2026-12-05); decisions triaged in
+  `projecting_spaces/EDO/Artefacts/07_Fragments/scripts/dmp/measurement_02/
+  cluster-triage.md` (cluster (b)).
+* **Feeds:** [[CF2-013-T01]] (renderer v2 / M1), [[CF1-009-T02]]/[[CF1-009-T03]]
+  (cluster derivations follow this pattern).
+
+Note: with two `class_derivations` (`Cost`, `Host`) both populated from
+`AnswerRow`, `ObjectTransformer.map_object` is ambiguous — pass the explicit
+`class_derivation` (see both verify scripts).
 
 ## Engine capability notes (driver responsibilities)
 
@@ -48,18 +65,28 @@ outside the map:
 
 ## Verification
 
-[`verify_cost.py`](verify_cost.py) — Django-free harness (parent `.venv`),
-compares the linkml-map output against the bespoke `get_cost` on the shared
-ground truth (`testing/rdmo/project-measurement-02/ground-truth-answers.json`,
-18 answered + 2 unanswered leaves) plus synthetic unit rows (`Euro`, `hours`)
-for the description/currency path.
+Django-free harnesses (parent `.venv`):
+
+* [`verify_cost.py`](verify_cost.py) — compares the linkml-map output against
+  the bespoke `get_cost` on the shared ground truth
+  (`testing/rdmo/project-measurement-02/ground-truth-answers.json`, 18 answered
+  + 2 unanswered leaves) plus synthetic unit rows (`Euro`, `hours`) for the
+  description/currency path.
+* [`verify_host.py`](verify_host.py) — verifies the host slice against the
+  expected literal (`storage/type` → `Host(title='GitLab.')`), the driver-side
+  filter on all 31 non-storage ground-truth rows, and (for contrast) that the
+  bespoke baseline stays silent for `storage/type` while still emitting its
+  after-host from a synthetic `project/dataset/preservation/repository` row
+  (`RADAR4KIT`). Ground truth contains no `storage/type` row — the value comes
+  from the live project dump behind the CF1-009-T01 triage.
 
 Run:
 
 ```
 .venv/bin/python schema/transformations/answers__to__madmp/verify_cost.py
+.venv/bin/python schema/transformations/answers__to__madmp/verify_host.py
 ```
 
 ## Related cards
 
-CF2-012-T03 · CF2-012-T03-S01 · CF1-008-T01-S01 (cost audit) · CF2-013 (TUI loop)
+CF2-012-T03 · CF2-012-T03-S01 · CF1-008-T01-S01 (cost audit) · CF1-009-T02 (host slice) · CF2-013 (TUI loop)
