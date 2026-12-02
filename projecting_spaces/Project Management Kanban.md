@@ -87,7 +87,7 @@ kanban-plugin: board
 	- [x] 🔵 [[CF2-010-T02-S01]] Variant list + install state (reuse inspect/list machinery) — done (`variant_states()` on `orm_ops.inspect_script`; `QuestionaryScreen` refresh via thread worker + `call_from_thread`; pilot test, infrastructure `eae7a83`)
 	- [x] 🔵 [[CF2-010-T02-S02]] Preview + add/remove actions wired to the package API — done (`preview_text()` reuses `preview.preview_variant`; add/remove on `orm_ops` payloads via `run_in_host`; remove behind the reusable confirm gate, results in the output pane; infrastructure `eae7a83`)
 - [ ] 🔵 [[CF2-010-T03]] Projects & instance views with confirm gates *(stretch, Sprint 2)*
-	- [ ] 🔵 [[CF2-010-T03-S01]] Project actions (DOI with catalog picker + feasibility reuse, datapackage, add-dataset)
+	- [x] 🔵 [[CF2-010-T03-S01]] Project actions (DOI with catalog picker + feasibility reuse, datapackage, add-dataset) — done (`ProjectScreen`, `p`: DOI input + installed-catalog RadioSet + `c` feasibility check + create-when-FEASIBLE on the FEAT-013 machinery; datapackage/add-dataset run via the palette option forms; 40 tests, infrastructure `c3bd67f`)
 	- [x] 🔵 [[CF2-010-T03-S02]] Instance actions + confirm screens for destructive commands — done (reusable `ConfirmScreen` ModalScreen[bool], y/n/esc, decision via push_screen callback; destructive commands gated before the run worker; 29 tests incl. cancel-blocks + confirm-runs-dry-run, infrastructure `5f7aa9f`)
 - [ ] 🔵 [[CF2-010-T04]] Live output pane + testability *(stretch, Sprint 2)*
 	- [ ] 🔵 [[CF2-010-T04-S01]] Streaming output pane + exit-status surface (two-env pattern)
