@@ -103,7 +103,6 @@ kanban-plugin: board
 	- [ ] 🔵 [[CF2-011-T03-S02]] Verify end-to-end export of a Pigeon project (live smoke) + document EDO-internal decisions
 - [ ] 🔵 [[CF2-009]] Generate RDMO questionary artifacts from a platform schema ([[FEAT-014]])
 - [ ] 🔵 [[CF2-012-T03]] Transformation abstraction: bespoke + linkml-map engines (extend, don't transform; cost slice migrated)
-	- [ ] 🔵 [[CF2-012-T03-S04]] Runtime engine selection + parametrisation
 	- [ ] 🔵 [[CF2-012-T03-S05]] Headless evaluation harness: parity matrix + timing
 - [ ] 🔵 [[CF2-012-T04]] (stretch) Expose the registry in the edo-infra admin TUI
 - [ ] 🔵 [[CF2-013]] Mapping TUI — generate/edit/run mappings (bespoke renderer vs linkml-map), parametrised performance comparison; M1 = linkml-map renderer v2 identical on the seed · story card ([[CF2-013]])
@@ -174,6 +173,7 @@ kanban-plugin: board
 
 - [x] 🔵 [[CF2-012-T03-S02]] Abstract `Transformation` base + bespoke interpreter (existing YAML = engine #1) — done (`transformation.py` in the exporter package, socket-rdmo `5befbf9`: ABC + zero-change bespoke interpreter wrapping `MaDMPRenderer`, engine registry + spec-kind-sniffing `from_file()`, loud error taxonomy; 11 mock tests, suite 74 passed; linkml-map engine registers from the outer env in S03)
 - [x] 🔵 [[CF2-012-T03-S03]] linkml-map interpreter (registry spec → runtime execution) — done (`transformation_linkml.py` in the TUI, socket-rdmo `0f339ef`: ObjectTransformer engine #2 behind the S02 ABC, registry-validated from_spec, driver-side unanswered/non-cost filter, `SECTION_CAPABILITIES` with explicit fallback to `from_bundled()` (exporter `22ac3ea`), `transform_report()` attribution; 11 tests — cost parity 18/18 ground truth + 20-leaf synthetic units; TUI 181, exporter 75 passed; TUI now depends on the exporter, outer env only)
+- [x] 🔵 [[CF2-012-T03-S04]] Runtime engine selection + parametrisation — done (`transformation_run.py` in the TUI, socket-rdmo `702ae61`: `EngineParams` (engine/sections/`apply_currency_cv`) carried identically through both engines, `resolve_engine()` one factory dispatch with loud mismatch/unavailable errors, `resolve_spec()` path-or-registry-key, `run()`/`run_report()` with attribution; CLI `transform-run` as thin wrapper — TUI screens (CF2-013-T03) call the same functions; CV-on → identical documents, CV-off = the evaluation signal; fixed cwd-dependent `from_spec` path comparison; 16 tests, suite 197 passed)
 - [x] 🔵 [[CF2-012-T03-S01]] Cost section derivations (answers → maDMP) — done (linkml-map Cost derivation equivalent to bespoke `get_cost`: 18/18 ground truth + synthetic units PASS; registry-visible; unanswered/currency handling documented as driver capability; target schema patched, infrastructure `f0e54e7`)
 - [x] 🔴 [[CF1-008-T01]] Verify cost mapping + renderer cover all `project/costs/**` items — done (reconciled: audit found 20 leaves not 18 → spec fix `db69cfe`; verified via T03, 36/36 structural)
 	- [x] 🔴 [[CF1-008-T01-S01]] Audit the `dmp/cost` mapping entries vs the catalog cost questions
