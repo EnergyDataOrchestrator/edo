@@ -34,7 +34,7 @@ related:
 
 - **Goal:** Ship R2 `v0.4.0` on Wed 2026-12-09 with (a) the edo-infra admin TUI usable for questionary + project administration, (b) a maDMP export where Groups 5 & 6 are fully mapped and validated, (c) [[FEAT-013]]'s DOI drop-in (already merged) released.
 - **Definition of Done (sprint level):**
-  - [ ] [[CF1-008]] and [[CF1-009]] stories `done` (acceptance criteria ticked) — Groups 5 & 6 closed
+  - [x] [[CF1-008]] and [[CF1-009]] stories `done` (acceptance criteria ticked) — Groups 5 & 6 closed ✅ (CF1-009 closed 2026-12-06: T01–T05 done, merged via socket-rdmo PR #6 `87074ca`)
   - [x] [[CF2-010]] T01–T02 (TUI scaffold + questionary view) `done` — T02 closed 2026-12-05 (infrastructure `eae7a83`); T03/T04 done or explicitly rolled
   - [ ] Fresh UI maDMP export IDENTICAL with all trace rows OK (validator)
   - [ ] Features [[FEAT-011]]/[[FEAT-003]] `status: active` with branches open; merged by sprint end
@@ -62,17 +62,17 @@ related:
 	- [x] [[CF1-008-T03-S01]] — Validate fresh UI export: `dmp/cost[0..17]` trace rows OK, IDENTICAL
 	- [x] [[CF1-008-T03-S02]] — Close gap-register item #13 + mark walkthrough Group 5 done
 
-### Story [[CF1-009]] — maDMP Restabbildung (Group 6) **→ [[FEAT-003]]** *(re-planned 2026-12-04/05)*
-> **Re-plan note:** the six decision clusters are re-scoped so the work directly feeds [[CF2-013]] (semantic layer): every “map it” decision for an answered-but-unmapped value = a new/extended entry in `madmp-export.mapping.yaml` (or a linkml-map derivation via the [[CF2-012-T03]] engines); every “keep internal” decision = a note in the catalog-gaps doc. See the re-plan commit `6a76a9d`. Cards stay `backlog` until the transformation work (S04/S05) provides the evaluation harness to verify the decisions against.
-- [ ] [[CF1-009-T01]] — Re-generate & review the answered-but-not-exported gap list
-	- [ ] [[CF1-009-T01-S01]] — Re-run validation to regenerate the candidate-gaps report
-	- [ ] [[CF1-009-T01-S02]] — Triage the gap list into the six decision clusters
-- [ ] [[CF1-009-T02]] — Decide clusters (a) dates & phases, (b) storage & versioning
-- [ ] [[CF1-009-T03]] — Decide clusters (c) reuse & usage, (d) metadata & quality
-- [ ] [[CF1-009-T04]] — Decide clusters (e) people & funders, (f) sharing & legal
-- [ ] [[CF1-009-T05]] — Apply mapping decisions + verify no unmapped gap remains
-	- [ ] [[CF1-009-T05-S01]] — Apply mapping-spec edits (canonical `madmp-export.mapping.yaml`)
-	- [ ] [[CF1-009-T05-S02]] — Verify fresh UI export IDENTICAL; register EDO-internal decisions
+### Story [[CF1-009]] — maDMP Restabbildung (Group 6) **→ [[FEAT-016]]** *(re-planned 2026-12-04/05; ✅ DONE 2026-12-06)*
+> **Re-plan note:** the six decision clusters are re-scoped so the work directly feeds [[CF2-013]] (semantic layer): every “map it” decision for an answered-but-unmapped value = a new/extended entry in `madmp-export.mapping.yaml` (or a linkml-map derivation via the [[CF2-012-T03]] engines); every “keep internal” decision = a note in the catalog-gaps doc. See the re-plan commit `6a76a9d`. Cards stay `backlog` until the transformation work (S04/S05) provides the evaluation harness to verify the decisions against. *(2026-12-06: story closed — all decisions registered, bespoke baseline applied, 5/5 linkml-map harnesses engine-equality PASS, live project #14 render IDENTICAL, gaps 49 → 3; merged via socket-rdmo PR #6 `87074ca`.)*
+- [x] [[CF1-009-T01]] — Re-generate & review the answered-but-not-exported gap list
+	- [x] [[CF1-009-T01-S01]] — Re-run validation to regenerate the candidate-gaps report
+	- [x] [[CF1-009-T01-S02]] — Triage the gap list into the six decision clusters
+- [x] [[CF1-009-T02]] — Decide clusters (a) dates & phases, (b) storage & versioning
+- [x] [[CF1-009-T03]] — Decide clusters (c) reuse & usage, (d) metadata & quality
+- [x] [[CF1-009-T04]] — Decide clusters (e) people & funders, (f) sharing & legal
+- [x] [[CF1-009-T05]] — Apply mapping decisions + verify no unmapped gap remains
+	- [x] [[CF1-009-T05-S01]] — Apply mapping-spec edits (canonical `madmp-export.mapping.yaml`)
+	- [x] [[CF1-009-T05-S02]] — Verify fresh UI export IDENTICAL; register EDO-internal decisions
 
 ### Story [[CF2-010]] — edo-infra Textual Admin TUI **→ [[FEAT-011]]** *(branch `feat/edo-infra-admin-tui` open; T01+T02 committed)*
 - [x] [[CF2-010-T01]] — Scaffold the Textual app + command palette over the edo-infra CLI — done (S01 via [[CF2-012-T04]] + `tui` extra, infrastructure `cb8c7c7`; S02 click-introspected palette + option form + `python -m edo_infra` subprocess worker, `062608d`)
@@ -96,7 +96,7 @@ related:
 - [x] [[CF2-012-T03-S02]] — `Transformation` ABC + bespoke engine #1 (socket-rdmo `5befbf9`)
 - [x] [[CF2-012-T03-S03]] — linkml-map engine #2, cost parity 18/18 + synthetic units (socket-rdmo `22ac3ea` + `0f339ef`, parent `f01c5aa`)
 - [ ] [[CF2-012-T03-S04]] — runtime engine selection + parametrisation
-- [ ] [[CF2-012-T03-S05]] — headless evaluation harness (parity matrix + timing) — **the [[CF1-009]] verification tool**
+- [x] [[CF2-012-T03-S05]] — headless evaluation harness (parity matrix + timing) — **the [[CF1-009]] verification tool** — done (card done; superseded in practice by the five `verify_*.py` harnesses under `schema/transformations/answers__to__madmp/`, engine-equality semantics)
 - [ ] [[CF2-012-T04]] — expose the registry in the edo-infra admin TUI *(stretch, pairs with [[CF2-010]])*
 
 ### Rides the release (no sprint work)
@@ -119,7 +119,7 @@ related:
 | **Wed 12-03** | **Group 5 (costs) — pulled forward, done Tue 12-01 evening.** [[CF1-008-T02]] answered the 18 cost questions on project **#14** (re-imported Measurement_02; project #4 was lost in the instance rebuild); [[CF1-008-T03]] validated + closed gap #13. | `dmp/cost[0..17]` trace rows OK, IDENTICAL; Group 5 closed ✅ |
 | **Thu 12-04** | **Group 6 triage + clusters a/b.** [[CF1-009-T01]] gap list + triage; [[CF1-009-T02]] decide dates/phases, storage/versioning. | Six-cluster decision table started; clusters a+b decided |
 | **Fri 12-05** | **Clusters c–f + FEAT-011 scaffold.** [[CF1-009-T03]]/[[CF1-009-T04]] decisions; [[CF2-010-T01]] TUI scaffold + palette. | All six clusters decided; `edo-infra tui` launches with palette |
-| **Mon 12-07** | **Apply mappings.** [[CF1-009-T05]] mapping edits + IDENTICAL verification; [[CF2-010-T02]] questionary view ✅ done early (12-05, `eae7a83`) — if capacity allows, start the [[CF2-010-T03-S01]] stretch. | No unmapped gap remains; questionary list/preview/add/remove works from the TUI ✅ |
+| **Mon 12-07** | **Apply mappings.** [[CF1-009-T05]] mapping edits + IDENTICAL verification ✅ done early (12-06, socket-rdmo `5d502ea` → PR #6 merged `87074ca`; gaps 49 → 3); [[CF2-010-T02]] questionary view ✅ done early (12-05, `eae7a83`) — if capacity allows, start the [[CF2-010-T03-S01]] stretch. | No unmapped gap remains; questionary list/preview/add/remove works from the TUI ✅ |
 | **Tue 12-08** | **Stretch + cut prep.** [[CF2-010-T03]]/[[CF2-010-T04]] if capacity allows; else roll. CHANGELOGs, REL-004 pre-flight, board/dashboard reconciliation. | Everything Done or written roll notes; release ready |
 
 **Dependency notes**
