@@ -151,6 +151,11 @@ const pagesIn = folder => Array.from(dv.pages(`"${folder}"`));
 // Normalise to a single spacer-joined string so matching works regardless of type.
 const refText = v => Array.isArray(v) ? v.map(x => String(x && x.path != null ? x.path : x)).join(" ") : String((v && v.path != null) ? v.path : (v || ""));
 const feats = pagesIn("EDO/Features");
+// Boundary-safe feature matching: "FEAT-001" must NOT match "FEAT-0011"
+// (substring includes() silently inflates features whose id is a prefix of
+// another id). Word-boundary regex: no boundary between "1" and "1", so
+// "FEAT-0011" no longer matches /\bFEAT-001\b/.
+const hasFeat = (text, featId) => new RegExp("\\b" + featId + "\\b").test(text);
 
 if (!feats.length) {
   dv.paragraph("_No Features yet — create one from the **Feature template** (`EDO/Organisation/Feature template.md`)._");
@@ -160,8 +165,8 @@ if (!feats.length) {
     feats.map(f => {
       const featId = (f.file.name.match(/^(FEAT-\d+)/) || [null, f.file.name])[1];
       const rel = [].concat(
-        pagesIn("EDO/Artefacts/05_Cards").filter(p => refText(p.feature).includes(featId)),
-        pagesIn("EDO/Artefacts/06_Tasks").filter(p => refText(p.feature).includes(featId))
+        pagesIn("EDO/Artefacts/05_Cards").filter(p => hasFeat(refText(p.feature), featId)),
+        pagesIn("EDO/Artefacts/06_Tasks").filter(p => hasFeat(refText(p.feature), featId))
       );
       const done = rel.filter(r => r.status === "done").length;
       const tot = rel.length || 1;
