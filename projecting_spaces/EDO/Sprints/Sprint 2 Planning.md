@@ -162,7 +162,7 @@ related:
 | 2 | 12-03 | | |
 | 3 | 12-04 | | |
 | 4 | 12-05 | [[CF2-012-T03]] **closed**: S04 runtime engine selection + parametrisation (socket-rdmo `702ae61`, parent `0f09fba`, suite 197); S05 headless evaluation harness `transform-eval` — parity matrix + timings, CV-equivalence semantics generalised from S01 (socket-rdmo `4e15c69`); S05/T03 cards → done, board Done lines added; diagnostics hygiene: all 65 pyright errors project-wide fixed (renderer `dmp: dict[str, Any]`, resolve_identifier None-guard, YAML-load isinstance narrowing in verify_cost/linkml/eval, linkml_runtime prefixes cast, fakes-import carve-outs), 0 errors / 0 warnings; TUI 209 + exporter 75 passed, verify_cost regression guard PASS | suites must run separately (TUI tests register the linkml engine; the exporter's not-available test asserts its absence) |
-| 5 | 12-07 | | |
+| 5 | 12-07 | [[CF2-012-T04]] **implemented** (stretch): `edo-infra tui` — registry browser over the canonical roots (logic layer `admin_tui.py` + Textual `EdoAdminApp` in `admin_tui_app.py`, `--root` overrides, loud error rows, detail pane, `r`/`q` bindings, exit 2 when `rdmo_questionary_tui` missing); 22 tests incl. Textual pilot smoke, diagnostics 0/0; duplicate-discovery fix — fuseki-proto `inputs/trafos` copies symlinked to the canonical `schema/transformations` tree, newer dmp spec (P43–P47) synced back (parent), registry now 4 specs / 0 errors; T04 card + board done-lines + README `tui` command | [[FEAT-011]] scaffold seed delivered early — T01/T02 commitment on the sprint plan needs revisit at review |
 | 6 | 12-08 | | |
 
 ---

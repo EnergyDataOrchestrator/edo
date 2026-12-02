@@ -103,7 +103,7 @@ kanban-plugin: board
 	- [ ] 🔵 [[CF2-011-T03-S02]] Verify end-to-end export of a Pigeon project (live smoke) + document EDO-internal decisions
 - [ ] 🔵 [[CF2-009]] Generate RDMO questionary artifacts from a platform schema ([[FEAT-014]])
 - [x] 🔵 [[CF2-012-T03]] Transformation abstraction: bespoke + linkml-map engines (extend, don't transform; cost slice migrated) — done (S01–S05; socket-rdmo `5befbf9`, `0f339ef`+`22ac3ea`, `702ae61`, `4e15c69`)
-- [ ] 🔵 [[CF2-012-T04]] (stretch) Expose the registry in the edo-infra admin TUI
+- [x] 🔵 [[CF2-012-T04]] (stretch) Expose the registry in the edo-infra admin TUI — done (`edo-infra tui`: `EdoAdminApp` DataTable + detail pane, `r` re-scan / `q` quit, loud exit 2 when `rdmo_questionary_tui` missing; 22 tests incl. Textual pilot smoke, diagnostics 0/0; fuseki-proto trafos copies symlinked to the canonical tree — duplicates gone, registry 4 specs)
 - [ ] 🔵 [[CF2-013]] Mapping TUI — generate/edit/run mappings (bespoke renderer vs linkml-map), parametrised performance comparison; M1 = linkml-map renderer v2 identical on the seed · story card ([[CF2-013]])
 - [ ] 🔵 [[CF2-013-T01]] linkml-map-backed renderer v2: identical maDMP on the seed (M1)
 	- [ ] 🔵 [[CF2-013-T01-S01]] Author `answers__to__madmp` linkml-map spec (seed parity target; absorbs remaining-section derivations, on demand)
@@ -169,6 +169,8 @@ kanban-plugin: board
 
 
 ## Done
+
+- [x] 🔵 [[CF2-012-T04]] Expose the registry in the edo-infra admin TUI — done (infrastructure `feat/registry-admin-tui`: logic layer `admin_tui.py` + Textual `EdoAdminApp` (`admin_tui_app.py`, separate module — CLI/tests never import textual), `edo-infra tui` command with `--root`, registry listed over canonical roots with loud error rows, detail pane on select/highlight, `r` re-scan / `q` quit, exit 2 when `rdmo_questionary_tui` missing; textual 8.2.8 pitfalls honoured — `RowHighlighted` event, own `_row_keys` list, in-place detail update; 22 tests incl. Textual pilot smoke, diagnostics 0/0; duplicate-discovery fix: fuseki-proto `inputs/trafos` copies replaced by symlinks to the canonical `schema/transformations` tree, newer dmp spec (P43–P47) synced back — registry now 4 specs / 0 errors)
 
 - [x] 🔵 [[CF2-012-T03-S02]] Abstract `Transformation` base + bespoke interpreter (existing YAML = engine #1) — done (`transformation.py` in the exporter package, socket-rdmo `5befbf9`: ABC + zero-change bespoke interpreter wrapping `MaDMPRenderer`, engine registry + spec-kind-sniffing `from_file()`, loud error taxonomy; 11 mock tests, suite 74 passed; linkml-map engine registers from the outer env in S03)
 - [x] 🔵 [[CF2-012-T03-S03]] linkml-map interpreter (registry spec → runtime execution) — done (`transformation_linkml.py` in the TUI, socket-rdmo `0f339ef`: ObjectTransformer engine #2 behind the S02 ABC, registry-validated from_spec, driver-side unanswered/non-cost filter, `SECTION_CAPABILITIES` with explicit fallback to `from_bundled()` (exporter `22ac3ea`), `transform_report()` attribution; 11 tests — cost parity 18/18 ground truth + 20-leaf synthetic units; TUI 181, exporter 75 passed; TUI now depends on the exporter, outer env only)
