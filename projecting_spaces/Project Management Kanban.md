@@ -61,9 +61,9 @@ kanban-plugin: board
 	  - [ ] 🔴 [[CF1-002-T03-S02]] Link results to reuse / describe / enrich entry points
 - [ ] 🔴 [[CF1-002-T04]] Validate the subject-search scenario end-to-end
 	  - [ ] 🔴 [[CF1-002-T04-S01]] Run the search flows against populated candidate data
-- [ ] 🔴 [[CF1-009-T05]] Apply mapping decisions + verify parity (bespoke baseline vs `answers__to__madmp` derivations)
-	- [ ] 🔴 [[CF1-009-T05-S01]] Apply mapping-spec edits (canonical `madmp-export.mapping.yaml`)
-	- [ ] 🔴 [[CF1-009-T05-S02]] Verify fresh UI export IDENTICAL + derivation parity; register EDO-internal decisions
+- [x] 🔴 [[CF1-009-T05]] Apply mapping decisions + verify parity (bespoke baseline vs `answers__to__madmp` derivations) — done · bespoke renderer/mapping/traceability carry all T02–T04 decisions; 5/5 harnesses engine-equality PASS, live #14 IDENTICAL, gaps 49 → 3
+	- [x] 🔴 [[CF1-009-T05-S01]] Apply mapping-spec edits (canonical `madmp-export.mapping.yaml`) — done (4 sources + `certified_with` `default: ''`; #25 resolved — yesno widget has no option URI, option-map impossible)
+	- [x] 🔴 [[CF1-009-T05-S02]] Verify fresh UI export IDENTICAL + derivation parity; register EDO-internal decisions — done (live plugin render == offline render.json; gaps 49 → 3; register #25 re-worded + changelog 2026-12-06)
 
 
 ## CF2 · Backlog
