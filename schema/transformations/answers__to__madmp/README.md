@@ -108,6 +108,11 @@ optional.
   sections of the bespoke document (header, persons, funding/language,
   dataset fields) + the `ProjectInfo` source-contract extension + the
   `AccessUrl` during candidate; branch `feat/mapping-tui`.
+* **Engine adapter (full-document assembly):** CF2-013-T01-S02
+  (2026-12-07); the S01 prototype driver assembly moved into engine code
+  (`rdmo_questionary_tui/transformation_madmp.py`) — the linkml-map engine
+  now produces every bespoke section (no fallback) and the pytest parity is
+  in `rdmo-questionary-tui/tests/test_transformation_linkml.py`.
 * **Feeds:** [[CF2-013-T01]] (renderer v2 / M1), [[CF1-009-T02]]/[[CF1-009-T03]]
   (cluster derivations follow this pattern).
 
@@ -133,6 +138,33 @@ outside the map:
    poisons the whole expression; therefore the value coercion uses lazy
    conditional expressions (`int(text) if … else …`) instead of `case()` for
    the raising branches.
+4. **Document assembly (CF2-013-T01-S02)** — the driver
+   (`rdmo_questionary_tui/transformation_madmp.py`) owns: candidate priority
+   (contact `base_attribute` list — first candidate answering `<base>/name`
+   anchors name AND mbox), set-scoped role templates (`{set.text}` filled
+   from the `project/dataset/id` row at the same `set_index`), CV
+   translations through the bundled mapping's `options` tables,
+   yes/no/unknown coercion, items/value-list joins, date normalisation,
+   during/after distribution placement + the derived after `data_access`,
+   `dmp_id` minting (uuid5 over `rdmo:project:{pk}`, type urn — no
+   derivation by design) and the fixed `funding_status: granted`.
+   Contributor specs bind to derivations via `base_attribute`; an unknown
+   spec fails LOUDLY (`AssemblyError`).
+5. **Documented gaps (declared, never silent):** person `contributor_id`
+   has no derivation yet (no fixture answers `<base>/identifier`; parity
+   unaffected — follow-up slice); `certified_with` deliberately
+   derivation-free (yesno widget, empty CV, never emitted — register
+   #12/#25); the host derivations bind the answer *text* while the bespoke
+   during/after host specs read `extract: value` (equivalent on every
+   fixture — text is populated; a value-only row would be a wire-form gap);
+   security_and_privacy is emitted only when the answer text is non-empty
+   (bespoke would carry an empty-text entry).
+6. **Prototype correction carried into the harness** — the S01
+   `verify_dataset_fields.py` prototype assembled dataset metadata entries
+   with the key `standard`; the bespoke wire form is `metadata_standard_id`
+   (CF1-009-T03 #22).  No fixture exercised it before; the harness now
+   carries synthetic `metadata/standards` rows and locks the corrected form
+   (same fix in the driver).
 
 ## Verification
 
@@ -184,7 +216,15 @@ Django-free harnesses (parent `.venv`):
   assembly (T01-S02 prototype) on ground truth + synthetic rows covering
   every unanswered seed field, and on the seed alone; license flattened to
   `license_ref`/`license_start_date` (EDO subset), `issued` compared as
-  ISO date, `pid_system` scalar (bespoke wire form).
+  ISO date, `pid_system` scalar (bespoke wire form); metadata entries in
+  the `metadata_standard_id` wire form (S02 correction).
+* **pytest full-document parity** (`rdmo-questionary-tui/tests/
+  test_transformation_linkml.py`, CF2-013-T01-S02): the ENGINE (not the
+  prototype) reproduces the full bespoke `get_dmp` document on the enriched
+  seed AND the seed alone (license flatten + cost-order + JSON-date
+  normalisation documented), plus `validation.structural_checks` green and
+  per-section attribution (`transform_report`, fallback branch via
+  monkeypatched capability).
 
 Run:
 
@@ -198,4 +238,4 @@ Run:
 
 ## Related cards
 
-CF2-012-T03 · CF2-012-T03-S01 · CF1-008-T01-S01 (cost audit) · CF1-009-T02 (host slice) · CF1-009-T03 (access-url + metadata slices) · CF1-009-T04 (repository-host fallback slice) · CF2-013-T01-S01 (seed-parity derivations) · CF2-013 (TUI loop)
+CF2-012-T03 · CF2-012-T03-S01 · CF1-008-T01-S01 (cost audit) · CF1-009-T02 (host slice) · CF1-009-T03 (access-url + metadata slices) · CF1-009-T04 (repository-host fallback slice) · CF2-013-T01-S01 (seed-parity derivations) · CF2-013-T01-S02 (engine adapter, full-document assembly) · CF2-013 (TUI loop)

@@ -105,6 +105,10 @@ def synthetic_rows() -> list[dict]:
         row("project/dataset/preservation/access_authentication",
             "Credentials required"),
         row("project/dataset/type", "Experimental data"),
+        row("project/dataset/metadata/standards", "DataCite",
+            collection_index=0),
+        row("project/dataset/metadata/standards", "ISO 8601",
+            collection_index=1),
     ]
 
 
@@ -228,7 +232,10 @@ def assemble_dataset(tr: ObjectTransformer, rows: list[dict], set_text: str,
     metadata = collect("MetadataStandard", "standard",
                        "project/dataset/metadata/standards")
     if metadata:
-        ds["metadata"] = [{"standard": m} for m in metadata]
+        # the DRIVER owns the maDMP wire form: metadata_standard_id
+        # (CF1-009-T03 #22) — T01-S02 corrected the prototype's 'standard'
+        # key, which no fixture exercised before
+        ds["metadata"] = [{"metadata_standard_id": m} for m in metadata]
 
     issued = first("DatasetIssued", "issued")
     if issued:
@@ -288,7 +295,8 @@ def compare(bespoke: dict, linkml: dict, path: str, problems: list[str]) -> None
             compare(b, l, f"{path}.{k}", problems)
             continue
         if isinstance(b, list) and isinstance(l, list) and k in (
-                "data_quality_assurance", "format", "keyword", "security_and_privacy"):
+                "data_quality_assurance", "format", "keyword",
+                "security_and_privacy", "metadata"):
             if b != l:
                 problems.append(f"{path}.{k}: bespoke={b!r} linkml={l!r}")
             continue
