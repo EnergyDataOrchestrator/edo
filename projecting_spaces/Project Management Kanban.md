@@ -64,7 +64,7 @@ kanban-plugin: board
 - [ ] 🔴 [[CF1-009-T01]] Re-generate & review the answered-but-not-exported gap list
 	  - [ ] 🔴 [[CF1-009-T01-S01]] Re-run validation to regenerate the candidate-gaps report
 	  - [ ] 🔴 [[CF1-009-T01-S02]] Triage the gap list into the six decision clusters
-- [ ] 🔴 [[CF1-009-T02]] Decide clusters (a) dates & phases, (b) storage & versioning
+- [ ] 🔴 [[CF1-009-T02]] Decide clusters (a) dates & phases, (b) storage & versioning *(pilot: decisions as linkml-map derivations → CF2-013)*
 	  - [ ] 🔴 [[CF1-009-T02-S01]] Cluster (a) dates & phases: mapped or EDO-internal
 	  - [ ] 🔴 [[CF1-009-T02-S02]] Cluster (b) storage & versioning: mapped or EDO-internal
 - [ ] 🔴 [[CF1-009-T03]] Decide clusters (c) reuse & usage, (d) metadata & quality
@@ -73,9 +73,9 @@ kanban-plugin: board
 - [ ] 🔴 [[CF1-009-T04]] Decide clusters (e) people & funders, (f) sharing & legal
 	  - [ ] 🔴 [[CF1-009-T04-S01]] Cluster (e) people & funders: mapped or EDO-internal
 	  - [ ] 🔴 [[CF1-009-T04-S02]] Cluster (f) sharing & legal: mapped or EDO-internal
-- [ ] 🔴 [[CF1-009-T05]] Apply mapping decisions + verify no unmapped gap remains
-	  - [ ] 🔴 [[CF1-009-T05-S01]] Apply mapping-spec edits (canonical `madmp-export.mapping.yaml`)
-	  - [ ] 🔴 [[CF1-009-T05-S02]] Verify fresh UI export IDENTICAL; register EDO-internal decisions
+- [ ] 🔴 [[CF1-009-T05]] Apply mapping decisions + verify parity (bespoke baseline vs `rdmo-answers__to__madmp` derivations)
+	- [ ] 🔴 [[CF1-009-T05-S01]] Apply mapping-spec edits (canonical `madmp-export.mapping.yaml`)
+	- [ ] 🔴 [[CF1-009-T05-S02]] Verify fresh UI export IDENTICAL + derivation parity; register EDO-internal decisions
 
 
 ## CF2 · Backlog

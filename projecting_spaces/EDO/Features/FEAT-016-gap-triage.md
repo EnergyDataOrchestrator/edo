@@ -25,12 +25,17 @@ The maDMP export (FEAT-003) is structurally complete and validated (36/36 struct
 
 - Re-run validation to regenerate the candidate-gaps report ([[CF1-009-T01]])
 - Triage the gap list into the six decision clusters ([[CF1-009-T02]])
-- Decide clusters (a) dates & phases, (b) storage & versioning ([[CF1-009-T02]], [[CF1-009-T03]])
-- Decide remaining clusters (costs, licences, security & sensitivity, related assets) ([[CF1-009-T04]], [[CF1-009-T05]])
+- **Pilot (worked example for [[CF2-013]]):** decide clusters (a) dates & phases and (b) storage & versioning, expressing every *mapped* decision as a **linkml-map derivation** in `schema/transformations/rdmo-answers__to__madmp/` (following the tree conventions landed by [[CF2-012-T01-S03]]); the bespoke `madmp-export.mapping.yaml` stays the baseline until parity ([[CF1-009-T02]])
+- Decide remaining clusters (costs, licences, security & sensitivity, related assets) the same way, reusing the CF2-013 tooling once available ([[CF1-009-T03]], [[CF1-009-T04]])
+- Verify parity: bespoke renderer output identical, trace matrix clean, no unmapped gap without a decision note ([[CF1-009-T05]])
+
+## Value for CF2-013
+
+Every cluster decision made here produces real content for the `rdmo-answers__to__madmp` spec that [[CF2-013-T01-S01]] needs (beyond the seed), and the decisions exercise the CF2-013 generate/edit/run loop on genuine mapping questions instead of toy data. Cluster (a)+(b) is the pilot slice: decision → derivation → verification with the existing trace matrix, before the TUI screens exist.
 
 ## Out of Scope
 
-- New mapping mechanisms — the declarative transformation registry ([[FEAT-015]]) provides them.
+- New mapping *mechanisms* — decisions are expressed with the declarative transformation registry ([[FEAT-015]]); no bespoke grammar extensions.
 - The maDMP schema itself (see [[FEAT-003]], done).
 
 ## Release
@@ -42,3 +47,7 @@ R3 `v0.5.0` — Wed 2026-12-16 (see `EDO/Releases/Release Plan.md`).
 | Story | Tasks |
 |---|---|
 | [[CF1-009]] | [[CF1-009-T01]] … [[CF1-009-T05]] (all backlog) |
+
+## Activity Log
+
+- *2026-12-04:* Re-planned so the gap decisions directly feed [[CF2-013]]: mapped decisions land as linkml-map derivations under `schema/transformations/rdmo-answers__to__madmp/` (tree conventions from [[CF2-012-T01-S03]]), clusters (a)+(b) as the pilot slice; bespoke `madmp-export.mapping.yaml` remains the baseline until parity ([[CF1-009-T05]]).
