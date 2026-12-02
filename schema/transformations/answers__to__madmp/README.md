@@ -14,6 +14,17 @@ container of the transformation logic. **Slices:**
   (non-storage rows → `title=None`, driver filters); which distribution
   (during vs after) receives the host, and `host.url`, are **driver assembly
   concerns**.
+* **access_url (CF1-009-T03):** the after-distribution access URL — the mapped
+  decision `project/dataset/uri` (published OEP table URL) →
+  `dataset.distribution[after]/access_url`. Bespoke fills only the
+  during-distribution access_url (from `project/dataset/storage/uri`); the
+  derivation is row-level, the during/after assignment is a driver concern.
+* **metadata_standard (CF1-009-T03):** `project/dataset/metadata/standards`
+  (one row per collection element) → `dataset.metadata[*].standard` — the
+  target schema gained an optional multivalued `Metadata` block for this slice
+  (maDMP 1.2 `dataset/metadata/metadata_standard_id`; backward-compatible, same
+  precedent as the `Cost` extension). The driver collects the per-collection
+  entries.
 
 ## Why the folder carries a source schema
 
@@ -39,6 +50,9 @@ optional.
 * **Host slice:** CF1-009-T02 (2026-12-05); decisions triaged in
   `projecting_spaces/EDO/Artefacts/07_Fragments/scripts/dmp/measurement_02/
   cluster-triage.md` (cluster (b)).
+* **Access-url + metadata slices:** CF1-009-T03 (2026-12-05); clusters (c) and
+  (d) of the same triage; metadata slice needed the target-schema extension
+  (infrastructure commit, `Metadata` class).
 * **Feeds:** [[CF2-013-T01]] (renderer v2 / M1), [[CF1-009-T02]]/[[CF1-009-T03]]
   (cluster derivations follow this pattern).
 
@@ -79,14 +93,22 @@ Django-free harnesses (parent `.venv`):
   after-host from a synthetic `project/dataset/preservation/repository` row
   (`RADAR4KIT`). Ground truth contains no `storage/type` row — the value comes
   from the live project dump behind the CF1-009-T01 triage.
+* [`verify_access_url.py`](verify_access_url.py) — `dataset/uri` →
+  `AccessUrl(access_url=…)` literal, filter + bespoke-silence checks, during
+  access_url from a synthetic `storage/uri` row as the neighbouring-value probe.
+* [`verify_metadata.py`](verify_metadata.py) — collection-row handling: each
+  `metadata/standards` collection element maps to one `Metadata(standard=…)`
+  entry (driver collects), filter + bespoke-silence checks.
 
 Run:
 
 ```
 .venv/bin/python schema/transformations/answers__to__madmp/verify_cost.py
 .venv/bin/python schema/transformations/answers__to__madmp/verify_host.py
+.venv/bin/python schema/transformations/answers__to__madmp/verify_access_url.py
+.venv/bin/python schema/transformations/answers__to__madmp/verify_metadata.py
 ```
 
 ## Related cards
 
-CF2-012-T03 · CF2-012-T03-S01 · CF1-008-T01-S01 (cost audit) · CF1-009-T02 (host slice) · CF2-013 (TUI loop)
+CF2-012-T03 · CF2-012-T03-S01 · CF1-008-T01-S01 (cost audit) · CF1-009-T02 (host slice) · CF1-009-T03 (access-url + metadata slices) · CF2-013 (TUI loop)

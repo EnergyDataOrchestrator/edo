@@ -46,6 +46,46 @@ implementations can be compared at any point.
    run `discover` → run all earlier verify scripts (regression) → update README provenance.
    Never widen scope mid-slice; log deviations on the card.
 
+## Lessons learned (T02, follow these)
+
+- **Multiple class_derivations from the same source type make `map_object` ambiguous.** Once
+  two derivations share `populated_from` (e.g. `Cost` + `Host` from `AnswerRow`),
+  `tr.map_object(src, source_type="AnswerRow")` raises. Pick the derivation explicitly:
+  `next(c for c in tr.specification.class_derivations or [] if getattr(c, "name", None) == "Host")`
+  and pass it as `class_derivation=`. Every verify script must do this (and keep older scripts
+  working — update them in the same iteration).
+- **The map file's top-level `description:` is a YAML literal block (`|`)** after a bad
+  double-quoted multi-line edit broke parsing — prefer `|` blocks for long provenance text.
+- **Probe the bespoke side with the rows it needs to assemble output**: the bespoke `get_dmp`
+  iterates the dataset set, so a host/distribution probe needs a synthetic
+  `project/dataset/id` row even when the ground truth has none, and the attribute path must
+  match the mapping spec exactly (e.g. `project/dataset/preservation/repository`, NOT
+  `project/preservation/repository`).
+- **Verification split of concerns when bespoke ≠ target behaviour**: assert (a) the linkml
+  side maps the sliced row to the expected literal, (b) every other row yields None (driver
+  filters), (c) the bespoke side is confirmed silent for the sliced attribute but still
+  emits its own neighbouring value (proves the baseline hasn't changed under you).
+- **Name row-level derivations after the TARGET value, not the source attribute**
+  (`Cost`, `Host`, `AccessUrl` — not `StorageType`, `DatasetUri`). One derivation per
+  target slot/kind keeps the spec stable while source attributes churn.
+- **Factor the generic helpers in each verify script**: a `derivation(tr, name)` picker
+  (the ambiguity lesson, parameterised) and a `row(attribute, text)` synthetic-row builder.
+  Each new verify script copies them; when a new lesson changes them, update ALL scripts
+  in the same iteration.
+- **For distribution-pair slices, probe BOTH distributions**: the bespoke renderer emits a
+  during- and an after-distribution per dataset; the harness must show the sliced value is
+  absent from bespoke output entirely while the neighbouring (already-mapped) value still
+  appears on the distribution the bespoke mapping intends.
+- **Collection-valued answers (one attribute, several collection_index rows) map row-level
+  to one derivation; the DRIVER collects the entries** (e.g. `metadata/standards` → two
+  `Metadata.standard` entries). The verify script must map each collection_index separately
+  and assert one entry per row — the map itself stays row-level, no list logic in `expr`.
+- **Target-schema extensions are part of the slice when the mapped decision needs a slot
+  that maDMP 1.2 has but the EDO subset lacks** (precedent: `Cost.description/currency_code`
+  in CF2-012-T03-S01; `Dataset.metadata`/`Metadata` in CF1-009-T03). Extend backward-
+  compatibly (optional, multivalued where collection-valued), commit in the infrastructure
+  submodule, and cite the precedent in the schema description + register row.
+
 ## Don'ts
 
 - Don't encode driver logic (filters, CV checks) into the map — document it instead.

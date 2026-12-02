@@ -24,6 +24,24 @@ description: |
   after) and the host.url are DRIVER assembly concerns, documented here and in
   the folder README. The bespoke baseline emits nothing for storage/type, so
   verify_host.py compares the linkml side against the expected literal.
+
+  Third slice (CF1-009-T03, 2026-12-05): the after-distribution access URL. The
+  bespoke renderer fills distribution[during]/access_url from
+  project/dataset/storage/uri only; the answered project/dataset/uri row (the
+  published OEP table URL) is exported nowhere - the mapped decision lands it on
+  the after-distribution access_url (where the published dataset is
+  retrievable). Row-level derivation like Cost/Host; the during/after assignment
+  is DRIVER assembly. The bespoke baseline emits nothing for dataset/uri, so
+  verify_access_url.py compares the linkml side against the expected literal.
+
+  Fourth slice (CF1-009-T03, 2026-12-05): the metadata standards. maDMP 1.2
+  carries dmp/dataset/metadata (metadata_standard_id); the EDO target subset
+  gained an optional multivalued Metadata.standard slot for this slice
+  (backward-compatible, same precedent as the Cost extension in
+  CF2-012-T03-S01). The answered project/dataset/metadata/standards rows (one
+  per collection element, e.g. OEMETADATA Standard) become one Metadata entry
+  each. The bespoke baseline exports metadata/standards nowhere, so
+  verify_metadata.py compares the linkml side against the expected literals.
 source_schema: answers-source-schema.yaml
 target_schema: ../../../infrastructure/fuseki-proto/inputs/linkml/05_P05_S05_madmp-schema.yaml
 class_derivations:
@@ -104,3 +122,28 @@ class_derivations:
         description: No RDMO answer carries a resolvable URL for the storage type yet; stays None until
           a mapped decision provides one (gap register).
         expr: None
+  AccessUrl:
+    populated_from: AnswerRow
+    description: 'CF1-009-T03 slice: where the published dataset is retrievable. Mapped decision: the
+      answered project/dataset/uri row (the OEP table URL) becomes the access_url of the AFTER-project
+      distribution (the bespoke baseline fills only the during-distribution access_url, from project/dataset/storage/uri,
+      and exports dataset/uri nowhere). Row-level derivation like Cost/Host: non-uri rows yield access_url=None
+      and are filtered by the DRIVER; the during/after distribution assignment is driver assembly (see
+      folder README).'
+    slot_derivations:
+      access_url:
+        description: dataset/uri answer text; None for every other row (driver filters).
+        expr: text if attribute == 'project/dataset/uri' else None
+  MetadataStandard:
+    populated_from: AnswerRow
+    description: 'CF1-009-T03 slice: metadata standards used for the dataset. Mapped decision: every
+      answered project/dataset/metadata/standards row (collection element, e.g. OEMETADATA Standard)
+      becomes one Metadata.standard entry (target schema gained the optional multivalued dataset.metadata
+      block for this slice). Row-level derivation like Cost/Host/AccessUrl: non-standards rows yield
+      standard=None and are filtered by the DRIVER; collection rows are collected by the driver into
+      the dataset.metadata list.'
+    slot_derivations:
+      standard:
+        description: metadata/standards answer text (one entry per collection element); None for every
+          other row (driver filters).
+        expr: text if attribute == 'project/dataset/metadata/standards' else None
