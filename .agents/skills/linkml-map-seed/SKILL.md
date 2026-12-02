@@ -85,6 +85,21 @@ implementations can be compared at any point.
   in CF2-012-T03-S01; `Dataset.metadata`/`Metadata` in CF1-009-T03). Extend backward-
   compatibly (optional, multivalued where collection-valued), commit in the infrastructure
   submodule, and cite the precedent in the schema description + register row.
+- **Gap-list rows can be trace-coverage artifacts — probe the bespoke side before deciding.**
+  A value that appears in the answered-but-not-exported report may ALREADY be exported by
+  the bespoke mapping (e.g. `funder/{id,name}` → `funding.funder.*`, `coordination/name`
+  → contact fallback in CF1-009-T04): the report just lacks a trace row for that section.
+  Run a bespoke `MaDMPRenderer.get_dmp` probe with synthetic rows BEFORE recording a mapped
+  decision; if it is already exported, the fix is a trace-matrix row (T05), not a new
+  derivation. Register the finding as a trace-coverage note, not as a gap.
+- **Extending an existing derivation beats a sibling derivation when both map to the same
+  target slot/kind** (CF1-009-T04: `sharing/repository` → after-distribution `host.title`
+  fallback extended `Host.title`'s expr to a third candidate attribute instead of adding a
+  `RepositoryHost` class). Document candidate priority (e.g. preservation before sharing)
+  as a DRIVER assembly concern in the derivation description + README. Every verify script
+  whose "all other rows → None" filter enumerates candidate attributes must be updated in
+  the SAME iteration (a ground-truth row on the new candidate would otherwise fail the
+  older harness).
 
 ## Don'ts
 

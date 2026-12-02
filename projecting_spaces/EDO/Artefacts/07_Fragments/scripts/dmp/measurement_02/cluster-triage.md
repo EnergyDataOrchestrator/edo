@@ -57,31 +57,31 @@ Every answered-but-not-exported value is assigned to exactly one cluster. Values
 
 ## (e) People & funders — 6 values → decided in [[CF1-009-T04]]
 
-| attribute | text |
-|---|---|
-| `project/coordination/name` | A. Koubaa |
-| `project/coordination/name` | Institute for Automation and Applied Informatics |
-| `project/funder/id` | HMC |
-| `project/funder/name` | Helmholtz Metadata Collaboration |
-| `project/funder/rdm_policy` | German Research Foundation (DFG). |
-| `project/preservation/responsible_person/name` | A. Koubaa |
+| attribute | text | decision (2026-12-06) |
+|---|---|---|
+| `project/coordination/name` | A. Koubaa | **MAPPED (already exported)** — bespoke contact fallback (`contact.base_attribute: [project/data_management, project/coordination]`, first candidate wins); NOT a real gap — the 49-list flagged it only because the trace matrix has no funding/contact rows (trace fix in [[CF1-009-T05]], register #24) |
+| `project/coordination/name` | Institute for Automation and Applied Informatics | EDO-internal — no affiliation slot in maDMP 1.2; person wins the contact slot (register #26) |
+| `project/funder/id` | HMC | **MAPPED (already exported)** — `funding.funder.funder_id` (`project/funder/id`, type options default `url`); trace-coverage artifact only (register #24, trace fix in T05) |
+| `project/funder/name` | Helmholtz Metadata Collaboration | **MAPPED (already exported)** — `funding.funder.name` (`project/funder/name`); trace-coverage artifact only (register #24, trace fix in T05) |
+| `project/funder/rdm_policy` | German Research Foundation (DFG). | EDO-internal — no maDMP 1.2 slot (register #26) |
+| `project/preservation/responsible_person/name` | A. Koubaa | EDO-internal — would duplicate the already-exported dataset-level contributor (register #26) |
 
 ## (f) Sharing & legal — 12 values → decided in [[CF1-009-T04]]
 
-| attribute | text | note |
+| attribute | text | decision (2026-12-06) |
 |---|---|---|
-| `project/dataset/sharing/repository` | - The open energy platform - zenodo - KIT-Open | |
-| `project/dataset/preservation/embargo_period` | No. Data is available without embargo. | |
-| `project/dataset/preservation/certification` | 0 | **MAPPED-BUT-MISSING-IN-OUTPUT** (report run 2026-12-02) — the only gap that is mapped but lost; option-map entry needed |
-| `project/dataset/preservation/yesno` | 1 | preservation flag — assigned here as a sharing/preservation decision |
-| `project/dataset/preservation/repository_arrangements` | 0 | |
-| `project/dataset/preservation/selection_criteria` | Publication under GeoNutzV standards. | |
-| `project/legal_aspects/international_yesno` | 0 | |
-| `project/legal_aspects/ipr/yesno` | 0 | |
-| `project/legal_aspects/official_approval/data_access_committee` | 0 | |
-| `project/dataset/pids/yesno` | 1 | |
-| `project/dataset/data_security/access_permissions` | every one | assigned here as access/security (sharing) |
-| `project/dataset/sensitive_data/other/yesno` | 0 | assigned here as sensitive-data/legal |
+| `project/dataset/sharing/repository` | - The open energy platform - zenodo - KIT-Open | **MAPPED** → after-distribution `host.title` as **fallback** candidate behind `preservation/repository` — `Host` derivation extended + `verify_repository_host.py` (register #24) |
+| `project/dataset/preservation/embargo_period` | No. Data is available without embargo. | EDO-internal — no maDMP slot (register #26) |
+| `project/dataset/preservation/certification` | 0 | **KEEP-MAPPED** — spec entry exists (`certified_with_options`) but answer `0` is missing from the option map (MAPPED-BUT-MISSING-IN-OUTPUT); option-map entry `0` → empty added in [[CF1-009-T05]] (register #25) |
+| `project/dataset/preservation/yesno` | 1 | preservation flag — assigned here as a sharing/preservation decision; EDO-internal (register #26) |
+| `project/dataset/preservation/repository_arrangements` | 0 | EDO-internal — no maDMP slot (register #26) |
+| `project/dataset/preservation/selection_criteria` | Publication under GeoNutzV standards. | EDO-internal — no maDMP slot (register #26) |
+| `project/legal_aspects/international_yesno` | 0 | EDO-internal — no maDMP slot (register #26) |
+| `project/legal_aspects/ipr/yesno` | 0 | EDO-internal — no maDMP slot (register #26) |
+| `project/legal_aspects/official_approval/data_access_committee` | 0 | EDO-internal — no maDMP slot (register #26) |
+| `project/dataset/pids/yesno` | 1 | EDO-internal — no maDMP slot (register #26) |
+| `project/dataset/data_security/access_permissions` | every one | EDO-internal — free-text→CV for `distribution.data_access` declined for now; candidate fallback in CF2-013 (register #26) |
+| `project/dataset/sensitive_data/other/yesno` | 0 | assigned here as sensitive-data/legal; EDO-internal (register #26) |
 
 ---
 *Total: 8 + 6 + 9 + 8 + 6 + 12 = 49 — partition complete (CF1-009-T01 acceptance criterion).*
