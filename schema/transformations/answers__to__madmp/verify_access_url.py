@@ -5,15 +5,15 @@ CF1-009-T03 acceptance: the mapped decision
   project/dataset/uri (published OEP table URL) -> dataset.distribution[after]/access_url
 must be expressible as a linkml-map derivation.
 
-IMPORTANT: the bespoke baseline exports NOTHING for project/dataset/uri (it
-fills only the DURING-distribution access_url, from project/dataset/storage/uri).
-Therefore this harness verifies, following the skill's three-way split:
+IMPORTANT: since CF1-009-T05 the bespoke baseline fills the AFTER-distribution
+access_url from project/dataset/uri itself. Therefore this harness verifies
+engine EQUALITY:
 
   1. the linkml side maps the dataset/uri row to AccessUrl(access_url=<text>) exactly,
   2. every other row maps to access_url=None (driver-side filter, like Cost/Host),
-  3. the bespoke side stays silent for dataset/uri but still emits the
-     during-distribution access_url from a synthetic storage/uri row (proves the
-     baseline hasn't changed under us), and its after-distribution has no access_url.
+  3. the bespoke after-distribution access_url equals the linkml derivation for
+     the same row, while the during-distribution access_url (storage/uri) is
+     unchanged.
 
 Django-free (parent .venv), same engine pattern as verify_cost.py / verify_host.py.
 Ground truth: testing/rdmo/project-measurement-02/ground-truth-answers.json
@@ -130,24 +130,26 @@ def main() -> int:
     print(f"2. non-uri ground-truth rows ({len(rows)}) -> access_url=None: "
           f"{'OK' if not mapped else 'FAIL'}")
 
-    # 3. bespoke silence for dataset/uri + during access_url from storage/uri
+    # 3. engine equality (CF1-009-T05): the bespoke baseline now fills the
+    #    after-distribution access_url from dataset/uri itself — its value must
+    #    equal the linkml AccessUrl derivation, with the during access_url
+    #    (storage/uri) unchanged
     dataset_row = row("project/dataset/id", "10.5445/IR/1000162908")
-    ground_dists = bespoke_distributions(rows + [dataset_row], mapping)
-    ground_urls = [d.get("access_url") for d in ground_dists if d.get("access_url")]
-    print(f"3a. bespoke access_urls for ground truth (+ dataset set row): {ground_urls}")
-    if EXPECTED_URL in ground_urls:
-        problems.append("bespoke: unexpectedly exported dataset/uri as access_url (gap assumed closed?)")
-
     storage_row = row(STORAGE_URI_ATTR, "https://example.org/storage/dataset-1")
     after_dists = bespoke_distributions(rows + [dataset_row, storage_row, uri_row], mapping)
-    during_urls = [d.get("access_url") for d in after_dists if d.get("access_url")]
-    print(f"3b. bespoke access_urls with storage/uri + dataset/uri rows: {during_urls}")
-    if "https://example.org/storage/dataset-1" not in during_urls:
-        problems.append("bespoke: during-distribution access_url from storage/uri not emitted — "
-                        "baseline behaviour changed, re-check the mapped decision")
-    if EXPECTED_URL in during_urls:
-        problems.append("bespoke: dataset/uri leaked into access_url — bespoke/linkml parity "
-                        "must be re-evaluated")
+    during = next((d for d in after_dists
+                   if d.get("title") == "Storage during the project"), {})
+    after = next((d for d in after_dists
+                  if d.get("title") == "Preservation after the project"), {})
+    print(f"3. engine equality: during access_url={during.get('access_url')!r} | "
+          f"after access_url={after.get('access_url')!r} | "
+          f"linkml AccessUrl={obj.get('access_url')!r}")
+    if during.get("access_url") != "https://example.org/storage/dataset-1":
+        problems.append("bespoke: during-distribution access_url from storage/uri not "
+                        "emitted — baseline behaviour changed, re-check the mapped decision")
+    if after.get("access_url") != EXPECTED_URL:
+        problems.append(f"engine mismatch: bespoke after access_url={after.get('access_url')!r} "
+                        f"!= linkml {EXPECTED_URL!r} (CF1-009-T05 parity broken)")
 
     if problems:
         print("\nFAIL — deviations:")
@@ -155,8 +157,8 @@ def main() -> int:
             print("  -", p)
         return 1
     print("\nPASS — linkml access-url slice maps dataset/uri -> AccessUrl(access_url) exactly; "
-          "all other rows filtered; bespoke baseline confirmed silent for dataset/uri while "
-          "still emitting the during access_url from storage/uri (mapped decision stands).")
+          "all other rows filtered; bespoke baseline emits the same after access_url "
+          "(engine equality, CF1-009-T05) and keeps the during access_url from storage/uri.")
     return 0
 
 

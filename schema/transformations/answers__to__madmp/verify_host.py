@@ -5,16 +5,16 @@ CF1-009-T02 acceptance: the mapped decision
   project/dataset/storage/type ("GitLab.") -> dataset.distribution[during]/host.title
 must be expressible as a linkml-map derivation.
 
-IMPORTANT: the bespoke baseline exports NOTHING for project/dataset/storage/type
-(it only fills host.title on the AFTER-project distribution, from
-project/preservation/repository). Therefore this harness does not compare the two
-engines on equality — it verifies
+IMPORTANT: since CF1-009-T05 the bespoke baseline fills the DURING-project
+host from storage/type itself and honours the after-host fallback order
+(preservation/repository first, sharing/repository second). Therefore this
+harness verifies engine EQUALITY:
 
   1. the linkml side maps the storage/type row to Host(title=<text>) exactly,
-  2. every other row maps to title=None (driver-side filter, like Cost),
-  3. the bespoke side really stays silent for storage/type (documents the gap
-     that motivated the mapped decision), while still producing its after-host
-     from preservation/repository when that answer exists.
+  2. every other non-candidate row maps to title=None (driver-side filter, like Cost),
+  3. the bespoke during host.title equals the linkml Host mapping for the same
+     row, and the after-host fallback priority (preservation before sharing) is
+     honoured — with preservation answered, the fallback is suppressed.
 
 Django-free (parent .venv), same engine pattern as verify_cost.py.
 Ground truth: testing/rdmo/project-measurement-02/ground-truth-answers.json
@@ -147,24 +147,49 @@ def main() -> int:
     print(f"2. non-candidate ground-truth rows ({len(rows)}) -> title=None: "
           f"{'OK' if not mapped else 'FAIL'}")
 
-    # 3. bespoke silence for storage/type + after-host from preservation/repository
+    # 3. engine equality (CF1-009-T05): the bespoke baseline now fills the
+    #    during host from storage/type itself and honours the after-host
+    #    fallback order (preservation/repository first, sharing/repository
+    #    second); each emitted title must equal the linkml Host mapping of the
+    #    corresponding row
     ground_truth_hosts = bespoke_hosts(rows + dataset_rows, mapping)
-    bespoke_storage = any(h.get("title") == EXPECTED_TITLE for h in ground_truth_hosts)
     print(f"3a. bespoke hosts for ground truth: {[h.get('title') for h in ground_truth_hosts]}")
+
     repo_row = {"attribute": "project/dataset/preservation/repository", "set_prefix": "",
                 "set_index": 0, "collection_index": 0, "text": "RADAR4KIT",
                 "value": "RADAR4KIT", "unit": None, "option": None}
     after_hosts = bespoke_hosts(rows + dataset_rows + [repo_row], mapping)
     after_titles = {t for h in after_hosts if (t := h.get("title")) is not None}
     print(f"3b. bespoke hosts with preservation/repository row: {sorted(after_titles)}")
-    if bespoke_storage:
-        problems.append("bespoke: unexpectedly exported a host for storage/type (gap assumed closed?)")
+
+    # linkml equality per row
+    linkml_storage = linkml_host(row)
+    linkml_preservation = linkml_host(repo_row)
+    if (linkml_storage or {}).get("title") != EXPECTED_TITLE:
+        problems.append(f"linkml: storage/type mapped {linkml_storage!r}, expected {EXPECTED_TITLE!r}")
+    if (linkml_preservation or {}).get("title") != "RADAR4KIT":
+        problems.append(f"linkml: preservation/repository mapped {linkml_preservation!r}, "
+                        "expected 'RADAR4KIT'")
+    # fallback priority is a driver concern: with preservation answered, the
+    # bespoke after-host must be RADAR4KIT (sharing fallback suppressed)
     if "RADAR4KIT" not in after_titles:
-        problems.append("bespoke: after-distribution host from preservation/repository not emitted — "
-                        "baseline behaviour changed, re-check the mapped decision")
+        problems.append("bespoke: after-distribution host from preservation/repository not "
+                        "emitted — baseline behaviour changed, re-check the mapped decision")
     if EXPECTED_TITLE in after_titles:
-        problems.append("bespoke: storage/type leaked into host.title — bespoke/linkml parity "
-                        "must be re-evaluated")
+        problems.append("bespoke: storage/type leaked into the after-host title "
+                        "(during/after assembly broken)")
+
+    # during-host slice: with the storage/type row added, the bespoke during
+    # distribution must carry it (engine equality with the linkml Host mapping)
+    storage_row = row
+    with_storage = bespoke_hosts(rows + dataset_rows + [storage_row], mapping)
+    during_title = next((h.get("title") for h in with_storage
+                         if h.get("title") == EXPECTED_TITLE), None)
+    print(f"3c. bespoke hosts with storage/type row: "
+          f"{[h.get('title') for h in with_storage]} | linkml Host={linkml_storage!r}")
+    if during_title != EXPECTED_TITLE:
+        problems.append(f"engine mismatch: bespoke during host.title={during_title!r} != "
+                        f"linkml {EXPECTED_TITLE!r} (CF1-009-T05 parity broken)")
 
     if problems:
         print("\nFAIL — deviations:")
@@ -172,7 +197,8 @@ def main() -> int:
             print("  -", p)
         return 1
     print("\nPASS — linkml host slice maps storage/type -> Host(title) exactly; all other rows "
-          "filtered; bespoke baseline confirmed silent for storage/type (mapped decision stands).")
+          "filtered; bespoke baseline emits the same during host title (engine equality, "
+          "CF1-009-T05) and honours the after-host fallback priority.")
     return 0
 
 

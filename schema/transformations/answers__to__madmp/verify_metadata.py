@@ -6,16 +6,16 @@ CF1-009-T03 acceptance: the mapped decision
   "Open trumph testing ecosystem Ontology") -> dataset.metadata[*].standard
 must be expressible as a linkml-map derivation.
 
-IMPORTANT: the bespoke baseline exports NOTHING for metadata/standards (the
-maDMP 1.2 metadata block simply has no bespoke entry yet). Following the
-skill's three-way split:
+IMPORTANT: since CF1-009-T05 the bespoke baseline exports the metadata block
+itself (dataset/fields/metadata in the mapping spec). This harness therefore
+verifies engine EQUALITY:
 
   1. the linkml side maps each standards row to Metadata(standard=<text>) exactly,
      including collection rows (collection_index 0/1 -> two entries),
   2. every other row maps to standard=None (driver-side filter),
-  3. the bespoke side stays silent for metadata/standards (no metadata block in
-     its dataset output) while still emitting its neighbouring dataset fields
-     (proves the baseline hasn't changed under us).
+  3. the bespoke side emits the SAME entries (dataset.metadata[*].
+     metadata_standard_id) — bespoke output == linkml derivation output
+     (CF1-009-T05 parity), with the neighbouring dataset fields intact.
 
 Django-free (parent .venv), same engine pattern as verify_cost/verify_host/
 verify_access_url.
@@ -130,21 +130,42 @@ def main() -> int:
     print(f"2. non-standards ground-truth rows ({len(rows)}) -> standard=None: "
           f"{'OK' if not mapped else 'FAIL'}")
 
-    # 3. bespoke silence for metadata/standards + neighbouring fields intact
+    # 3. engine equality (CF1-009-T05): the bespoke baseline now exports the
+    #    metadata block itself — its entries must match the linkml derivations
+    #    (one Metadata entry per answered collection element), with the
+    #    neighbouring fields intact
     dataset_row = row("project/dataset/id", "10.5445/IR/1000162908")
+    # the ground truth already carries the metadata/standards collection rows;
+    # drop them before adding the synthetic ones so the collection has exactly
+    # one row per EXPECTED_STANDARDS element (dedupe, not a double answer)
+    rows_wo_standards = [r for r in rows if r.get("attribute") != STANDARDS_ATTR]
     standards_rows = [row(STANDARDS_ATTR, t, collection_index=i)
                       for i, t in enumerate(EXPECTED_STANDARDS)]
-    datasets = bespoke_datasets(rows + [dataset_row] + standards_rows, mapping)
+    # same for the dataset id: the ground truth already carries a
+    # project/dataset/id row — keep it and skip the synthetic one, otherwise the
+    # renderer builds TWO datasets and every metadata block is emitted twice
+    # (one block per dataset), doubling the metadata_standard_id set
+    if not any(r.get("attribute") == "project/dataset/id" for r in rows_wo_standards):
+        rows_wo_standards.append(dataset_row)
+    datasets = bespoke_datasets(rows_wo_standards + standards_rows, mapping)
     metadata_blocks = [d.get("metadata") for d in datasets if d.get("metadata")]
-    if metadata_blocks:
-        problems.append(f"bespoke: unexpectedly emitted a dataset.metadata block {metadata_blocks} "
-                        "(gap assumed closed?)")
+    bespoke_standards = sorted(
+        entry.get("metadata_standard_id")
+        for block in metadata_blocks for entry in block
+        if entry.get("metadata_standard_id") is not None)
+    linkml_standards = sorted(
+        std for std in ((linkml_standard(row(STANDARDS_ATTR, t, collection_index=i)) or {})
+                        .get("standard")
+                        for i, t in enumerate(EXPECTED_STANDARDS))
+        if std is not None)
+    print(f"3. engine equality: bespoke metadata_standard_ids={bespoke_standards} | "
+          f"linkml Metadata.standard={linkml_standards}")
+    if bespoke_standards != linkml_standards:
+        problems.append(f"engine mismatch: bespoke {bespoke_standards} != "
+                        f"linkml {linkml_standards} (CF1-009-T05 parity broken)")
     if not datasets or not any(d.get("description") or d.get("title") for d in datasets):
         problems.append("bespoke: dataset output lost its neighbouring fields — baseline "
                         "behaviour changed, re-check the mapped decision")
-    print(f"3. bespoke datasets ({len(datasets)}) with metadata/standards rows: "
-          f"metadata blocks={metadata_blocks or 'none'} (neighbouring fields intact: "
-          f"{bool(datasets)})")
 
     if problems:
         print("\nFAIL — deviations:")
@@ -153,8 +174,8 @@ def main() -> int:
         return 1
     print("\nPASS — linkml metadata slice maps each metadata/standards collection row -> "
           "Metadata(standard) exactly (driver collects the entries); all other rows filtered; "
-          "bespoke baseline confirmed silent for metadata/standards with neighbouring fields "
-          "intact (mapped decision stands).")
+          "bespoke baseline exports the same metadata entries (engine equality, CF1-009-T05) "
+          "with neighbouring fields intact.")
     return 0
 
 

@@ -8,10 +8,9 @@ CF1-009-T04 acceptance: the mapped decision
        project/dataset/preservation/repository
 must be expressible as a linkml-map derivation (Host.title, extended branch).
 
-IMPORTANT: the bespoke baseline fills the after-project distribution host.title
-ONLY from project/dataset/preservation/repository and exports
-project/dataset/sharing/repository NOWHERE. Therefore this harness does not
-compare the two engines on equality — it verifies
+IMPORTANT: since CF1-009-T05 the bespoke baseline honours the fallback itself
+(after-host: preservation/repository first, sharing/repository second).
+Therefore this harness verifies engine EQUALITY:
 
   1. the linkml side maps the ground-truth sharing/repository row
      ('OpenEnergy Platform') to Host(title=...) exactly,
@@ -20,9 +19,9 @@ compare the two engines on equality — it verifies
      the priority (preservation before sharing) is DRIVER assembly,
   3. every other ground-truth row (excluding the three host candidates)
      maps to title=None (driver-side filter, like Cost),
-  4. the bespoke side really stays silent for sharing/repository (documents
-     the gap that motivated the mapped decision), while still producing its
-     after-host from preservation/repository when that answer exists.
+  4. the bespoke after-host title equals the linkml mapping on the fallback
+     path (sharing answered, preservation unanswered) and is suppressed when
+     the first candidate answers.
 
 Django-free (parent .venv), same engine pattern as verify_host.py.
 Ground truth: testing/rdmo/project-measurement-02/ground-truth-answers.json
@@ -170,26 +169,33 @@ def main() -> int:
     print(f"3. non-candidate ground-truth rows ({len(others)}) -> title=None: "
           f"{'OK' if not mapped else 'FAIL'}")
 
-    # 4. bespoke silence for sharing/repository + after-host from preservation/repository
+    # 4. engine equality (CF1-009-T05): the bespoke baseline now honours the
+    #    fallback — with preservation/repository UNANSWERED (ground truth), the
+    #    after-host title must be the sharing/repository value; with it
+    #    answered, the fallback is suppressed (priority is driver-assembly
+    #    order, encoded in the bespoke renderer)
     ground_truth_hosts = bespoke_hosts(rows + dataset_rows, mapping)
-    bespoke_fallback = any(h.get("title") == EXPECTED_FALLBACK_TITLE
-                           for h in ground_truth_hosts)
-    print(f"4a. bespoke hosts for ground truth: "
-          f"{[h.get('title') for h in ground_truth_hosts]}")
+    fallback_titles = {t for h in ground_truth_hosts if (t := h.get("title")) is not None}
+    print(f"4a. bespoke hosts for ground truth (fallback path): {sorted(fallback_titles)}")
+    if fallback_titles != {EXPECTED_FALLBACK_TITLE}:
+        problems.append(f"engine mismatch: bespoke after-host {sorted(fallback_titles)} != "
+                        f"[{EXPECTED_FALLBACK_TITLE!r}] via the sharing/repository fallback "
+                        "(CF1-009-T05 parity broken)")
     after_hosts = bespoke_hosts(rows + dataset_rows
                                 + [row(PRESERVATION_REPOSITORY, EXPECTED_FIRST_CANDIDATE)],
                                 mapping)
     after_titles = {t for h in after_hosts if (t := h.get("title")) is not None}
-    print(f"4b. bespoke hosts with preservation/repository row: {sorted(after_titles)}")
-    if bespoke_fallback:
-        problems.append("bespoke: unexpectedly exported a host for sharing/repository "
-                        "(gap assumed closed? mapped decision must be re-evaluated)")
-    if EXPECTED_FIRST_CANDIDATE not in after_titles:
-        problems.append("bespoke: after-distribution host from preservation/repository not "
-                        "emitted — baseline behaviour changed, re-check the mapped decision")
-    if EXPECTED_FALLBACK_TITLE in after_titles:
-        problems.append("bespoke: sharing/repository leaked into host.title — "
-                        "bespoke/linkml parity must be re-evaluated")
+    print(f"4b. bespoke hosts with preservation/repository row (fallback suppressed): "
+          f"{sorted(after_titles)}")
+    if after_titles != {EXPECTED_FIRST_CANDIDATE}:
+        problems.append(f"bespoke: after-host {sorted(after_titles)} != "
+                        f"[{EXPECTED_FIRST_CANDIDATE!r}] — fallback priority broken")
+
+    # linkml equality: both candidate rows map row-level to Host(title)
+    linkml_fallback = linkml_host(sharing_rows[0])
+    if (linkml_fallback or {}).get("title") != EXPECTED_FALLBACK_TITLE:
+        problems.append(f"linkml: {SHARING_REPOSITORY} mapped {linkml_fallback!r}, "
+                        f"expected {EXPECTED_FALLBACK_TITLE!r}")
 
     if problems:
         print("\nFAIL — deviations:")
@@ -198,7 +204,8 @@ def main() -> int:
         return 1
     print("\nPASS — linkml Host slice maps sharing/repository -> Host(title) as fallback "
           "candidate (preservation/repository first), all other rows filtered; bespoke "
-          "baseline confirmed silent for sharing/repository (mapped decision stands).")
+          "baseline emits the same fallback title and suppresses it when the first "
+          "candidate answers (engine equality, CF1-009-T05).")
     return 0
 
 
