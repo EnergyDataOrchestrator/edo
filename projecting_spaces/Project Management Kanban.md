@@ -103,7 +103,6 @@ kanban-plugin: board
 	- [ ] 🔵 [[CF2-011-T03-S02]] Verify end-to-end export of a Pigeon project (live smoke) + document EDO-internal decisions
 - [ ] 🔵 [[CF2-009]] Generate RDMO questionary artifacts from a platform schema ([[FEAT-014]])
 - [ ] 🔵 [[CF2-012-T03]] Transformation abstraction: bespoke + linkml-map engines (extend, don't transform; cost slice migrated)
-	- [ ] 🔵 [[CF2-012-T03-S02]] Abstract `Transformation` base + bespoke interpreter (existing YAML = engine #1)
 	- [ ] 🔵 [[CF2-012-T03-S03]] linkml-map interpreter (registry spec → runtime execution)
 	- [ ] 🔵 [[CF2-012-T03-S04]] Runtime engine selection + parametrisation
 	- [ ] 🔵 [[CF2-012-T03-S05]] Headless evaluation harness: parity matrix + timing
@@ -174,6 +173,7 @@ kanban-plugin: board
 
 ## Done
 
+- [x] 🔵 [[CF2-012-T03-S02]] Abstract `Transformation` base + bespoke interpreter (existing YAML = engine #1) — done (`transformation.py` in the exporter package, socket-rdmo `5befbf9`: ABC + zero-change bespoke interpreter wrapping `MaDMPRenderer`, engine registry + spec-kind-sniffing `from_file()`, loud error taxonomy; 11 mock tests, suite 74 passed; linkml-map engine registers from the outer env in S03)
 - [x] 🔵 [[CF2-012-T03-S01]] Cost section derivations (answers → maDMP) — done (linkml-map Cost derivation equivalent to bespoke `get_cost`: 18/18 ground truth + synthetic units PASS; registry-visible; unanswered/currency handling documented as driver capability; target schema patched, infrastructure `f0e54e7`)
 - [x] 🔴 [[CF1-008-T01]] Verify cost mapping + renderer cover all `project/costs/**` items — done (reconciled: audit found 20 leaves not 18 → spec fix `db69cfe`; verified via T03, 36/36 structural)
 	- [x] 🔴 [[CF1-008-T01-S01]] Audit the `dmp/cost` mapping entries vs the catalog cost questions
