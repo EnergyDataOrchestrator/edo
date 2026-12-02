@@ -15,6 +15,7 @@ related:
   - "[[FEAT-011]]"
   - "[[FEAT-003]]"
   - "[[FEAT-013]]"
+  - "[[FEAT-015]]"
   - "[[REL-004]]"
 ---
 
@@ -24,6 +25,8 @@ related:
 **Sprint Goal:** **Make the work done so far visible.** [[FEAT-011]] (edo-infra Textual Admin TUI) puts the shipped toolchain (questionaries, projects, plugins — [[FEAT-001]]/[[FEAT-010]]/[[FEAT-013]]) on one interactive surface; [[FEAT-003]] closes the maDMP export so the exported DMP is semantically complete; the already-merged [[FEAT-013]] rides the release.
 
 > **Sizing honesty:** two features in one week for one person is tight (same warning as Sprint 1). **Must-have:** [[FEAT-003]] complete (both walkthrough groups closed) — it is the R2 user-visible semantic deliverable. [[FEAT-011]] T01+T02 (TUI scaffold + questionary view) is the second commitment; T03/T04 are stretch and roll to Sprint 3 if capacity drops. The cut rule applies: ship Wednesday whatever reached Done.
+>
+> **Addendum (2026-12-02, day 1):** [[FEAT-015]] (transformation registry/abstraction) was pulled into the sprint unplanned — see section 2. This consumes the time budgeted for [[FEAT-011]] T01+T02; the sprint goal is at risk and the cut order below applies from day 2 onward.
 
 ---
 
@@ -59,7 +62,8 @@ related:
 	- [x] [[CF1-008-T03-S01]] — Validate fresh UI export: `dmp/cost[0..17]` trace rows OK, IDENTICAL
 	- [x] [[CF1-008-T03-S02]] — Close gap-register item #13 + mark walkthrough Group 5 done
 
-### Story [[CF1-009]] — maDMP Restabbildung (Group 6) **→ [[FEAT-003]]**
+### Story [[CF1-009]] — maDMP Restabbildung (Group 6) **→ [[FEAT-003]]** *(re-planned 2026-12-04/05)*
+> **Re-plan note:** the six decision clusters are re-scoped so the work directly feeds [[CF2-013]] (semantic layer): every “map it” decision for an answered-but-unmapped value = a new/extended entry in `madmp-export.mapping.yaml` (or a linkml-map derivation via the [[CF2-012-T03]] engines); every “keep internal” decision = a note in the catalog-gaps doc. See the re-plan commit `6a76a9d`. Cards stay `backlog` until the transformation work (S04/S05) provides the evaluation harness to verify the decisions against.
 - [ ] [[CF1-009-T01]] — Re-generate & review the answered-but-not-exported gap list
 	- [ ] [[CF1-009-T01-S01]] — Re-run validation to regenerate the candidate-gaps report
 	- [ ] [[CF1-009-T01-S02]] — Triage the gap list into the six decision clusters
@@ -83,6 +87,17 @@ related:
 - [ ] [[CF2-010-T04]] — Live output pane + testability *(stretch)*
 	- [ ] [[CF2-010-T04-S01]] — Streaming output pane + exit-status surface
 	- [ ] [[CF2-010-T04-S02]] — Unit tests with injected connections + headless TUI tests
+
+### Pulled in unplanned — Story [[CF2-012]] — Transformation abstraction **→ [[FEAT-015]]**
+> Pulled in on day 1: the linkml-map methodology is **added alongside** the bespoke engine (user decision: *extend, don't transform*), so both engines stay runnable and comparable — the evaluation harness (S05) is exactly the tool [[CF1-009]] needs to verify mapping decisions. Registry base ([[CF2-012-T01]]/[[CF2-012-T02]]) merged as socket-rdmo PR #5 (`40e3d53`).
+
+- [x] [[CF2-012-T01]] + [[CF2-012-T02]] — registry + TUI/CLI exposure — done (PR #5)
+- [x] [[CF2-012-T03-S01]] — cost derivations, parity harness PASS (infrastructure `f0e54e7`)
+- [x] [[CF2-012-T03-S02]] — `Transformation` ABC + bespoke engine #1 (socket-rdmo `5befbf9`)
+- [x] [[CF2-012-T03-S03]] — linkml-map engine #2, cost parity 18/18 + synthetic units (socket-rdmo `22ac3ea` + `0f339ef`, parent `f01c5aa`)
+- [ ] [[CF2-012-T03-S04]] — runtime engine selection + parametrisation
+- [ ] [[CF2-012-T03-S05]] — headless evaluation harness (parity matrix + timing) — **the [[CF1-009]] verification tool**
+- [ ] [[CF2-012-T04]] — expose the registry in the edo-infra admin TUI *(stretch, pairs with [[CF2-010]])*
 
 ### Rides the release (no sprint work)
 - [x] [[FEAT-013]] / [[CF1-015]] — DOI drop-in: merged (PR #3) and shipped in `v0.3.0`; released as part of R2 per the [[Release Plan]].
@@ -143,7 +158,7 @@ related:
 
 | Day | Date | Cards advanced | Blockers / notes |
 |---|---|---|---|
-| 1 | 12-02 | Sprint planned + activated; [[CF2-010]] + T01–T04 (+S01/S02) cards created from [[FEAT-011]] decomposition; branches opened + pushed: `feat/madmp-export-complete` (socket-rdmo), `feat/edo-infra-admin-tui` (infrastructure); [[FEAT-003]]/[[FEAT-011]] → active | |
+| 1 | 12-02 | Sprint planned + activated; [[CF2-010]] + T01–T04 (+S01/S02) cards created from [[FEAT-011]] decomposition; branches opened + pushed: `feat/madmp-export-complete` (socket-rdmo), `feat/edo-infra-admin-tui` (infrastructure); [[FEAT-003]]/[[FEAT-011]] → active. **Unplanned pull-in [[FEAT-015]]:** PR #5 merged (registry + exposure); [[CF2-012-T03-S01]] cost derivations + parity harness (infra `f0e54e7`); S02 ABC + bespoke engine (socket-rdmo `5befbf9`, parent `e31e6db`); re-plan of T03 (`6a76a9d`); S03 linkml-map engine + from_bundled + parity tests (socket-rdmo `22ac3ea`/`0f339ef`, parent `f01c5aa`); board-hygiene sweep (`d7f993e`) + dashboard boundary fix (`24d0877`) | [[FEAT-011]] not yet started — capacity moved to [[FEAT-015]]; cut order likely triggered |
 | 2 | 12-03 | | |
 | 3 | 12-04 | | |
 | 4 | 12-05 | | |
