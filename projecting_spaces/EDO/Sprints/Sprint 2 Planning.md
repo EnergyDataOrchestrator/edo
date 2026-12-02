@@ -81,12 +81,12 @@ related:
 - [x] [[CF2-010-T02]] — Questionary management view (reuse `rdmo_questionary_tui`) — done 2026-12-05 (infrastructure `eae7a83`): list/preview/add/remove on the FEAT-010 machinery, injectable connection for tests; 35 tests, pyright 0/0
 	- [x] [[CF2-010-T02-S01]] — Variant list + install state (reuse inspect/list machinery)
 	- [x] [[CF2-010-T02-S02]] — Preview + add/remove actions wired to the package API
-- [ ] [[CF2-010-T03]] — Projects & instance views with confirm gates *(stretch)*
-	- [ ] [[CF2-010-T03-S01]] — Project actions (DOI with catalog picker + feasibility reuse, datapackage, add-dataset)
-	- [x] [[CF2-010-T03-S02]] — Instance actions + confirm screens for destructive commands — done (reusable `ConfirmScreen` gate, cancel-blocks + confirm-runs pilot tests, infrastructure `5f7aa9f`)
-- [ ] [[CF2-010-T04]] — Live output pane + testability *(stretch)*
-	- [ ] [[CF2-010-T04-S01]] — Streaming output pane + exit-status surface
-	- [ ] [[CF2-010-T04-S02]] — Unit tests with injected connections + headless TUI tests
+- [x] [[CF2-010-T03]] — Projects & instance views with confirm gates *(stretch)* — done (S01 `ProjectScreen` DOI/catalog-picker/feasibility/create, `c3bd67f`; S02 confirm gates, `5f7aa9f`)
+	- [x] [[CF2-010-T03-S01]] — Project actions (DOI with catalog picker + feasibility reuse, datapackage, add-dataset)
+	- [x] [[CF2-010-T03-S02]] — Instance actions + confirm screens for destructive commands
+- [x] [[CF2-010-T04]] — Live output pane + testability *(stretch)* — done (S01 streaming pane + chip + cancel, `74c2af7`; S02 injected-connection tests + `-m "not live"` gate reconciled, `a38ba48`)
+	- [x] [[CF2-010-T04-S01]] — Streaming output pane + exit-status surface
+	- [x] [[CF2-010-T04-S02]] — Unit tests with injected connections + headless TUI tests
 
 ### Pulled in unplanned — Story [[CF2-012]] — Transformation abstraction **→ [[FEAT-015]]**
 > Pulled in on day 1: the linkml-map methodology is **added alongside** the bespoke engine (user decision: *extend, don't transform*), so both engines stay runnable and comparable — the evaluation harness (S05) is exactly the tool [[CF1-009]] needs to verify mapping decisions. Registry base ([[CF2-012-T01]]/[[CF2-012-T02]]) merged as socket-rdmo PR #5 (`40e3d53`).
@@ -162,7 +162,7 @@ related:
 | 2 | 12-03 | | |
 | 3 | 12-04 | | |
 | 4 | 12-05 | [[CF2-012-T03]] **closed**: S04 runtime engine selection + parametrisation (socket-rdmo `702ae61`, parent `0f09fba`, suite 197); S05 headless evaluation harness `transform-eval` — parity matrix + timings, CV-equivalence semantics generalised from S01 (socket-rdmo `4e15c69`); S05/T03 cards → done, board Done lines added; diagnostics hygiene: all 65 pyright errors project-wide fixed (renderer `dmp: dict[str, Any]`, resolve_identifier None-guard, YAML-load isinstance narrowing in verify_cost/linkml/eval, linkml_runtime prefixes cast, fakes-import carve-outs), 0 errors / 0 warnings; TUI 209 + exporter 75 passed, verify_cost regression guard PASS. **Later that day — [[FEAT-011]]/[[CF2-010-T02]] done**: questionary management view reusing the FEAT-010 machinery (`questionary_view.py` + `QuestionaryScreen`/`PreviewScreen`, injectable connection, shared `tests/conftest.py`); 35 tests, pyright 0/0; infrastructure `eae7a83`, vault `6aac56a` | second sprint commitment (T01+T02) now met early — T03/T04 stretch remains |
-| 5 | 12-07 | [[CF2-012-T04]] **implemented** (stretch): `edo-infra tui` — registry browser over the canonical roots (logic layer `admin_tui.py` + Textual `EdoAdminApp` in `admin_tui_app.py`, `--root` overrides, loud error rows, detail pane, `r`/`q` bindings, exit 2 when `rdmo_questionary_tui` missing); 22 tests incl. Textual pilot smoke, diagnostics 0/0; duplicate-discovery fix — fuseki-proto `inputs/trafos` copies symlinked to the canonical `schema/transformations` tree, newer dmp spec (P43–P47) synced back (parent), registry now 4 specs / 0 errors; T04 card + board done-lines + README `tui` command | [[FEAT-011]] scaffold seed delivered early — T01/T02 commitment on the sprint plan needs revisit at review |
+| 5 | 12-07 | [[CF2-012-T04]] **implemented** (stretch): `edo-infra tui` — registry browser over the canonical roots (logic layer `admin_tui.py` + Textual `EdoAdminApp` in `admin_tui_app.py`, `--root` overrides, loud error rows, detail pane, `r`/`q` bindings, exit 2 when `rdmo_questionary_tui` missing); 22 tests incl. Textual pilot smoke, diagnostics 0/0; duplicate-discovery fix — fuseki-proto `inputs/trafos` copies symlinked to the canonical `schema/transformations` tree, newer dmp spec (P43–P47) synced back (parent), registry now 4 specs / 0 errors; T04 card + board done-lines + README `tui` command. **[[FEAT-011]] stretch completed**: T03-S01 `ProjectScreen` (DOI + catalog picker + feasibility, infrastructure `c3bd67f`), T04-S01 streaming output pane + cancel (`74c2af7`), T04-S02 offline test gate reconciled (`a38ba48`) — all four CF2-010 tasks done, suite 42, pyright 0/0 | [[FEAT-011]] scope fully delivered (T01–T04) — PR train next |
 | 6 | 12-08 | | |
 
 ---
