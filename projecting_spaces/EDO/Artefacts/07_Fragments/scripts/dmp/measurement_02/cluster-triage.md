@@ -30,30 +30,30 @@ Every answered-but-not-exported value is assigned to exactly one cluster. Values
 
 ## (c) Reuse & usage — 9 values → decided in [[CF1-009-T03]]
 
-| attribute | text |
-|---|---|
-| `project/dataset/uri` | https://openenergyplatform.org/database/tables/bnetza_mastr_rli_v2_5_5_biomass_clean |
-| `project/dataset/reuse_scenario` | Data are open to be reused under GeoNutzV. No PII are published. |
-| `project/dataset/reuse_scenario_usage` | Research and analysis on power grid expansion projects in Germany. |
-| `project/dataset/usage_description` | BBPlG power line project point dataset and metadata schema (variant 2) for trumph testing ecosystem integration. |
-| `project/dataset/usage_support` | No |
-| `project/dataset/usage_technology` | Python pandas and OEMETADATA specification. |
-| `project/dataset/interoperability` | CSV and JSON |
-| `project/dataset/interoperability` | Testing ecosystem |
-| `project/dataset/interoperability` | Available on Open Testing ecosystem Platform |
+| attribute | text | decision (2026-12-05) |
+|---|---|---|
+| `project/dataset/uri` | https://openenergyplatform.org/database/tables/bnetza_mastr_rli_v2_5_5_biomass_clean | **MAPPED** → `distribution[after]/access_url` — linkml-map `AccessUrl` derivation + `verify_access_url.py` (register #21) |
+| `project/dataset/reuse_scenario` | Data are open to be reused under GeoNutzV. No PII are published. | EDO-internal — no maDMP slot (register #23) |
+| `project/dataset/reuse_scenario_usage` | Research and analysis on power grid expansion projects in Germany. | EDO-internal — no maDMP slot (register #23) |
+| `project/dataset/usage_description` | BBPlG power line project point dataset and metadata schema (variant 2) for trumph testing ecosystem integration. | EDO-internal — merge into `dataset/description` declined (register #23) |
+| `project/dataset/usage_support` | No | EDO-internal — no maDMP slot (register #23) |
+| `project/dataset/usage_technology` | Python pandas and OEMETADATA specification. | EDO-internal — no maDMP slot (register #23) |
+| `project/dataset/interoperability` | CSV and JSON | EDO-internal — overlaps `distribution/format` (from `dataset/format`); dedupe declined, revisit CF2-013 (register #23) |
+| `project/dataset/interoperability` | Testing ecosystem | EDO-internal — no maDMP slot (register #23) |
+| `project/dataset/interoperability` | Available on Open Testing ecosystem Platform | EDO-internal — no maDMP slot (register #23) |
 
 ## (d) Metadata & quality — 8 values → decided in [[CF1-009-T03]]
 
-| attribute | text | note |
+| attribute | text | decision (2026-12-05) |
 |---|---|---|
-| `project/dataset/metadata/scope` | DMP | |
-| `project/dataset/metadata/standards` | OEMETADATA Standard | |
-| `project/dataset/metadata/standards` | Open trumph testing ecosystem Ontology | |
-| `project/dataset/metadata/mappings` | 0 | |
-| `project/dataset/metadata/creation_automatic` | Most of. | |
-| `project/dataset/reproducibility` | Fully reproducible via official BNetzA sources[cite: 2] and OEMETADATA specification. | |
-| `project/dataset/creation_methods` | Bundesnetzagentur (BNetzA) BBPlG network expansion variant 2 data extraction pipeline. | |
-| `project/research_question/title` | Analysis of BNetzA power line project points (variant 2) under BBPlG. | no literal cluster match — assigned to (d) as context/quality metadata; decision may also be "EDO-internal" |
+| `project/dataset/metadata/scope` | DMP | EDO-internal — no maDMP slot (register #23) |
+| `project/dataset/metadata/standards` | OEMETADATA Standard | **MAPPED** → `dataset.metadata[*].standard` — linkml-map `MetadataStandard` derivation + `verify_metadata.py`; target schema extended (register #22) |
+| `project/dataset/metadata/standards` | Open trumph testing ecosystem Ontology | **MAPPED** → `dataset.metadata[*].standard` (collection row 1; register #22) |
+| `project/dataset/metadata/mappings` | 0 | EDO-internal — no maDMP slot (register #23) |
+| `project/dataset/metadata/creation_automatic` | Most of. | EDO-internal — no maDMP slot (register #23) |
+| `project/dataset/reproducibility` | Fully reproducible via official BNetzA sources[cite: 2] and OEMETADATA specification. | EDO-internal — merge into `data_quality_assurance` declined (register #23) |
+| `project/dataset/creation_methods` | Bundesnetzagentur (BNetzA) BBPlG network expansion variant 2 data extraction pipeline. | EDO-internal — merge declined (register #23) |
+| `project/research_question/title` | Analysis of BNetzA power line project points (variant 2) under BBPlG. | EDO-internal — project-level context, covered by DMP title/description (register #23) |
 
 ## (e) People & funders — 6 values → decided in [[CF1-009-T04]]
 

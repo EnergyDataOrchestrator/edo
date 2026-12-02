@@ -61,9 +61,6 @@ kanban-plugin: board
 	  - [ ] 🔴 [[CF1-002-T03-S02]] Link results to reuse / describe / enrich entry points
 - [ ] 🔴 [[CF1-002-T04]] Validate the subject-search scenario end-to-end
 	  - [ ] 🔴 [[CF1-002-T04-S01]] Run the search flows against populated candidate data
-- [ ] 🔴 [[CF1-009-T03]] Decide clusters (c) reuse & usage, (d) metadata & quality
-	  - [ ] 🔴 [[CF1-009-T03-S01]] Cluster (c) reuse & usage: mapped or EDO-internal
-	  - [ ] 🔴 [[CF1-009-T03-S02]] Cluster (d) metadata & quality: mapped or EDO-internal
 - [ ] 🔴 [[CF1-009-T04]] Decide clusters (e) people & funders, (f) sharing & legal
 	  - [ ] 🔴 [[CF1-009-T04-S01]] Cluster (e) people & funders: mapped or EDO-internal
 	  - [ ] 🔴 [[CF1-009-T04-S02]] Cluster (f) sharing & legal: mapped or EDO-internal
@@ -164,6 +161,9 @@ kanban-plugin: board
 
 ## Done
 
+- [x] 🔴 [[CF1-009-T03]] Decide clusters (c) reuse & usage, (d) metadata & quality — done (17/17 decided via the [[CF2-013]] decision→derivation→verification loop per the `linkml-map-seed` skill: 3 **mapped** rows — `dataset/uri` → after-distribution `access_url` (`AccessUrl` + `verify_access_url.py`), `metadata/standards` collection → `dataset.metadata[*].standard` (`MetadataStandard` + `verify_metadata.py`, target schema extended with optional `Metadata` block) — and 14 **EDO-internal** (register #23); register #21–#23; triage (c)/(d) annotated; all 4 harnesses + `discover` green)
+	- [x] 🔴 [[CF1-009-T03-S01]] Cluster (c) reuse & usage: mapped or EDO-internal — done (dataset/uri MAPPED → AccessUrl; 8 EDO-internal)
+	- [x] 🔴 [[CF1-009-T03-S02]] Cluster (d) metadata & quality: mapped or EDO-internal — done (metadata/standards MAPPED → MetadataStandard ×2; 6 EDO-internal)
 - [x] 🔴 [[CF1-009-T02]] Decide clusters (a) dates & phases, (b) storage & versioning — done (pilot for CF2-013: 14/14 values decided — 1 **mapped**: `storage/type` → during-distribution `host.title` as the linkml-map `Host` derivation in `schema/transformations/answers__to__madmp/` + `verify_host.py` PASS, `verify_cost.py` regression PASS, registry `discover` clean; 13 **EDO-internal** (register #20); gap register #19/#20 in `madmp-exporter/docs/catalog-gaps.md`; triage annotated)
 	- [x] 🔴 [[CF1-009-T02-S01]] Cluster (a) dates & phases: mapped or EDO-internal — done (8/8 EDO-internal: 6 process dates, archiving date, deletion; alternatives declined by user)
 	- [x] 🔴 [[CF1-009-T02-S02]] Cluster (b) storage & versioning: mapped or EDO-internal — done (storage/type MAPPED → Host derivation; versioning×3, software_documentation, size/volume EDO-internal)
