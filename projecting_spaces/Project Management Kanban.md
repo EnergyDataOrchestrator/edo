@@ -83,9 +83,9 @@ kanban-plugin: board
 - [x] 🔵 [[CF2-010-T01]] Scaffold the Textual app + command palette over the edo-infra CLI — done (S01 via [[CF2-012-T04]] + `tui` extra; S02 palette: click-introspected catalog, auto-generated option form, `python -m edo_infra` worker subprocess, output screen; 27 tests, infrastructure `cb8c7c7`+`062608d`)
 	- [x] 🔵 [[CF2-010-T01-S01]] Scaffold the TUI app + `tui` entry point + textual extra (lazy import) — done (delivered by [[CF2-012-T04]] + extra completion: `EdoAdminApp` in `admin_tui_app.py`, `edo-infra tui`, `textual` now the `tui` optional-dependency with loud exit-2 error when missing; 23 tests)
 	- [x] 🔵 [[CF2-010-T01-S02]] Command palette/menu over the existing click commands (option editing, `--rdmo-app` default) — done (click-group introspection, option form from click params with defaults, `__main__.py` subprocess execution, output screen; end-to-end pilot test; infrastructure `062608d`)
-- [ ] 🔵 [[CF2-010-T02]] Questionary management view (reuse `rdmo_questionary_tui`)
-	- [ ] 🔵 [[CF2-010-T02-S01]] Variant list + install state (reuse inspect/list machinery)
-	- [ ] 🔵 [[CF2-010-T02-S02]] Preview + add/remove actions wired to the package API
+- [x] 🔵 [[CF2-010-T02]] Questionary management view (reuse `rdmo_questionary_tui`) — done (list/preview/add/remove on the FEAT-010 machinery, injectable connection for tests; 35 tests, pyright 0/0, infrastructure `eae7a83`)
+	- [x] 🔵 [[CF2-010-T02-S01]] Variant list + install state (reuse inspect/list machinery) — done (`variant_states()` on `orm_ops.inspect_script`; `QuestionaryScreen` refresh via thread worker + `call_from_thread`; pilot test, infrastructure `eae7a83`)
+	- [x] 🔵 [[CF2-010-T02-S02]] Preview + add/remove actions wired to the package API — done (`preview_text()` reuses `preview.preview_variant`; add/remove on `orm_ops` payloads via `run_in_host`; remove behind the reusable confirm gate, results in the output pane; infrastructure `eae7a83`)
 - [ ] 🔵 [[CF2-010-T03]] Projects & instance views with confirm gates *(stretch, Sprint 2)*
 	- [ ] 🔵 [[CF2-010-T03-S01]] Project actions (DOI with catalog picker + feasibility reuse, datapackage, add-dataset)
 	- [x] 🔵 [[CF2-010-T03-S02]] Instance actions + confirm screens for destructive commands — done (reusable `ConfirmScreen` ModalScreen[bool], y/n/esc, decision via push_screen callback; destructive commands gated before the run worker; 29 tests incl. cancel-blocks + confirm-runs-dry-run, infrastructure `5f7aa9f`)
