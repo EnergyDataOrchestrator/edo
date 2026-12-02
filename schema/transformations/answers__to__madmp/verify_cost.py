@@ -32,7 +32,7 @@ sys.path.insert(0, str(EXPORTER / "src"))
 sys.path.insert(0, str(EXPORTER / "tests"))
 
 from rdmo_madmp_exporter.renderer import MaDMPRenderer  # noqa: E402
-from fakes import FakeExport  # noqa: E402
+from fakes import FakeExport  # type: ignore[import-not-found]  # noqa: E402
 from linkml_map.transformer.object_transformer import ObjectTransformer  # noqa: E402
 from linkml_runtime import SchemaView  # noqa: E402
 
@@ -47,6 +47,14 @@ def load_ground_truth() -> list[dict]:
     data = json.loads(GROUND_TRUTH.read_text())
     rows = data["answers"] if isinstance(data, dict) else data
     return [r for r in rows if r.get("attribute", "").startswith("project/costs/")]
+
+
+def load_mapping() -> dict:
+    """The bundled bespoke mapping (loud if it is not a mapping)."""
+    mapping = yaml.safe_load(MAPPING_FILE.read_text())
+    if not isinstance(mapping, dict):
+        raise SystemExit(f"mapping is not a mapping: {MAPPING_FILE}")
+    return mapping
 
 
 def linkml_transformer() -> ObjectTransformer:
@@ -86,7 +94,10 @@ def bespoke_costs(rows: list[dict], mapping: dict) -> dict[str, dict]:
     provider = FakeExport(rows)
     renderer = MaDMPRenderer(mapping, provider)
     out: dict[str, dict] = {}
-    for spec in mapping["dmp"]["cost"]:
+    cost_specs = mapping["dmp"]["cost"]
+    if not isinstance(cost_specs, list):
+        raise SystemExit("mapping['dmp']['cost'] is not a list")
+    for spec in cost_specs:
         cost = renderer.get_cost(spec)
         if cost is not None:
             out[spec["attribute"]] = cost
@@ -97,17 +108,17 @@ def compare(name: str, bespoke: dict[str, dict], linkml: dict[str, dict],
             options: dict) -> list[str]:
     problems: list[str] = []
     for attr in sorted(set(bespoke) | set(linkml)):
-        b, l = bespoke.get(attr), linkml.get(attr)
-        if b is None or l is None:
-            problems.append(f"{name} {attr}: presence mismatch bespoke={b is not None} linkml={l is not None}")
+        b, lnk = bespoke.get(attr), linkml.get(attr)
+        if b is None or lnk is None:
+            problems.append(f"{name} {attr}: presence mismatch bespoke={b is not None} linkml={lnk is not None}")
             continue
         for key in ("title", "value", "description"):
-            if b.get(key) != l.get(key):
-                problems.append(f"{name} {attr}.{key}: bespoke={b.get(key)!r} linkml={l.get(key)!r}")
+            if b.get(key) != lnk.get(key):
+                problems.append(f"{name} {attr}.{key}: bespoke={b.get(key)!r} linkml={lnk.get(key)!r}")
         # currency: bespoke applies the ISO CV; linkml emits the raw code —
         # the driver must apply the CV (documented engine capability). Here we
         # check the CV-equivalence: raw code present in CV <=> bespoke emitted it.
-        bc, lc = b.get("currency_code"), l.get("currency_code")
+        bc, lc = b.get("currency_code"), lnk.get("currency_code")
         cv = options.get("currency_codes", [])
         if lc is not None and lc not in cv:
             problems.append(f"{name} {attr}.currency_code: linkml={lc!r} not in CV (driver must filter)")
@@ -117,10 +128,12 @@ def compare(name: str, bespoke: dict[str, dict], linkml: dict[str, dict],
 
 
 def main() -> int:
-    mapping = yaml.safe_load(MAPPING_FILE.read_text())
+    mapping = load_mapping()
     rows = load_ground_truth()
+    cost_specs = mapping["dmp"]["cost"]
+    assert isinstance(cost_specs, list)
     print(f"ground truth: {len(rows)} answered cost rows "
-          f"({len(mapping['dmp']['cost']) - len(rows)} leaves unanswered)")
+          f"({len(cost_specs) - len(rows)} leaves unanswered)")
 
     # 1. ground-truth equivalence (no units stored in the dump)
     bespoke = bespoke_costs(rows, mapping)
@@ -130,7 +143,7 @@ def main() -> int:
 
     # 2. synthetic unit rows: description + currency path
     unit_rows = []
-    for spec in mapping["dmp"]["cost"]:
+    for spec in cost_specs:
         unit_rows.append({"attribute": spec["attribute"], "set_index": 0,
                           "collection_index": 0, "text": "1500",
                           "value": "1500", "unit": "Euro", "option": None,
@@ -144,7 +157,7 @@ def main() -> int:
     problems += compare("synthetic-unit", bespoke_u, linkml_u, mapping.get("options", {}))
 
     # 3. unanswered leaves: absent on both sides
-    missing = [c["attribute"] for c in mapping["dmp"]["cost"]
+    missing = [c["attribute"] for c in cost_specs
                if c["attribute"] not in {r["attribute"] for r in rows}]
     print(f"unanswered leaves (both engines skip): {len(missing)}")
 
