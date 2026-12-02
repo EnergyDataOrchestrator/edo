@@ -81,7 +81,7 @@ kanban-plugin: board
 ## CF2 · Backlog
 
 - [ ] 🔵 [[CF2-010-T01]] Scaffold the Textual app + command palette over the edo-infra CLI
-	- [ ] 🔵 [[CF2-010-T01-S01]] Scaffold the TUI app + `tui` entry point + textual extra (lazy import)
+	- [x] 🔵 [[CF2-010-T01-S01]] Scaffold the TUI app + `tui` entry point + textual extra (lazy import) — done (delivered by [[CF2-012-T04]] + extra completion: `EdoAdminApp` in `admin_tui_app.py`, `edo-infra tui`, `textual` now the `tui` optional-dependency with loud exit-2 error when missing; 23 tests)
 	- [ ] 🔵 [[CF2-010-T01-S02]] Command palette/menu over the existing click commands (option editing, `--rdmo-app` default)
 - [ ] 🔵 [[CF2-010-T02]] Questionary management view (reuse `rdmo_questionary_tui`)
 	- [ ] 🔵 [[CF2-010-T02-S01]] Variant list + install state (reuse inspect/list machinery)
