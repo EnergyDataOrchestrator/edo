@@ -65,16 +65,6 @@ kanban-plugin: board
 
 ## CF2 · Backlog
 
-- [x] 🔵 [[CF2-010-T01]] Scaffold the Textual app + command palette over the edo-infra CLI — done (S01 via [[CF2-012-T04]] + `tui` extra; S02 palette: click-introspected catalog, auto-generated option form, `python -m edo_infra` worker subprocess, output screen; 27 tests, infrastructure `cb8c7c7`+`062608d`)
-	- [x] 🔵 [[CF2-010-T01-S01]] Scaffold the TUI app + `tui` entry point + textual extra (lazy import) — done (delivered by [[CF2-012-T04]] + extra completion: `EdoAdminApp` in `admin_tui_app.py`, `edo-infra tui`, `textual` now the `tui` optional-dependency with loud exit-2 error when missing; 23 tests)
-- [x] 🔵 [[CF2-010-T02]] Questionary management view (reuse `rdmo_questionary_tui`) — done (list/preview/add/remove on the FEAT-010 machinery, injectable connection for tests; 35 tests, pyright 0/0, infrastructure `eae7a83`)
-	- [x] 🔵 [[CF2-010-T02-S01]] Variant list + install state (reuse inspect/list machinery) — done (`variant_states()` on `orm_ops.inspect_script`; `QuestionaryScreen` refresh via thread worker + `call_from_thread`; pilot test, infrastructure `eae7a83`)
-	- [x] 🔵 [[CF2-010-T02-S02]] Preview + add/remove actions wired to the package API — done (`preview_text()` reuses `preview.preview_variant`; add/remove on `orm_ops` payloads via `run_in_host`; remove behind the reusable confirm gate, results in the output pane; infrastructure `eae7a83`)
-- [x] 🔵 [[CF2-010-T03]] Projects & instance views with confirm gates *(stretch, Sprint 2)* — done (S01 `ProjectScreen` + S02 confirm gates; infrastructure `c3bd67f`+`5f7aa9f`)
-	- [x] 🔵 [[CF2-010-T03-S01]] Project actions (DOI with catalog picker + feasibility reuse, datapackage, add-dataset) — done (`ProjectScreen`, `p`: DOI input + installed-catalog RadioSet + `c` feasibility check + create-when-FEASIBLE on the FEAT-013 machinery; datapackage/add-dataset run via the palette option forms; 40 tests, infrastructure `c3bd67f`)
-- [x] 🔵 [[CF2-010-T04]] Live output pane + testability *(stretch, Sprint 2)* — done (streaming pane + chip + cancel, offline test gate; 42 passed, infrastructure `74c2af7`+`a38ba48`)
-	- [x] 🔵 [[CF2-010-T04-S01]] Streaming output pane + exit-status surface (two-env pattern) — done (OutputScreen streaming mode: lines appended live from the palette worker, chip RUNNING/OK/FAILED/CANCELLED, `x` cancels the running child; infrastructure `74c2af7`)
-	- [x] 🔵 [[CF2-010-T04-S02]] Unit tests with injected connections + headless TUI tests — done (reconciled: FakeConn coverage from the T02/T03 commits + headless pilots in test_admin_tui.py; `live` marker registered, `pytest -m "not live"` green; infrastructure `a38ba48`)
 - [ ] 🔵 [[CF2-011-T01]] Inventory Pigeon attributes vs. the standard RDMO attribute tree (per variant)
 	- [ ] 🔵 [[CF2-011-T01-S01]] Extract the Pigeon attribute inventory (per variant) from the XML sources
 	- [ ] 🔵 [[CF2-011-T01-S02]] Match against the RDMO standard attribute tree; classify mapped / EDO-internal / unmapped
@@ -85,7 +75,6 @@ kanban-plugin: board
 	- [ ] 🔵 [[CF2-011-T03-S01]] Wire the loader into the exporter mapping spec / renderer
 	- [ ] 🔵 [[CF2-011-T03-S02]] Verify end-to-end export of a Pigeon project (live smoke) + document EDO-internal decisions
 - [ ] 🔵 [[CF2-009]] Generate RDMO questionary artifacts from a platform schema ([[FEAT-014]])
-- [x] 🔵 [[CF2-012-T03]] Transformation abstraction: bespoke + linkml-map engines (extend, don't transform; cost slice migrated) — done (S01–S05; socket-rdmo `5befbf9`, `0f339ef`+`22ac3ea`, `702ae61`, `4e15c69`)
 - [ ] 🔵 [[CF2-013]] Mapping TUI — generate/edit/run mappings (bespoke renderer vs linkml-map), parametrised performance comparison; M1 = linkml-map renderer v2 identical on the seed · story card ([[CF2-013]])
 - [ ] 🔵 [[CF2-013-T01]] linkml-map-backed renderer v2: identical maDMP on the seed (M1)
 	- [ ] 🔵 [[CF2-013-T01-S01]] Author `answers__to__madmp` linkml-map spec (seed parity target; absorbs remaining-section derivations, on demand)
@@ -152,10 +141,21 @@ kanban-plugin: board
 
 ## Done
 
+- [x] 🔵 [[CF2-010-T02]] Questionary management view (reuse `rdmo_questionary_tui`) — done (list/preview/add/remove on the FEAT-010 machinery, injectable connection for tests; 35 tests, pyright 0/0, infrastructure `eae7a83`)
+	- [x] 🔵 [[CF2-010-T02-S01]] Variant list + install state (reuse inspect/list machinery) — done (`variant_states()` on `orm_ops.inspect_script`; `QuestionaryScreen` refresh via thread worker + `call_from_thread`; pilot test, infrastructure `eae7a83`)
+	- [x] 🔵 [[CF2-010-T02-S02]] Preview + add/remove actions wired to the package API — done (`preview_text()` reuses `preview.preview_variant`; add/remove on `orm_ops` payloads via `run_in_host`; remove behind the reusable confirm gate, results in the output pane; infrastructure `eae7a83`)
+- [x] 🔵 [[CF2-010-T03]] Projects & instance views with confirm gates *(stretch, Sprint 2)* — done (S01 `ProjectScreen` + S02 confirm gates; infrastructure `c3bd67f`+`5f7aa9f`)
+	- [x] 🔵 [[CF2-010-T03-S01]] Project actions (DOI with catalog picker + feasibility reuse, datapackage, add-dataset) — done (`ProjectScreen`, `p`: DOI input + installed-catalog RadioSet + `c` feasibility check + create-when-FEASIBLE on the FEAT-013 machinery; datapackage/add-dataset run via the palette option forms; 40 tests, infrastructure `c3bd67f`)
+- [x] 🔵 [[CF2-010-T01]] Scaffold the Textual app + command palette over the edo-infra CLI — done (S01 via [[CF2-012-T04]] + `tui` extra; S02 palette: click-introspected catalog, auto-generated option form, `python -m edo_infra` worker subprocess, output screen; 27 tests, infrastructure `cb8c7c7`+`062608d`)
+	- [x] 🔵 [[CF2-010-T01-S01]] Scaffold the TUI app + `tui` entry point + textual extra (lazy import) — done (delivered by [[CF2-012-T04]] + extra completion: `EdoAdminApp` in `admin_tui_app.py`, `edo-infra tui`, `textual` now the `tui` optional-dependency with loud exit-2 error when missing; 23 tests)
+- [x] 🔵 [[CF2-010-T04]] Live output pane + testability *(stretch, Sprint 2)* — done (streaming pane + chip + cancel, offline test gate; 42 passed, infrastructure `74c2af7`+`a38ba48`)
+	- [x] 🔵 [[CF2-010-T04-S01]] Streaming output pane + exit-status surface (two-env pattern) — done (OutputScreen streaming mode: lines appended live from the palette worker, chip RUNNING/OK/FAILED/CANCELLED, `x` cancels the running child; infrastructure `74c2af7`)
+	- [x] 🔵 [[CF2-010-T04-S02]] Unit tests with injected connections + headless TUI tests — done (reconciled: FakeConn coverage from the T02/T03 commits + headless pilots in test_admin_tui.py; `live` marker registered, `pytest -m "not live"` green; infrastructure `a38ba48`)
+- [x] 🔵 [[CF2-012-T03]] Transformation abstraction: bespoke + linkml-map engines (extend, don't transform; cost slice migrated) — done (S01–S05; socket-rdmo `5befbf9`, `0f339ef`+`22ac3ea`, `702ae61`, `4e15c69`)
+
 - [x] 🔴 [[CF1-009-T05]] Apply mapping decisions + verify parity (bespoke baseline vs `answers__to__madmp` derivations) — done · bespoke renderer/mapping/traceability carry all T02–T04 decisions; 5/5 harnesses engine-equality PASS, live #14 IDENTICAL, gaps 49 → 3 (merged via socket-rdmo PR #6 `87074ca`)
 	- [x] 🔴 [[CF1-009-T05-S01]] Apply mapping-spec edits (canonical `madmp-export.mapping.yaml`) — done (4 sources + `certified_with` `default: ''`; #25 resolved — yesno widget has no option URI, option-map impossible)
 	- [x] 🔴 [[CF1-009-T05-S02]] Verify fresh UI export IDENTICAL + derivation parity; register EDO-internal decisions — done (live plugin render == offline render.json; gaps 49 → 3; register #25 re-worded + changelog 2026-12-06)
-
 - [x] 🔴 [[CF1-009-T04]] Decide clusters (e) people & funders, (f) sharing & legal — done (18/18 decided via the [[CF2-013]] decision→derivation→verification loop per the `linkml-map-seed` skill: **5 mapped** — `funder/{id,name}` + `coordination/name` (person) confirmed **already exported** by the bespoke mapping (trace-coverage artifacts, trace fix in T05); `sharing/repository` → after-distribution `host.title` **fallback** candidate behind `preservation/repository` (`Host` derivation extended, slice 5 + `verify_repository_host.py` PASS, `verify_host.py` filter updated same-iteration, `discover` clean); `preservation/certification` KEEP-MAPPED (option-map `0`→empty fix in T05) — and **13 EDO-internal** (register #26); register #24/#25; triage (e)/(f) annotated; all 5 harnesses + `discover` green)
 	- [x] 🔴 [[CF1-009-T04-S01]] Cluster (e) people & funders: mapped or EDO-internal — done (bespoke probe: funder + coordination person already exported — gap list was a trace-coverage artifact; 3 EDO-internal)
 	- [x] 🔴 [[CF1-009-T04-S02]] Cluster (f) sharing & legal: mapped or EDO-internal — done (sharing/repository MAPPED → Host fallback; certification KEEP-MAPPED w/ T05 option-map fix; 10 EDO-internal)
