@@ -200,9 +200,10 @@ const groupBy = (arr, keyfn) => {
 
 const pages = [].concat(
   pagesIn("EDO/Artefacts/05_Cards"),
-  pagesIn("EDO/Artefacts/06_Tasks"),
-  pagesIn("EDO/Features")
+  pagesIn("EDO/Artefacts/06_Tasks")
 );
+// Features are organisation-level containers (they name branches, not
+// workload) — excluded from the per-assignee grouping on purpose.
 
 const byAssignee = groupBy(pages, p => p.assignee || "Unassigned")
   .map(g => {
