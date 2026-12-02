@@ -167,11 +167,10 @@ kanban-plugin: board
 
 ## In Progress
 
-- [ ] 🔵 [[CF2-012-T01]] Convention + registry module — S01/S02 done, S03 open
+- [x] 🔵 [[CF2-012-T01]] Convention + registry module — done (S01/S02/S03 all done; registry module lives on the `feat/transformation-registry` branch of socket-rdmo, pending PR)
 	- [x] 🔵 [[CF2-012-T01-S01]] Write the `transformations/` convention README
 	- [x] 🔵 [[CF2-012-T01-S02]] Implement TransformSpec/discover() with loud-error validation + tests
-	- [ ] 🔵 [[CF2-012-T01-S03]] Migrate the three trafos specs into the tree (update fuseki-proto references)
-
+	- [x] 🔵 [[CF2-012-T01-S03]] Migrate the three trafos specs into the tree (update fuseki-proto references) — done (tree + fuseki-proto mirror rewired; specs verified through the linkml-map engine)
 
 
 ## Done

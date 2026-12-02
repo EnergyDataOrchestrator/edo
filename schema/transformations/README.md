@@ -13,6 +13,7 @@ transforms`, key `t`), with no code change.
 ```
 schema/transformations/
   README.md                          # this convention
+  patterns.md                        # rule catalogue (P/S/C) behind the specs
   <source>__to__<target>/            # one folder per transformation
     map.linkml-map.yaml              # THE specification — all mapping logic
     README.md                        # provenance: cards, engine, verification
@@ -26,11 +27,16 @@ Naming rules:
 * `source_schema` / `target_schema` inside the spec point at the canonical
   LinkML schemas (repo paths or URIs).
 
+Current transformations: `columns__to__internal` (UPL-004 Stage 2 A, C1–C5),
+`dmp__to__internal` (CF2-004, P1–P47), `sms__to__internal` (CF2-004, S1–S16).
+
 ## Legacy flat specs
 
-Until a spec migrates (CF2-012-T01-S03), a `*.linkml-map.yaml` file placed
-**directly** in a scanned root is also recognised (trafos-style). The registry
-lists it, but the target state is one folder per transformation.
+Retired 2026-12-04 (CF2-012-T01-S03): the three founding specs now live in
+their `<source>__to__<target>/` folders. The legacy rule (a `*.linkml-map.yaml`
+file placed directly in a scanned root is also recognised, trafos-style) is
+kept in the discovery contract for tolerance, but **no canonical spec lives
+flat** anymore; new transformations must use the folder layout.
 
 ## Discovery contract
 
