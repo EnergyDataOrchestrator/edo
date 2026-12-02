@@ -167,10 +167,6 @@ kanban-plugin: board
 
 ## In Progress
 
-- [x] 🔵 [[CF2-012-T01]] Convention + registry module — done (S01/S02/S03 all done; registry module lives on the `feat/transformation-registry` branch of socket-rdmo, pending PR)
-	- [x] 🔵 [[CF2-012-T01-S01]] Write the `transformations/` convention README
-	- [x] 🔵 [[CF2-012-T01-S02]] Implement TransformSpec/discover() with loud-error validation + tests
-	- [x] 🔵 [[CF2-012-T01-S03]] Migrate the three trafos specs into the tree (update fuseki-proto references) — done (tree + fuseki-proto mirror rewired; specs verified through the linkml-map engine)
 
 
 ## Done
@@ -182,9 +178,13 @@ kanban-plugin: board
 	- [x] 🔴 [[CF1-004-T02-S01]] Expose the maDMP export over the RDMO HTTP API
 	- [x] 🔴 [[CF1-004-T02-S02]] Export `dmp/funding` from the RDMO funder answers
 
-- [x] 🔵 [[CF2-012-T02]] Expose the registry in rdmo-questionary-tui (CLI + TUI) — done (CLI `transforms` subcommand + TUI TransformsScreen; pending socket-rdmo PR)
+- [x] 🔵 [[CF2-012-T02]] Expose the registry in rdmo-questionary-tui (CLI + TUI) — done (CLI `transforms` subcommand + TUI TransformsScreen; merged via socket-rdmo PR #5)
 	- [x] 🔵 [[CF2-012-T02-S01]] CLI `transforms` subcommand with roots handling
 	- [x] 🔵 [[CF2-012-T02-S02]] TUI registry view (TransformsScreen)
+- [x] 🔵 [[CF2-012-T01]] Convention + registry module — done (S01/S02/S03; module merged via socket-rdmo PR #5)
+	- [x] 🔵 [[CF2-012-T01-S01]] Write the `transformations/` convention README
+	- [x] 🔵 [[CF2-012-T01-S02]] Implement TransformSpec/discover() with loud-error validation + tests
+	- [x] 🔵 [[CF2-012-T01-S03]] Migrate the three trafos specs into the tree (update fuseki-proto references) — done (tree + fuseki-proto mirror rewired; specs verified through the linkml-map engine)
 - [x] 🔴 [[CF1-008-T02]] Decide & answer the cost questions in RDMO project #14 (re-imported Measurement_02) — done (18 cost leaves answered; personnel in PM, non-personnel in Euro; "no costs" path exercised)
 	- [x] 🔴 [[CF1-008-T02-S01]] Answer each cost item with an amount (value + currency)
 	- [x] 🔴 [[CF1-008-T02-S02]] Mark explicit "no costs" items as `0` for decided-omitted cases
