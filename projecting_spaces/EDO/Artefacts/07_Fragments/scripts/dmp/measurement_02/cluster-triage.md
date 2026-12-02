@@ -6,27 +6,27 @@ Every answered-but-not-exported value is assigned to exactly one cluster. Values
 
 ## (a) Dates & phases — 8 values → decided in [[CF1-009-T02]]
 
-| attribute | text |
-|---|---|
-| `project/dataset/data_collection_start` | 2027-01-01 |
-| `project/dataset/data_collection_end` | 2027-03-31 |
-| `project/dataset/data_cleansing_start` | 2027-06-01 |
-| `project/dataset/data_cleansing_end` | 2027-06-13 |
-| `project/dataset/data_analysis_start` | 2027-06-13 |
-| `project/dataset/data_analysis_end` | 2027-07-31 |
-| `project/dataset/preservation/data_archiving_date` | 2027-01-22 |
-| `project/dataset/sensitive_data/personal_data/deletion` | 2027-01-15 |
+| attribute | text | decision (2026-12-05) |
+|---|---|---|
+| `project/dataset/data_collection_start` | 2027-01-01 | EDO-internal — no maDMP slot (register #20) |
+| `project/dataset/data_collection_end` | 2027-03-31 | EDO-internal — no maDMP slot (register #20) |
+| `project/dataset/data_cleansing_start` | 2027-06-01 | EDO-internal — no maDMP slot (register #20) |
+| `project/dataset/data_cleansing_end` | 2027-06-13 | EDO-internal — no maDMP slot (register #20) |
+| `project/dataset/data_analysis_start` | 2027-06-13 | EDO-internal — no maDMP slot (register #20) |
+| `project/dataset/data_analysis_end` | 2027-07-31 | EDO-internal — no maDMP slot (register #20) |
+| `project/dataset/preservation/data_archiving_date` | 2027-01-22 | EDO-internal — maDMP 1.2 has no archiving slot; EDO target subset lacks `available_until`/`backup_*` (register #20) |
+| `project/dataset/sensitive_data/personal_data/deletion` | 2027-01-15 | EDO-internal — no maDMP slot; S&P-entry alternative declined (register #20) |
 
 ## (b) Storage & versioning — 6 values → decided in [[CF1-009-T02]]
 
-| attribute | text | note |
+| attribute | text | decision (2026-12-05) |
 |---|---|---|
-| `project/dataset/storage/type` | GitLab. | |
-| `project/dataset/versioning_yesno` | 1 | |
-| `project/dataset/versioning_strategy` | Internal GitLab (KIT) | |
-| `project/dataset/versioning_tool` | KIT GitLab | |
-| `project/dataset/software_documentation` | 1 | |
-| `project/dataset/size/volume` | 2 MBits | assigned here as a storage-size property; no better-fitting cluster |
+| `project/dataset/storage/type` | GitLab. | **MAPPED** → `distribution[during]/host.title` — linkml-map `Host` derivation + `verify_host.py` (register #19) |
+| `project/dataset/versioning_yesno` | 1 | EDO-internal — no maDMP slot (register #20) |
+| `project/dataset/versioning_strategy` | Internal GitLab (KIT) | EDO-internal — no maDMP slot (register #20) |
+| `project/dataset/versioning_tool` | KIT GitLab | EDO-internal — no maDMP slot (register #20) |
+| `project/dataset/software_documentation` | 1 | EDO-internal — no maDMP slot (register #20) |
+| `project/dataset/size/volume` | 2 MBits | EDO-internal — byte-size schema extension declined (register #20) |
 
 ## (c) Reuse & usage — 9 values → decided in [[CF1-009-T03]]
 

@@ -61,9 +61,6 @@ kanban-plugin: board
 	  - [ ] 🔴 [[CF1-002-T03-S02]] Link results to reuse / describe / enrich entry points
 - [ ] 🔴 [[CF1-002-T04]] Validate the subject-search scenario end-to-end
 	  - [ ] 🔴 [[CF1-002-T04-S01]] Run the search flows against populated candidate data
-- [ ] 🔴 [[CF1-009-T02]] Decide clusters (a) dates & phases, (b) storage & versioning *(pilot: decisions as linkml-map derivations → CF2-013)*
-	- [ ] 🔴 [[CF1-009-T02-S01]] Cluster (a) dates & phases: mapped or EDO-internal
-	- [ ] 🔴 [[CF1-009-T02-S02]] Cluster (b) storage & versioning: mapped or EDO-internal
 - [ ] 🔴 [[CF1-009-T03]] Decide clusters (c) reuse & usage, (d) metadata & quality
 	  - [ ] 🔴 [[CF1-009-T03-S01]] Cluster (c) reuse & usage: mapped or EDO-internal
 	  - [ ] 🔴 [[CF1-009-T03-S02]] Cluster (d) metadata & quality: mapped or EDO-internal
@@ -167,6 +164,9 @@ kanban-plugin: board
 
 ## Done
 
+- [x] 🔴 [[CF1-009-T02]] Decide clusters (a) dates & phases, (b) storage & versioning — done (pilot for CF2-013: 14/14 values decided — 1 **mapped**: `storage/type` → during-distribution `host.title` as the linkml-map `Host` derivation in `schema/transformations/answers__to__madmp/` + `verify_host.py` PASS, `verify_cost.py` regression PASS, registry `discover` clean; 13 **EDO-internal** (register #20); gap register #19/#20 in `madmp-exporter/docs/catalog-gaps.md`; triage annotated)
+	- [x] 🔴 [[CF1-009-T02-S01]] Cluster (a) dates & phases: mapped or EDO-internal — done (8/8 EDO-internal: 6 process dates, archiving date, deletion; alternatives declined by user)
+	- [x] 🔴 [[CF1-009-T02-S02]] Cluster (b) storage & versioning: mapped or EDO-internal — done (storage/type MAPPED → Host derivation; versioning×3, software_documentation, size/volume EDO-internal)
 - [x] 🔴 [[CF1-009-T01]] Re-generate & review the answered-but-not-exported gap list — done (report writer re-implemented as `render_report()` + opt-in `RDMO_REPORT_DIR` artifact writer in the exporter test suite; regenerated against the current catalog + mapping in archived-answers mode: 49 answered-but-not-exported values, 24/24 structural checks; triage in `cluster-triage.md`: (a) 8, (b) 6, (c) 9, (d) 8, (e) 6, (f) 12)
 	- [x] 🔴 [[CF1-009-T01-S01]] Re-run validation to regenerate the candidate-gaps report — done (`validation-report.md` + `render.json` + `ground-truth-answers.json` regenerated; offline 76 passed, live 7 passed)
 	- [x] 🔴 [[CF1-009-T01-S02]] Triage the gap list into the six decision clusters — done (`cluster-triage.md`, partition complete 49/49; one gap MAPPED-BUT-MISSING-IN-OUTPUT: `preservation/certification` — option-map entry needed)
