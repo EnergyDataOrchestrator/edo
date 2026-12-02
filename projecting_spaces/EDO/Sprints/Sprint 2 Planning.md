@@ -35,7 +35,7 @@ related:
 - **Goal:** Ship R2 `v0.4.0` on Wed 2026-12-09 with (a) the edo-infra admin TUI usable for questionary + project administration, (b) a maDMP export where Groups 5 & 6 are fully mapped and validated, (c) [[FEAT-013]]'s DOI drop-in (already merged) released.
 - **Definition of Done (sprint level):**
   - [ ] [[CF1-008]] and [[CF1-009]] stories `done` (acceptance criteria ticked) — Groups 5 & 6 closed
-  - [ ] [[CF2-010]] T01–T02 (TUI scaffold + questionary view) `done`; T03/T04 done or explicitly rolled
+  - [x] [[CF2-010]] T01–T02 (TUI scaffold + questionary view) `done` — T02 closed 2026-12-05 (infrastructure `eae7a83`); T03/T04 done or explicitly rolled
   - [ ] Fresh UI maDMP export IDENTICAL with all trace rows OK (validator)
   - [ ] Features [[FEAT-011]]/[[FEAT-003]] `status: active` with branches open; merged by sprint end
   - [ ] [[REL-004]] cut: tags, CHANGELOGs (parent + infrastructure + socket-rdmo if touched), board ✅, [[EDO Dashboard]]
@@ -74,16 +74,16 @@ related:
 	- [ ] [[CF1-009-T05-S01]] — Apply mapping-spec edits (canonical `madmp-export.mapping.yaml`)
 	- [ ] [[CF1-009-T05-S02]] — Verify fresh UI export IDENTICAL; register EDO-internal decisions
 
-### Story [[CF2-010]] — edo-infra Textual Admin TUI **→ [[FEAT-011]]**
-- [ ] [[CF2-010-T01]] — Scaffold the Textual app + command palette over the edo-infra CLI
-	- [ ] [[CF2-010-T01-S01]] — Scaffold the TUI app + `tui` entry point + textual extra (lazy import)
-	- [ ] [[CF2-010-T01-S02]] — Command palette/menu over the existing click commands
-- [ ] [[CF2-010-T02]] — Questionary management view (reuse `rdmo_questionary_tui`)
-	- [ ] [[CF2-010-T02-S01]] — Variant list + install state
-	- [ ] [[CF2-010-T02-S02]] — Preview + add/remove actions wired to the package API
+### Story [[CF2-010]] — edo-infra Textual Admin TUI **→ [[FEAT-011]]** *(branch `feat/edo-infra-admin-tui` open; T01+T02 committed)*
+- [x] [[CF2-010-T01]] — Scaffold the Textual app + command palette over the edo-infra CLI — done (S01 via [[CF2-012-T04]] + `tui` extra, infrastructure `cb8c7c7`; S02 click-introspected palette + option form + `python -m edo_infra` subprocess worker, `062608d`)
+	- [x] [[CF2-010-T01-S01]] — Scaffold the TUI app + `tui` entry point + textual extra (lazy import)
+	- [x] [[CF2-010-T01-S02]] — Command palette/menu over the existing click commands
+- [x] [[CF2-010-T02]] — Questionary management view (reuse `rdmo_questionary_tui`) — done 2026-12-05 (infrastructure `eae7a83`): list/preview/add/remove on the FEAT-010 machinery, injectable connection for tests; 35 tests, pyright 0/0
+	- [x] [[CF2-010-T02-S01]] — Variant list + install state (reuse inspect/list machinery)
+	- [x] [[CF2-010-T02-S02]] — Preview + add/remove actions wired to the package API
 - [ ] [[CF2-010-T03]] — Projects & instance views with confirm gates *(stretch)*
 	- [ ] [[CF2-010-T03-S01]] — Project actions (DOI with catalog picker + feasibility reuse, datapackage, add-dataset)
-	- [ ] [[CF2-010-T03-S02]] — Instance actions + confirm screens for destructive commands
+	- [x] [[CF2-010-T03-S02]] — Instance actions + confirm screens for destructive commands — done (reusable `ConfirmScreen` gate, cancel-blocks + confirm-runs pilot tests, infrastructure `5f7aa9f`)
 - [ ] [[CF2-010-T04]] — Live output pane + testability *(stretch)*
 	- [ ] [[CF2-010-T04-S01]] — Streaming output pane + exit-status surface
 	- [ ] [[CF2-010-T04-S02]] — Unit tests with injected connections + headless TUI tests
@@ -119,7 +119,7 @@ related:
 | **Wed 12-03** | **Group 5 (costs) — pulled forward, done Tue 12-01 evening.** [[CF1-008-T02]] answered the 18 cost questions on project **#14** (re-imported Measurement_02; project #4 was lost in the instance rebuild); [[CF1-008-T03]] validated + closed gap #13. | `dmp/cost[0..17]` trace rows OK, IDENTICAL; Group 5 closed ✅ |
 | **Thu 12-04** | **Group 6 triage + clusters a/b.** [[CF1-009-T01]] gap list + triage; [[CF1-009-T02]] decide dates/phases, storage/versioning. | Six-cluster decision table started; clusters a+b decided |
 | **Fri 12-05** | **Clusters c–f + FEAT-011 scaffold.** [[CF1-009-T03]]/[[CF1-009-T04]] decisions; [[CF2-010-T01]] TUI scaffold + palette. | All six clusters decided; `edo-infra tui` launches with palette |
-| **Mon 12-07** | **Apply mappings + questionary view.** [[CF1-009-T05]] mapping edits + IDENTICAL verification; [[CF2-010-T02]] questionary view. | No unmapped gap remains; questionary list/preview/add/remove works from the TUI |
+| **Mon 12-07** | **Apply mappings.** [[CF1-009-T05]] mapping edits + IDENTICAL verification; [[CF2-010-T02]] questionary view ✅ done early (12-05, `eae7a83`) — if capacity allows, start the [[CF2-010-T03-S01]] stretch. | No unmapped gap remains; questionary list/preview/add/remove works from the TUI ✅ |
 | **Tue 12-08** | **Stretch + cut prep.** [[CF2-010-T03]]/[[CF2-010-T04]] if capacity allows; else roll. CHANGELOGs, REL-004 pre-flight, board/dashboard reconciliation. | Everything Done or written roll notes; release ready |
 
 **Dependency notes**
@@ -161,7 +161,7 @@ related:
 | 1 | 12-02 | Sprint planned + activated; [[CF2-010]] + T01–T04 (+S01/S02) cards created from [[FEAT-011]] decomposition; branches opened + pushed: `feat/madmp-export-complete` (socket-rdmo), `feat/edo-infra-admin-tui` (infrastructure); [[FEAT-003]]/[[FEAT-011]] → active. **Unplanned pull-in [[FEAT-015]]:** PR #5 merged (registry + exposure); [[CF2-012-T03-S01]] cost derivations + parity harness (infra `f0e54e7`); S02 ABC + bespoke engine (socket-rdmo `5befbf9`, parent `e31e6db`); re-plan of T03 (`6a76a9d`); S03 linkml-map engine + from_bundled + parity tests (socket-rdmo `22ac3ea`/`0f339ef`, parent `f01c5aa`); board-hygiene sweep (`d7f993e`) + dashboard boundary fix (`24d0877`) | [[FEAT-011]] not yet started — capacity moved to [[FEAT-015]]; cut order likely triggered |
 | 2 | 12-03 | | |
 | 3 | 12-04 | | |
-| 4 | 12-05 | [[CF2-012-T03]] **closed**: S04 runtime engine selection + parametrisation (socket-rdmo `702ae61`, parent `0f09fba`, suite 197); S05 headless evaluation harness `transform-eval` — parity matrix + timings, CV-equivalence semantics generalised from S01 (socket-rdmo `4e15c69`); S05/T03 cards → done, board Done lines added; diagnostics hygiene: all 65 pyright errors project-wide fixed (renderer `dmp: dict[str, Any]`, resolve_identifier None-guard, YAML-load isinstance narrowing in verify_cost/linkml/eval, linkml_runtime prefixes cast, fakes-import carve-outs), 0 errors / 0 warnings; TUI 209 + exporter 75 passed, verify_cost regression guard PASS | suites must run separately (TUI tests register the linkml engine; the exporter's not-available test asserts its absence) |
+| 4 | 12-05 | [[CF2-012-T03]] **closed**: S04 runtime engine selection + parametrisation (socket-rdmo `702ae61`, parent `0f09fba`, suite 197); S05 headless evaluation harness `transform-eval` — parity matrix + timings, CV-equivalence semantics generalised from S01 (socket-rdmo `4e15c69`); S05/T03 cards → done, board Done lines added; diagnostics hygiene: all 65 pyright errors project-wide fixed (renderer `dmp: dict[str, Any]`, resolve_identifier None-guard, YAML-load isinstance narrowing in verify_cost/linkml/eval, linkml_runtime prefixes cast, fakes-import carve-outs), 0 errors / 0 warnings; TUI 209 + exporter 75 passed, verify_cost regression guard PASS. **Later that day — [[FEAT-011]]/[[CF2-010-T02]] done**: questionary management view reusing the FEAT-010 machinery (`questionary_view.py` + `QuestionaryScreen`/`PreviewScreen`, injectable connection, shared `tests/conftest.py`); 35 tests, pyright 0/0; infrastructure `eae7a83`, vault `6aac56a` | second sprint commitment (T01+T02) now met early — T03/T04 stretch remains |
 | 5 | 12-07 | [[CF2-012-T04]] **implemented** (stretch): `edo-infra tui` — registry browser over the canonical roots (logic layer `admin_tui.py` + Textual `EdoAdminApp` in `admin_tui_app.py`, `--root` overrides, loud error rows, detail pane, `r`/`q` bindings, exit 2 when `rdmo_questionary_tui` missing); 22 tests incl. Textual pilot smoke, diagnostics 0/0; duplicate-discovery fix — fuseki-proto `inputs/trafos` copies symlinked to the canonical `schema/transformations` tree, newer dmp spec (P43–P47) synced back (parent), registry now 4 specs / 0 errors; T04 card + board done-lines + README `tui` command | [[FEAT-011]] scaffold seed delivered early — T01/T02 commitment on the sprint plan needs revisit at review |
 | 6 | 12-08 | | |
 
