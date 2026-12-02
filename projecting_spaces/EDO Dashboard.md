@@ -47,7 +47,7 @@ dv.table(["Level", "Count", "Done", "% done"],
 const pagesIn = folder => Array.from(dv.pages(`"${folder}"`));
 const STATUS = ["backlog", "in-progress", "review", "done"];
 const color = { "done":"#3fb950", "in-progress":"#58a6ff", "review":"#d29922", "backlog":"#8b949e", "active":"#f0883e" };
-const label = {feature:"Feature", "user-story":"User Story", task:"Task", subtask:"Subtask", "release-note":"Release", bugfix:"Bugfix", decision:"Decision"};
+const label = {feature:"Feature", "user-story":"User Story", task:"Task", subtask:"Subtask", "release-note":"Release", "release-plan":"Release Plan", review:"Review", bugfix:"Bugfix", decision:"Decision"};
 
 // All tracked cards (stories + tasks + subtasks + features + releases). Epics excluded (different status vocab).
 const pages = []
@@ -316,7 +316,7 @@ dv.table(["Card", "Type", "Status", "Epic", "Priority"],
 
 ```dataviewjs
 const pagesIn = folder => Array.from(dv.pages(`"${folder}"`));
-const label = {feature:"Feature", "user-story":"User Story", bugfix:"Bugfix", decision:"Decision", "release-note":"Release", task:"Task", subtask:"Subtask"};
+const label = {feature:"Feature", "user-story":"User Story", bugfix:"Bugfix", decision:"Decision", "release-note":"Release", "release-plan":"Release Plan", review:"Review", task:"Task", subtask:"Subtask"};
 const statuses = ["backlog", "in-progress", "review", "done"];
 
 const pages = [].concat(
@@ -345,7 +345,7 @@ dv.table(
 
 ```dataviewjs
 const pagesIn = folder => Array.from(dv.pages(`"${folder}"`));
-const label = {feature:"Feature", "user-story":"User Story", bugfix:"Bugfix", decision:"Decision", "release-note":"Release", task:"Task", subtask:"Subtask"};
+const label = {feature:"Feature", "user-story":"User Story", bugfix:"Bugfix", decision:"Decision", "release-note":"Release", "release-plan":"Release Plan", review:"Review", task:"Task", subtask:"Subtask"};
 const refName = v => { const x = Array.isArray(v) ? v[0] : v; const s = x && x.path != null ? x.path : String(x || ""); return (String(s).split("/").pop() || "").replace(/\.md$/,""); };
 
 const pages = [].concat(
