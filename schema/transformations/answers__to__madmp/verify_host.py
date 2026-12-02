@@ -53,6 +53,11 @@ MAPPING_FILE = EXPORTER / "src/rdmo_madmp_exporter/data/madmp-export.mapping.yam
 STORAGE_TYPE = "project/dataset/storage/type"
 EXPECTED_TITLE = "GitLab."  # cluster (b) of the CF1-009-T01 triage
 
+# CF1-009-T04 extended the Host derivation: preservation/repository and
+# sharing/repository are now host candidates too (see verify_repository_host.py).
+HOST_CANDIDATES = {STORAGE_TYPE, "project/dataset/preservation/repository",
+                   "project/dataset/sharing/repository"}
+
 
 def load_ground_truth() -> list[dict]:
     data = json.loads(GROUND_TRUTH.read_text())
@@ -131,12 +136,15 @@ def main() -> int:
     print(f"1. linkml {STORAGE_TYPE} -> Host(title={host.get('title')!r})" if host
           else f"1. linkml {STORAGE_TYPE} -> None")
 
-    # 2. every non-storage row -> title=None (driver filters, like Cost)
-    mapped = [r for r in rows if linkml_host(r) is not None]
+    # 2. every non-candidate row -> title=None (driver filters, like Cost);
+    #    preservation/repository + sharing/repository are verified in
+    #    verify_repository_host.py since the CF1-009-T04 fallback slice
+    mapped = [r for r in rows if r.get("attribute") not in HOST_CANDIDATES
+              and linkml_host(r) is not None]
     if mapped:
-        problems.append(f"linkml: {len(mapped)} non-storage ground-truth rows mapped to a Host "
+        problems.append(f"linkml: {len(mapped)} non-candidate ground-truth rows mapped to a Host "
                         f"(driver must filter): {[r['attribute'] for r in mapped]}")
-    print(f"2. non-storage ground-truth rows ({len(rows)}) -> title=None: "
+    print(f"2. non-candidate ground-truth rows ({len(rows)}) -> title=None: "
           f"{'OK' if not mapped else 'FAIL'}")
 
     # 3. bespoke silence for storage/type + after-host from preservation/repository

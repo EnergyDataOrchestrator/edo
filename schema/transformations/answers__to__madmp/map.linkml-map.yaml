@@ -42,6 +42,19 @@ description: |
   per collection element, e.g. OEMETADATA Standard) become one Metadata entry
   each. The bespoke baseline exports metadata/standards nowhere, so
   verify_metadata.py compares the linkml side against the expected literals.
+
+  Fifth slice (CF1-009-T04, 2026-12-06): the after-distribution host gains a
+  fallback candidate. The bespoke renderer fills the after-project
+  distribution host.title ONLY from project/dataset/preservation/repository;
+  the answered project/dataset/sharing/repository row (ground truth:
+  'OpenEnergy Platform') is exported nowhere - the mapped decision lands it on
+  the after-distribution host.title as fallback candidate BEHIND
+  preservation/repository (candidate priority is a DRIVER assembly concern,
+  documented here and in the folder README). Host.title now maps three
+  candidate attributes (storage/type -> during; preservation/repository ->
+  after, first; sharing/repository -> after, fallback); the row-level
+  derivation stays unchanged in shape, so verify_host.py keeps passing with an
+  updated filter and verify_repository_host.py verifies this slice.
 source_schema: answers-source-schema.yaml
 target_schema: ../../../infrastructure/fuseki-proto/inputs/linkml/05_P05_S05_madmp-schema.yaml
 class_derivations:
@@ -108,16 +121,21 @@ class_derivations:
         expr: unit.upper()[:3] if unit else None
   Host:
     populated_from: AnswerRow
-    description: 'CF1-009-T02 slice: repository/storage of a distribution. Mapped decision: the answered
-      project/dataset/storage/type row (e.g. GitLab.) becomes the title of the DURING-project distribution
-      host (the bespoke baseline only fills host.title on the AFTER-project distribution, from project/preservation/repository,
-      and exports storage/type nowhere). Row-level derivation like Cost: non-storage rows yield title=None
-      and are filtered by the DRIVER; the during/after distribution assignment is driver assembly (see
-      folder README).'
+    description: 'CF1-009-T02/T04 slices: repository/storage of a distribution. Mapped decisions: the
+      answered project/dataset/storage/type row (e.g. GitLab.) becomes the title of the DURING-project
+      distribution host (the bespoke baseline exports storage/type nowhere); the answered
+      project/dataset/preservation/repository row keeps its bespoke role as FIRST candidate for the
+      AFTER-project distribution host.title; the answered project/dataset/sharing/repository row (e.g.
+      OpenEnergy Platform, exported nowhere by the bespoke baseline) becomes the FALLBACK candidate
+      behind preservation/repository. Row-level derivation like Cost: non-candidate rows yield title=None
+      and are filtered by the DRIVER; the during/after distribution assignment and the candidate priority
+      (preservation before sharing) are driver assembly (see folder README).'
     slot_derivations:
       title:
-        description: storage/type answer text; None for every other row (driver filters).
-        expr: text if attribute == 'project/dataset/storage/type' else None
+        description: 'Answer text of one of the three host-candidate attributes; None for every other row
+          (driver filters).'
+        expr: text if attribute == 'project/dataset/storage/type' or attribute == 'project/dataset/preservation/repository'
+          or attribute == 'project/dataset/sharing/repository' else None
       url:
         description: No RDMO answer carries a resolvable URL for the storage type yet; stays None until
           a mapped decision provides one (gap register).
