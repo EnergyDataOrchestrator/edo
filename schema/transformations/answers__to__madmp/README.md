@@ -36,6 +36,42 @@ container of the transformation logic. **Slices:**
   concern**. Ground truth contains the `sharing/repository` row but no
   `preservation/repository` row — both sides are probed in
   [`verify_repository_host.py`](verify_repository_host.py).
+* **seed-parity derivations (CF2-013-T01-S01):** the remaining sections of
+  the bespoke document, so the linkml side reaches M1 seed parity. The
+  source contract gains **`ProjectInfo`** (the Project-model fields the
+  bespoke mapping reads via `{project_field}` specs — pk/title/description/
+  created/updated; populated by the DRIVER, not an answer). New
+  derivations, all row-level like Cost/Host:
+  - **dmp header:** `DmpHeader` (title template + created/modified
+    isoformat, from ProjectInfo), `ProjectMeta` (project title/description),
+    `ProjectSchedule` (start/end from the schedule answers). The minted
+    dmp_id (uuid5 over `rdmo:project:{pk}`) stays a DRIVER concern.
+  - **persons:** `Contact` (candidate bases `project/data_management` then
+    `project/coordination`; name path `<base>/name`, mbox `<base>/mbox`),
+    `PreservationContributor` (fixed role template inlined),
+    `MetadataContributor` (role/set filled by the driver from the set
+    element text).
+  - **funding + language:** `FunderName`/`FunderId` (already bespoke-side;
+    type default `url`, fixed `funding_status: granted` = driver),
+    `DmpLanguage` (raw option uri_path; empty CV → dropped).
+  - **dataset fields:** `DatasetDescription`, `DatasetQa` (raw text; the
+    items_list split is driver), `DatasetTitle` (set element text;
+    `Dataset #n` fallback is driver), `DatasetIdentifier`, `DataAccess`,
+    `DistributionFormat`, `PidSystem`, `LicenseRef`, `LicenseStartDate`,
+    `DatasetIssued` (one source attribute, two target slots → two
+    derivations named after their target slot), `Keyword`,
+    `DatasetLanguage`, `PersonalData`, `SensitiveData` (raw yesno text;
+    bool + yes/no/unknown coercion is driver), `PreservationStatement`
+    (checkbox values; `'; '` join is driver), `SecurityAndPrivacy` (fixed
+    title inlined), `DatasetType`. `AccessUrl` gains `storage/uri` as the
+    DURING candidate (bespoke role kept; placement is driver).
+    `certified_with` stays derivation-free — register #12/#25: the yesno
+    widget has no optionset, default `''` means never emitted.
+  - [`verify_dataset_fields.py`](verify_dataset_fields.py) reproduces the
+    bespoke `get_dataset` document from derivations + documented driver
+    assembly (the T01-S02 prototype) on the enriched seed AND the seed
+    alone; the EDO subset flattens the bespoke license list into
+    `license_ref`/`license_start_date` on the distribution.
 
 ## Why the folder carries a source schema
 
@@ -68,12 +104,18 @@ optional.
   the same triage; clusters (e) turned out to be largely trace-coverage
   artifacts — the bespoke side already exports funder + coordination contact
   (see register #24 and the CF1-009-T04 card).
+* **Seed-parity derivations:** CF2-013-T01-S01 (2026-12-07); the remaining
+  sections of the bespoke document (header, persons, funding/language,
+  dataset fields) + the `ProjectInfo` source-contract extension + the
+  `AccessUrl` during candidate; branch `feat/mapping-tui`.
 * **Feeds:** [[CF2-013-T01]] (renderer v2 / M1), [[CF1-009-T02]]/[[CF1-009-T03]]
   (cluster derivations follow this pattern).
 
-Note: with two `class_derivations` (`Cost`, `Host`) both populated from
-`AnswerRow`, `ObjectTransformer.map_object` is ambiguous — pass the explicit
-`class_derivation` (see both verify scripts).
+Note: with several `class_derivations` sharing `populated_from` (`Cost`,
+`Host`, `AccessUrl`, `MetadataStandard`, `ProjectSchedule`, `Contact`, …
+from `AnswerRow`; `DmpHeader`, `ProjectMeta` from `ProjectInfo`),
+`ObjectTransformer.map_object` is ambiguous — pass the explicit
+`class_derivation` (every verify script does).
 
 ## Engine capability notes (driver responsibilities)
 
@@ -121,6 +163,28 @@ Django-free harnesses (parent `.venv`):
   assembly), filter on the remaining rows, and the bespoke-silence checks.
   [`verify_host.py`](verify_host.py) was updated in the same iteration (its
   non-candidate filter now excludes all three host attributes).
+* [`verify_dmp_header.py`](verify_dmp_header.py) — dmp header + project meta
+  (CF2-013-T01-S01): `DmpHeader`/`ProjectMeta` over a `ProjectInfo` instance
+  (FakeProject values) vs the bespoke `get_dmp` header paths;
+  `ProjectSchedule` over the ground-truth schedule rows; dmp_id minting
+  confirmed as driver concern (uuid5 over `rdmo:project:{pk}`, type urn).
+* [`verify_persons.py`](verify_persons.py) — contact + contributor
+  derivations (CF2-013-T01-S01): ground-truth coordination contact,
+  synthetic data_management branch (first-answering candidate anchors
+  name AND mbox), preservation contributor (fixed role), metadata
+  contributor (set-scoped role template, driver-filled), seed silence on
+  contributors.
+* [`verify_funding.py`](verify_funding.py) — funder + language
+  (CF2-013-T01-S01): ground-truth funder name (no id → no funder_id),
+  synthetic funder/id (type default `url`), empty language_options CV drop
+  on both sides.
+* [`verify_dataset_fields.py`](verify_dataset_fields.py) — the dataset
+  field set (CF2-013-T01-S01): full-document equivalence between the
+  bespoke `get_dataset` and the linkml derivations + documented driver
+  assembly (T01-S02 prototype) on ground truth + synthetic rows covering
+  every unanswered seed field, and on the seed alone; license flattened to
+  `license_ref`/`license_start_date` (EDO subset), `issued` compared as
+  ISO date, `pid_system` scalar (bespoke wire form).
 
 Run:
 
@@ -134,4 +198,4 @@ Run:
 
 ## Related cards
 
-CF2-012-T03 · CF2-012-T03-S01 · CF1-008-T01-S01 (cost audit) · CF1-009-T02 (host slice) · CF1-009-T03 (access-url + metadata slices) · CF1-009-T04 (repository-host fallback slice) · CF2-013 (TUI loop)
+CF2-012-T03 · CF2-012-T03-S01 · CF1-008-T01-S01 (cost audit) · CF1-009-T02 (host slice) · CF1-009-T03 (access-url + metadata slices) · CF1-009-T04 (repository-host fallback slice) · CF2-013-T01-S01 (seed-parity derivations) · CF2-013 (TUI loop)

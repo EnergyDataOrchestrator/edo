@@ -25,6 +25,13 @@ classes:
         range: AnswerRow
         multivalued: true
         inlined_as_list: true
+      project:
+        range: ProjectInfo
+        description: >-
+          The Project-model fields the bespoke mapping reads via `project_field`
+          specs (pk, title, description, created, updated). The DRIVER populates
+          this from the RDMO project record; it is NOT an answer.
+        inlined: true
 
   AnswerRow:
     description: >-
@@ -54,3 +61,24 @@ classes:
       option:
         range: string
         description: Option path for option answers; None otherwise.
+
+  ProjectInfo:
+    description: >-
+      Project-model fields referenced by `{project_field}` leaf specs in the
+      bespoke mapping (slice CF2-013-T01-S01). `created`/`updated` are the
+      RDMO record timestamps the bespoke renderer isoformats into
+      dmp/created and dmp/modified; `pk` seeds the deterministic dmp_id
+      (uuid5, DRIVER-side minting — documented engine capability, no derivation).
+    attributes:
+      pk:
+        range: integer
+      title:
+        range: string
+        description: Project.title — bespoke dmp/title template and dmp/project/title fallback.
+      description:
+        range: string
+        description: Project.description — bespoke dmp/project/description.
+      created:
+        range: datetime
+      updated:
+        range: datetime

@@ -122,7 +122,17 @@ def main() -> int:
     print(f"1. linkml {URI_ATTR} -> AccessUrl(access_url={obj.get('access_url')!r})" if obj
           else f"1. linkml {URI_ATTR} -> None")
 
-    # 2. every non-uri row -> access_url=None (driver filters, like Cost/Host)
+    # 1b. second candidate (CF2-013-T01-S01): the during-distribution source
+    #     storage/uri joins the AccessUrl derivation; the driver places it on
+    #     the during distribution
+    storage_obj = linkml_access_url(row(STORAGE_URI_ATTR, "https://example.org/storage/dataset-1"))
+    if storage_obj is None or storage_obj.get("access_url") != "https://example.org/storage/dataset-1":
+        problems.append(f"linkml: {STORAGE_URI_ATTR} row no longer maps to AccessUrl after the "
+                        "CF2-013-T01-S01 candidate extension")
+    print(f"1b. linkml {STORAGE_URI_ATTR} -> AccessUrl(access_url="
+          f"{storage_obj.get('access_url')!r}) (during candidate)")
+
+    # 2. every non-candidate row -> access_url=None (driver filters, like Cost/Host)
     mapped = [r for r in rows if linkml_access_url(r) is not None]
     if mapped:
         problems.append(f"linkml: {len(mapped)} non-uri ground-truth rows mapped to an AccessUrl "
@@ -157,8 +167,9 @@ def main() -> int:
             print("  -", p)
         return 1
     print("\nPASS — linkml access-url slice maps dataset/uri -> AccessUrl(access_url) exactly; "
-          "all other rows filtered; bespoke baseline emits the same after access_url "
-          "(engine equality, CF1-009-T05) and keeps the during access_url from storage/uri.")
+          "storage/uri maps as the during candidate (CF2-013-T01-S01); all other rows filtered; "
+          "bespoke baseline emits the same after access_url (engine equality, CF1-009-T05) and "
+          "keeps the during access_url from storage/uri.")
     return 0
 
 
