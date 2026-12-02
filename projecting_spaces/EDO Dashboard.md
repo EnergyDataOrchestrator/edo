@@ -31,9 +31,12 @@ const folders = {
   "Releases": pagesIn("EDO/Releases"),
 };
 
+const doneOf = v => v.filter(p => p.status === "done").length;
+const pctOf = (d, n) => n ? Math.round(d / n * 100) + "%" : "—";
+
 dv.paragraph(`**Breakdown by hierarchy level (incl. Releases)**`);
-dv.table(["Level", "Count"],
-  Object.entries(folders).map(([k, v]) => [k, v.length]));
+dv.table(["Level", "Count", "Done", "% done"],
+  Object.entries(folders).map(([k, v]) => [k, v.length, doneOf(v), pctOf(doneOf(v), v.length)]));
 ```
 
 ---
