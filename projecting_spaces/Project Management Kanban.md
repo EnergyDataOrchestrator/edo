@@ -77,7 +77,6 @@ kanban-plugin: board
 - [ ] 🔵 [[CF2-009]] Generate RDMO questionary artifacts from a platform schema ([[FEAT-014]])
 - [ ] 🔵 [[CF2-013]] Mapping TUI — generate/edit/run mappings (bespoke renderer vs linkml-map), parametrised performance comparison; M1 = linkml-map renderer v2 identical on the seed · story card ([[CF2-013]])
 - [ ] 🔵 [[CF2-013-T01]] linkml-map-backed renderer v2: identical maDMP on the seed (M1)
-	- [ ] 🔵 [[CF2-013-T01-S01]] Author `answers__to__madmp` linkml-map spec (seed parity target; absorbs remaining-section derivations, on demand)
 	- [ ] 🔵 [[CF2-013-T01-S02]] Django-free engine adapter (linkml-map → maDMP document)
 	- [ ] 🔵 [[CF2-013-T01-S03]] M1 verification harness: bespoke vs v2 trace-matrix + byte-identical output on the seed
 - [ ] 🔵 [[CF2-013-T02]] TUI generate/edit screens with loud spec validation
@@ -141,6 +140,8 @@ kanban-plugin: board
 
 ## Done
 
+	- [x] 🔴 [[CF2-013-T01-S01]] Author `answers__to__madmp` linkml-map spec (seed parity target; absorbs remaining-section derivations, on demand)
+	  — done (2026-12-07, `feat/mapping-tui` `4ce1bbc`: all remaining bespoke sections absorbed as row-level derivations + driver assembly; 9/9 harnesses PASS, discover 4/0)
 - [x] 🔵 [[CF2-010-T02]] Questionary management view (reuse `rdmo_questionary_tui`) — done (list/preview/add/remove on the FEAT-010 machinery, injectable connection for tests; 35 tests, pyright 0/0, infrastructure `eae7a83`)
 	- [x] 🔵 [[CF2-010-T02-S01]] Variant list + install state (reuse inspect/list machinery) — done (`variant_states()` on `orm_ops.inspect_script`; `QuestionaryScreen` refresh via thread worker + `call_from_thread`; pilot test, infrastructure `eae7a83`)
 	- [x] 🔵 [[CF2-010-T02-S02]] Preview + add/remove actions wired to the package API — done (`preview_text()` reuses `preview.preview_variant`; add/remove on `orm_ops` payloads via `run_in_host`; remove behind the reusable confirm gate, results in the output pane; infrastructure `eae7a83`)
