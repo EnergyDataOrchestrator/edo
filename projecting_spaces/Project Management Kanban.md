@@ -102,12 +102,15 @@ kanban-plugin: board
 	- [ ] 🔵 [[CF2-011-T03-S01]] Wire the loader into the exporter mapping spec / renderer
 	- [ ] 🔵 [[CF2-011-T03-S02]] Verify end-to-end export of a Pigeon project (live smoke) + document EDO-internal decisions
 - [ ] 🔵 [[CF2-009]] Generate RDMO questionary artifacts from a platform schema ([[FEAT-014]])
-- [ ] 🔵 [[CF2-012-T03]] First linkml-map migration: maDMP-export mapping, cost section first (S01 done, S02 remaining)
-	- [ ] 🔵 [[CF2-012-T03-S02]] Remaining sections of the export mapping (one slice per section)
+- [ ] 🔵 [[CF2-012-T03]] Transformation abstraction: bespoke + linkml-map engines (extend, don't transform; cost slice migrated)
+	- [ ] 🔵 [[CF2-012-T03-S02]] Abstract `Transformation` base + bespoke interpreter (existing YAML = engine #1)
+	- [ ] 🔵 [[CF2-012-T03-S03]] linkml-map interpreter (registry spec → runtime execution)
+	- [ ] 🔵 [[CF2-012-T03-S04]] Runtime engine selection + parametrisation
+	- [ ] 🔵 [[CF2-012-T03-S05]] Headless evaluation harness: parity matrix + timing
 - [ ] 🔵 [[CF2-012-T04]] (stretch) Expose the registry in the edo-infra admin TUI
 - [ ] 🔵 [[CF2-013]] Mapping TUI — generate/edit/run mappings (bespoke renderer vs linkml-map), parametrised performance comparison; M1 = linkml-map renderer v2 identical on the seed · story card ([[CF2-013]])
 - [ ] 🔵 [[CF2-013-T01]] linkml-map-backed renderer v2: identical maDMP on the seed (M1)
-	- [ ] 🔵 [[CF2-013-T01-S01]] Author `answers__to__madmp` linkml-map spec (seed parity target)
+	- [ ] 🔵 [[CF2-013-T01-S01]] Author `answers__to__madmp` linkml-map spec (seed parity target; absorbs remaining-section derivations, on demand)
 	- [ ] 🔵 [[CF2-013-T01-S02]] Django-free engine adapter (linkml-map → maDMP document)
 	- [ ] 🔵 [[CF2-013-T01-S03]] M1 verification harness: bespoke vs v2 trace-matrix + byte-identical output on the seed
 - [ ] 🔵 [[CF2-013-T02]] TUI generate/edit screens with loud spec validation
@@ -141,6 +144,7 @@ kanban-plugin: board
 
 ## CF4 · Backlog
 
+- [ ] 
 - [ ] 🟡 [[CF4-001-T01]] Research OEP requirements (format, mandatory metadata, auth, API)
 	  - [ ] 🟡 [[CF4-001-T01-S01]] Investigate OEP format + mandatory metadata
 	  - [ ] 🟡 [[CF4-001-T01-S02]] Resolve OEP authentication + publication API
@@ -177,7 +181,6 @@ kanban-plugin: board
 - [x] 🔴 [[CF1-004-T02]] Extend the exporter for socket integration (retro) — HTTP API + funding, commits `2d6e330`/`0ba0ee7`
 	- [x] 🔴 [[CF1-004-T02-S01]] Expose the maDMP export over the RDMO HTTP API
 	- [x] 🔴 [[CF1-004-T02-S02]] Export `dmp/funding` from the RDMO funder answers
-
 - [x] 🔵 [[CF2-012-T02]] Expose the registry in rdmo-questionary-tui (CLI + TUI) — done (CLI `transforms` subcommand + TUI TransformsScreen; merged via socket-rdmo PR #5)
 	- [x] 🔵 [[CF2-012-T02-S01]] CLI `transforms` subcommand with roots handling
 	- [x] 🔵 [[CF2-012-T02-S02]] TUI registry view (TransformsScreen)
@@ -277,6 +280,6 @@ kanban-plugin: board
 
 %% kanban:settings
 ```
-{"kanban-plugin":"board","list-collapse":[true,false,false,false,false,false,false,false,true,true]}
+{"kanban-plugin":"board","list-collapse":[true,false,false,false,false,false,false,false,true,false]}
 ```
 %%
