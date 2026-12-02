@@ -225,6 +225,12 @@ Django-free harnesses (parent `.venv`):
   normalisation documented), plus `validation.structural_checks` green and
   per-section attribution (`transform_report`, fallback branch via
   monkeypatched capability).
+* [`verify_m1_parity.py`](verify_m1_parity.py) — the M1 gate
+  (CF2-013-T01-S03): full-document bespoke ≡ linkml-map on the seed alone
+  (31 rows), field-level recursive diff over every leaf path (loud report
+  with the differing path + both values), `validation.structural_checks`
+  for BOTH outputs (37/37 each), documented normalisations identical to the
+  pytest parity suite. **Result: M1 VERIFIED** — bespoke ≡ v2 on the seed.
 
 Run:
 
@@ -234,6 +240,11 @@ Run:
 .venv/bin/python schema/transformations/answers__to__madmp/verify_access_url.py
 .venv/bin/python schema/transformations/answers__to__madmp/verify_metadata.py
 .venv/bin/python schema/transformations/answers__to__madmp/verify_repository_host.py
+.venv/bin/python schema/transformations/answers__to__madmp/verify_dmp_header.py
+.venv/bin/python schema/transformations/answers__to__madmp/verify_persons.py
+.venv/bin/python schema/transformations/answers__to__madmp/verify_funding.py
+.venv/bin/python schema/transformations/answers__to__madmp/verify_dataset_fields.py
+.venv/bin/python schema/transformations/answers__to__madmp/verify_m1_parity.py   # the M1 gate
 ```
 
 ## Related cards
