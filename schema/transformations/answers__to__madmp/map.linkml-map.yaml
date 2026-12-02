@@ -1,0 +1,76 @@
+id: https://w3id.org/edo/trafos/answers__to__madmp/cost
+title: RDMO answers -> maDMP, cost section (linkml-map transformation specification, CF2-012-T03-S01)
+description: "First linkml-map migration slice of the maDMP-export mapping (bespoke baseline: madmp-exporter\
+  \ renderer.get_cost + the cost list of data/madmp-export.mapping.yaml). One Cost derivation from the\
+  \ answer-row source contract (answers-source-schema.yaml): the 20 audited cost leaves (CF1-008-T01-S01)\
+  \ become case() title branches; value coercion, description and currency_code are expressed declaratively.\n\
+  \nDriver responsibilities documented as engine capability (same pattern as rule C6 / the SMS JSON:API\
+  \ unwrap in CF2-004):\n  * unanswered rows (text empty/None) are filtered by the DRIVER before transformation\
+  \ (the bespoke get_cost returns None; this spec maps text=None -> value=None so a driver-side falsy\
+  \ filter is equivalent);\n  * currency_code carries the raw first-3-uppercase of the unit; membership\
+  \ in the ISO 4217 CV (options.currency_codes of the bespoke mapping) is applied by the DRIVER until\
+  \ the options section migrates (CF2-012-T03-S02)."
+source_schema: answers-source-schema.yaml
+target_schema: ../../../infrastructure/fuseki-proto/inputs/linkml/05_P05_S05_madmp-schema.yaml
+class_derivations:
+  Cost:
+    populated_from: AnswerRow
+    description: 'maDMP dmp/cost entry: one per answered cost question.'
+    slot_derivations:
+      title:
+        description: The 20 audited cost leaves (CF1-008-T01-S01) -> their catalog titles; non-cost rows
+          -> None (driver filters).
+        expr: case((attribute == 'project/costs/creation/personnel', 'Personal costs for data creation'),
+          (attribute == 'project/costs/creation/non_personnel', 'Non personal costs for data creation'),
+          (attribute == 'project/costs/usage/personnel', 'Personal costs for data usage'), (attribute
+          == 'project/costs/usage/non_personnel', 'Non personal costs for data usage'), (attribute ==
+          'project/costs/storage/personnel', 'Personal costs for data storage'), (attribute == 'project/costs/storage/non_personnel',
+          'Non personal costs for data storage'), (attribute == 'project/costs/metadata/personnel', 'Personal
+          costs for metadata curation'), (attribute == 'project/costs/metadata/non_personnel', 'Non personal
+          costs for metadata curation'), (attribute == 'project/costs/pid/personnel', 'Personal costs
+          for PID curation'), (attribute == 'project/costs/pid/non_personnel', 'Non personal costs for
+          PID curation'), (attribute == 'project/costs/sensitive_data/anonymization/personnel', 'Personal
+          costs for data anonymization'), (attribute == 'project/costs/sensitive_data/anonymization/non_personnel',
+          'Non personal costs for data anonymization'), (attribute == 'project/costs/sensitive_data/security/personnel',
+          'Personal costs for data security'), (attribute == 'project/costs/sensitive_data/security/non_personnel',
+          'Non personal costs for data security'), (attribute == 'project/costs/ipr/personnel', 'Personal
+          costs for intellectual property rights'), (attribute == 'project/costs/ipr/non_personnel', 'Non
+          personal costs for intellectual property rights'), (attribute == 'project/costs/preservation/personnel',
+          'Personal costs for preservation'), (attribute == 'project/costs/preservation/non_personnel',
+          'Non personal costs for preservation'), (attribute == 'project/costs/other_research_output/personnel',
+          'Personal costs for other research output'), (attribute == 'project/costs/other_research_output/non_personnel',
+          'Non personal costs for other research output'), (True, None))
+      value:
+        description: 'Bespoke get_cost coercion, reproduced exactly: int when integral text, float otherwise,
+          0 for non-numeric; None propagates for unanswered rows.'
+        expr: int(text) if text.lstrip('-').isdigit() else (float(text) if text.replace('.','',1).replace('-','',1).isdigit()
+          else 0)
+      description:
+        description: 'Bespoke: f''{title} in {unit}'' when a unit annotation exists, else absent. The
+          title case is inlined because linkml-map evaluates slot exprs against the SOURCE object (derived-slot
+          references are not visible).'
+        expr: (case((attribute == 'project/costs/creation/personnel', 'Personal costs for data creation'),
+          (attribute == 'project/costs/creation/non_personnel', 'Non personal costs for data creation'),
+          (attribute == 'project/costs/usage/personnel', 'Personal costs for data usage'), (attribute
+          == 'project/costs/usage/non_personnel', 'Non personal costs for data usage'), (attribute ==
+          'project/costs/storage/personnel', 'Personal costs for data storage'), (attribute == 'project/costs/storage/non_personnel',
+          'Non personal costs for data storage'), (attribute == 'project/costs/metadata/personnel', 'Personal
+          costs for metadata curation'), (attribute == 'project/costs/metadata/non_personnel', 'Non personal
+          costs for metadata curation'), (attribute == 'project/costs/pid/personnel', 'Personal costs
+          for PID curation'), (attribute == 'project/costs/pid/non_personnel', 'Non personal costs for
+          PID curation'), (attribute == 'project/costs/sensitive_data/anonymization/personnel', 'Personal
+          costs for data anonymization'), (attribute == 'project/costs/sensitive_data/anonymization/non_personnel',
+          'Non personal costs for data anonymization'), (attribute == 'project/costs/sensitive_data/security/personnel',
+          'Personal costs for data security'), (attribute == 'project/costs/sensitive_data/security/non_personnel',
+          'Non personal costs for data security'), (attribute == 'project/costs/ipr/personnel', 'Personal
+          costs for intellectual property rights'), (attribute == 'project/costs/ipr/non_personnel', 'Non
+          personal costs for intellectual property rights'), (attribute == 'project/costs/preservation/personnel',
+          'Personal costs for preservation'), (attribute == 'project/costs/preservation/non_personnel',
+          'Non personal costs for preservation'), (attribute == 'project/costs/other_research_output/personnel',
+          'Personal costs for other research output'), (attribute == 'project/costs/other_research_output/non_personnel',
+          'Non personal costs for other research output'), (True, None)) + ' in ' + unit) if unit else
+          None
+      currency_code:
+        description: 'Bespoke hack: first 3 uppercase chars of the unit (Euro -> EUR). CV membership (options.currency_codes)
+          is a driver concern until S02 (documented engine capability).'
+        expr: unit.upper()[:3] if unit else None

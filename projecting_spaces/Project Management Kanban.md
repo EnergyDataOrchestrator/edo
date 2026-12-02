@@ -73,7 +73,7 @@ kanban-plugin: board
 - [ ] 🔴 [[CF1-009-T04]] Decide clusters (e) people & funders, (f) sharing & legal
 	  - [ ] 🔴 [[CF1-009-T04-S01]] Cluster (e) people & funders: mapped or EDO-internal
 	  - [ ] 🔴 [[CF1-009-T04-S02]] Cluster (f) sharing & legal: mapped or EDO-internal
-- [ ] 🔴 [[CF1-009-T05]] Apply mapping decisions + verify parity (bespoke baseline vs `rdmo-answers__to__madmp` derivations)
+- [ ] 🔴 [[CF1-009-T05]] Apply mapping decisions + verify parity (bespoke baseline vs `answers__to__madmp` derivations)
 	- [ ] 🔴 [[CF1-009-T05-S01]] Apply mapping-spec edits (canonical `madmp-export.mapping.yaml`)
 	- [ ] 🔴 [[CF1-009-T05-S02]] Verify fresh UI export IDENTICAL + derivation parity; register EDO-internal decisions
 
@@ -102,13 +102,12 @@ kanban-plugin: board
 	- [ ] 🔵 [[CF2-011-T03-S01]] Wire the loader into the exporter mapping spec / renderer
 	- [ ] 🔵 [[CF2-011-T03-S02]] Verify end-to-end export of a Pigeon project (live smoke) + document EDO-internal decisions
 - [ ] 🔵 [[CF2-009]] Generate RDMO questionary artifacts from a platform schema ([[FEAT-014]])
-- [ ] 🔵 [[CF2-012-T03]] First linkml-map migration: maDMP-export mapping, cost section first
-	- [ ] 🔵 [[CF2-012-T03-S01]] Cost section derivations (answers → maDMP)
+- [ ] 🔵 [[CF2-012-T03]] First linkml-map migration: maDMP-export mapping, cost section first (S01 done, S02 remaining)
 	- [ ] 🔵 [[CF2-012-T03-S02]] Remaining sections of the export mapping (one slice per section)
 - [ ] 🔵 [[CF2-012-T04]] (stretch) Expose the registry in the edo-infra admin TUI
 - [ ] 🔵 [[CF2-013]] Mapping TUI — generate/edit/run mappings (bespoke renderer vs linkml-map), parametrised performance comparison; M1 = linkml-map renderer v2 identical on the seed · story card ([[CF2-013]])
 - [ ] 🔵 [[CF2-013-T01]] linkml-map-backed renderer v2: identical maDMP on the seed (M1)
-	- [ ] 🔵 [[CF2-013-T01-S01]] Author `rdmo-answers__to__madmp` linkml-map spec (seed parity target)
+	- [ ] 🔵 [[CF2-013-T01-S01]] Author `answers__to__madmp` linkml-map spec (seed parity target)
 	- [ ] 🔵 [[CF2-013-T01-S02]] Django-free engine adapter (linkml-map → maDMP document)
 	- [ ] 🔵 [[CF2-013-T01-S03]] M1 verification harness: bespoke vs v2 trace-matrix + byte-identical output on the seed
 - [ ] 🔵 [[CF2-013-T02]] TUI generate/edit screens with loud spec validation
@@ -171,6 +170,7 @@ kanban-plugin: board
 
 ## Done
 
+- [x] 🔵 [[CF2-012-T03-S01]] Cost section derivations (answers → maDMP) — done (linkml-map Cost derivation equivalent to bespoke `get_cost`: 18/18 ground truth + synthetic units PASS; registry-visible; unanswered/currency handling documented as driver capability; target schema patched, infrastructure `f0e54e7`)
 - [x] 🔴 [[CF1-008-T01]] Verify cost mapping + renderer cover all `project/costs/**` items — done (reconciled: audit found 20 leaves not 18 → spec fix `db69cfe`; verified via T03, 36/36 structural)
 	- [x] 🔴 [[CF1-008-T01-S01]] Audit the `dmp/cost` mapping entries vs the catalog cost questions
 	- [x] 🔴 [[CF1-008-T01-S02]] Confirm `get_cost()` render + validator emit/check cost when answered
