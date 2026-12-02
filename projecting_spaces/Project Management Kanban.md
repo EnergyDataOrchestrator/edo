@@ -90,7 +90,7 @@ kanban-plugin: board
 	- [x] 🔵 [[CF2-010-T03-S01]] Project actions (DOI with catalog picker + feasibility reuse, datapackage, add-dataset) — done (`ProjectScreen`, `p`: DOI input + installed-catalog RadioSet + `c` feasibility check + create-when-FEASIBLE on the FEAT-013 machinery; datapackage/add-dataset run via the palette option forms; 40 tests, infrastructure `c3bd67f`)
 	- [x] 🔵 [[CF2-010-T03-S02]] Instance actions + confirm screens for destructive commands — done (reusable `ConfirmScreen` ModalScreen[bool], y/n/esc, decision via push_screen callback; destructive commands gated before the run worker; 29 tests incl. cancel-blocks + confirm-runs-dry-run, infrastructure `5f7aa9f`)
 - [ ] 🔵 [[CF2-010-T04]] Live output pane + testability *(stretch, Sprint 2)*
-	- [ ] 🔵 [[CF2-010-T04-S01]] Streaming output pane + exit-status surface (two-env pattern)
+	- [x] 🔵 [[CF2-010-T04-S01]] Streaming output pane + exit-status surface (two-env pattern) — done (OutputScreen streaming mode: lines appended live from the palette worker, chip RUNNING/OK/FAILED/CANCELLED, `x` cancels the running child; infrastructure `74c2af7`)
 	- [ ] 🔵 [[CF2-010-T04-S02]] Unit tests with injected connections + headless TUI tests
 - [ ] 🔵 [[CF2-011-T01]] Inventory Pigeon attributes vs. the standard RDMO attribute tree (per variant)
 	- [ ] 🔵 [[CF2-011-T01-S01]] Extract the Pigeon attribute inventory (per variant) from the XML sources
