@@ -1,7 +1,7 @@
 ---
 id: "FEAT-016 — Close the Answered-but-Not-Exported Gap"
 type: feature
-status: backlog            # backlog | active | on-hold | done
+status: done              # backlog | active | on-hold | done
 epic: "[[CF1]]"
 branch: "feat/gap-triage"   # ⚠️ the git branch this Feature is developed on
 owner: "@me"
@@ -46,8 +46,9 @@ R3 `v0.5.0` — Wed 2026-12-16 (see `EDO/Releases/Release Plan.md`).
 
 | Story | Tasks |
 |---|---|
-| [[CF1-009]] | [[CF1-009-T01]] … [[CF1-009-T05]] (all backlog) |
+| [[CF1-009]] | [[CF1-009-T01]] … [[CF1-009-T05]] (all done) |
 
 ## Activity Log
 
 - *2026-12-04:* Re-planned so the gap decisions directly feed [[CF2-013]]: mapped decisions land as linkml-map derivations under `schema/transformations/answers__to__madmp/` (tree conventions from [[CF2-012-T01-S03]]), clusters (a)+(b) as the pilot slice; bespoke `madmp-export.mapping.yaml` remains the baseline until parity ([[CF1-009-T05]]).
+- *2026-12-06:* **DONE** (board hygiene) — full scope delivered by [[CF1-009]] T01–T05 (15/15 task cards done): gap triage into six clusters, register #19–#26 decided, mapped decisions as linkml-map derivations (5 verify harnesses, engine-equality PASS), bespoke baseline applied (renderer/mapping/traceability), live project #14 render IDENTICAL, gaps 49 → 3. Merged via socket-rdmo PR #6 (`87074ca`); the work landed on `feat/madmp-export-complete` (the branch the PR named), `feat/gap-triage` was never opened.

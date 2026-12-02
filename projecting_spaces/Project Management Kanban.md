@@ -31,7 +31,7 @@ kanban-plugin: board
 
 - [x] 🔵 [[FEAT-001]] RDMO Questionary Install & Pigeon Catalog Toolchain — 100% (27/27 subtasks done) · Scenario 1 + 2 verified · shipped in `v0.3.0` · branch `feat/rdmo-questionary-install` (merged)
 - [ ] 🔴 [[FEAT-002]] Subject Search
-- [x] 🔴 [[FEAT-003]] Complete the maDMP Export — done · shipped via socket-rdmo PR #4 (squash-merged `1e55527`) · story [[CF1-008]] (T01 audit in Review) · gap triage moved to [[FEAT-016]] · branch `feat/madmp-export-complete` (merged)
+- [x] 🔴 [[FEAT-003]] Complete the maDMP Export — done · shipped via socket-rdmo PR #4 (squash-merged `1e55527`) · story [[CF1-008]] done · gap triage done via [[FEAT-016]] (PR #6) · branch `feat/madmp-export-complete` (merged)
 - [ ] 🟢 [[FEAT-004]] Pigeon to maDMP Mapping
 - [ ] 🟢 [[FEAT-005]] NovaCrate RO-Crate Editing
 - [ ] 🟢 [[FEAT-006]] UI Uplift
@@ -42,9 +42,9 @@ kanban-plugin: board
 - [ ] 🔵 [[FEAT-012]] Schema Unification and Term Linking — R3 · story [[CF2-011]] (Pigeon→RDMO-standard mapping) · branch `feat/schema-term-unification`
 - [ ] 🔵 [[FEAT-014]] Schema-Driven Questionary Generation — backlog · follow-up to [[FEAT-012]] · branch `feat/schema-questionary-generation`
 - [x] 🔴 [[FEAT-013]] DOI Drop-in via the Questionary TUI — done (R2 / [[REL-004]]) · T01–T05 done · branch `feat/doi-dropin-tui`
-- [ ] 🔵 [[FEAT-011]] edo-infra Textual Admin TUI — Sprint 2 scope · story [[CF2-010]] · branch `feat/edo-infra-admin-tui`
-- [ ] 🔵 [[FEAT-015]] Declarative Transformation Registry (linkml-map-first) — Sprint 2 slice (T01/T02 done) · story [[CF2-012]] · branch `feat/transformation-registry`
-- [ ] 🔴 [[FEAT-016]] Close the Answered-but-Not-Exported Gap — R3 scope · story [[CF1-009]] · branch `feat/gap-triage`
+- [x] 🔴 [[FEAT-011]] edo-infra Textual Admin TUI — done · story [[CF2-010]] T01–T04 (12/12) · questionary mgmt, projects (DOI drop-in), instance actions + confirm gates, streaming output · infrastructure `cb8c7c7`…`a38ba48` · branch `feat/edo-infra-admin-tui`
+- [x] 🔴 [[FEAT-015]] Declarative Transformation Registry (linkml-map-first) — done · story [[CF2-012]] T01–T04 (14/14) · registry discover 4 specs / 0 errors · socket-rdmo `4cb1bb3` · [[CF2-013]] (Mapping TUI M1–M3) still open under it · branch `feat/transformation-registry`
+- [x] 🔴 [[FEAT-016]] Close the Answered-but-Not-Exported Gap — done · story [[CF1-009]] T01–T05 (15/15) · register #19–#26 decided, 5 linkml-map harnesses engine-equality PASS, live #14 IDENTICAL, gaps 49 → 3 · merged via socket-rdmo PR #6 (`87074ca`)
 - [ ] 🔵 [[FEAT-017]] Catalog-Agnostic Declarative maDMP Mapping — R3 candidate · per-catalog specs, coverage closure, traceability gate, linkml-map path · branch `feat/madmp-mapping-specs`
 
 

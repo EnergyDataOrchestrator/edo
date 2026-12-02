@@ -1,7 +1,7 @@
 ---
 id: "FEAT-011 — edo-infra Textual Admin TUI"
 type: feature
-status: active             # backlog | active | on-hold | done
+status: done             # backlog | active | on-hold | done
 epic: "[[CF2]]"
 branch: "feat/edo-infra-admin-tui"   # ⚠️ the git branch this Feature is developed on
 owner: "@me"
@@ -60,3 +60,7 @@ is unit-tested without a live RDMO (injected connections).
 - *2026-11-30:* Card created after the `infrastructure/scripts` →
   `infrastructure/edo_infra` restructure (PR regimo-infrastructure#1, PR edo#4)
   which made `edo_infra` a src-layout package ready to host the TUI.
+- *2026-12-06:* **DONE** (board hygiene) — full scope delivered by [[CF2-010]]
+  T01–T04 (12/12 task cards done): questionary management, projects (DOI drop-in,
+  datapackage, add-dataset), instance actions with confirm gates, streaming output
+  pane; infrastructure commits `cb8c7c7`…`a38ba48`, 42 tests green.
