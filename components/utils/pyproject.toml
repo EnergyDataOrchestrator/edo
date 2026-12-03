@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rel-status"
+version = "0.1.0"
+description = "Collect GitHub release status for a repository and its submodules (CLI + Textual TUI) — card TOOL-001"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "EDO/Regimo — ot2661 (KIT)" }]
+keywords = ["github", "releases", "submodules", "textual", "tui", "edo", "regimo"]
+dependencies = [
+    "textual>=0.80",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7.0", "pytest-asyncio>=0.23"]
+
+[project.scripts]
+rel-status = "rel_status.cli:main"
+rel-status-tui = "rel_status.cli:tui"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+asyncio_mode = "auto"
+markers = [
+    "live: tests that call the real GitHub API (opt-in via EDO_LIVE_GITHUB=1)",
+]

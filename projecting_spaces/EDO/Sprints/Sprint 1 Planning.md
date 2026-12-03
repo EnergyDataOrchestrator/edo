@@ -1,7 +1,7 @@
 ---
 type: sprint-plan
 sprint: "Sprint 1"
-status: active              # planned | active | review | done
+status: done                # planned | active | review | done — closed 2026-12-02 (early, with the REL-003 cut)
 period: "2026-11-30 → 2026-12-04"
 goal: "Finish FEAT-001 — install & wire the Pigeon questionary into RDMO reproducibly"
 owner: "@me"
@@ -28,16 +28,16 @@ related:
 
 - **Goal:** Finish FEAT-001 end-to-end: Pigeon questionary (attributes+options+sections+catalog) installable & updatable via one `edo-infra` command, house terms cleaned, and Scenario 1 + Scenario 2 verified on the RDMO instance.
 - **Definition of Done (sprint level):**
-  - [ ] All Task/Subtask cards in scope are `done`, their acceptance criteria ticked
-  - [ ] [[CF2-001]] Scenario 1 (Pigeon questionary **selectable** at Assay planning) verified
-  - [ ] [[CF2-001]] Scenario 2 (Dataset description **by DOI**) verified (or explicitly de-scoped with stated reason)
-  - [ ] `edo-infra install-pigeon-questionary` exists, idempotent, with `--dry-run`/`--verify-only`
-  - [ ] Merged on `feat/rdmo-questionary-install` → [[FEAT-001]] set to `done` in frontmatter and on the [[Project Management Kanban]]
-  - [ ] Cards moved + [[EDO Dashboard]] reflects the new statuses
+- [x] All Task/Subtask cards in scope are `done`, their acceptance criteria ticked *(27/27 subtasks done — reconciled on the board 2026-11-30)*
+  - [x] [[CF2-001]] Scenario 1 (Pigeon questionary **selectable** at Assay planning) verified *(confirmed by user via UI click-through, 2026-12-01)*
+  - [x] [[CF2-001]] Scenario 2 (Dataset description **by DOI**) verified *(live: `edo-infra create-project-from-doi` → project #7, 2026-12-01 — not de-scoped)*
+  - [x] `edo-infra install-pigeon-questionary` exists, idempotent, with `--dry-run`/`--verify-only` *(13 unit tests, live `--verify-only` smoke INSTALLED)*
+  - [x] Merged on `feat/rdmo-questionary-install` → [[FEAT-001]] set to `done` in frontmatter and on the [[Project Management Kanban]] *(CF2-T03 via PR #2; infrastructure install command merged and tagged `v0.3.0`)*
+  - [x] Cards moved + [[EDO Dashboard]] reflects the new statuses *(board hygiene sweep 2026-11-30)*
 
 ### Branch & Feature state
-- **Branch:** `feat/rdmo-questionary-install` (base `main`) — exists, re-pointed onto the refactor commit `78d1f37`.
-- [[FEAT-001]] `status: active` on the board hub.
+- **Branch:** `feat/rdmo-questionary-install` (base `main`) — exists, re-pointed onto the refactor commit `78d1f37`. **Merged** (CF2-T03 via PR #2; install command merged on the infrastructure side, tagged `v0.3.0`). Per the workflow guide the branch can now be archived.
+- [[FEAT-001]] `status: done` on the board hub — 100% (27/27 subtasks), both scenarios verified, shipped in [[REL-003]] `v0.3.0` (2026-12-02).
 
 ---
 
@@ -55,8 +55,8 @@ related:
 - [x] [[CF2-001-T03]] *Author sections + catalog* — **done** (merged via PR #2)
 	- [x] [[CF2-001-T03-S01]] Define the section/page/question structure for Assay planning — **done**
 	- [x] [[CF2-001-T03-S02]] Wrap sections into pigeon_catalog.xml (Pigeon: OEP Catalog) — **done**
-- [ ] [[CF2-001-T04]] *Ground in Dublin-Core schema* — **backlog**
-  - [ ] [[CF2-001-T04-S01]] Document Pigeon → Dublin-Core mapping — **backlog**
+- [x] [[CF2-001-T04]] *Ground in Dublin-Core schema* — **done** (closed with the story 2026-11-30; the mapping doc lives in the package: `pigeon-questionary/dublin-core/rdmo_mapping.md` + `dublin-core/schema/README.md`)
+  - [x] [[CF2-001-T04-S01]] Document Pigeon → Dublin-Core mapping — **done**
 - [x] [[CF2-001-T05]] *Scenario verification (Pigeon selectable + Dataset-by-DOI)* — **done**
   - [x] [[CF2-001-T05-S01]] — **done**
   - [x] [[CF2-001-T05-S02]] — **done**
@@ -155,20 +155,20 @@ Ensure RDMO on this machine is the one under `infrastructure/Servers/rdmo-app`.
 | 1 | 11-30 | **CF2-0011-T04 done**: `edo-infra install-pigeon-questionary` implemented — delegates to `rdmo-questionary-tui` (`orm_ops` payloads via `HostRdmoConnection`); `--variant/--dry-run/--verify-only`; 13 unit tests green; live `--verify-only` smoke: OEP INSTALLED. **Restructure:** `infrastructure/scripts` → `infrastructure/edo_infra` (src-layout, own tests, future admin-TUI home) | submodule on `feat/install-pigeon-questionary` (not yet merged) |
 | 2 | 12-01 | Release train planned: [[REL-003]]..[[REL-008]] cards + [[Release Plan]] (weekly Wednesdays, R1 = `v0.3.0` on 12-02); [[FEAT-012]] Schema Unification and Term Linking created (CF2, backlog); **CF2-001-T05 Scenario 2 verified live** — `edo-infra create-project-from-doi --doi 10.5445/IR/1000162908` → project #7 (21 values, OEP catalog); T05-S02 → review, T05 → in-progress; T04 third AC closed | Scenario 1 UI click-through pending human confirmation ([[CF2-001-T05-S01]] in review) |
 | 2 | 12-01 | **T05 Scenario 1 confirmed by user** (UI click-through on http://127.0.0.1:8000); T05/S01/S02 → done; story [[CF2-001]] → done; FEAT-001 subtask count reconciled on the board (27/27 done) | FEAT-001 Done-Means fully met — REL-003 cut pending |
-| 3 | 12-02 | | |
-| 4 | 12-03 | | |
-| 5 | 12-04 | | |
+| 3 | 12-02 | **Sprint closed early.** [[REL-003]] `v0.3.0` cut and shipped (tag `d90c8d4` on infrastructure `main`; release checklist ✅ in [[REL-003]]). All sprint-1 scope was already done by 12-01; the freed capacity went to Sprint 2, which started its planning day on 12-02. | — |
+| 4 | 12-03 | — (sprint closed; capacity in Sprint 2) | — |
+| 5 | 12-04 | — (sprint closed; capacity in Sprint 2) | — |
 
 ---
 
 ## 6 · End-of-Sprint Review / Retrospective
-> Fill in on the **review/done** day.
+> Filled 2026-12-03 when the sprint file was closed out.
 
-- **Completed vs committed:** <n> / <n> (+ <n> unplanned)
-- **FEAT-001 Done-Means met?:** <yes / no — which scenario was de-scoped>
-- **What went well:** <...>
-- **What to improve (next sprint action):** <...>
-- **Outstanding work carried to sprint <n+1>:** [[CF2-002]] and/or <de-scoped Scenario 2>
+- **Completed vs committed:** 3 / 2 stories (committed 2 + pull-in [[FEAT-010]]/[[CF1-014]]) · 13 / 9 tasks · 27 / ~24 subtasks — **all done, nothing rolled**
+- **FEAT-001 Done-Means met?:** yes — Scenario 1 *and* Scenario 2 verified (nothing de-scoped); shipped in [[REL-003]] `v0.3.0` on 2026-12-02
+- **What went well:** the mid-sprint pull-in of [[FEAT-010]] replaced the ad-hoc Pigeon scripts with a proper src-layout package + Textual TUI instead of piling on more scripts; both verification scenarios were confirmed live on the instance by 12-01, a day ahead of plan
+- **What to improve (next sprint action):** the sizing-honesty warning was justified — the original 2-story commitment plus the FEAT-010 pull-in only fit because the authoring long-tail was already finished at sprint start; keep pull-ins priced against the cut order (Sprint 2 hit the same dynamic twice and had to re-plan, see its planning file)
+- **Outstanding work carried to sprint 2:** none from the committed scope — [[CF2-002]] stays a conscious deferral (out of scope here), and CF2-0011-T03-S02 remains absorbed by CF2-0011-T04-S02 (documented decision, not open work)
 
 ---
 
