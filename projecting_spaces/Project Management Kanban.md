@@ -20,8 +20,9 @@ kanban-plugin: board
 ## Releases
 
 - [x] **R1 `v0.3.0` — Wed 2026-12-02** — Foundation: [[FEAT-001]] (+ [[FEAT-010]]) · [[REL-003]] ✅ shipped
-- [ ] **R2 `v0.4.0` — Wed 2026-12-09** — Admin & export: [[FEAT-011]], [[FEAT-003]], [[FEAT-013]], [[FEAT-015]] (registry slice) · [[REL-004]]
+- [ ] **R2 `v0.4.0` — Wed 2026-12-09** — Admin & export: [[FEAT-011]], [[FEAT-003]], [[FEAT-013]], [[FEAT-015]] (registry slice), [[FEAT-018]] (round-trip RO-Crate) · [[REL-004]]
 - [ ] **R3 `v0.5.0` — Wed 2026-12-16** — Semantic layer: [[FEAT-004]], [[FEAT-012]], [[FEAT-016]], [[FEAT-017]] · [[REL-005]]
+- [ ] 🔵 [[FEAT-018]] Round-Trip RO-Crate (self-sufficient reproducible provenance) — Sprint 2 / R2 pull-in · story [[CF2-014]] · crate home `Artefacts/09_ROCrates/` · branch `feat/roundtrip-ro-crate`
 - [ ] **R4 `v0.6.0` — Wed 2026-12-23** — Assistance & curation *(holiday-slim)*: [[FEAT-009]], [[FEAT-005]], [[FEAT-014]] · [[REL-006]]
 - [ ] **R5 `v0.7.0` — Wed 2026-12-30** — Workbench & discovery *(holiday-slim)*: [[FEAT-006]], [[FEAT-002]] · [[REL-007]]
 - [ ] **R6 `v0.8.0` — Wed 2027-01-06** — Publishing capstone: [[FEAT-007]], [[FEAT-008]] · [[REL-008]]
@@ -82,6 +83,16 @@ kanban-plugin: board
 - [ ] 🔵 [[CF2-013-T03]] TUI run + compare screens (engine parametrisation, timing + trace report)
 	- [ ] 🔵 [[CF2-013-T03-S01]] Run screen: execute either engine over a spec + seed
 	- [ ] 🔵 [[CF2-013-T03-S02]] Compare screen: parametrised timing + trace-matrix report
+- [ ] 🔵 [[CF2-014]] Round-trip RO-Crate: emit, consume and verify transformation reproducibility ([[FEAT-018]]) · story card ([[CF2-014]])
+- [ ] 🔵 [[CF2-014-T01]] RO-Crate profile + writer for round trips
+	- [ ] 🔵 [[CF2-014-T01-S01]] Define the crate profile + folder/naming convention (`09_ROCrates/README.md`)
+	- [ ] 🔵 [[CF2-014-T01-S02]] Implement the crate writer reusing the harness components
+- [ ] 🔵 [[CF2-014-T02]] TUI consumption: verify reproducibility from a crate
+	- [ ] 🔵 [[CF2-014-T02-S01]] Crate reader + re-execution verifier (loud verdict + diff)
+	- [ ] 🔵 [[CF2-014-T02-S02]] Crate browser screen: list, evidence pane, guided re-run
+- [ ] 🔵 [[CF2-014-T03]] Emission on every round trip + docs/tests *(stretch)*
+	- [ ] 🔵 [[CF2-014-T03-S01]] Auto-emit from the run/compare path + store one example crate
+	- [ ] 🔵 [[CF2-014-T03-S02]] Documentation + regression tests (reproducibility round-trip test)
 
 
 ## CF3 · Backlog
@@ -156,7 +167,6 @@ kanban-plugin: board
 	- [x] 🔵 [[CF2-010-T04-S01]] Streaming output pane + exit-status surface (two-env pattern) — done (OutputScreen streaming mode: lines appended live from the palette worker, chip RUNNING/OK/FAILED/CANCELLED, `x` cancels the running child; infrastructure `74c2af7`)
 	- [x] 🔵 [[CF2-010-T04-S02]] Unit tests with injected connections + headless TUI tests — done (reconciled: FakeConn coverage from the T02/T03 commits + headless pilots in test_admin_tui.py; `live` marker registered, `pytest -m "not live"` green; infrastructure `a38ba48`)
 - [x] 🔵 [[CF2-012-T03]] Transformation abstraction: bespoke + linkml-map engines (extend, don't transform; cost slice migrated) — done (S01–S05; socket-rdmo `5befbf9`, `0f339ef`+`22ac3ea`, `702ae61`, `4e15c69`)
-
 - [x] 🔴 [[CF1-009-T05]] Apply mapping decisions + verify parity (bespoke baseline vs `answers__to__madmp` derivations) — done · bespoke renderer/mapping/traceability carry all T02–T04 decisions; 5/5 harnesses engine-equality PASS, live #14 IDENTICAL, gaps 49 → 3 (merged via socket-rdmo PR #6 `87074ca`)
 	- [x] 🔴 [[CF1-009-T05-S01]] Apply mapping-spec edits (canonical `madmp-export.mapping.yaml`) — done (4 sources + `certified_with` `default: ''`; #25 resolved — yesno widget has no option URI, option-map impossible)
 	- [x] 🔴 [[CF1-009-T05-S02]] Verify fresh UI export IDENTICAL + derivation parity; register EDO-internal decisions — done (live plugin render == offline render.json; gaps 49 → 3; register #25 re-worded + changelog 2026-12-06)
@@ -285,6 +295,6 @@ kanban-plugin: board
 
 %% kanban:settings
 ```
-{"kanban-plugin":"board","list-collapse":[true,true,true,false,false,false,false,false,true,false]}
+{"kanban-plugin":"board","list-collapse":[true,true,true,false,false,false,false,false,true,true,true]}
 ```
 %%
