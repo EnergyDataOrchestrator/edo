@@ -17,8 +17,8 @@ description: >
   * Slot derivations are keyed by the *target* slot name; `populated_from`
     names the source field, `expr` is a LinkML expression (restricted
     evaluator: null-propagating operators, schema-known attribute access).
-source_schema: 05_P05_S05_columns-schema.yaml
-target_schema: 05_P05_S05_internal-format-schema.yaml
+source_schema: columns-source-schema.yaml
+target_schema: ../../ontology/Models/regimo-schema.yaml
 prefixes:
   edo: https://w3id.org/edo/terms/
   dcterms: http://purl.org/dc/terms/

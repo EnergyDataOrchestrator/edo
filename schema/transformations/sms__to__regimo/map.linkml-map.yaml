@@ -24,8 +24,8 @@ description: >
     `device_properties` key before `map_object` runs. The device IRI
     (`https://sms.atmohub.kit.edu/devices/<id>`) is minted by the serialiser
     from the JSON:API `data/id`, outside the map (S6).
-source_schema: 05_P05_S05_sms-schema.yaml
-target_schema: 05_P05_S05_internal-format-schema.yaml
+source_schema: sms-source-schema.yaml
+target_schema: ../../ontology/Models/regimo-schema.yaml
 prefixes:
   edo: https://w3id.org/edo/terms/
   dcterms: http://purl.org/dc/terms/

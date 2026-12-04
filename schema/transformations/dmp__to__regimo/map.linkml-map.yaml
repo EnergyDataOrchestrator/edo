@@ -26,8 +26,8 @@ description: >
     where CF2-003 documented deviations (F4: `project` as list; F5: `license`
     as array of objects). The patches are part of the map so that the
     transformation logic stays self-contained.
-source_schema: 05_P05_S05_madmp-schema.yaml
-target_schema: 05_P05_S05_internal-format-schema.yaml
+source_schema: ../../ontology/Models/madmp-edo.yaml
+target_schema: ../../ontology/Models/regimo-schema.yaml
 prefixes:
   edo: https://w3id.org/edo/terms/
   dcterms: http://purl.org/dc/terms/

@@ -2,8 +2,8 @@
 
 > Renamed from `sms__to__internal` (2026-12-04, DDD Phase 1 — spec id
 > `https://w3id.org/edo/trafos/sms-to-regimo`, formerly `sms-to-internal`).
-> The target schema file keeps its legacy name
-> (`05_P05_S05_internal-format-schema.yaml`) for now.
+> The target schema is `regimo-schema.yaml` in `schema/ontology/Models/` (formerly
+> `05_P05_S05_internal-format-schema.yaml`).
 
 **Specification:** [`map.linkml-map.yaml`](map.linkml-map.yaml) — the single
 container of the transformation logic (linkml-map TransformationSpecification,
@@ -21,7 +21,7 @@ rules S1–S16 of the catalogue `../patterns.md`).
   folder layout by **CF2-012-T01-S03** (2026-12-04).
 * **Historical snapshot:** a git-blob-pinned copy lives in the fuseki-proto
   RO-crate at
-  `infrastructure/fuseki-proto/inputs/linkml/05_P05_S05_internal-format-json-schema-crate/references/sms-to-internal.linkml-map.yaml`
+  `schema/ontology/Docs/provenance/05_P05_S05_internal-format-json-schema-crate/references/sms-to-internal.linkml-map.yaml`
   (do not edit — provenance artefact).
 
 ## Engine

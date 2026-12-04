@@ -2,8 +2,8 @@
 
 > Renamed from `columns__to__internal` (2026-12-04, DDD Phase 1 — spec id
 > `https://w3id.org/edo/trafos/columns-to-regimo`, formerly
-> `columns-to-internal`). The target schema file keeps its legacy name
-> (`05_P05_S05_internal-format-schema.yaml`) for now.
+> `columns-to-internal`). The target schema is `regimo-schema.yaml` in `schema/ontology/Models/` (formerly
+> `05_P05_S05_internal-format-schema.yaml`).
 
 **Specification:** [`map.linkml-map.yaml`](map.linkml-map.yaml) — the single
 container of the transformation logic (linkml-map TransformationSpecification,
