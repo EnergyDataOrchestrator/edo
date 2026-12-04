@@ -38,12 +38,15 @@ projecting_spaces/
     ├── CF3.md                          # Core Function 3 — Easy way to edit metadata
     ├── CF4.md                          # Core Function 4 — Publish & search via target platforms
     ├── Sprints/                        # ★ Sprint planning notes (instantiated from the Sprint Planning template)
+    ├── Features/                       # ★ Feature cards (name the git branch feat/<slug>; see Feature template)
+    ├── Releases/                       # ★ Release note cards (REL-*, one per release train cut) + Release Plan.md
     ├── Organisation/                   # ★ Templates for the work hierarchy (Obsidian template folder)
     │   ├── Epic template.md            #   Epic template
     │   ├── Feature template.md         #   Feature template
     │   ├── User Story template.md      #   User Story template
     │   ├── Task template.md            #   Task template
     │   ├── Subtask template.md         #   Subtask template
+    │   ├── Bug template.md             #   Bugfix card template (BUG-* cards in 06_Tasks)
     │   └── Sprint Planning template.md #   Sprint planning (process note, not a work card)
     └── Artefacts/                      # EDO artefacts (feature-type documents)
         ├── 01_Constructs/              # Constructs
@@ -51,9 +54,10 @@ projecting_spaces/
         ├── 03_Methods/                 # Methods (e.g. Databus, RDMO questionaries)
         ├── 04_Instantiations/          # Instantiations
         ├── 05_Cards/                   # ★ User Story cards (linked from the kanban)
-        ├── 06_Tasks/                   # ★ Task / Subtask cards
+        ├── 06_Tasks/                   # ★ Task / Subtask / Bugfix / tool cards (incl. TOOL-*, BUG-*)
         ├── 07_Fragments/               # ★ Feasibility study steps (01–12)
-        └── 08_Images/                  # Image assets
+        ├── 08_Images/                  # Image assets
+        └── 09_ROCrates/                # ★ RO-Crate vault: emitted round-trip crates (timestamped folders + zips)
 ```
 
 > **Template location:** Obsidian's Templates plugin is configured to read from `EDO/Organisation/` (see `.obsidian/templates.json`). Create new Epics, Features, User Stories, Tasks and Subtasks from these templates.
@@ -62,8 +66,10 @@ projecting_spaces/
 
 The kanban (Obsidian **Kanban plugin** board) is the **single interactive board for advancing work**. Its columns are:
 
+0. **Backlog (unscoped)** — items not yet assigned to an epic (e.g. review/retrospective actions).
 1. **EDO — EPICS** — the Epic cards (`EDO/CF<n>.md`), one per core function (CF1–CF4).
 2. **Features** — all Feature cards (`EDO/Features/<FEAT-nnn>.md`), each with a measure of advancement; epics are *not* listed here, only Features.
+3. **Releases** — the release train rows (R1–R6 with their tags/dates) linking the [[REL-*]] release-note cards in `EDO/Releases/`; a row is ticked when its cut is shipped.
 3. **One Backlog column per Epic (CF1 · Backlog … CF4 · Backlog)** — holds that epic's **Task / Subtask** cards that are not yet started. Each column contains **exclusively Task cards with their Subtask cards nested beneath them**. Features and User Stories are *not* listed here — they live in **Features** (features) and in their card files (stories).
 4. **In Progress** — **Task / Subtask** cards currently being worked.
 5. **Done** — **Task / Subtask** cards completed.
@@ -93,7 +99,7 @@ For a live, computed Jira-style overview (status distribution, per-epic/feature 
 
 ### **Features**
 - **Purpose**: The shippable capabilities, each naming a git branch
-- **Content**: All Feature cards (`EDO/Features/<FEAT-nnn>.md`, FEAT-001…FEAT-009), each with a measure of advancement. Individual **User Story** cards are *not* listed here and *not* in the per-epic backlogs — they are referenced from their Feature's card and live in `EDO/Artefacts/05_Cards/`.
+- **Content**: All Feature cards (`EDO/Features/<FEAT-nnn>.md`), each with a measure of advancement. Individual **User Story** cards are *not* listed here and *not* in the per-epic backlogs — they are referenced from their Feature's card and live in `EDO/Artefacts/05_Cards/`.
 
 (Historically each per-epic backlog column grouped its Feature and User Story cards; now Features have their own column, Epics their own column, and each per-epic backlog holds only Task / Subtask cards.)
 

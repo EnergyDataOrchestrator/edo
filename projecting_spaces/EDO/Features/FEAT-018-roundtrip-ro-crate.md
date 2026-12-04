@@ -1,7 +1,7 @@
 ---
 id: "FEAT-018 — Round-Trip RO-Crate: Self-Sufficient Reproducible Provenance"
 type: feature
-status: backlog            # backlog | active | on-hold | done
+status: active             # backlog | active | on-hold | done — T01+T02 shipped in v0.4.0, composer/zip/copy in v0.4.2; T03 (auto-emission) open
 epic: "[[CF2]]"
 branch: "feat/roundtrip-ro-crate"   # ⚠️ the git branch this Feature is developed on
 owner: "@me"
@@ -56,8 +56,8 @@ Every transformation **round trip** (run a mapping spec with one or both engines
 
 ## Work Items
 
-| Story | Tasks |
-|---|---|
+| Story                                                    | Tasks                                                                                                                                                                                           |
+| -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [[CF2-014]] — Round-trip RO-Crate: emit, consume, verify | [[CF2-014-T01]] crate profile + writer (+S01/S02) · [[CF2-014-T02]] TUI consumption + reproducibility verdict (+S01/S02) · [[CF2-014-T03]] emission on every round trip + docs/tests (+S01/S02) |
 
 ## Activity Log / Notes
