@@ -1,6 +1,6 @@
 # CF1-009-T01-S02 — Cluster triage of the answered-but-not-exported gap list
 
-*Source:* `validation-report.md` (run 2026-12-02, project 4 "Measurement_02", 49 candidate gaps) · *Clusters:* [[CF1-009]] scenario (a)–(f) · *Decision tasks:* [[CF1-009-T02]] (a)+(b), [[CF1-009-T03]] (c)+(d), [[CF1-009-T04]] (e)+(f)
+*Source:* `validation-report.md` (run 2026-12-02, project 4 "Measurement_02", 49 candidate gaps) · *Clusters:* [[CF1-009-maDMP-remaining-mapping]] scenario (a)–(f) · *Decision tasks:* [[CF1-009-T02]] (a)+(b), [[CF1-009-T03]] (c)+(d), [[CF1-009-T04]] (e)+(f)
 
 Every answered-but-not-exported value is assigned to exactly one cluster. Values that do not literally match the cluster patterns of the reference grouping are annotated with the assignment rationale.
 

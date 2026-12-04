@@ -30,7 +30,7 @@ Publish (edited) RO Crates / internal-format records to the Open Energy Platform
 ## User Stories
 The Stories that make up this Feature. Each is a card in `Artefacts/05_Cards/`.
 
-- [ ] [[CF4-001]] — Veröffentlichung im Zielrepository (OEP)
+- [ ] [[CF4-001-OEP-publication]] — Veröffentlichung im Zielrepository (OEP)
 
 ## Done Means…
 This Feature is complete when the OEP transformation and publishing process runs and a dataset is published and documented on the OEP.

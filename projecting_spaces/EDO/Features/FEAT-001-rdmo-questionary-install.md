@@ -32,8 +32,8 @@ A repeatable, versioned way to **install and update the RDMO standard questionar
 ## User Stories
 The Stories that make up this Feature. Each is a card in `Artefacts/05_Cards/`.
 
-- [ ] [[CF2-001]] — Create a questionary for RDMO (Pigeon questionary)
-- [ ] [[CF2-0011]] — Manage a workflow to add/update Questionaries in RDMO
+- [ ] [[CF2-001-Pigeon-questionary]] — Create a questionary for RDMO (Pigeon questionary)
+- [ ] [[CF2-0011-questionary-workflow]] — Manage a workflow to add/update Questionaries in RDMO
 
 ## Current State (honest evaluation)
 
@@ -72,7 +72,7 @@ This Feature is complete when:
   scripts in `components/socket-rdmo/pigeon-questionary/`.
 - A user can actually **select the Pigeon questionary** when describing an Assay
   (CF2-001 Scenario 1) and describe a Dataset by DOI (CF2-001 Scenario 2).
-- The related User Story cards [[CF2-001]] and [[CF2-0011]] (and their Task/Subtask cards)
+- The related User Story cards [[CF2-001-Pigeon-questionary]] and [[CF2-0011-questionary-workflow]] (and their Task/Subtask cards)
   are done and merged on this branch.
 
 ## Notes / Decisions

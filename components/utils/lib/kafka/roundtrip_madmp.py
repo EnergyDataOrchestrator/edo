@@ -4,6 +4,11 @@ and consume it back with regimo_core's BusClient.
 Verifies the "maDMP round-trip on the bus" acceptance criterion: the JSON
 parses, keys are intact, and the ontology-aware headers survive the round trip.
 
+The publish side is wired through the Socket framework (Phase 2, WP2): the
+socket-rdmo identity, its emit map and the header contract (socket_id,
+schema_id from the registry, ontology_uri, lineage) are declared once instead
+of hand-rolled here.
+
 Run from the edo repo root:
     .venv/bin/python components/utils/lib/kafka/roundtrip_madmp.py
 Requires the bus to be up:  docker compose up -d zookeeper kafka
@@ -15,8 +20,9 @@ import time
 import uuid
 from pathlib import Path
 
-from regimo_core.interfaces.message import MessageHeader
 from regimo_core.lib.bus import BusClient
+from regimo_core.registry import SocketSpec, communication_model
+from regimo_core.socket import Socket
 
 BROKER = "localhost:9092"
 TOPIC = "edo.dmp.v1"
@@ -25,11 +31,25 @@ PAYLOAD_PATH = Path(
     "projecting_spaces/EDO/Artefacts/07_Fragments/scripts/dmp/measurement_02/"
     "Measurement_02.render.json"
 )
-# Header contract for the publisher (socket provenance / schema pinning).
-SOCKET_ID = "socket-rdmo"
-ONTOLOGY_URI = "https://github.com/EnergyDataOrchestrator/regimo-ontology"
-SCHEMA_ID = "madmp-lightmodel"
 PROJECT_ID = "4"
+
+
+def roundtrip_socket() -> Socket:
+    """socket-rdmo's declaration for the CF1-001 first payload round trip."""
+    return (
+        Socket(
+            SocketSpec(
+                socket_id="socket-rdmo",
+                name="socket-rdmo",
+                description=(
+                    "RDMO socket: ingest answers, emit the maDMP payload "
+                    "(CF1-001 first payload round trip)."
+                ),
+            )
+        )
+        .emits(TOPIC, spec_ref="madmp-exporter")
+        .register(communication_model())
+    )
 
 
 def main() -> int:
@@ -38,7 +58,13 @@ def main() -> int:
     assert "dmp" in payload, "payload must contain a top-level 'dmp' object"
     print(f"      top-level keys: {sorted(payload.keys())}")
 
-    print(f"[2/4] bus client -> {BROKER}, topic '{TOPIC}'")
+    # The registry is the single source of the header contract: the topic's
+    # declared schema_id and the socket identity drive the MessageHeader.
+    socket = roundtrip_socket()
+    schema_id = socket.registry.topic(TOPIC).schema_id
+    print(f"[2/4] socket 'socket-rdmo' registered; topic '{TOPIC}' "
+          f"(schema_id {schema_id})")
+    print(f"      bus client -> {BROKER}")
     # Fresh group per run so 'earliest' reliably reads from the topic start
     # (a previously-committed offset would otherwise be resumed).
     client = BusClient(
@@ -46,16 +72,9 @@ def main() -> int:
         group_id=f"cf1-001-roundtrip-{uuid.uuid4().hex[:8]}",
     )
 
-    header = MessageHeader.from_time(
-        socket_id=SOCKET_ID,
-        project_id=PROJECT_ID,
-        schema_id=SCHEMA_ID,
-        ontology_uri=ONTOLOGY_URI,
-        lineage=f"{SOCKET_ID}#{PROJECT_ID} -> madmp-exporter -> {SCHEMA_ID}",
-    )
-
-    print("[3/4] publishing maDMP payload")
-    client.publish_maDMP(str(PAYLOAD_PATH), header, topic=TOPIC)
+    print("[3/4] publishing maDMP payload through the socket framework")
+    header = socket.publish(client, TOPIC, payload, project_id=PROJECT_ID)
+    print(f"      header lineage: {header.lineage}")
     print("      published; waiting for delivery ...")
 
     # Consume the *newest* message: subscribe only after producing so the
@@ -97,9 +116,9 @@ def main() -> int:
         print("FAIL: consumed payload differs from published payload")
 
     expected = {
-        "socket_id": SOCKET_ID,
-        "ontology_uri": ONTOLOGY_URI,
-        "schema_id": SCHEMA_ID,
+        "socket_id": "socket-rdmo",
+        "ontology_uri": socket.ontology_uri,
+        "schema_id": schema_id,
         "project_id": PROJECT_ID,
     }
     for k, v in expected.items():

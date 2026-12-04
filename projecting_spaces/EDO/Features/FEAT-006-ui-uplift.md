@@ -30,10 +30,10 @@ Modernise the CCA (data-editing) workbench: safe concurrent editing, role-based 
 ## User Stories
 The Stories that make up this Feature. Each is a card in `Artefacts/05_Cards/`.
 
-- [ ] [[UPL-001]] — Optimistische Nebenläufigkeitskontrolle (Revision Tokens, If-Match/409, SSE-Invalidation)
-- [ ] [[UPL-002]] — RBAC: Rollen guest/fellow/steward/admin über alle Domains
-- [ ] [[UPL-003]] — CCA-Workbench: Datenseeds + NovaCrate-Highlight-Verknüpfung
-- [ ] [[UPL-004]] — CCA Spalten- & Zell-Ebene: Seeds, Eigentum & Review-Workflow
+- [ ] [[UPL-001-optimistic-concurrency]] — Optimistische Nebenläufigkeitskontrolle (Revision Tokens, If-Match/409, SSE-Invalidation)
+- [ ] [[UPL-002-RBAC]] — RBAC: Rollen guest/fellow/steward/admin über alle Domains
+- [ ] [[UPL-003-CCA-workbench]] — CCA-Workbench: Datenseeds + NovaCrate-Highlight-Verknüpfung
+- [ ] [[UPL-004-CCA-cell-level]] — CCA Spalten- & Zell-Ebene: Seeds, Eigentum & Review-Workflow
 
 ## Done Means…
 This Feature is complete when the CCA workbench offers optimistic concurrency control, role-based access, and seed/highlight linking across column and cell levels.

@@ -25,7 +25,7 @@ The maDMP export (FEAT-003) is structurally complete and validated (36/36 struct
 
 - Re-run validation to regenerate the candidate-gaps report ([[CF1-009-T01]])
 - Triage the gap list into the six decision clusters ([[CF1-009-T02]])
-- **Pilot (worked example for [[CF2-013]]):** decide clusters (a) dates & phases and (b) storage & versioning, expressing every *mapped* decision as a **linkml-map derivation** in `schema/transformations/answers__to__madmp/` (following the tree conventions landed by [[CF2-012-T01-S03]]); the bespoke `madmp-export.mapping.yaml` stays the baseline until parity ([[CF1-009-T02]])
+- **Pilot (worked example for [[CF2-013-mapping-TUI]]):** decide clusters (a) dates & phases and (b) storage & versioning, expressing every *mapped* decision as a **linkml-map derivation** in `schema/transformations/answers__to__madmp/` (following the tree conventions landed by [[CF2-012-T01-S03]]); the bespoke `madmp-export.mapping.yaml` stays the baseline until parity ([[CF1-009-T02]])
 - Decide remaining clusters (costs, licences, security & sensitivity, related assets) the same way, reusing the CF2-013 tooling once available ([[CF1-009-T03]], [[CF1-009-T04]])
 - Verify parity: bespoke renderer output identical, trace matrix clean, no unmapped gap without a decision note ([[CF1-009-T05]])
 
@@ -46,9 +46,9 @@ R3 `v0.5.0` — Wed 2026-12-16 (see `EDO/Releases/Release Plan.md`).
 
 | Story | Tasks |
 |---|---|
-| [[CF1-009]] | [[CF1-009-T01]] … [[CF1-009-T05]] (all done) |
+| [[CF1-009-maDMP-remaining-mapping]] | [[CF1-009-T01]] … [[CF1-009-T05]] (all done) |
 
 ## Activity Log
 
-- *2026-12-04:* Re-planned so the gap decisions directly feed [[CF2-013]]: mapped decisions land as linkml-map derivations under `schema/transformations/answers__to__madmp/` (tree conventions from [[CF2-012-T01-S03]]), clusters (a)+(b) as the pilot slice; bespoke `madmp-export.mapping.yaml` remains the baseline until parity ([[CF1-009-T05]]).
-- *2026-12-06:* **DONE** (board hygiene) — full scope delivered by [[CF1-009]] T01–T05 (15/15 task cards done): gap triage into six clusters, register #19–#26 decided, mapped decisions as linkml-map derivations (5 verify harnesses, engine-equality PASS), bespoke baseline applied (renderer/mapping/traceability), live project #14 render IDENTICAL, gaps 49 → 3. Merged via socket-rdmo PR #6 (`87074ca`); the work landed on `feat/madmp-export-complete` (the branch the PR named), `feat/gap-triage` was never opened.
+- *2026-12-04:* Re-planned so the gap decisions directly feed [[CF2-013-mapping-TUI]]: mapped decisions land as linkml-map derivations under `schema/transformations/answers__to__madmp/` (tree conventions from [[CF2-012-T01-S03]]), clusters (a)+(b) as the pilot slice; bespoke `madmp-export.mapping.yaml` remains the baseline until parity ([[CF1-009-T05]]).
+- *2026-12-06:* **DONE** (board hygiene) — full scope delivered by [[CF1-009-maDMP-remaining-mapping]] T01–T05 (15/15 task cards done): gap triage into six clusters, register #19–#26 decided, mapped decisions as linkml-map derivations (5 verify harnesses, engine-equality PASS), bespoke baseline applied (renderer/mapping/traceability), live project #14 render IDENTICAL, gaps 49 → 3. Merged via socket-rdmo PR #6 (`87074ca`); the work landed on `feat/madmp-export-complete` (the branch the PR named), `feat/gap-triage` was never opened.

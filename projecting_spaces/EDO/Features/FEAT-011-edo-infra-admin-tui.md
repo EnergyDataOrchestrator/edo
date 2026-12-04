@@ -45,7 +45,7 @@ A **Textual terminal UI inside the `edo-infra` package** (`infrastructure/edo_in
 - Follow the architectural patterns of
   `components/socket-rdmo/rdmo-questionary-tui` (screens, dry-run, injected
   connections for testability) — do not duplicate its ORM payloads.
-- Filed under [[CF2]] (the automation workflow [[CF2-0011]] lives here); it
+- Filed under [[CF2]] (the automation workflow [[CF2-0011-questionary-workflow]] lives here); it
   naturally also serves [[CF1]] questionary tasks.
 - Out of scope for **Sprint 1** (2026-11-30 → 12-04) — planned for a later
   sprint.
@@ -60,7 +60,7 @@ is unit-tested without a live RDMO (injected connections).
 - *2026-11-30:* Card created after the `infrastructure/scripts` →
   `infrastructure/edo_infra` restructure (PR regimo-infrastructure#1, PR edo#4)
   which made `edo_infra` a src-layout package ready to host the TUI.
-- *2026-12-06:* **DONE** (board hygiene) — full scope delivered by [[CF2-010]]
+- *2026-12-06:* **DONE** (board hygiene) — full scope delivered by [[CF2-010-admin-TUI]]
   T01–T04 (12/12 task cards done): questionary management, projects (DOI drop-in,
   datapackage, add-dataset), instance actions with confirm gates, streaming output
   pane; infrastructure commits `cb8c7c7`…`a38ba48`, 42 tests green.

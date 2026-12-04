@@ -30,8 +30,8 @@ Context-aware metadata suggestions, powered by an internal knowledge base, that 
 ## User Stories
 The Stories that make up this Feature. Each is a card in `Artefacts/05_Cards/`.
 
-- [ ] [[CF3-003]] — Internal Knowledge Base (iKG) semantic layer
-- [ ] [[CF3-004]] — Suggestion Engine: context-aware recommendations + UI interactions
+- [ ] [[CF3-003-iKG-semantic-layer]] — Internal Knowledge Base (iKG) semantic layer
+- [ ] [[CF3-004-suggestion-engine]] — Suggestion Engine: context-aware recommendations + UI interactions
 
 ## Done Means…
 This Feature is complete when editors see context-aware, knowledge-grounded suggestions in the metadata UI that they can accept / modify / reject, backed by a queryable internal knowledge base that yields complete, validated metadata before export.

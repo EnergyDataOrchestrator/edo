@@ -19,6 +19,8 @@ dependencies = [
 test = ["pytest>=7.0", "pytest-asyncio>=0.23"]
 
 [project.scripts]
+# One distribution = one component = one command; the TUI is a subcommand
+# (``rel-status tui``). ``rel-status-tui`` stays as a deprecated alias.
 rel-status = "rel_status.cli:main"
 rel-status-tui = "rel_status.cli:tui"
 

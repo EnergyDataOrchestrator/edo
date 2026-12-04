@@ -220,6 +220,20 @@ directory from its repository and history.
 
 ## Command Reference
 
+### Component commands (one distribution = one component = one command)
+
+Every workspace component exposes **one** console command named after it; interactive
+TUIs are **subcommands** (`<command> tui`), never `-tui` suffixed binaries. Run them
+from the repo root via `uv run <command>`.
+
+| Command | Component | What it drives |
+| :--- | :--- | :--- |
+| `rdmo-questionary` | `components/socket-rdmo/rdmo-questionary` | RDMO questionary management + transformation registry/round-trip crates; `rdmo-questionary tui` = the interactive Textual app (legacy alias `rdmo-questionary-tui` still works, deprecated) |
+| `edo-infra` | `infrastructure/edo_infra` | instance administration CLI (install datapackage, questionaries, projects; admin TUI views) |
+| `regimo-core` | `core` | pub/sub registry + socket framework inspection CLI |
+| `rel-status` | `components/utils` | release-train status collector + guarded release; `rel-status tui` = the interactive app (legacy alias `rel-status-tui` still works, deprecated) |
+| `fuseki-proto-tool` | `infrastructure/fuseki-proto/tool` | maDMP → internal format triplification |
+
 | Action | Command |
 | :--- | :--- |
 | **Clone everything** | `git clone --recurse-submodules git@github.com:EnergyDataOrchestrator/edo.git` |

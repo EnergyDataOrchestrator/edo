@@ -1,0 +1,70 @@
+---
+id: UI Uplift ● Optimistische Nebenläufigkeitskontrolle (Revision Tokens, If-Match/409, SSE-Invalidation)
+type: user-story
+epic: "[[CF3]]"
+status: backlog
+priority: medium
+assignee: "@me"
+created: 2026-11-23
+due: 15.01.2027
+tags:
+  - ui-uplift
+  - socket-ux
+  - vue-frontend
+---
+
+## Business Context
+> **As a** fellow or steward editing project metadata in the vue-frontend (or later the EdoClient)
+> **I want to** concurrent edits to the same record be detected and resolvable instead of silently overwritten
+> **So that** two people working on the same project never clobber each other's changes and every conflict is an explicit, explainable decision
+
+Created from the **vue-frontend uplift planning** (`frontend/vue-frontend/docs/uplift/PLAN.md`, **Phase 5**; specification `docs/uplift/SPEC-bounded-contexts-and-ui.md` §3 — draft-vs-committed state model and OCC protocol). Phases 0–2 of the uplift (shell, ADP, FEP) are implemented on the `uplift` branch; this card opens the backend-dependent part: **state model, revision tokens, optimistic concurrency**.
+
+**Current state (verified):** the frontend has *no* concurrency control — `currentCrate.ts` and the `/values` view hold plain client state, socket-ux returns no `ETag`, no `If-Match` is sent anywhere, and the shared SSE connection (`lib/live.ts`, Phase 0) carries no revision semantics.
+
+---
+
+## Plan
+
+1. **Prerequisite — stable, digest-addressable state (regimo-core, [[REV-001-scalability-review]]).** Revision tokens are `rev:<seq>:sha256:<64-hex>`; the `sha256` part requires content digests and stable (skolemized) per-project graph URIs. Until the sync engine exposes `plan_digest_sha256` and skolemizes blank nodes, only the `seq` half is implementable.
+2. **socket-ux: revision tokens per editable slice.** Define the editable scopes (first slice: the RO-Crate draft per project, `fep:crate:<pid>`; second: per-dataset annotation sets once CCA exists). Each `GET` returns `ETag: "rev:<seq>:sha256:<hex>"` + `revision_token` in the body; each mutating request is checked against `If-Match`. Token state persists across socket-ux restarts (sidecar file or derived from stored digests + an event-sourced sequence).
+3. **socket-ux: 409 Conflict contract.** On mismatch: `409` with `{current_revision_token, current_digest_sha256, updated_by, updated_at, server_record, field_conflicts}` — no partial write.
+4. **vue-frontend: `useOccResource` composable.** Holds the base token, injects `If-Match`, parses the 409 body, and drives the resolution UI: *accept server version*, *rebase* (field-level merge with per-collision "keep mine / keep server"), *export draft patch*. Draft state stays client-side (reactive buffers, consistent with the current store style) — never persisted to Kafka.
+5. **SSE invalidation via `lib/live.ts`.** Bus/SSE events carrying `revision_token` (a) silently refresh clean views and advance the base token, (b) flag views with dirty local drafts as stale (`hasRemoteUpdate`) with a non-blocking banner. The shared-SSE refactor from Phase 0 is the plumbing.
+6. **Qt parity (separate repo).** Mirror the protocol in `EdoClient` as an `OccStateController` — tracked here as the alignment requirement, implemented in the Qt repository.
+
+## Acceptance Criteria
+- [ ] **Scenario:** No silent overwrite
+	- **Given:** Two clients (e.g. vue-frontend and EdoClient) hold the same base revision token for the FEP crate slice of one project
+	- **When:** Client A commits a change, then client B commits with the stale `If-Match`
+	- **Then:** B receives `409 Conflict` with the full conflict payload, the committed state of A is untouched, and B's UI offers accept/rebase/discard
+- [ ] **Scenario:** Field-level rebase
+	- **Given:** A 409 where `field_conflicts` lists exactly one colliding attribute
+	- **When:** The user resolves the collision ("keep mine") and retries with the current token
+	- **Then:** The commit succeeds and the resulting token is `rev:<seq+1>:sha256:<new digest>`
+- [ ] **Scenario:** SSE invalidation
+	- **Given:** A client has the slice open, without local edits
+	- **When:** Another actor commits (event carries the new `revision_token`)
+	- **Then:** The view refreshes and the base token advances without user action; with dirty local edits the draft is flagged stale instead
+- [ ] **Scenario:** Restart safety
+	- **Given:** socket-ux restarts
+	- **When:** A client presents a pre-restart `If-Match` token
+	- **Then:** The server still resolves the token correctly (no reset to `rev:0` that would accept stale writes)
+
+## Technical Context & Resources
+- **Specification:** `frontend/vue-frontend/docs/uplift/SPEC-bounded-contexts-and-ui.md` §3 (state model, token format, protocol diagram); `docs/uplift/PLAN.md` Phase 5 + §4 blockers 1/5.
+- **First editable surface:** the FEP crate tab (`views/ProjectFepView.vue` → `components/TheEditor.vue`, `lib/currentCrate.ts`) — the only place where users currently *change* committed state (NovaCrate `CRATE_CHANGED` round-trip).
+- **socket-ux anchors:** `src/socket_ux/api.py` (crate/values endpoints), `fuseki.py` (graph reads — digests derivable from the graph or the persisted Turtle artifacts in regimo-core).
+- **Frontend anchors:** `lib/socketUx.ts` (add ETag handling to `getJson`), `lib/live.ts` (SSE singleton), `lib/currentCrate.ts` (draft vs committed split).
+- **Dependency:** [[REV-001-scalability-review]] (skolemization + digests) gates the `sha256` half of the token; the CCA slices (Phase 3) are out of scope until the CCA contract exists.
+- **Invariant:** Kafka is never the primary database — tokens are served by socket-ux, events only *announce* new tokens.
+
+## Activity Log / Notes
+- *2026-11-23:* Card created from the vue-frontend uplift planning session (branch `uplift`, PLAN.md Phase 5). Frontend-side placeholders prepared in Phases 0–2 (shared SSE singleton, crate tab as first editable surface); backend contract intentionally not implemented against an unstable shape.
+- *2026-11-23:* **Voraussetzung erfüllt:** [[REV-001-scalability-review]] Empfehlung 1 ist umgesetzt (regimo-core `b453c27`, v0.3.0) — Blank Nodes sind skolemisiert (stabile `<project_iri>#b-*`-IRIs) und die Sync-Events/der Runden-Heartbeat tragen `plan_digest_sha256` + `graph_sha256` pro Projekt (`plans`-Feld). Die `sha256`-Hälfte des Revision-Tokens kann damit aus gelieferten Digests gespeist werden; Plan-Schritt 1 ist abgeschlossen, Schritt 2 (socket-ux Tokens pro Slice) ist der nächste Schritt.
+- *2026-11-23:* **Schritt 2a umgesetzt (edo `1753c28` + `4ace373`):** neues Modul `socket_ux/occ.py` (`rev:<seq>:sha256:<64-hex>`, kanonischer-JSON-SHA-256, idempotente `observe()`, Thread-Lock, atomarer State-File-Write, korruptes State-File schlägt zu — Tokens starten bei seq 1, vorestartliche If-Match-Tokens werden also als 409 abgewiesen statt still akzeptiert). Slices heute: `adp:values:<pid>` und `fep:crate:<pid>`; `GET /values` und `GET /crate` antworten mit `ETag` + `X-Revision-Token`, die Body-Formate bleiben unangetastet (NovaCrate/JSON-Tree sehen keine Transport-Metadaten — Abweichung vom Card-Text „revision_token im Body“, dokumentiert hier). Persistenz via `SOCKET_UX_OCC_STATE_FILE`, dev-compose mountet Named Volume `socket-ux-occ` → Restart-Safety-AC live verifiziert (Token identisch nach `docker restart`). 7 neue Tests (63 gesamt), alle grün; Live-Verifikation gegen den Stack. Token-Vergabe ist *observe-on-read*: die Sync-Engine ist der implizite Actor, wenn sich der Graph-Digest ändert.
+- *2026-11-23:* **Offener Entwurfspunkt (Schritt 2b/3):** socket-ux ist derzeit rein lesend — es gibt keinen schreibenden Endpunkt, die NovaCrate-`CRATE_CHANGED`-Round-Trip bleibt client-seitig. Bevor `If-Match`/409 (Schritt 3) und der `useOccResource`-Composable (Schritt 4) gebaut werden, muss geklärt werden, wo der committed Zustand des Crate-Slices lebt: (a) benannter Fuseki-Graph `urn:edo:crate:<pid>` (write-back in den Graph-DB-Kreislauf, SHACL-validierbar, aber schreibender Zugriff von socket-ux auf Fuseki + Interaktion mit dem Sync-Engine-Replace), (b) dateibasierte Draft-Verwaltung in socket-ux (einfach, aber Zustand außerhalb des Graphen), oder (c) Commit-Pfad zurück in RDMO (semantisch falsch für Crate-Edits). Empfehlung: (a) mit eigens Topic `edo.crate.v1`-Event; Sync-Engine upserted nur Projekte, keine Crate-Graphen — keine Kollision. Entscheidung steht aus.
+- *2026-11-23:* **Schritt 2b/3 umgesetzt — Entscheidung (a):** neuer `PUT /api/v1/projects/{pid}/crate` (`editCrate`, fellow+): fehlendes `If-Match` → `428`, veraltetes Token → `409` mit vollständigem Contract (`code`, `current_revision_token`, `current_digest_sha256`, `updated_by`, `updated_at`, `server_record`, `field_conflicts` via `diff_documents`), bei Match Speichern in den benannten Graphen `urn:edo:crate:<pid>`, Token-Advance und `crate.committed` auf `edo.crate.v1` + SSE. `GET /crate` liefert den committed Crate (`X-Crate-Source: committed`), sonst den abgeleiteten (`derived`). Tests 69 gesamt, inkl. vollständiger OCC-Flows.
+- *2026-11-23:* **Live-Debugging: drei Ursachen für Token-Churn und einen „stale PUT 200“ gefunden und behoben.** (1) Digest-Mismatch: `commit()` hat den Rohtext (Wire-Body) digestiert, `GET` die Fuseki-kompaktierte Repräsentation — jede GET nach einem Commit beobachtete einen „neuen“ Digest und schob das Token weiter. (2) Der abgeleitete Crate war nicht-deterministisch: ro-crate-py fabriziert `datePublished: iso_now()` im Root-Dataset (und wir zusätzlich `endTime: now()` auf `#generate-action`) — beides entfernt; der abgeleitete Crate ist jetzt reproduzierbar (ehrlicher Zustand: nichts ist publiziert, echte Daten kommen mit dem Commit). (3) Die ursprünglich gewählte Speicherung als expandierte Tripel ist **inhaltzerstörend**: pyld-Expansion verwirft jede Property außerhalb des RO-Crate-Kontexts (`sosa:observes`, beliebige NovaCrate-Edits) und `remove_base` verhunzt `urn:uuid:`-IRIs bei Kompaktion gegen eine `urn:`-Basis.**Neuer Transport:** der committed Crate wird *verbatim* als ein Literal (`edo:crateJson`) im benannten Graphen `urn:edo:crate:<pid>` gespeichert — Round-Trip inhaltlich exakt per Konstruktion, was der Client commitet, ist was jeder GET liefert und was der Digest deckt; pyld ist komplett aus dem OCC-Pfad raus (gebündelter RO-Crate-Kontext entfällt, pyproject-Package-Data bereinigt). Nebenfunde: Fuseki antwortet auf Graph-Neuanlage mit `201` (wird jetzt akzeptiert). Vollständige Live-Szenario-Verifikation gegen den Stack: GET stabil (`rev:1`, keine Churn über Sekunden hinweg), 428/409/200-Kette korrekt, nach Commit GET mit **unverändertem** Token und byte-gleichem Inhalt, benannter Graph in Fuseki verifiziert (2 Tripel, Literal parst). Test-Crate-Graph danach wieder gedroppt, OCC-State zurückgesetzt.
+- *2026-11-23:* **Schritt 4 umgesetzt (vue-frontend `uplift` `0bc97c5`):** frontend-Hälfte des If-Match-Protokolls. Neu `lib/occ.ts` — generischer OCC-Store pro Ressource (Token-Tracking, `save()` mit If-Match, `parseConflict()` für den 409er-Contract, `noteRemoteCommit()`: saubere View übernimmt das neue Token, schmutziger Draft wird `stale` markiert — nie still überschrieben), `lib/occCrate.ts` als Crate-Glue (Singleton, PUT-Adapter, `refetchCurrentCrate()`, SSE-Anbindung an `crate.committed` via der geteilten `lib/live`-Verbindung). `socketUx.ts`: `projectCrate()` liest jetzt `X-Revision-Token`/`X-Crate-Source` mit, neu `putProjectCrate()` (If-Match quoting, 409-Contract, 403-Mapping); `currentCrate.ts` trägt `revisionToken` + `source` („committed“ = Graph `urn:edo:crate:<pid>`, „derived“). `TheEditor.vue`: Commit-Button (an `editCrate` gekoppelt, nur bei unsaved edits aktiv), „unsaved edits“- und Source-Chips, Stale-Banner („Load committed version“ / „Keep editing“), 409-Conflict-Dialog mit den beiden Resolutionen **Accept server version** (übernimmt `server_record` + Token) und **Keep my version** (explizites Overwrite-Retry mit dem aktuellen Server-Token) inkl. Field-Diff-Ansicht; Drawer und FEP-View übernehmen Token/Source beim Crate-Laden. Abweichung vom Card-Text: die *Rebase*-Resolution (feldweises keep-mine/keep-server) ist zurückgestellt, bis echte mehrfeldrige Conflicts auftreten — die 409-Daten („Decide later“ offen lassen, Conflict-Contract bleibt erhalten) machen das nachrüstbar. 8 Unit-Tests für den OCC-Kern; type-check, lint, Build und Live-GET gegen den Stack (`rev:1`, `derived`, Header wie erwartet) grün.
+- *2026-11-23:* **Echter Speicherfehler im Commit-Pfad gefunden und behoben (edo `6e5726b`).** `crate_store.save_committed` schrieb den committed Crate per HTTP **POST** `/{dataset}/data?graph=<uri>` — Fuseki **addiert** bei POST Tripel, es **ersetzt** sie nicht. Jeder wiederholte Crate-Commit hängte also ein weiteres `edo:crateJson`-Literal an den benannten Graphen `urn:edo:crate:<pid>`; `load_committed` (SELECT, erstes Binding) lieferte daraufhin ein beliebiges/„altes“ Literal, während das OCC-Token regulär weiterlief — COMMIT und GET drifften auseinander, ohne dass ein Fehler fiel. Auffinden live: nach einer Aufräum-PUT antwortete GET noch mit dem Test-`#instrument`, die Fuseki-Query zeigte **2 crateJson-Literale** im Graphen. **Fix:** `client.post(...)` → `client.put(...)` (Jena-PUT ersetzt den Graphen; 200 und 201 werden akzeptiert), Docstring korrigiert. **Regressionstest** `test_crate_store_repeated_commits_replace`: das Test-Double (`FakeFusekiClient`) modellierte Dict-Zuweisung — also fälschlich Replace-Semantik — weshalb die Suite den Bug nie sah; das Double unterscheidet jetzt PUT (ersetzt, genau ein Literal pro Graph) von POST (Schreibversuche werfen `AssertionError`, nur Queries erlaubt). 80 Tests bestanden, 1 skipped. **Live-Verifikation:** socket-ux-Container neu gebaut (`docker compose up -d --build socket-ux`), Graph gedroppt, kompletter Zyklus gegen den Stack: pidinst setzen → Commit → entfernen → Commit → GET mit `X-Crate-Source: committed`, kein `#instrument`, Replace bestätigt, finaler Zustand sauber (committed ≡ abgeleitet). **Lehre notiert:** Test-Doubles können Transport-Semantik falsch kodieren — Append-vs-Replace ist jetzt per Regressionstest sichtbar.

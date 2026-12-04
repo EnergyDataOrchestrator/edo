@@ -15,7 +15,7 @@ tags:
 
 # FEAT-019 — Declarative Forward + Inverse Transformations (Lossless Round Trip)
 
-Every transformation (e.g. [[CF2-014]]'s `answers__to__madmp` in `schema/transformations/`) is described by **one linkml-map file** that contains the **complete logic** to run the transformation when invoked by an engine such as `components/socket-rdmo/rdmo-questionary-tui/src/rdmo_questionary_tui/transformation_linkml.py`. Additionally, the **inverse transformation** is described in its own linkml-map file, mapping back from the target schema to the original answers — executable by the **same engine, or a similar one**.
+Every transformation (e.g. [[CF2-014-round-trip-RO-Crate]]'s `answers__to__madmp` in `schema/transformations/`) is described by **one linkml-map file** that contains the **complete logic** to run the transformation when invoked by an engine such as `components/socket-rdmo/rdmo-questionary-tui/src/rdmo_questionary_tui/transformation_linkml.py`. Additionally, the **inverse transformation** is described in its own linkml-map file, mapping back from the target schema to the original answers — executable by the **same engine, or a similar one**.
 
 With a forward map and its inverse in place, a **round trip** becomes directly executable and evaluable: apply the transformation, then apply its inverse, and compare the result with the original answers. This makes it easy to verify that the transformation is **lossless** and **structure preserving** — the round trip itself is the test.
 

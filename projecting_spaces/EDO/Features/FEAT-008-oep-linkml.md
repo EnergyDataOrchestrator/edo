@@ -30,7 +30,7 @@ Define the LinkML Map that transforms the internal format into the target reposi
 ## User Stories
 The Stories that make up this Feature. Each is a card in `Artefacts/05_Cards/`.
 
-- [ ] [[CF4-002]] — LinkML Map für OEP-Transformation
+- [ ] [[CF4-002-OEP-LinkML-Map]] — LinkML Map für OEP-Transformation
 
 ## Done Means…
 This Feature is complete when the OEP transformation mapping is written and validated: internal-format instances transform correctly into the OEP format and pass validation.

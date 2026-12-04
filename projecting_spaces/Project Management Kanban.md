@@ -6,7 +6,7 @@ kanban-plugin: board
 
 ## Backlog (unscoped)
 
-- [ ] [[REV-001]] 12 — High Level Wiederholung: Skalierbarkeitsanalyse & Lessons Learned
+- [ ] [[REV-001-scalability-review]] 12 — High Level Wiederholung: Skalierbarkeitsanalyse & Lessons Learned
 
 
 ## EDO — EPICS
@@ -22,7 +22,7 @@ kanban-plugin: board
 - [x] **R1 `v0.3.0` — Wed 2026-12-02** — Foundation: [[FEAT-001]] (+ [[FEAT-010]]) · [[REL-003]] ✅ shipped
 - [x] **R2 `v0.4.0` — shipped Wed 2026-12-03** — Admin & export: [[FEAT-011]], [[FEAT-003]], [[FEAT-013]], [[FEAT-015]] (registry slice), [[FEAT-018]] (round-trip RO-Crate) · [[REL-004]] ✅ shipped · patch `v0.4.2` shipped Thu 2026-12-04 (crate composer/zip/copy, canonical ontology models, rel-status TOOL-003/004)
 - [ ] **R3 `v0.5.0` — Mon 2026-12-07** *(pulled forward from Wed 12-16)* — Semantic layer: [[FEAT-004]], [[FEAT-012]], [[FEAT-016]], [[FEAT-017]] · [[REL-005]]
-- [ ] 🔵 [[FEAT-018]] Round-Trip RO-Crate (self-sufficient reproducible provenance) — **active** · T01+T02 shipped in `v0.4.0`, composer/zip/copy in `v0.4.2` · [[CF2-014]] T03 (auto-emission) open · crate home `Artefacts/09_ROCrates/` · branch `feat/roundtrip-ro-crate`
+- [ ] 🔵 [[FEAT-018]] Round-Trip RO-Crate (self-sufficient reproducible provenance) — **active** · T01+T02 shipped in `v0.4.0`, composer/zip/copy in `v0.4.2` · [[CF2-014-round-trip-RO-Crate]] T03 (auto-emission) open · crate home `Artefacts/09_ROCrates/` · branch `feat/roundtrip-ro-crate`
 - [ ] **R4 `v0.6.0` — Wed 2026-12-23** — Assistance & curation *(holiday-slim)*: [[FEAT-009]], [[FEAT-005]], [[FEAT-014]] · [[REL-006]]
 - [ ] **R5 `v0.7.0` — Wed 2026-12-30** — Workbench & discovery *(holiday-slim)*: [[FEAT-006]], [[FEAT-002]] · [[REL-007]]
 - [ ] **R6 `v0.8.0` — Wed 2027-01-06** — Publishing capstone: [[FEAT-007]], [[FEAT-008]] · [[REL-008]]
@@ -32,7 +32,7 @@ kanban-plugin: board
 
 - [x] 🔵 [[FEAT-001]] RDMO Questionary Install & Pigeon Catalog Toolchain — 100% (27/27 subtasks done) · Scenario 1 + 2 verified · shipped in `v0.3.0` · branch `feat/rdmo-questionary-install` (merged)
 - [ ] 🔴 [[FEAT-002]] Subject Search
-- [x] 🔴 [[FEAT-003]] Complete the maDMP Export — done · shipped via socket-rdmo PR #4 (squash-merged `1e55527`) · story [[CF1-008]] done · gap triage done via [[FEAT-016]] (PR #6) · branch `feat/madmp-export-complete` (merged)
+- [x] 🔴 [[FEAT-003]] Complete the maDMP Export — done · shipped via socket-rdmo PR #4 (squash-merged `1e55527`) · story [[CF1-008-maDMP-cost-mapping]] done · gap triage done via [[FEAT-016]] (PR #6) · branch `feat/madmp-export-complete` (merged)
 - [ ] 🟢 [[FEAT-004]] Pigeon to maDMP Mapping
 - [ ] 🟢 [[FEAT-005]] NovaCrate RO-Crate Editing
 - [ ] 🟢 [[FEAT-006]] UI Uplift
@@ -40,12 +40,12 @@ kanban-plugin: board
 - [ ] 🟡 [[FEAT-007]] OEP Publishing
 - [ ] 🟡 [[FEAT-008]] OEP LinkML Map
 - [x] 🔴 [[FEAT-010]] Support the Datasteward Adapting RDMO — done · merged via PR #3 (`c097c36`)
-- [ ] 🔵 [[FEAT-012]] Schema Unification and Term Linking — R3 · story [[CF2-011]] (Pigeon→RDMO-standard mapping) · branch `feat/schema-term-unification`
+- [ ] 🔵 [[FEAT-012]] Schema Unification and Term Linking — R3 · story [[CF2-011-Pigeon-RDMO-mapping]] (Pigeon→RDMO-standard mapping) · branch `feat/schema-term-unification`
 - [ ] 🔵 [[FEAT-014]] Schema-Driven Questionary Generation — backlog · follow-up to [[FEAT-012]] · branch `feat/schema-questionary-generation`
 - [x] 🔴 [[FEAT-013]] DOI Drop-in via the Questionary TUI — done (R2 / [[REL-004]]) · T01–T05 done · branch `feat/doi-dropin-tui`
-- [x] 🔴 [[FEAT-011]] edo-infra Textual Admin TUI — done · story [[CF2-010]] T01–T04 (12/12) · questionary mgmt, projects (DOI drop-in), instance actions + confirm gates, streaming output · infrastructure `cb8c7c7`…`a38ba48` · branch `feat/edo-infra-admin-tui`
-- [x] 🔴 [[FEAT-015]] Declarative Transformation Registry (linkml-map-first) — done · story [[CF2-012]] T01–T04 (14/14) · registry discover 4 specs / 0 errors · socket-rdmo `4cb1bb3` · [[CF2-013]] (Mapping TUI M1–M3) still open under it · branch `feat/transformation-registry`
-- [x] 🔴 [[FEAT-016]] Close the Answered-but-Not-Exported Gap — done · story [[CF1-009]] T01–T05 (15/15) · register #19–#26 decided, 5 linkml-map harnesses engine-equality PASS, live #14 IDENTICAL, gaps 49 → 3 · merged via socket-rdmo PR #6 (`87074ca`)
+- [x] 🔴 [[FEAT-011]] edo-infra Textual Admin TUI — done · story [[CF2-010-admin-TUI]] T01–T04 (12/12) · questionary mgmt, projects (DOI drop-in), instance actions + confirm gates, streaming output · infrastructure `cb8c7c7`…`a38ba48` · branch `feat/edo-infra-admin-tui`
+- [x] 🔴 [[FEAT-015]] Declarative Transformation Registry (linkml-map-first) — done · story [[CF2-012-transformation-registry]] T01–T04 (14/14) · registry discover 4 specs / 0 errors · socket-rdmo `4cb1bb3` · [[CF2-013-mapping-TUI]] (Mapping TUI M1–M3) still open under it · branch `feat/transformation-registry`
+- [x] 🔴 [[FEAT-016]] Close the Answered-but-Not-Exported Gap — done · story [[CF1-009-maDMP-remaining-mapping]] T01–T05 (15/15) · register #19–#26 decided, 5 linkml-map harnesses engine-equality PASS, live #14 IDENTICAL, gaps 49 → 3 · merged via socket-rdmo PR #6 (`87074ca`)
 - [ ] 🔵 [[FEAT-017]] Catalog-Agnostic Declarative maDMP Mapping — R3 candidate · per-catalog specs, coverage closure, traceability gate, linkml-map path · branch `feat/madmp-mapping-specs`
 - [ ] 🔵 [[FEAT-019]] Declarative Forward + Inverse Transformations (Lossless Round Trip) — backlog · one linkml-map per transformation + its inverse, round trip (forward → inverse → compare) proves losslessness/structure preservation · branch `feat/inverse-transformations`
 
@@ -76,15 +76,15 @@ kanban-plugin: board
 - [ ] 🔵 [[CF2-011-T03]] Make the maDMP exporter / FEAT-004 consume the mapping
 	- [ ] 🔵 [[CF2-011-T03-S01]] Wire the loader into the exporter mapping spec / renderer
 	- [ ] 🔵 [[CF2-011-T03-S02]] Verify end-to-end export of a Pigeon project (live smoke) + document EDO-internal decisions
-- [ ] 🔵 [[CF2-009]] Generate RDMO questionary artifacts from a platform schema ([[FEAT-014]])
-- [ ] 🔵 [[CF2-013]] Mapping TUI — generate/edit/run mappings (bespoke renderer vs linkml-map), parametrised performance comparison; M1 = linkml-map renderer v2 identical on the seed · story card ([[CF2-013]])
+- [ ] 🔵 [[CF2-009-questionary-generation]] Generate RDMO questionary artifacts from a platform schema ([[FEAT-014]])
+- [ ] 🔵 [[CF2-013-mapping-TUI]] Mapping TUI — generate/edit/run mappings (bespoke renderer vs linkml-map), parametrised performance comparison; M1 = linkml-map renderer v2 identical on the seed · story card ([[CF2-013-mapping-TUI]])
 - [ ] 🔵 [[CF2-013-T02]] TUI generate/edit screens with loud spec validation
 	- [ ] 🔵 [[CF2-013-T02-S01]] Generate screen: scaffold a mapping spec from schema/answers
 	- [ ] 🔵 [[CF2-013-T02-S02]] Edit screen: spec editing with loud validation errors
 - [ ] 🔵 [[CF2-013-T03]] TUI run + compare screens (engine parametrisation, timing + trace report)
 	- [ ] 🔵 [[CF2-013-T03-S01]] Run screen: execute either engine over a spec + seed
 	- [ ] 🔵 [[CF2-013-T03-S02]] Compare screen: parametrised timing + trace-matrix report
-- [ ] 🔵 [[CF2-014]] Round-trip RO-Crate: emit, consume and verify transformation reproducibility ([[FEAT-018]]) · story card ([[CF2-014]])
+- [ ] 🔵 [[CF2-014-round-trip-RO-Crate]] Round-trip RO-Crate: emit, consume and verify transformation reproducibility ([[FEAT-018]]) · story card ([[CF2-014-round-trip-RO-Crate]])
 - [ ] 🔵 [[CF2-014-T01]] RO-Crate profile + writer for round trips
 	- [ ] 🔵 [[CF2-014-T01-S01]] Define the crate profile + folder/naming convention (`09_ROCrates/README.md`)
 	- [ ] 🔵 [[CF2-014-T01-S02]] Implement the crate writer reusing the harness components
@@ -152,7 +152,7 @@ kanban-plugin: board
 - [x] 🔴 [[CF2-013-T01]] linkml-map-backed renderer v2: identical maDMP on the seed (M1)
 	  — done (2026-12-03, `feat/mapping-tui`: S01 spec `4ce1bbc` + S02 adapter `47be501` + S03 gate — all subtasks in Done; M1 VERIFIED via `verify_m1_parity.py`)
 	- [x] 🔴 [[CF2-013-T01-S03]] M1 verification harness: bespoke ≡ v2 on the seed (compare harness + structural gate)
-	  — done (2026-12-03, `feat/mapping-tui`: `verify_m1_parity.py` — field-level recursive diff, 66 leaf paths, 0 deviations; structural checks 37/37 BOTH engines; M1 toggled on [[CF2-013]]; harness family 10/10 PASS)
+	  — done (2026-12-03, `feat/mapping-tui`: `verify_m1_parity.py` — field-level recursive diff, 66 leaf paths, 0 deviations; structural checks 37/37 BOTH engines; M1 toggled on [[CF2-013-mapping-TUI]]; harness family 10/10 PASS)
 	- [x] 🔴 [[CF2-013-T01-S02]] Django-free engine adapter (linkml-map → maDMP document)
 	  — done (2026-12-02, `feat/mapping-tui` `47be501`: `assemble_document()` full-document assembly from derivations + bundled-mapping specs; `SECTION_DERIVATIONS` covers all 11 bespoke sections (dmp_id driver-only); metadata wire-form fix `standard` → `metadata_standard_id`; documented gaps (person contributor_id, certified_with #12/#25); 31 pytest + 9/9 harnesses + pyright clean)
 	- [x] 🔴 [[CF2-013-T01-S01]] Author `answers__to__madmp` linkml-map spec (seed parity target; absorbs remaining-section derivations, on demand)
@@ -171,10 +171,10 @@ kanban-plugin: board
 - [x] 🔴 [[CF1-009-T05]] Apply mapping decisions + verify parity (bespoke baseline vs `answers__to__madmp` derivations) — done · bespoke renderer/mapping/traceability carry all T02–T04 decisions; 5/5 harnesses engine-equality PASS, live #14 IDENTICAL, gaps 49 → 3 (merged via socket-rdmo PR #6 `87074ca`)
 	- [x] 🔴 [[CF1-009-T05-S01]] Apply mapping-spec edits (canonical `madmp-export.mapping.yaml`) — done (4 sources + `certified_with` `default: ''`; #25 resolved — yesno widget has no option URI, option-map impossible)
 	- [x] 🔴 [[CF1-009-T05-S02]] Verify fresh UI export IDENTICAL + derivation parity; register EDO-internal decisions — done (live plugin render == offline render.json; gaps 49 → 3; register #25 re-worded + changelog 2026-12-06)
-- [x] 🔴 [[CF1-009-T04]] Decide clusters (e) people & funders, (f) sharing & legal — done (18/18 decided via the [[CF2-013]] decision→derivation→verification loop per the `linkml-map-seed` skill: **5 mapped** — `funder/{id,name}` + `coordination/name` (person) confirmed **already exported** by the bespoke mapping (trace-coverage artifacts, trace fix in T05); `sharing/repository` → after-distribution `host.title` **fallback** candidate behind `preservation/repository` (`Host` derivation extended, slice 5 + `verify_repository_host.py` PASS, `verify_host.py` filter updated same-iteration, `discover` clean); `preservation/certification` KEEP-MAPPED (option-map `0`→empty fix in T05) — and **13 EDO-internal** (register #26); register #24/#25; triage (e)/(f) annotated; all 5 harnesses + `discover` green)
+- [x] 🔴 [[CF1-009-T04]] Decide clusters (e) people & funders, (f) sharing & legal — done (18/18 decided via the [[CF2-013-mapping-TUI]] decision→derivation→verification loop per the `linkml-map-seed` skill: **5 mapped** — `funder/{id,name}` + `coordination/name` (person) confirmed **already exported** by the bespoke mapping (trace-coverage artifacts, trace fix in T05); `sharing/repository` → after-distribution `host.title` **fallback** candidate behind `preservation/repository` (`Host` derivation extended, slice 5 + `verify_repository_host.py` PASS, `verify_host.py` filter updated same-iteration, `discover` clean); `preservation/certification` KEEP-MAPPED (option-map `0`→empty fix in T05) — and **13 EDO-internal** (register #26); register #24/#25; triage (e)/(f) annotated; all 5 harnesses + `discover` green)
 	- [x] 🔴 [[CF1-009-T04-S01]] Cluster (e) people & funders: mapped or EDO-internal — done (bespoke probe: funder + coordination person already exported — gap list was a trace-coverage artifact; 3 EDO-internal)
 	- [x] 🔴 [[CF1-009-T04-S02]] Cluster (f) sharing & legal: mapped or EDO-internal — done (sharing/repository MAPPED → Host fallback; certification KEEP-MAPPED w/ T05 option-map fix; 10 EDO-internal)
-- [x] 🔴 [[CF1-009-T03]] Decide clusters (c) reuse & usage, (d) metadata & quality — done (17/17 decided via the [[CF2-013]] decision→derivation→verification loop per the `linkml-map-seed` skill: 3 **mapped** rows — `dataset/uri` → after-distribution `access_url` (`AccessUrl` + `verify_access_url.py`), `metadata/standards` collection → `dataset.metadata[*].standard` (`MetadataStandard` + `verify_metadata.py`, target schema extended with optional `Metadata` block) — and 14 **EDO-internal** (register #23); register #21–#23; triage (c)/(d) annotated; all 4 harnesses + `discover` green)
+- [x] 🔴 [[CF1-009-T03]] Decide clusters (c) reuse & usage, (d) metadata & quality — done (17/17 decided via the [[CF2-013-mapping-TUI]] decision→derivation→verification loop per the `linkml-map-seed` skill: 3 **mapped** rows — `dataset/uri` → after-distribution `access_url` (`AccessUrl` + `verify_access_url.py`), `metadata/standards` collection → `dataset.metadata[*].standard` (`MetadataStandard` + `verify_metadata.py`, target schema extended with optional `Metadata` block) — and 14 **EDO-internal** (register #23); register #21–#23; triage (c)/(d) annotated; all 4 harnesses + `discover` green)
 	- [x] 🔴 [[CF1-009-T03-S01]] Cluster (c) reuse & usage: mapped or EDO-internal — done (dataset/uri MAPPED → AccessUrl; 8 EDO-internal)
 	- [x] 🔴 [[CF1-009-T03-S02]] Cluster (d) metadata & quality: mapped or EDO-internal — done (metadata/standards MAPPED → MetadataStandard ×2; 6 EDO-internal)
 - [x] 🔴 [[CF1-009-T02]] Decide clusters (a) dates & phases, (b) storage & versioning — done (pilot for CF2-013: 14/14 values decided — 1 **mapped**: `storage/type` → during-distribution `host.title` as the linkml-map `Host` derivation in `schema/transformations/answers__to__madmp/` + `verify_host.py` PASS, `verify_cost.py` regression PASS, registry `discover` clean; 13 **EDO-internal** (register #20); gap register #19/#20 in `madmp-exporter/docs/catalog-gaps.md`; triage annotated)
@@ -285,6 +285,9 @@ kanban-plugin: board
 - [x] 🔴 [[CF1-015-T03]] Drop-in UX in CLI + TUI — done (new `dropin.py`; CLI `add-project` exit codes 0/2/1; TUI `DropinScreen` on `d` with catalog picker + feasibility preview; creation step ships with T04 — documented deviation; live smoke read-only: oep 9 / zenodo 12 writable, FEASIBLE)
 	  - [x] 🔴 [[CF1-015-T03-S01]] CLI `add-project` command with feasibility-only dry-run
 	  - [x] 🔴 [[CF1-015-T03-S02]] TUI DOI drop-in screen (catalog picker, feasibility preview, confirm-create)
+- [x] 🟣 DDD refactoring — Phases 0–3 complete (branch `refactor/ddd`, 2026-12-04)
+	  — Phase 0 Context Map (§1–§7 incl. glossary + 6 decisions) · Phase 1 language alignment · Phase 2 boundary enforcement: pub/sub registry + Socket framework in `regimo-core`, socket provenance in round-trip crates, ACL audit verified ([[REF-002-ACL-check]], AST guard 27 checks), Context Map fold-in · Phase 3 core deepening: `Transformation` aggregate + `TransformationVerified` event + notification registry + socket lifecycle + transformation board ([[REF-003-core-deepening]]; 94 core + 281 rdmo-questionary tests green)
+	- [x] 🟣 Component rename: `rdmo-questionary-tui` → `rdmo-questionary` (directory, distribution, primary command; TUI = `rdmo-questionary tui`; legacy command kept as deprecated alias) — command convention "one distribution = one component = one command; TUIs are subcommands" applied project-wide (also `rel-status tui`); command map added to the root README
 
 
 ## Review & Feedback

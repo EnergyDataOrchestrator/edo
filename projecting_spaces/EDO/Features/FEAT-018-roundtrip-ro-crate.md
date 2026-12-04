@@ -52,13 +52,13 @@ Every transformation **round trip** (run a mapping spec with one or both engines
 
 ## Release
 
-**Rides R2 `v0.4.0` — Wed 2026-12-09** ([[REL-004]]): pulled into Sprint 2 on user decision — the reproducibility evidence is exactly what the [[CF2-013]] engine-comparison work needs to be trustworthy. Scope is T01+T02 first; T03 (auto-emission) is stretch.
+**Rides R2 `v0.4.0` — Wed 2026-12-09** ([[REL-004]]): pulled into Sprint 2 on user decision — the reproducibility evidence is exactly what the [[CF2-013-mapping-TUI]] engine-comparison work needs to be trustworthy. Scope is T01+T02 first; T03 (auto-emission) is stretch.
 
 ## Work Items
 
 | Story                                                    | Tasks                                                                                                                                                                                           |
 | -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [[CF2-014]] — Round-trip RO-Crate: emit, consume, verify | [[CF2-014-T01]] crate profile + writer (+S01/S02) · [[CF2-014-T02]] TUI consumption + reproducibility verdict (+S01/S02) · [[CF2-014-T03]] emission on every round trip + docs/tests (+S01/S02) |
+| [[CF2-014-round-trip-RO-Crate]] — Round-trip RO-Crate: emit, consume, verify | [[CF2-014-T01]] crate profile + writer (+S01/S02) · [[CF2-014-T02]] TUI consumption + reproducibility verdict (+S01/S02) · [[CF2-014-T03]] emission on every round trip + docs/tests (+S01/S02) |
 
 ## Activity Log / Notes
 - *2026-12-04:* Composer (`n` binding), zip emission and copyable output shipped in the `v0.4.2` patch cut; [[CF2-014-T03]] remains open for auto-emission on every round-trip path.

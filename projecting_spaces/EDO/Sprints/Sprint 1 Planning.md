@@ -29,8 +29,8 @@ related:
 - **Goal:** Finish FEAT-001 end-to-end: Pigeon questionary (attributes+options+sections+catalog) installable & updatable via one `edo-infra` command, house terms cleaned, and Scenario 1 + Scenario 2 verified on the RDMO instance.
 - **Definition of Done (sprint level):**
 - [x] All Task/Subtask cards in scope are `done`, their acceptance criteria ticked *(27/27 subtasks done — reconciled on the board 2026-11-30)*
-  - [x] [[CF2-001]] Scenario 1 (Pigeon questionary **selectable** at Assay planning) verified *(confirmed by user via UI click-through, 2026-12-01)*
-  - [x] [[CF2-001]] Scenario 2 (Dataset description **by DOI**) verified *(live: `edo-infra create-project-from-doi` → project #7, 2026-12-01 — not de-scoped)*
+  - [x] [[CF2-001-Pigeon-questionary]] Scenario 1 (Pigeon questionary **selectable** at Assay planning) verified *(confirmed by user via UI click-through, 2026-12-01)*
+  - [x] [[CF2-001-Pigeon-questionary]] Scenario 2 (Dataset description **by DOI**) verified *(live: `edo-infra create-project-from-doi` → project #7, 2026-12-01 — not de-scoped)*
   - [x] `edo-infra install-pigeon-questionary` exists, idempotent, with `--dry-run`/`--verify-only` *(13 unit tests, live `--verify-only` smoke INSTALLED)*
   - [x] Merged on `feat/rdmo-questionary-install` → [[FEAT-001]] set to `done` in frontmatter and on the [[Project Management Kanban]] *(CF2-T03 via PR #2; infrastructure install command merged and tagged `v0.3.0`)*
   - [x] Cards moved + [[EDO Dashboard]] reflects the new statuses *(board hygiene sweep 2026-11-30)*
@@ -45,7 +45,7 @@ related:
 
 > Pull existing cards from the backlog/active work. Sequence reflects hard dependencies (authoring → verify → install/automate → verify scenarios).
 
-### Story [[CF2-001]] — Create the Pigeon questionary
+### Story [[CF2-001-Pigeon-questionary]] — Create the Pigeon questionary
 - [x] [[CF2-001-T01]] *Author domain attributes* — **done**
 	- [x] [[CF2-001-T01-S01]] Audit `pigeon_attributes.xml` vs question set — **done**
 	- [x] [[CF2-001-T01-S02]] Add missing `project/dataset` attributes for OEP — **done**
@@ -61,7 +61,7 @@ related:
   - [x] [[CF2-001-T05-S01]] — **done**
   - [x] [[CF2-001-T05-S02]] — **done**
 
-### Story [[CF2-0011]] — Manage workflow to add/update questionaries
+### Story [[CF2-0011-questionary-workflow]] — Manage workflow to add/update questionaries
 - [x] [[CF2-0011-T01]] *Automated catalog import (`import_pigeon.py`)* — **done** (superseded by [[FEAT-010]])
 	- [x] [[CF2-0011-T01-S01]] — **done** (superseded: logic lives in `rdmo-questionary-tui` `orm_ops.import_script`)
 	- [x] [[CF2-0011-T01-S02]] — **done** (superseded: order + idempotency covered in the package)
@@ -79,7 +79,7 @@ related:
 ### Feature [[FEAT-010]] — Support the Datasteward Adapting RDMO
 > Added to the sprint plan **2026-11-30** after the [[FEAT-001]] CF2-T03 work was merged to `main`. New branch `feat/rdmo-questionary-tui` based on `main`. Files: `components/socket-rdmo/pigeon-questionary/scripts/` → new **src-layout Python module + Textual TUI**.
 
-### Story [[CF1-014]] — Datasteward tool: Python module + Textual TUI to manage RDMO questionaries
+### Story [[CF1-014-datasteward-TUI]] — Datasteward tool: Python module + Textual TUI to manage RDMO questionaries
 - [x] [[CF1-014-T01]] *Refactor the ad-hoc scripts into a src-layout Python package* — **done**
 	- [x] [[CF1-014-T01-S01]] Extract import/verify/delete/display operations into a package API — **done**
 	- [x] [[CF1-014-T01-S02]] Scaffold src-layout package (pyproject, entry points, RDMO-connection abstraction) — **done**
@@ -96,7 +96,7 @@ related:
 ### Estimated velocity
 > Single person ("@me"), full-time on this feature this week.
 
-- **Committed cards in scope:** 2 Stories · 9 Tasks · ~16 Subtasks (+ **[[FEAT-010]] / [[CF1-014]]**: 1 Story · 4 Tasks · 8 Subtasks, added 2026-11-30 — see Scope § [[FEAT-010]])
+- **Committed cards in scope:** 2 Stories · 9 Tasks · ~16 Subtasks (+ **[[FEAT-010]] / [[CF1-014-datasteward-TUI]]**: 1 Story · 4 Tasks · 8 Subtasks, added 2026-11-30 — see Scope § [[FEAT-010]])
 - **Capacity:** ~5 working days
 - **Buffer for unplanned work (RDMO/DOI/cleanup surprises):** ~0.75 day
 
@@ -109,7 +109,7 @@ related:
 | **Mon 11-30** | **Close the authoring long-tail.** Finish T01–T03 subtasks: complete the attributes/options/sections/catalog so `import_pigeon.py` runs clean on a clean DB. | `pigeon_attributes/options/sections/catalog.xml` complete; `import_pigeon.py` imports with **0 errors** |
 | **Tue 12-01** | **Workflow & housekeeping.** Finish CF2-0011-T01/T02/T03 (import→verify→clean `kit.edu`). Confirm `verify_pigeon.py` shows a coherent tree. | `verify_pigeon.py` lists the Pigeon components; `delete_kit.py` removes legacy `kit.edu` terms cleanly |
 | **Wed 12-02** | **Automation.** Build CF2-0011-T04: `edo-infra install-pigeon-questionary` mirroring `install_questionary.py`, wired into `cli.py`, idempotent + `--dry-run`/`--verify-only`. | Command works on the RDMO instance; subtasks S01–S03 done |
-| **Thu 12-03** | **Dublin-Core grounding + Scenario 1.** Finish CF2-001-T04 (mapping doc) and verify **CF2-001 Scenario 1** — user can select the Pigeon questionary at Assay planning. | Mapping doc done; Scenario 1 AC ticked on [[CF2-001]] |
+| **Thu 12-03** | **Dublin-Core grounding + Scenario 1.** Finish CF2-001-T04 (mapping doc) and verify **CF2-001 Scenario 1** — user can select the Pigeon questionary at Assay planning. | Mapping doc done; Scenario 1 AC ticked on [[CF2-001-Pigeon-questionary]] |
 | **Fri 12-04** | **Scenario 2 + close-out.** Verify Dataset-description-by-DOI (CF2-001 Scenario 2) or de-scope explicitly; merge to `main`; tick Feature Done-Means; set [[FEAT-001]] `done`; move cards to Done; review against [[EDO Dashboard]]. | Everything in scope done **or** a written de-scope note; Feature merged |
 
 **Dependency notes**
@@ -122,7 +122,7 @@ related:
 ## 3 · Out of Scope / Deferred
 > Conscious pushes so this week's commitment stays honest.
 
-- [ ] [[CF2-002]] maDMP-lightmodel internal data model — deferred to a later sprint (≠ questionary install)
+- [ ] [[CF2-002-maDMP-EDO]] maDMP-lightmodel internal data model — deferred to a later sprint (≠ questionary install)
 - [ ] [[FEAT-011]] edo-infra Textual Admin TUI — deferred to a later sprint (card: [[FEAT-011]])
 - [ ] Standard rdmo-catalog automation refactor — unrelated to Pigeon; only reused as a **pattern**
 - [ ] Any Dataset-by-DOI export integrations beyond Scenario 2 verification
@@ -150,11 +150,11 @@ Ensure RDMO on this machine is the one under `infrastructure/Servers/rdmo-app`.
 |---|---|---|---|
 | 1 | 11-30 | Sprint activated (status: planned → active); `main` pushed; `feat/rdmo-questionary-install` re-pointed to `78d1f37` | |
 | 1 | 11-30 | CF2-T03 (**[[FEAT-001]]**) merged to `main` via PR #2; created branch `feat/rdmo-questionary-tui` for **[[FEAT-010]]** (CF1: Datasteward TUI) and added its tasks to this plan | |
-| 1 | 11-30 | **[[FEAT-010]]** first code landed on `feat/rdmo-questionary-tui` (committed + pushed in `components/socket-rdmo`): src-layout `rdmo-questionary-tui` package, Textual TUI, RDMO bridge + ORM payloads, source-XML preview, CLI, unit tests (25 passing). T01-S02 / T02-S01 / T04-S01 **done**; rest **in-progress**. [[CF1-014]] → in-progress | live RDMO validation (T02-S02 / T04-S02) not yet run |
+| 1 | 11-30 | **[[FEAT-010]]** first code landed on `feat/rdmo-questionary-tui` (committed + pushed in `components/socket-rdmo`): src-layout `rdmo-questionary-tui` package, Textual TUI, RDMO bridge + ORM payloads, source-XML preview, CLI, unit tests (25 passing). T01-S02 / T02-S01 / T04-S01 **done**; rest **in-progress**. [[CF1-014-datasteward-TUI]] → in-progress | live RDMO validation (T02-S02 / T04-S02) not yet run |
 | 1 | 11-30 | **[[FEAT-010]] merged to `main` via PR #3** (squash `c097c36`); board hygiene: CF1-014 + CF2-001-T01..T03 + CF2-0011-T01..T03 cards flipped to `done`, board columns reconciled; decision recorded — `edo-infra install-pigeon-questionary` ([[CF2-0011-T04]]) delegates to `rdmo-questionary-tui` | |
 | 1 | 11-30 | **CF2-0011-T04 done**: `edo-infra install-pigeon-questionary` implemented — delegates to `rdmo-questionary-tui` (`orm_ops` payloads via `HostRdmoConnection`); `--variant/--dry-run/--verify-only`; 13 unit tests green; live `--verify-only` smoke: OEP INSTALLED. **Restructure:** `infrastructure/scripts` → `infrastructure/edo_infra` (src-layout, own tests, future admin-TUI home) | submodule on `feat/install-pigeon-questionary` (not yet merged) |
 | 2 | 12-01 | Release train planned: [[REL-003]]..[[REL-008]] cards + [[Release Plan]] (weekly Wednesdays, R1 = `v0.3.0` on 12-02); [[FEAT-012]] Schema Unification and Term Linking created (CF2, backlog); **CF2-001-T05 Scenario 2 verified live** — `edo-infra create-project-from-doi --doi 10.5445/IR/1000162908` → project #7 (21 values, OEP catalog); T05-S02 → review, T05 → in-progress; T04 third AC closed | Scenario 1 UI click-through pending human confirmation ([[CF2-001-T05-S01]] in review) |
-| 2 | 12-01 | **T05 Scenario 1 confirmed by user** (UI click-through on http://127.0.0.1:8000); T05/S01/S02 → done; story [[CF2-001]] → done; FEAT-001 subtask count reconciled on the board (27/27 done) | FEAT-001 Done-Means fully met — REL-003 cut pending |
+| 2 | 12-01 | **T05 Scenario 1 confirmed by user** (UI click-through on http://127.0.0.1:8000); T05/S01/S02 → done; story [[CF2-001-Pigeon-questionary]] → done; FEAT-001 subtask count reconciled on the board (27/27 done) | FEAT-001 Done-Means fully met — REL-003 cut pending |
 | 3 | 12-02 | **Sprint closed early.** [[REL-003]] `v0.3.0` cut and shipped (tag `d90c8d4` on infrastructure `main`; release checklist ✅ in [[REL-003]]). All sprint-1 scope was already done by 12-01; the freed capacity went to Sprint 2, which started its planning day on 12-02. | — |
 | 4 | 12-03 | — (sprint closed; capacity in Sprint 2) | — |
 | 5 | 12-04 | — (sprint closed; capacity in Sprint 2) | — |
@@ -164,16 +164,16 @@ Ensure RDMO on this machine is the one under `infrastructure/Servers/rdmo-app`.
 ## 6 · End-of-Sprint Review / Retrospective
 > Filled 2026-12-03 when the sprint file was closed out.
 
-- **Completed vs committed:** 3 / 2 stories (committed 2 + pull-in [[FEAT-010]]/[[CF1-014]]) · 13 / 9 tasks · 27 / ~24 subtasks — **all done, nothing rolled**
+- **Completed vs committed:** 3 / 2 stories (committed 2 + pull-in [[FEAT-010]]/[[CF1-014-datasteward-TUI]]) · 13 / 9 tasks · 27 / ~24 subtasks — **all done, nothing rolled**
 - **FEAT-001 Done-Means met?:** yes — Scenario 1 *and* Scenario 2 verified (nothing de-scoped); shipped in [[REL-003]] `v0.3.0` on 2026-12-02
 - **What went well:** the mid-sprint pull-in of [[FEAT-010]] replaced the ad-hoc Pigeon scripts with a proper src-layout package + Textual TUI instead of piling on more scripts; both verification scenarios were confirmed live on the instance by 12-01, a day ahead of plan
 - **What to improve (next sprint action):** the sizing-honesty warning was justified — the original 2-story commitment plus the FEAT-010 pull-in only fit because the authoring long-tail was already finished at sprint start; keep pull-ins priced against the cut order (Sprint 2 hit the same dynamic twice and had to re-plan, see its planning file)
-- **Outstanding work carried to sprint 2:** none from the committed scope — [[CF2-002]] stays a conscious deferral (out of scope here), and CF2-0011-T03-S02 remains absorbed by CF2-0011-T04-S02 (documented decision, not open work)
+- **Outstanding work carried to sprint 2:** none from the committed scope — [[CF2-002-maDMP-EDO]] stays a conscious deferral (out of scope here), and CF2-0011-T03-S02 remains absorbed by CF2-0011-T04-S02 (documented decision, not open work)
 
 ---
 
 ## References
 - **Board:** [[Project Management Kanban]] · **Dashboard:** [[EDO Dashboard]] · **Guide:** [[Projecting Workflow Guide]]
-- **Feature:** [[FEAT-001]] · **Stories:** [[CF2-001]], [[CF2-0011]]
+- **Feature:** [[FEAT-001]] · **Stories:** [[CF2-001-Pigeon-questionary]], [[CF2-0011-questionary-workflow]]
 - **Working copies:** `components/socket-rdmo/pigeon-questionary/`, `infrastructure/edo_infra/src/edo_infra/`
 - Observable: cards currently `in-progress` / `review` are surfaced live on the Dashboard (*Sprint focus*).
