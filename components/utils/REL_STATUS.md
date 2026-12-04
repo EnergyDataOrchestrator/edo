@@ -1,7 +1,7 @@
 # Release Status Report
 
 - **Root Repository:** `EnergyDataOrchestrator/edo`
-- **Generated:** 2026-12-04 12:51:55 UTC
+- **Generated:** 2026-12-04 12:57:38 UTC
 - **Repositories Checked:** 6
 
 ## Summary
@@ -81,12 +81,11 @@
 
 | Repository | Latest Tag | Harmonised | Pointer | HEAD | Sync |
 | --- | --- | --- | --- | --- | --- |
-| [`EnergyDataOrchestrator/edo`](https://github.com/EnergyDataOrchestrator/edo) | `v0.4.2` | yes | — | `f522ddf` | unknown |
+| [`EnergyDataOrchestrator/edo`](https://github.com/EnergyDataOrchestrator/edo) | `v0.4.2` | yes | — | `00e7e59` | unknown |
 | [`EnergyDataOrchestrator/regimo-ontology`](https://github.com/EnergyDataOrchestrator/regimo-ontology) | `v0.4.2` | yes | `8ae99fd` | `8ae99fd` | yes |
 | [`EnergyDataOrchestrator/socket-rdmo`](https://github.com/EnergyDataOrchestrator/socket-rdmo) | `v0.4.2` | yes | `7d7c2f5` | `7d7c2f5` | yes |
 | [`EnergyDataOrchestrator/regimo-core`](https://github.com/EnergyDataOrchestrator/regimo-core) | `v0.4.2` | yes | `78ac1fd` | `78ac1fd` | yes |
 | [`EnergyDataOrchestrator/regimo-infrastructure`](https://github.com/EnergyDataOrchestrator/regimo-infrastructure) | `v0.4.2` | yes | `1d68e02` | `1d68e02` | yes |
-| [`EnergyDataOrchestrator/vue-frontend`](https://github.com/EnergyDataOrchestrator/vue-frontend) | `v0.4.2` | yes | `89a63d1` | `c60313f` | no |
+| [`EnergyDataOrchestrator/vue-frontend`](https://github.com/EnergyDataOrchestrator/vue-frontend) | `v0.4.2` | yes | `89a63d1` | `89a63d1` | yes |
 
-**Verdict:** not ready — blockers:
-- EnergyDataOrchestrator/vue-frontend: parent pointer 89a63d1 ≠ HEAD c60313f (bump the submodule pointer)
+**Verdict:** ready to release `v0.4.2`.
