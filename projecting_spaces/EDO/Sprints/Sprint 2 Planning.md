@@ -1,7 +1,7 @@
 ---
 type: sprint-plan
 sprint: "Sprint 2"
-status: active              # planned | active | review | done
+status: done                # planned | active | review | done — closed 2026-12-04 (cut shipped + patch v0.4.2)
 period: "2026-12-02 → 2026-12-03"   # pulled forward — closes 2026-12-03 (user decision, see addendum 3)
 goal: "Ship R2 (v0.4.0): make the done work visible — the edo-infra admin TUI surfaces the toolchain, the maDMP export becomes semantically complete, and the merged DOI drop-in rides the release"
 owner: "@me"
@@ -40,9 +40,9 @@ related:
 - **Definition of Done (sprint level):**
   - [x] [[CF1-008]] and [[CF1-009]] stories `done` (acceptance criteria ticked) — Groups 5 & 6 closed ✅ (CF1-009 closed 2026-12-06: T01–T05 done, merged via socket-rdmo PR #6 `87074ca`)
   - [x] [[CF2-010]] T01–T02 (TUI scaffold + questionary view) `done` — T02 closed 2026-12-05 (infrastructure `eae7a83`); T03/T04 done or explicitly rolled
-  - [ ] Fresh UI maDMP export IDENTICAL with all trace rows OK (validator)
-  - [ ] Features [[FEAT-011]]/[[FEAT-003]] `status: active` with branches open; merged by sprint end
-  - [ ] [[REL-004]] cut: tags, CHANGELOGs (parent + infrastructure + socket-rdmo if touched), board ✅, [[EDO Dashboard]]
+  - [x] Fresh UI maDMP export IDENTICAL with all trace rows OK (validator) — live project #14 render IDENTICAL, gaps 49 → 3 ([[CF1-009-T05-S02]])
+  - [x] Features [[FEAT-011]]/[[FEAT-003]] `status: active` with branches open; merged by sprint end — both fully delivered (FEAT-011 T01–T04) and shipped in `v0.4.0`
+  - [x] [[REL-004]] cut: tags, CHANGELOGs (parent + infrastructure + socket-rdmo), board ✅, [[EDO Dashboard]] — cut shipped 2026-12-03; **patch `v0.4.2` followed on 2026-12-04** (crate composer/zip/copy, canonical ontology models, rel-status TOOL-003/004, diagnostics hygiene)
 
 ### Branch & Feature state
 - [[FEAT-003]]: branch `feat/madmp-export-complete` (socket-rdmo) — to be opened.
@@ -99,20 +99,20 @@ related:
 - [x] [[CF2-012-T03-S01]] — cost derivations, parity harness PASS (infrastructure `f0e54e7`)
 - [x] [[CF2-012-T03-S02]] — `Transformation` ABC + bespoke engine #1 (socket-rdmo `5befbf9`)
 - [x] [[CF2-012-T03-S03]] — linkml-map engine #2, cost parity 18/18 + synthetic units (socket-rdmo `22ac3ea` + `0f339ef`, parent `f01c5aa`)
-- [ ] [[CF2-012-T03-S04]] — runtime engine selection + parametrisation
+- [x] [[CF2-012-T03-S04]] — runtime engine selection + parametrisation — done 2026-12-05 (`transform-run`, socket-rdmo `702ae61`, parent `0f09fba`)
 - [x] [[CF2-012-T03-S05]] — headless evaluation harness (parity matrix + timing) — **the [[CF1-009]] verification tool** — done (card done; superseded in practice by the five `verify_*.py` harnesses under `schema/transformations/answers__to__madmp/`, engine-equality semantics)
 - [ ] [[CF2-012-T04]] — expose the registry in the edo-infra admin TUI *(stretch, pairs with [[CF2-010]])*
 
 ### Pulled in unplanned (#2) — Story [[CF2-014]] — Round-trip RO-Crate **→ [[FEAT-018]]** *(branch `feat/roundtrip-ro-crate`; crate home `Artefacts/09_ROCrates/`)*
 > Pulled in on user decision (re-plan): the reproducibility evidence layer for the [[CF2-013]] engine-comparison loop. Every round trip emits an RO-Crate carrying inputs (hashed), spec, engine parameters, outputs and verification evidence — reusing the test-harness components; the TUI consumes a crate and re-runs the recorded round trip for a loud `REPRODUCIBLE` / `NOT REPRODUCIBLE` verdict.
 
-- [ ] [[CF2-014-T01]] — RO-Crate profile + writer for round trips
-	- [ ] [[CF2-014-T01-S01]] — Define the crate profile + folder/naming convention (`09_ROCrates/README.md`)
-	- [ ] [[CF2-014-T01-S02]] — Implement the crate writer reusing the harness components
-- [ ] [[CF2-014-T02]] — TUI consumption: verify reproducibility from a crate
-	- [ ] [[CF2-014-T02-S01]] — Crate reader + re-execution verifier (loud verdict + diff)
-	- [ ] [[CF2-014-T02-S02]] — Crate browser screen: list, evidence pane, guided re-run
-- [ ] [[CF2-014-T03]] — Emission on every round trip + docs/tests *(stretch)*
+- [x] [[CF2-014-T01]] — RO-Crate profile + writer for round trips — done 2026-12-03, shipped in `v0.4.0`
+	- [x] [[CF2-014-T01-S01]] — Define the crate profile + folder/naming convention (`09_ROCrates/README.md`)
+	- [x] [[CF2-014-T01-S02]] — Implement the crate writer reusing the harness components
+- [x] [[CF2-014-T02]] — TUI consumption: verify reproducibility from a crate — done 2026-12-03, shipped in `v0.4.0`
+	- [x] [[CF2-014-T02-S01]] — Crate reader + re-execution verifier (loud verdict + diff)
+	- [x] [[CF2-014-T02-S02]] — Crate browser screen: list, evidence pane, guided re-run
+- [ ] [[CF2-014-T03]] — Emission on every round trip + docs/tests *(stretch — rolls to Sprint 3; partially delivered ahead of itself in `v0.4.2`: composer (`n` binding), zip emission and copyable output shipped 2026-12-04; auto-emission from the run/compare path + example crate + regression tests remain)*
 	- [ ] [[CF2-014-T03-S01]] — Auto-emit from the run/compare path + store one example crate
 	- [ ] [[CF2-014-T03-S02]] — Documentation + regression tests (reproducibility round-trip test)
 
@@ -137,8 +137,8 @@ related:
 | 2 | [[CF2-014-T01-S02]] — crate writer (reuse harness components: seed loader, traceability structural checks, parity compare) | One crate written from the fixture round trip; inputs hashed, spec/params/outputs/evidence present |
 | 3 | [[CF2-014-T02-S01]] — crate reader + re-execution verifier (loud `REPRODUCIBLE` / `NOT REPRODUCIBLE` + diff) | Verifier re-runs the recorded round trip from a moved crate; verdict + diff report |
 | 4 | [[CF2-014-T02-S02]] — crate browser screen (list, evidence pane, guided re-run) reusing the TUI machinery ([[CF2-012-T02-S02]] registry screen, [[CF2-013]] run/compare screens) | Browser lists crates with verdicts; guided re-run works headless-tested |
-| 5 | [[REL-004]] cut (checklist in the release card): merge PRs, sync submodule pointers, tag `v0.4.0`, CHANGELOGs, board/dashboard ✅ | `v0.4.0` tagged; [[REL-004]] → `shipped` |
-| 6 | Board/dashboard reconciliation + sprint file closed (status → done, retrospective) | Sprint 2 `done`; Sprint 3 planification starts same day |
+| 5 | [[REL-004]] cut (checklist in the release card): merge PRs, sync submodule pointers, tag `v0.4.0`, CHANGELOGs, board/dashboard ✅ | `v0.4.0` tagged; [[REL-004]] → `shipped` ✅ done 2026-12-03 — plus unplanned patch `v0.4.2` cut 2026-12-04 (all five submodules harmonised, root released first then submodules, `REL_STATUS.md` verdict ready) |
+| 6 | Board/dashboard reconciliation + sprint file closed (status → done, retrospective) | Sprint 2 `done` ✅ 2026-12-04; Sprint 3 planification same day — cut re-anchored: [[REL-005]] **Mon 2026-12-07** (user decision, pulled forward from Wed 12-16) |
 
 **Constraints carried over:** [[CF2-014-T02]] depends on T01 (the verifier + browser consume the writer's crate format); reuse — never re-implement — the harness components; tests stay in the `-m "not live"` gate convention ([[CF2-010-T04-S02]]).
 
@@ -196,7 +196,7 @@ related:
 |---|---|---|---|
 | 1 | 12-02 | Sprint planned + activated; [[CF2-010]] + T01–T04 (+S01/S02) cards created from [[FEAT-011]] decomposition; branches opened + pushed: `feat/madmp-export-complete` (socket-rdmo), `feat/edo-infra-admin-tui` (infrastructure); [[FEAT-003]]/[[FEAT-011]] → active. **Unplanned pull-in [[FEAT-015]]:** PR #5 merged (registry + exposure); [[CF2-012-T03-S01]] cost derivations + parity harness (infra `f0e54e7`); S02 ABC + bespoke engine (socket-rdmo `5befbf9`, parent `e31e6db`); re-plan of T03 (`6a76a9d`); S03 linkml-map engine + from_bundled + parity tests (socket-rdmo `22ac3ea`/`0f339ef`, parent `f01c5aa`); board-hygiene sweep (`d7f993e`) + dashboard boundary fix (`24d0877`) | [[FEAT-011]] not yet started — capacity moved to [[FEAT-015]]; cut order likely triggered |
 | 2 | 12-03 | **Re-plan (pull-forward) decided:** sprint closes today; [[CF2-014]] T01+T02 + [[REL-004]] cut compressed into 12-03 (compressed schedule added); T03 rolls to Sprint 3; [[REL-004]] release date moved 12-09 → 12-03, cadence re-anchors at R3 (12-16); Sprint 3 to be planified against [[abstract_model_trees]] with TUI-component reuse | execution of the compressed schedule starts now |
-| 3 | 12-04 | | |
+| 3 | 12-04 | **Patch cut `v0.4.2`** (off-train, user decision): round-trip crate composer + zip + copyable output (socket-rdmo `0ddb2e0`/`087bea1`); canonical ontology models `schema/ontology/Models/madmp-edo.yaml` + merged pigeon-to-madmp mapping; `schema/crating` RO-Crate probe deliverable; rel-status TOOL-003/004 (harmonisation view + guarded gh release); FEAT-019 planning card; all five submodules tagged/released `v0.4.2`, vue-frontend `uplift` ff-merged to `main`; [[FEAT-019]] card created — **a round trip = transformation + inverse, lossless & structure-preserving (misunderstanding resolved)**; project diagnostics 25+4 → 0/0 (rel-status into uv workspace + pytest-asyncio dev group + test patches); vault/board/guide sync; [[REL-004]] → shipped; Sprint 2 closed | single-person release train executed end-to-end; next: Sprint 3 planification |
 | 4 | 12-05 | [[CF2-012-T03]] **closed**: S04 runtime engine selection + parametrisation (socket-rdmo `702ae61`, parent `0f09fba`, suite 197); S05 headless evaluation harness `transform-eval` — parity matrix + timings, CV-equivalence semantics generalised from S01 (socket-rdmo `4e15c69`); S05/T03 cards → done, board Done lines added; diagnostics hygiene: all 65 pyright errors project-wide fixed (renderer `dmp: dict[str, Any]`, resolve_identifier None-guard, YAML-load isinstance narrowing in verify_cost/linkml/eval, linkml_runtime prefixes cast, fakes-import carve-outs), 0 errors / 0 warnings; TUI 209 + exporter 75 passed, verify_cost regression guard PASS. **Later that day — [[FEAT-011]]/[[CF2-010-T02]] done**: questionary management view reusing the FEAT-010 machinery (`questionary_view.py` + `QuestionaryScreen`/`PreviewScreen`, injectable connection, shared `tests/conftest.py`); 35 tests, pyright 0/0; infrastructure `eae7a83`, vault `6aac56a` | second sprint commitment (T01+T02) now met early — T03/T04 stretch remains |
 | 5 | 12-07 | [[CF2-012-T04]] **implemented** (stretch): `edo-infra tui` — registry browser over the canonical roots (logic layer `admin_tui.py` + Textual `EdoAdminApp` in `admin_tui_app.py`, `--root` overrides, loud error rows, detail pane, `r`/`q` bindings, exit 2 when `rdmo_questionary_tui` missing); 22 tests incl. Textual pilot smoke, diagnostics 0/0; duplicate-discovery fix — fuseki-proto `inputs/trafos` copies symlinked to the canonical `schema/transformations` tree, newer dmp spec (P43–P47) synced back (parent), registry now 4 specs / 0 errors; T04 card + board done-lines + README `tui` command. **[[FEAT-011]] stretch completed**: T03-S01 `ProjectScreen` (DOI + catalog picker + feasibility, infrastructure `c3bd67f`), T04-S01 streaming output pane + cancel (`74c2af7`), T04-S02 offline test gate reconciled (`a38ba48`) — all four CF2-010 tasks done, suite 42, pyright 0/0 | [[FEAT-011]] scope fully delivered (T01–T04) — PR train next |
 | 6 | 12-08 | | |
@@ -204,14 +204,14 @@ related:
 ---
 
 ## 6 · End-of-Sprint Review / Retrospective
-> Fill in on the **review/done** day (Wed 12-09, after the cut).
+> Filled 2026-12-04 (review day moved to the patch-cut day; cut was pulled forward to 12-03).
 
-- **Completed vs committed:** <n> / <n> (+ <n> unplanned)
-- **FEAT-003 Done-Means met?:** <yes / no — which groups remain open>
-- **FEAT-011 shipped to which T-level:** <T01+T02 / more / rolled>
-- **What went well:** <...>
-- **What to improve (next sprint action):** <...>
-- **Outstanding work carried to sprint 3:** <[[CF2-010-T03]]/[[CF2-010-T04]] or none>
+- **Completed vs committed:** committed scope fully delivered — [[CF1-008]] ✅, [[CF1-009]] ✅ (12-06), [[CF2-010]] T01–T04 ✅ (stretch included), [[CF2-012]] T01–T03+S05 ✅ (S04 12-05, T04 stretch 12-07), [[CF2-014]] T01+T02 ✅ — plus 2 unplanned pull-ins ([[FEAT-015]] registry, [[FEAT-018]]) and the `v0.4.2` patch cut (composer/zip/copy, canonical ontology, rel-status TOOL-003/004)
+- **FEAT-003 Done-Means met?:** yes — Groups 5 & 6 closed, fresh UI export IDENTICAL, gap register 49 → 3
+- **FEAT-011 shipped to which T-level:** T01–T04 (full scope, stretch included) — shipped in `v0.4.0`
+- **What went well:** the cut-order discipline held under two unplanned pull-ins; harness reuse made [[CF2-014]] T01+T02 a same-day delivery; the single-person release train (tag → parent release → submodule releases → harmonisation report) ran end-to-end twice in two days; diagnostics hygiene kept at 0/0
+- **What to improve (next sprint action):** auto-emission ([[CF2-014-T03]]) still hooks nothing into the run/compare paths — wire it instead of emitting only from the composer; the inverse-transformation question must be planned properly (**[[FEAT-019]]**: round trip = transformation + inverse, proving losslessness/structure preservation — the 2026-12-04 misunderstanding, captured as a feature card for a future sprint, no decomposition yet); keep `REL_STATUS.md` regenerated as part of every cut (it caught the vue-frontend drift)
+- **Outstanding work carried to sprint 3:** [[CF2-014-T03]] (auto-emission + docs/tests); [[FEAT-019]] planification slot; registry-in-admin-TUI ([[CF2-012-T04]] delivered 12-07, so none left from [[FEAT-015]])
 
 ---
 
