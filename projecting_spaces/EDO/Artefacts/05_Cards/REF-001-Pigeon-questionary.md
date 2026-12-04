@@ -48,15 +48,15 @@ tags:
 
 ## 5 · Where it lives in this repo
 
-- **Install/update tooling:** `edo-infra install-pigeon-questionary` + `rdmo-questionary-tui` ([[FEAT-001]])
+- **Install/update tooling:** `edo-infra install-pigeon-questionary` + `rdmo-questionary` ([[FEAT-001]])
 - **Variant definitions:** <paths, e.g. under `components/socket-rdmo/pigeon-questionary/...`>
 - **Mapping documents that reference it:** `pigeon-questionary/dublin-core/`, `pigeon-questionary/oep/` (`rdmo_mapping.md`, `dublin_core_mapping.yaml`), and the [[CF2-011]] mapping artefacts
 - **RDMO instance:** `infrastructure/Servers/rdmo-app` — <URL/instance you use>
 
 ## 6 · Role in EDO
 
-- Captured at **Assay planning**; answers flow: Pigeon questionary → RDMO answers → maDMP-lightmodel via [[FEAT-004]] (the repeatable mapping procedure), using the canonical schema layer (`schema/ontology/Models/`) and the transformation registry ([[FEAT-015]]).
-- Machine-readable carriers downstream: maDMP-lightmodel ([[CF2-002]]), OEP LinkML map ([[FEAT-008]]).
+- Captured at **Assay planning**; answers flow: Pigeon questionary → RDMO answers → maDMP-EDO via [[FEAT-004]] (the repeatable mapping procedure), using the canonical schema layer (`schema/ontology/Models/`) and the transformation registry ([[FEAT-015]]).
+- Machine-readable carriers downstream: maDMP-EDO ([[CF2-002]]), OEP LinkML map ([[FEAT-008]]).
 
 ## 7 · Open questions / to clarify
 

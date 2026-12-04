@@ -131,8 +131,8 @@ Relationship patterns applied:
 | **Socket framework** | The generic socket runtime in the shared kernel: `core/src/regimo_core/socket.py` — identity (`SocketSpec`) + declarative ingest/emit maps (each optionally naming a transformation `spec_ref`), registration against the pub/sub registry, header derivation on publish. Per-socket semantics stay declarative; handler dispatch/RPC is Phase 3. | **accepted** (materialised 2026-12-04) |
 
 Language frictions to retire in Phase 1 (candidates, not decisions):
-- "maDMP-lightmodel" / "madmp-edo" / "maDMP" used interchangeably → after Phase 0: **madmp-edo.yaml = the LinkML form of the DMP knowledge form**; `madmp-lightmodel` remains only as the bus `schema_id` until renamed.
-- "dmp__to__internal" / "columns__to__internal" — "internal" is nameless; with regimo as the named interlingua these become e.g. `dmp__to__regimo`.
+- "maDMP-lightmodel" / "madmp-edo" / "maDMP" used interchangeably → after Phase 0: **madmp-edo.yaml = the LinkML form of the DMP knowledge form**; ~~`madmp-lightmodel` remains only as the bus `schema_id` until renamed~~ **resolved 2026-12-04 (Phase 1)**: the bus `schema_id` is now **`madmp-edo`** everywhere (registry, notifications, tests, vue-frontend contract); historical feasibility-study artefacts under `07_Fragments/scripts/dmp/` keep the old name as records.
+- ~~"dmp__to__internal" / "columns__to__internal" — "internal" is nameless~~ **resolved 2026-12-04 (Phase 1)**: renamed to `columns__to__regimo` / `dmp__to__regimo` / `sms__to__regimo` in `schema/transformations/`.
 - "socket" in code (`socket_id`) vs prose — keep the term, tighten the definition (done above).
 
 ---
@@ -140,7 +140,7 @@ Language frictions to retire in Phase 1 (candidates, not decisions):
 ## 5 · Phased refactoring plan
 
 - **Phase 0 — this document.** Context map + glossary seed + user validation. No code moves.
-- **Phase 1 — Language alignment (low risk).** Rename targets: `*__to__internal` → `*__to__regimo`; docs/READMEs adopt glossary; `schema_id` deprecation path for `madmp-lightmodel`; REF-001 filled-in feeds the Pigeon vocabulary into context 6.
+- **Phase 1 — Language alignment (low risk, ✅ done 2026-12-04).** `*__to__internal` → `*__to__regimo` (renamed in `schema/transformations/`, provenance READMEs kept); bus `schema_id` `madmp-lightmodel` → `madmp-edo` (registry SSOT, notifications, message contract docstring, tests, vue-frontend header-contract comment; prototype mirror renamed `madmp-edo.yaml`); docs adopt the glossary; historical feasibility-study artefacts (`07_Fragments/scripts/dmp/`) keep the old names as records. REF-001 fill-out (Pigeon vocabulary → context 6) still with @me.
 - **Phase 2 — Boundary enforcement.** Materialise the **pub/sub registry** (communication model) as code in `regimo_core` (decided 2026-12-04; ✅ done); extract the Socket Framework (wiring/subscription/RPC) from today's ad-hoc paths (`roundtrip_madmp.py`, TUI drivers) (✅ done 2026-12-04 — `regimo_core/socket.py`, socket provenance in the round-trip crate; handler dispatch/RPC is Phase 3); ACL check: RDMO Django ORM stays behind `rdmo_bridge.py` (✅ verified 2026-12-04, no leakage — [[REF-002]], guarded by `test_acl_boundary.py`).
 - **Phase 3 — Core deepening (✅ done 2026-12-04, [[REF-003]]).** Aggregates: `Transformation` (spec + verify status + provenance) in `core/src/regimo_core/domain.py`, `Socket` lifecycle completed in `socket.py`; domain events on the bus (`TransformationVerified` on `edo.transformations.v1`); notification registry (`notifications.py`, DMP first on `edo.dmp.v1`); first consumer: the transformation board in socket-rdmo folds round-trip crate evidence into `Transformation` aggregates.
 
