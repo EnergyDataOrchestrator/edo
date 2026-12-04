@@ -21,7 +21,7 @@ kanban-plugin: board
 
 - [x] **R1 `v0.3.0` — Wed 2026-12-02** — Foundation: [[FEAT-001]] (+ [[FEAT-010]]) · [[REL-003]] ✅ shipped
 - [x] **R2 `v0.4.0` — shipped Wed 2026-12-03** — Admin & export: [[FEAT-011]], [[FEAT-003]], [[FEAT-013]], [[FEAT-015]] (registry slice), [[FEAT-018]] (round-trip RO-Crate) · [[REL-004]] ✅ shipped · patch `v0.4.2` shipped Thu 2026-12-04 (crate composer/zip/copy, canonical ontology models, rel-status TOOL-003/004)
-- [ ] **R3 `v0.5.0` — Wed 2026-12-16** — Semantic layer: [[FEAT-004]], [[FEAT-012]], [[FEAT-016]], [[FEAT-017]] · [[REL-005]]
+- [ ] **R3 `v0.5.0` — Mon 2026-12-07** *(pulled forward from Wed 12-16)* — Semantic layer: [[FEAT-004]], [[FEAT-012]], [[FEAT-016]], [[FEAT-017]] · [[REL-005]]
 - [ ] 🔵 [[FEAT-018]] Round-Trip RO-Crate (self-sufficient reproducible provenance) — **active** · T01+T02 shipped in `v0.4.0`, composer/zip/copy in `v0.4.2` · [[CF2-014]] T03 (auto-emission) open · crate home `Artefacts/09_ROCrates/` · branch `feat/roundtrip-ro-crate`
 - [ ] **R4 `v0.6.0` — Wed 2026-12-23** — Assistance & curation *(holiday-slim)*: [[FEAT-009]], [[FEAT-005]], [[FEAT-014]] · [[REL-006]]
 - [ ] **R5 `v0.7.0` — Wed 2026-12-30** — Workbench & discovery *(holiday-slim)*: [[FEAT-006]], [[FEAT-002]] · [[REL-007]]
