@@ -30,10 +30,10 @@ Enable users to search the EDO data landscape by subject and get an elastic set 
 ## User Stories
 The Stories that make up this Feature. Each is a card in `Artefacts/05_Cards/`.
 
-- [ ] [[CF1-002]] — Implement the Search subject function
+- [ ] [[CF1-002-Search-subject]] — Implement the Search subject function
 
 ## Done Means…
 This Feature is complete when its User Story (and its Task/Subtask cards) are done, merged, and the subject-search capability is usable.
 
 ## Notes / Decisions
-- Built on top of the Databus ([[CF1-001]], [[CF1-012]]) as the ontology-aware source for discoverable metadata.
+- Built on top of the Databus ([[CF1-001-Databus-broker]], [[CF1-012-Databus-bridge]]) as the ontology-aware source for discoverable metadata.

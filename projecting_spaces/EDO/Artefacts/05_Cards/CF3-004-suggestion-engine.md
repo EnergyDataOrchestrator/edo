@@ -15,7 +15,7 @@ tags:
 
 > **Template:** User Story. A small slice of user-facing functionality deliverable within a single sprint. **Tasks/Subtasks live in their own cards** (not inline here) — see the **Tasks** section.
 
-# [[CF3-004]] — Suggestion Engine: context-aware recommendations + UI interactions
+# [[CF3-004-suggestion-engine]] — Suggestion Engine: context-aware recommendations + UI interactions
 
 ## Business Context
 > **As a** researcher editing metadata
@@ -28,7 +28,7 @@ tags:
 - [ ] **Scenario:** suggestions generated from RDMO context + iKG
   - **Given:** a partially filled metadata view and RDMO project context
   - **When:** unanswered fields come into focus
-  - **Then:** the Suggestion Engine presents ranked options from [[CF3-003]] grounded in the project context
+  - **Then:** the Suggestion Engine presents ranked options from [[CF3-003-iKG-semantic-layer]] grounded in the project context
 - [ ] **Scenario:** accept / modify / reject interaction
   - **Given:** a suggestion is shown next to a field
   - **When:** a user clicks *accept*, edits, or dismisses it
@@ -55,7 +55,7 @@ tags:
 - **Feature / branch:** [[FEAT-009]] (`feat/se-and-knowledge-base`)
 - **Epic:** [[CF3]]
 - **Files / repos affected:** `socket-ux` backend (Suggestion Engine), `vue-frontend` (suggestion UI), `socket-ux` databus
-- **References:** [[CF3]] (Options List Generation, Dynamic Context Augmentation, Validation Engine, Completeness Optimization, Cross-Reference Validation), FeadO §12.5 / §11.4 patterns, [[CF3-003]]
+- **References:** [[CF3]] (Options List Generation, Dynamic Context Augmentation, Validation Engine, Completeness Optimization, Cross-Reference Validation), FeadO §12.5 / §11.4 patterns, [[CF3-003-iKG-semantic-layer]]
 
 ## Activity Log / Notes
 - *2026-11-30:* Story created for the Suggestion Engine + Knowledge Base Feature (FEAT-009).

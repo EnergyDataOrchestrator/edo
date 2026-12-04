@@ -15,7 +15,7 @@ tags:
 
 > **Template:** User Story. A small slice of user-facing functionality deliverable within a single sprint. **Tasks/Subtasks live in their own cards** (not inline here) — see the **Tasks** section.
 
-# [[CF2-012]] — Transformation registry: discovery + TUI exposure
+# [[CF2-012-transformation-registry]] — Transformation registry: discovery + TUI exposure
 
 ## Business Context
 > **As a** data steward

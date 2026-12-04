@@ -38,7 +38,7 @@ The capability already exists in embryonic form: `components/socket-rdmo/madmp-e
 ## What it maps today
 
 - **`options:`** — RDMO option URI-paths → maDMP CVs (data access `open/shared/closed`, currencies, PID systems, funder-id types)
-- **`dmp:`** — title/created/modified, contact, contributor (person specs + role templates), cost (all 20 `project/costs/**` leaves — [[CF1-008]]), minted `dmp_id`, funding, language, project (start/end/title/description)
+- **`dmp:`** — title/created/modified, contact, contributor (person specs + role templates), cost (all 20 `project/costs/**` leaves — [[CF1-008-maDMP-cost-mapping]]), minted `dmp_id`, funding, language, project (start/end/title/description)
 - **`dataset:`** — one maDMP dataset per element of the `project/dataset/id` set: description, quality assurance, dataset_id fallback, format, distribution (access URL, license, data access CV), security/privacy
 
 ## Scope of this Feature
@@ -51,7 +51,7 @@ The capability already exists in embryonic form: `components/socket-rdmo/madmp-e
 ## Constraints & Provenance
 
 - The bundled spec is the **single source of truth** (vault seed `07_Fragments/scripts/dmp/03_P03_S03_madmp-export.mapping.yaml` deleted 2026-12-03 after promotion).
-- Provenance-stamped: the spec header cites card [[CF1-004]] and the verified catalog state; section comments carry the gap-register item numbers (#6, #13…) that motivated its shape.
+- Provenance-stamped: the spec header cites card [[CF1-004-RDMO-DMP-creation]] and the verified catalog state; section comments carry the gap-register item numbers (#6, #13…) that motivated its shape.
 - Change rule: **catalog change → spec change only.** If KIT/OEP/Zenodo answers land on different attribute paths, extend or adjust the spec — no Python.
 
 ## Release

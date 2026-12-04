@@ -15,7 +15,7 @@ tags:
 
 > **Template:** User Story. A small slice of user-facing functionality deliverable within a single sprint. **Tasks/Subtasks live in their own cards** (not inline here) — see the **Tasks** section.
 
-# [[CF2-011]] — Map the Pigeon/regimo attribute model onto the standard RDMO domain model
+# [[CF2-011-Pigeon-RDMO-mapping]] — Map the Pigeon/regimo attribute model onto the standard RDMO domain model
 
 ## Business Context
 > **As a** EDO maintainer / data steward
@@ -53,7 +53,7 @@ tags:
 - **Feature / branch:** [[FEAT-012]] (`feat/schema-term-unification`)
 - **Epic:** [[CF2]]
 - **Files / repos affected:** `components/socket-rdmo/pigeon-questionary/<variant>/` (mapping artifacts), maDMP exporter mapping spec (`03_P03_S03_madmp-export.mapping.yaml`), `rdmo_mapping.md` per variant
-- **References:** per-variant `rdmo_mapping.md` (current implicit mapping); [[CF2-001-T04]] (Pigeon→Dublin-Core grounding); [[CF1-009]] (Group 6 EDO-internal decisions — same pattern: mapped / EDO-internal / unmapped)
+- **References:** per-variant `rdmo_mapping.md` (current implicit mapping); [[CF2-001-T04]] (Pigeon→Dublin-Core grounding); [[CF1-009-maDMP-remaining-mapping]] (Group 6 EDO-internal decisions — same pattern: mapped / EDO-internal / unmapped)
 - **Slot:** R3 / [[REL-005]] — feeds [[FEAT-004]] and, via the unified terms, [[REL-006]] (Knowledge Base)
 
 ## Activity Log / Notes

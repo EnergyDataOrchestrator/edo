@@ -1,6 +1,6 @@
-# 09_ROCrates — Round-Trip Crates ([[FEAT-018]] / [[CF2-014]])
+# 09_ROCrates — Round-Trip Crates ([[FEAT-018]] / [[CF2-014-round-trip-RO-Crate]])
 
-Home of the **round-trip RO-Crates**: one self-sufficient, re-executable provenance package per transformation round trip (bespoke vs linkml-map engine runs over the seed, [[CF2-013]]).
+Home of the **round-trip RO-Crates**: one self-sufficient, re-executable provenance package per transformation round trip (bespoke vs linkml-map engine runs over the seed, [[CF2-013-mapping-TUI]]).
 
 ## Folder naming convention (structured + unique)
 
@@ -9,7 +9,7 @@ YYYYMMDD-HHMMSS-<source-stem>__to__<target-stem>/
 ```
 
 - Timestamp = crate creation time (UTC) — sortable, collision-free per second.
-- `<source>__to__<target>` mirrors the transformation folder convention of `schema/transformations/` ([[CF2-012]]).
+- `<source>__to__<target>` mirrors the transformation folder convention of `schema/transformations/` ([[CF2-012-transformation-registry]]).
 
 Example: `20261207-101500-answers__to__madmp/`
 

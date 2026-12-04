@@ -16,7 +16,7 @@ tags:
 
 > **Trigger:** Context Map §5, Phase 2 (boundary enforcement) — *"ACL check: RDMO Django ORM stays behind `rdmo_bridge.py` (verify no leakage)"*. Audited 2026-12-04; **verdict: boundary intact, no leakage**. Made durable by the AST guard `rdmo-questionary-tui/tests/test_acl_boundary.py` (27 checks).
 
-# [[REF-002]] — ACL check: RDMO Django ORM behind `rdmo_bridge.py`
+# [[REF-002-ACL-check]] — ACL check: RDMO Django ORM behind `rdmo_bridge.py`
 
 ## Business Context
 > **As a** maintainer of the socket-rdmo bounded context

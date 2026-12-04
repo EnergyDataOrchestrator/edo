@@ -40,7 +40,7 @@ tags:
   - `sync/skolemize.py`: jeder Blank Node wird zu `<project_iri>#b-<16-hex>` (SHA-256 der kanonischen Teilbaum-Signatur, rein inhaltsbasiert — rdflibs Zufalls-Labels sind irrelevant). Deterministisch über Parses, idempotent, identische azyklische Teilbäume vereinigen sich (existenzielle Semantik); zyklische Strukturen werfen `SkolemizationError` → Fallback auf Graph-Replace.
   - `lib/fuseki.py`: `upsert_project()`/`remove_project()` löschen die Triple-Closure eines Projekts (`DELETE { ?s ?p ?o } WHERE { ?s ?p ?o . FILTER ... }` — Jena erlaubt kein FILTER in `DELETE WHERE`) und laden neu; die Sensor-Closure wird beim Upsert mitgelöscht und vom frischen Artifact wieder hergestellt (geteilte Sensor-Definitionen bleiben beim Remove bewusst stehen).
   - Sync-Engine: Upsert-Pfad statt `replace_all` (Fallback bei unskolemisierten Artifacts, Skolemisierungs-Fehlern und Store-Fehlern); **Artifact-Drift-Erkennung** transformiert ein Projekt neu, dessen Artifact-Datei nicht mehr zum persistierten `graph_sha256` passt (Selbstheilung nach Store-Fehlern/Rollouts); `SyncState.full_replace_pending` hält fehlgeschlagene Runden persistent.
-  - Events: `SyncEvent` trägt `plan_digest_sha256` + `graph_sha256`; der Runden-Heartbeat listet alle Projekte mit beiden Digests (`plans`) — Futter für das ADP-Digest-Badge ([[UPL-001]]).
+  - Events: `SyncEvent` trägt `plan_digest_sha256` + `graph_sha256`; der Runden-Heartbeat listet alle Projekte mit beiden Digests (`plans`) — Futter für das ADP-Digest-Badge ([[UPL-001-optimistic-concurrency]]).
   - Tests: 34 → 50 (Determinismus/Idempotenz/Merging/Zyklen, Upsert-Fallback, Drift, Pending-Replace, Closure-SPARQL). Live verifiziert: Fuseki `/projects` enthält 0 Blank Nodes, stabile `#b-`-IRIs; socket-ux `/values` liefert IRIs; Folgerunde ist ein echter No-Op.
 
 ---
@@ -64,7 +64,7 @@ Measured/inspected on the tagged v0.2.0 code; each finding is grounded in the im
 ## Lessons learned (low-level run, worth carrying into the high-level run)
 
 1. **Digest-stable state was the single best design decision** (CF1): "no changes" became verifiable in one line, and re-runs are idempotent — keep this pattern for any future pipeline stage.
-2. **Semantic message headers paid off immediately**: the Bus drawer/live tracker (CF1-012) could filter and group messages with zero extra infrastructure because every event carries `schema_id`/`project_id`/`lineage` — direct feasibility evidence for [[CF2-008]] (semantic search over bus messages).
+2. **Semantic message headers paid off immediately**: the Bus drawer/live tracker (CF1-012) could filter and group messages with zero extra infrastructure because every event carries `schema_id`/`project_id`/`lineage` — direct feasibility evidence for [[CF2-008-semantic-search]] (semantic search over bus messages).
 3. **Fix root causes, not symptoms** — the three expensive bugs of the cycle were all root-caused: invisible icons (missing font → bundled `mdi-svg`), resurfacing Weatherstation data (verify-stage replay graphs → `DROP SILENT`), stale drawer after SSE reconnect (refetch on reconnect).
 4. **Unit-green ≠ visually correct**: the icon bug passed every test. The high-level run must include a browser-level check of every UI artefact (a Playwright e2e smoke test would mechanise this).
 5. **Spec-level fallbacks beat data migrations**: the `hasContact` candidate-list fallback (CF2-007) fixed every DOI-imported project without touching stored data.
@@ -75,7 +75,7 @@ Measured/inspected on the tagged v0.2.0 code; each finding is grounded in the im
 | Aspect (per [[12_High_Level_Wiederholung]]) | Expectation for the high-level run |
 |---|---|
 | Mehrere Sensoren/Systeme (step 3/8) | the curated per-project SMS-extras directory (`device.json` + `property-*.json`) is a manual step today — with several sensors this becomes the first real bottleneck; automated SMS ingest will be needed |
-| Detaillierter DMP (step 2) | cost/funding rendering exists, but maDMP Groups 5/6 mappings are open ([[CF1-008]]/[[CF1-009]]) — a detailed DMP will hit them |
+| Detaillierter DMP (step 2) | cost/funding rendering exists, but maDMP Groups 5/6 mappings are open ([[CF1-008-maDMP-cost-mapping]]/[[CF1-009-maDMP-remaining-mapping]]) — a detailed DMP will hit them |
 | Größeres RO Crate (step 9/10) | crate generation and NovaCrate round-trip are untested beyond a single small dataset |
 | Mehrere Stakeholder | project memberships are not yet modelled in the internal format |
 

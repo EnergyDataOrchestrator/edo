@@ -15,12 +15,12 @@ tags:
 
 > **Template:** User Story. A small slice of user-facing functionality deliverable within a single sprint. **Tasks/Subtasks live in their own cards** (not inline here) — see the **Tasks** section.
 
-# [[CF3-003]] — Internal Knowledge Base (iKG) semantic layer
+# [[CF3-003-iKG-semantic-layer]] — Internal Knowledge Base (iKG) semantic layer
 
 ## Business Context
 > **As a** curation engineer
 > **I want to** build and query an internal Knowledge Base (`iKG`) with a semantic layer
-> **So that** the Suggestion Engine ([[CF3-004]]) can ground recommendations in real relationships, rules, terms and scientific context instead of hard-coded lists
+> **So that** the Suggestion Engine ([[CF3-004-suggestion-engine]]) can ground recommendations in real relationships, rules, terms and scientific context instead of hard-coded lists
 
 ## Acceptance Criteria
 > Given/When/Then scenarios. Toggle checkboxes as they are met.

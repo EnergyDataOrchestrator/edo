@@ -30,7 +30,7 @@ Let curators load, inspect, enrich and correct an RO Crate in NovaCrate, with a 
 ## User Stories
 The Stories that make up this Feature. Each is a card in `Artefacts/05_Cards/`.
 
-- [ ] [[CF3-002]] — NovaCrate: RO Crate laden, bearbeiten und Rücktransformation
+- [ ] [[CF3-002-NovaCrate]] — NovaCrate: RO Crate laden, bearbeiten und Rücktransformation
 
 ## Done Means…
 This Feature is complete when an RO Crate can be imported and edited in NovaCrate and the round-trip back to the internal format / RDMO is documented and analysed.

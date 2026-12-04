@@ -30,11 +30,11 @@ Define and implement a repeatable procedure that maps a Pigeon questionary's ans
 ## User Stories
 The Stories that make up this Feature. Each is a card in `Artefacts/05_Cards/`.
 
-- [ ] [[CF3-001]] — Create and implement a Mapping procedure from Pigeon questionary into maDMP-lightmodel
+- [ ] [[CF3-001-mapping-procedure]] — Create and implement a Mapping procedure from Pigeon questionary into maDMP-lightmodel
 
 ## Done Means…
 This Feature is complete when the Pigeon → maDMP-lightmodel mapping procedure is defined, implemented, and verified on example project data.
 
 ## Notes / Decisions
 - Depends on the Pigeon questionary ([[FEAT-001]]) being installed and selectable.
-- Reuses the internal-data-model work captured under [[CF2-002]] where applicable.
+- Reuses the internal-data-model work captured under [[CF2-002-maDMP-EDO]] where applicable.

@@ -42,7 +42,7 @@ tags:
 - **Existing file:** `device-67-property-159-air-temperature.json` (property_name "Air temperature", unit °C, measuring range −80…60, compartment Atmosphere, property_uri `…/measuredquantities/4/`).
 - **Filename convention:** `device-67-property-<id>-<slug>.json`; keep `scripts/sms/` as the deliverable directory (CF1-005 fragment `03_P03_S03_sms-sensor-description.md`).
 - **Internal-format target:** `scripts/internal-format/05_P05_S05_internal-format.schema.json` — `MeasuredProperty` (matched via SMS control-vocabulary URIs, e.g. `unit_uri`, `property_uri`).
-- **Alignment:** completes the SMS **source** acquisition of [[CF1-005]] (DTO) so CF2-003/CF2-004 have the full dataset, and provides the missing input for the DMP↔SMS linkage card [[CF2-005]].
+- **Alignment:** completes the SMS **source** acquisition of [[CF1-005-SMS-sensor-description]] (DTO) so CF2-003/CF2-004 have the full dataset, and provides the missing input for the DMP↔SMS linkage card [[CF2-005-DMP-SMS-linkage]].
 - **Deliverables (2026-11-19, F7):** `device-67-property-157-wind-speed.json`, `device-67-property-158-wind-direction.json`, `device-67-property-160-relative-humidity.json`, `device-67-property-161-atmospheric-pressure.json` (JSON:API `device_property`, fetched from the SMS backend).
 - **⚠️ Known discrepancy:** property 159's SMS measuring range (−80…60 °C) contradicts the FS6002 datasheet (−40…+80 °C); datasheet taken as authority (CF1-005). The other properties (157/158/160/161) carry plausible ranges (wind 0…75 m/s, direction 0…360°, humidity 0…100 %, pressure 500…1200 hPa) with **no** datasheet cross-check yet — see activity log for the accuracy/resolution gap.
 

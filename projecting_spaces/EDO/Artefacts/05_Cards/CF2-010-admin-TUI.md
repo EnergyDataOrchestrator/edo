@@ -15,7 +15,7 @@ tags:
 
 > **Template:** User Story. A small slice of user-facing functionality deliverable within a single sprint. **Tasks/Subtasks live in their own cards** (not inline here) — see the **Tasks** section.
 
-# [[CF2-010]] — edo-infra Textual Admin TUI
+# [[CF2-010-admin-TUI]] — edo-infra Textual Admin TUI
 
 ## Business Context
 > **As an** administrator / datasteward

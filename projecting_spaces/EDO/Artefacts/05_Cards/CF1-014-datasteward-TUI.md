@@ -15,7 +15,7 @@ tags:
 
 > **Template:** User Story. A small slice of user-facing functionality deliverable within a single sprint. **Tasks/Subtasks live in their own cards** (not inline here) — see the **Tasks** section.
 
-# [[CF1-014]] — Datasteward tool: Python module + Textual TUI to manage RDMO questionaries
+# [[CF1-014-datasteward-TUI]] — Datasteward tool: Python module + Textual TUI to manage RDMO questionaries
 
 ## Business Context
 > **As a** datasteward / RDMO administrator

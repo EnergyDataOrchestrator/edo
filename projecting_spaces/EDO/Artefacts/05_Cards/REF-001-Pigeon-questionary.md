@@ -41,22 +41,22 @@ tags:
 
 ## 4 · Attribute model
 
-- **Namespace:** `https://kit.edu/terms/domain/...` (Pigeon/regimo attribute set — per [[CF2-011]]) — <confirm or correct the URI>
+- **Namespace:** `https://kit.edu/terms/domain/...` (Pigeon/regimo attribute set — per [[CF2-011-Pigeon-RDMO-mapping]]) — <confirm or correct the URI>
 - **Key attribute subtrees:** <e.g. `project/dataset/...`, `publication/*`, `instrument/*`, `column/*` — list and say in one line what each captures>
 - **Optionsets / controlled vocabularies:** <which exist, where they are defined>
-- **Relation to the standard RDMO domain model:** the gap that [[CF2-011]] closes — <describe in your words how Pigeon paths differ from `project.*` / `dataset.*` standard paths>
+- **Relation to the standard RDMO domain model:** the gap that [[CF2-011-Pigeon-RDMO-mapping]] closes — <describe in your words how Pigeon paths differ from `project.*` / `dataset.*` standard paths>
 
 ## 5 · Where it lives in this repo
 
 - **Install/update tooling:** `edo-infra install-pigeon-questionary` + `rdmo-questionary` ([[FEAT-001]])
 - **Variant definitions:** <paths, e.g. under `components/socket-rdmo/pigeon-questionary/...`>
-- **Mapping documents that reference it:** `pigeon-questionary/dublin-core/`, `pigeon-questionary/oep/` (`rdmo_mapping.md`, `dublin_core_mapping.yaml`), and the [[CF2-011]] mapping artefacts
+- **Mapping documents that reference it:** `pigeon-questionary/dublin-core/`, `pigeon-questionary/oep/` (`rdmo_mapping.md`, `dublin_core_mapping.yaml`), and the [[CF2-011-Pigeon-RDMO-mapping]] mapping artefacts
 - **RDMO instance:** `infrastructure/Servers/rdmo-app` — <URL/instance you use>
 
 ## 6 · Role in EDO
 
 - Captured at **Assay planning**; answers flow: Pigeon questionary → RDMO answers → maDMP-EDO via [[FEAT-004]] (the repeatable mapping procedure), using the canonical schema layer (`schema/ontology/Models/`) and the transformation registry ([[FEAT-015]]).
-- Machine-readable carriers downstream: maDMP-EDO ([[CF2-002]]), OEP LinkML map ([[FEAT-008]]).
+- Machine-readable carriers downstream: maDMP-EDO ([[CF2-002-maDMP-EDO]]), OEP LinkML map ([[FEAT-008]]).
 
 ## 7 · Open questions / to clarify
 

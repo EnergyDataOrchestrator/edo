@@ -15,14 +15,14 @@ tags:
 
 > **Template:** User Story. A small slice of user-facing functionality deliverable within a single sprint. **Tasks/Subtasks live in their own cards** (not inline here) — see the **Tasks** section.
 
-# [[CF2-014]] — Round-trip RO-Crate: emit, consume and verify transformation reproducibility
+# [[CF2-014-round-trip-RO-Crate]] — Round-trip RO-Crate: emit, consume and verify transformation reproducibility
 
 ## Business Context
 > **As a** researcher
 > **I want to** have a round trip of a transformation in a self-sufficient RO-Crate
 > **So that** I can reproduce the round trip and evaluate the qualitative aspects of the transformation
 
-Every round trip — run a mapping spec with engine `bespoke` and/or `linkml-map` over the seed answers and compare the outputs ([[CF2-013]]) — is wrapped into an RO-Crate under `projecting_spaces/EDO/Artefacts/09_ROCrates/`. The crate is **self-sufficient** (inputs + spec + params + outputs + evidence) and its provenance is **executable**: the TUI consumes the crate and re-runs the recorded round trip to verify reproducibility.
+Every round trip — run a mapping spec with engine `bespoke` and/or `linkml-map` over the seed answers and compare the outputs ([[CF2-013-mapping-TUI]]) — is wrapped into an RO-Crate under `projecting_spaces/EDO/Artefacts/09_ROCrates/`. The crate is **self-sufficient** (inputs + spec + params + outputs + evidence) and its provenance is **executable**: the TUI consumes the crate and re-runs the recorded round trip to verify reproducibility.
 
 ## Acceptance Criteria
 > Given/When/Then scenarios. Toggle checkboxes as they are met.
@@ -44,8 +44,8 @@ Every round trip — run a mapping spec with engine `bespoke` and/or `linkml-map
 - **Feature / branch:** [[FEAT-018]] (`feat/roundtrip-ro-crate`)
 - **Epic:** [[CF2]]
 - **Files / repos affected:** `components/socket-rdmo/rdmo-questionary-tui/` (writer, verifier, TUI screens), `projecting_spaces/EDO/Artefacts/09_ROCrates/` (crate home)
-- **References:** round-trip machinery of [[CF2-013]] (run/compare screens T03, `verify_m1_parity.py`, harnesses under `schema/transformations/answers__to__madmp/`); `traceability.py` structural checks; registry screen machinery ([[CF2-012-T02-S02]]); RO-Crate 1.1 minimal profile
-- **Relationship:** supplies the trustworthy evidence layer for the [[CF2-013]] engine-comparison loop and later for [[FEAT-005]] (NovaCrate editing) and [[FEAT-017]] (spec evolution traceability)
+- **References:** round-trip machinery of [[CF2-013-mapping-TUI]] (run/compare screens T03, `verify_m1_parity.py`, harnesses under `schema/transformations/answers__to__madmp/`); `traceability.py` structural checks; registry screen machinery ([[CF2-012-T02-S02]]); RO-Crate 1.1 minimal profile
+- **Relationship:** supplies the trustworthy evidence layer for the [[CF2-013-mapping-TUI]] engine-comparison loop and later for [[FEAT-005]] (NovaCrate editing) and [[FEAT-017]] (spec evolution traceability)
 
 ## Tasks
 > Tasks are separate cards (each visible on the board), linked here.

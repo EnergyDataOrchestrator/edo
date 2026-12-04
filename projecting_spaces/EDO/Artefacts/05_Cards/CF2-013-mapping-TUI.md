@@ -15,7 +15,7 @@ tags:
 
 > **Template:** User Story. A small slice of user-facing functionality deliverable within a single sprint. **Tasks/Subtasks live in their own cards** (not inline here) — see the **Tasks** section.
 
-# [[CF2-013]] — Mapping TUI: generate, edit and run transformations (renderer vs linkml-map)
+# [[CF2-013-mapping-TUI]] — Mapping TUI: generate, edit and run transformations (renderer vs linkml-map)
 
 ## Business Context
 > **As a** data steward
@@ -41,7 +41,7 @@ The first milestone is a **second version of the renderer based on linkml** (lin
 - [ ] **Scenario:** generate a mapping draft
 	- **Given:** a source schema (e.g. RDMO answers) and a target schema (e.g. `madmp-lightmodel.yaml`)
 	- **When:** the TUI generate action runs
-	- **Then:** a draft mapping file is produced in the canonical `transformations/<source>__to__<target>/` layout, discoverable by the registry ([[CF2-012]])
+	- **Then:** a draft mapping file is produced in the canonical `transformations/<source>__to__<target>/` layout, discoverable by the registry ([[CF2-012-transformation-registry]])
 - [ ] **Scenario:** edit with loud validation
 	- **Given:** a mapping file (bespoke leaf-spec grammar or linkml-map) open in the TUI editor
 	- **When:** the user saves an invalid spec
@@ -57,8 +57,8 @@ The first milestone is a **second version of the renderer based on linkml** (lin
 
 ## Technical Context & Resources
 - **Bespoke engine:** `components/socket-rdmo/madmp-exporter/src/rdmo_madmp_exporter/renderer.py` + grammar of `data/madmp-export.mapping.yaml` ([[FEAT-017]])
-- **linkml-map engine:** the declarative transformation registry ([[FEAT-015]], [[CF2-012]]); first migration slice is the cost section ([[CF2-012-T03-S01]])
-- **Validation/trace:** `traceability.py` trace matrix + structural checks ([[CF1-008]]); seed via the shared test data (`testing/rdmo/`, located by title)
+- **linkml-map engine:** the declarative transformation registry ([[FEAT-015]], [[CF2-012-transformation-registry]]); first migration slice is the cost section ([[CF2-012-T03-S01]])
+- **Validation/trace:** `traceability.py` trace matrix + structural checks ([[CF1-008-maDMP-cost-mapping]]); seed via the shared test data (`testing/rdmo/`, located by title)
 - **TUI:** extends `rdmo-questionary-tui` (TransformsScreen exists — [[CF2-012-T02-S02]])
 - **Relationship:** [[FEAT-017]] scopes the per-catalog spec split; this story supplies the tooling loop that drives and verifies it
 

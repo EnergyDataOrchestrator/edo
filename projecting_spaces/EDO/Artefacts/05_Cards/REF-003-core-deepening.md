@@ -17,7 +17,7 @@ tags:
 
 > **Trigger:** Context Map §5, Phase 3 (core deepening) — *"Aggregates: `Transformation` (spec + verify status + provenance), `Socket` (identity + maps + subscriptions); domain events on the bus; notification registry (DMP first)."* Materialised 2026-12-04; **94 core tests + 281 rdmo-questionary tests green**; end-to-end smoke verified (crate → verify → board shows `parity-identical` + `reproducible: true`).
 
-# [[REF-003]] — Core deepening: `Transformation` aggregate, domain events, notification registry
+# [[REF-003-core-deepening]] — Core deepening: `Transformation` aggregate, domain events, notification registry
 
 ## Business Context
 > **As a** maintainer of the regimo-core shared kernel

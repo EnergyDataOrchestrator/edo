@@ -15,7 +15,7 @@ tags:
 
 > **Template:** User Story. A small slice of user-facing functionality deliverable within a single sprint. Follows INVEST; acceptance criteria in Given/When/Then.
 
-# [[CF1-015]] — DOI drop-in with catalog selection and feasibility check
+# [[CF1-015-DOI-drop-in]] — DOI drop-in with catalog selection and feasibility check
 
 ## Business Context
 > **As a** researcher / datasteward

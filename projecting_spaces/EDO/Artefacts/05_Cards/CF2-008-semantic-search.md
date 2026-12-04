@@ -18,7 +18,7 @@ tags:
 > **I want to** search, filter and group the databus messages semantically — by socket, schema, project, ontology term or free text
 > **So that** I can answer questions like "which sockets published what for project #11?", "what changed under `madmp-lightmodel` last week?", or "which messages carry dataset/sensor metadata?" — leveraging that EDO messaging is semantic by construction
 
-Follow-up to [[CF1-012]] (raw message inspector in the UI, CF1 domain: *access* to the bus). This card is the **CF2 domain** card (*present information in suitable form*): it turns the message stream into a searchable, groupable, ontology-aware view.
+Follow-up to [[CF1-012-Databus-bridge]] (raw message inspector in the UI, CF1 domain: *access* to the bus). This card is the **CF2 domain** card (*present information in suitable form*): it turns the message stream into a searchable, groupable, ontology-aware view.
 
 **Why "semantic" is cheap here:** the messages already carry their meaning — the frozen 6-header contract names `ontology_uri` and `schema_id`, and the payloads are maDMP / internal-format documents with `edo:`, DCAT, FOAF, SOSA URIs (JSON-LD after compaction). The search therefore operates on the semantics the bus already has.
 
@@ -61,7 +61,7 @@ Follow-up to [[CF1-012]] (raw message inspector in the UI, CF1 domain: *access* 
 ---
 
 ## Technical Context & Resources
-- **Origin card:** [[CF1-012]] (bridge + raw display, CF1) — this card builds on its ring buffer and endpoints; [[CF1-001]] (the bus itself).
+- **Origin card:** [[CF1-012-Databus-bridge]] (bridge + raw display, CF1) — this card builds on its ring buffer and endpoints; [[CF1-001-Databus-broker]] (the bus itself).
 - **Semantic material already on the bus:** 6-header contract (`regimo_core.interfaces.message`, frozen); payloads = maDMP (`madmp-lightmodel`), internal-format compact JSON-LD (`edo:` vocabulary), RO-Crate metadata.
 - **Stores:** existing Fuseki (3031) gains dataset `/messages` (TDB2, config like `/projects`); ring buffer in socket-ux for the volatile layer.
 - **Ontology labels:** `schema/ontology` (`regimo.ttl`, `ONTOLOGY_PATH`) — label resolution for term highlighting.
@@ -69,4 +69,4 @@ Follow-up to [[CF1-012]] (raw message inspector in the UI, CF1 domain: *access* 
 - **Out of scope:** vector embeddings, LLM ranking, cross-topic graph joins beyond header fields; message *replay* (produce) belongs to CF1-012.
 
 ## Activity Log / Notes
-- *2026-11-23:* Card created as the CF2-domain successor of [[CF1-012]] (kept in CF1): search/grouping/semantic views are presentation, not bus access. Scoping decision recorded: ontology-based search (SPARQL, facets, term labels), embeddings explicitly out of scope. CF1-012 notes the split.
+- *2026-11-23:* Card created as the CF2-domain successor of [[CF1-012-Databus-bridge]] (kept in CF1): search/grouping/semantic views are presentation, not bus access. Scoping decision recorded: ontology-based search (SPARQL, facets, term labels), embeddings explicitly out of scope. CF1-012 notes the split.

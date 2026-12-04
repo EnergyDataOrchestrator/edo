@@ -32,7 +32,7 @@ tags:
 ---
 
 ## Technical Context & Resources
-- **Origin:** maDMP walkthrough (CF1-004), Group 6 — postponed out of the 2026-11-19 session (Groups 1–4 verified, Group 5 → [[CF1-008]])
+- **Origin:** maDMP walkthrough (CF1-004), Group 6 — postponed out of the 2026-11-19 session (Groups 1–4 verified, Group 5 → [[CF1-008-maDMP-cost-mapping]])
 - **Gap list source:** `projecting_spaces/EDO/Artefacts/07_Fragments/scripts/dmp/measurement_02/validation-report.md` → "Answered but not exported (candidate gaps)"
 - **Baseline mapping spec (bespoke):** `components/socket-rdmo/madmp-exporter/src/rdmo_madmp_exporter/data/madmp-export.mapping.yaml` (single source of truth; the vault seed `03_P03_S03_madmp-export.mapping.yaml` was deleted 2026-12-03)
 - **Target (re-plan 2026-12-04):** mapped decisions land as linkml-map derivations in `schema/transformations/answers__to__madmp/` — tree conventions from [[CF2-012-T01-S03]]; bespoke YAML stays the baseline until parity is verified
@@ -52,6 +52,6 @@ tags:
 - [ ] [[CF1-009-T05]] — Apply mapping decisions (bespoke baseline + linkml-map derivations) + verify parity
 
 ## Activity Log / Notes
-- *2026-11-19:* Card created from the maDMP walkthrough — Group 6 (mapping decisions) postponed with this card. State at creation: 49 answered-but-unmapped values across 6 clusters; Groups 1–4 verified IDENTICAL/OK, Group 5 tracked in [[CF1-008]].
+- *2026-11-19:* Card created from the maDMP walkthrough — Group 6 (mapping decisions) postponed with this card. State at creation: 49 answered-but-unmapped values across 6 clusters; Groups 1–4 verified IDENTICAL/OK, Group 5 tracked in [[CF1-008-maDMP-cost-mapping]].
 - *2026-12-04:* Re-planned (feature [[FEAT-016]]): mapped cluster decisions land as linkml-map derivations in `schema/transformations/answers__to__madmp/` (tree conventions from [[CF2-012-T01-S03]]), so the work directly feeds [[CF2-013-T01-S01]] and exercises the CF2-013 loop on real mapping questions. Cluster (a)+(b) = pilot slice ([[CF1-009-T02]]). Bespoke YAML remains the baseline until [[CF1-009-T05]] verifies parity.
 - *2026-12-02:* T01 done. Gap list regenerated against the current catalog + mapping (archived-answers mode; walkthrough project answers live in the vault): **49** answered-but-not-exported values, 24/24 structural checks. Triage in `cluster-triage.md`: (a) 8, (b) 6 → [[CF1-009-T02]]; (c) 9, (d) 8 → [[CF1-009-T03]]; (e) 6, (f) 12 → [[CF1-009-T04]]. One gap is MAPPED-BUT-MISSING-IN-OUTPUT (`preservation/certification` — option-map entry needed, rides with (f)).

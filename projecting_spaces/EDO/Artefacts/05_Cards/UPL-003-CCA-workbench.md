@@ -75,7 +75,7 @@ Created from the **vue-frontend uplift planning** (`frontend/vue-frontend/docs/u
 ## Technical Context & Resources
 - **Frontend anchors:** `views/ProjectCcaView.vue` (new), `lib/crateHighlight.ts` (+ `crateHighlight.spec.ts`, 7 Vitest cases), `components/TheEditor.vue` (`highlightEntity`/`isReady` via `defineExpose`, marker stripping in `CRATE_CHANGED`), `router/index.ts` (`/projects/:pid/cca`, placeholder now only for `epe`).
 - **socket-ux anchors:** `src/socket_ux/crate.py` (`build_crate` rewritten, `_nodes`/`_texts` normalization), `tests/test_crate.py` (per-dataset + multi-dataset tests).
-- **Related:** [[UPL-001]] (OCC — the crate being highlighted is the OCC-protected resource), [[CF2-008]] (CCA surfaces), [[CF3-002]] (NovaCrate round-trip), `docs/uplift/PLAN.md` Phase 3.
+- **Related:** [[UPL-001-optimistic-concurrency]] (OCC — the crate being highlighted is the OCC-protected resource), [[CF2-008-semantic-search]] (CCA surfaces), [[CF3-002-NovaCrate]] (NovaCrate round-trip), `docs/uplift/PLAN.md` Phase 3.
 - **NovaCrate upstream (recommended follow-up):** `ENTITY_HOVERED`/`ENTITY_SELECTED` in `kit-data-manager/NovaCrate` (option (a)) — would enable editor→CCA highlighting in both directions. Not part of this increment (no upstream change available in interface v1).
 
 ## Activity Log / Notes

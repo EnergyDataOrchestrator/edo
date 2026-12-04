@@ -32,10 +32,10 @@ This is the follow-up capability to [[FEAT-012]] Schema Unification and Term Lin
 ## User Stories
 The Stories that make up this Feature. Each is a card in `Artefacts/05_Cards/`.
 
-- [ ] [[CF2-009]] — Generate RDMO questionary artifacts from a platform schema
+- [ ] [[CF2-009-questionary-generation]] — Generate RDMO questionary artifacts from a platform schema
 
 ## Done Means…
-This Feature is complete when the [[CF2-009]] story (and its Task/Subtask cards) are done, merged on `feat/schema-questionary-generation`, and a datasteward can run the generator on at least one existing variant's schema (e.g. `kit/schema/RadarElements.xsd`) and obtain artifacts that match — or plausibly improve on — the hand-authored ones (`xml/`, `rdmo_mapping.md`, `doi_mapping.yaml` skeleton), round-tripped through the existing `rdmo-questionary-tui add/preview` machinery onto a running RDMO instance.
+This Feature is complete when the [[CF2-009-questionary-generation]] story (and its Task/Subtask cards) are done, merged on `feat/schema-questionary-generation`, and a datasteward can run the generator on at least one existing variant's schema (e.g. `kit/schema/RadarElements.xsd`) and obtain artifacts that match — or plausibly improve on — the hand-authored ones (`xml/`, `rdmo_mapping.md`, `doi_mapping.yaml` skeleton), round-tripped through the existing `rdmo-questionary-tui add/preview` machinery onto a running RDMO instance.
 
 ## Notes / Decisions
 - **Not a linkml-map (yet).** The schema→RDMO-domain direction has no LinkML counterpart for RDMO's catalog structure (pages, question sets, mandatory flags, value types, help texts). The generator is therefore a purpose-built transformation over the schema + a catalog-structure template. LinkML maps stay the planned mechanism for the *publishing* direction ([[FEAT-008]]: internal format → OEP). If the schemas are later unified as LinkML ([[FEAT-012]]), the generator's input layer can be swapped to linkml-maps without changing the RDMO-side emitter.
@@ -47,4 +47,4 @@ This Feature is complete when the [[CF2-009]] story (and its Task/Subtask cards)
 - Filed under [[CF2]] — "present information in a standardised and suitable format" applies to the *questionary authoring* itself: the schema is the standardised source, the questionary the derived presentation.
 
 ## Activity Log / Notes (Feature)
-- *2026-12-01:* Feature requested by the user after the architecture review of FEAT-013/CF1-015 ("starting from the oep/kit/zenodo schema we could *generate* a questionary…"). Card created; story [[CF2-009]] opened. Status: backlog — natural follow-up to [[FEAT-012]] on the release train (candidate R4 / [[REL-006]], to be confirmed at sprint planning).
+- *2026-12-01:* Feature requested by the user after the architecture review of FEAT-013/CF1-015 ("starting from the oep/kit/zenodo schema we could *generate* a questionary…"). Card created; story [[CF2-009-questionary-generation]] opened. Status: backlog — natural follow-up to [[FEAT-012]] on the release train (candidate R4 / [[REL-006]], to be confirmed at sprint planning).
