@@ -84,7 +84,10 @@ upstream schema with semantic slots (`01_P01_S01_rdmo-answers-schema.yaml`,
 fuseki-proto inputs) is a different abstraction layer.
 
 Target: the canonical maDMP schema
-(`infrastructure/fuseki-proto/inputs/linkml/05_P05_S05_madmp-schema.yaml`);
+(`schema/ontology/Models/madmp-edo.yaml` — single source of
+truth for the maDMP model in this repo; the copy under
+`infrastructure/fuseki-proto/inputs/linkml/` is legacy and no longer
+referenced by the round trip);
 its `Cost` class was extended with the two real maDMP 1.2 fields
 (`description`, `currency_code`) for this slice — backward-compatible,
 optional.

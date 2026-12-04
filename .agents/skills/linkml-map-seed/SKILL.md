@@ -19,7 +19,9 @@ implementations can be compared at any point.
   (`AnswerRow`: attribute / set_prefix / set_index / collection_index / text / value / unit / option).
 - Discovery: `rdmo_questionary_tui.transform_registry.discover` validates id / source_schema /
   target_schema / class_derivations and fails loudly — run it after every edit.
-- Target schema for maDMP: `infrastructure/fuseki-proto/inputs/linkml/05_P05_S05_madmp-schema.yaml`.
+- Target schema for maDMP: `schema/ontology/Models/madmp-edo.yaml`
+  (single source of truth; the copy under
+  `infrastructure/fuseki-proto/inputs/linkml/` is legacy).
 
 ## Workflow
 

@@ -100,7 +100,7 @@ description: |
   get_dataset document from the derivations + documented driver assembly
   (T01-S02 prototype) on the enriched seed AND the seed alone.
 source_schema: answers-source-schema.yaml
-target_schema: ../../../infrastructure/fuseki-proto/inputs/linkml/05_P05_S05_madmp-schema.yaml
+target_schema: ../../ontology/Models/madmp-edo.yaml
 class_derivations:
   Cost:
     populated_from: AnswerRow
