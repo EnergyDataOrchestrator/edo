@@ -51,8 +51,8 @@ Grounded in: `core/docs/regimo_resource_energy_graph_interlinked_metadata_ontolo
 |---|---|---|---|---|
 | 1 | **regimo Ontology** | `schema/ontology/` (+ `core/docs` as the prose source) | ResearchActivity, Dataset, Software, Instrument, PhysicalSample, VocabularyTerm, Publication, Person, Organization; PID, concept-vs-version PID, edge semantics (DataCite/PROV-O) | Published language. Single source of truth established 2026-12-04 (`madmp-edo.yaml` etc. under `Models/`). |
 | 2 | **Transformation & Mapping** | `schema/transformations/<source>__to__<target>/` + engines (`transformation_linkml.py`, `transformation_madmp.py`, exporter driver) | transformation, linkml-map spec, class derivation, driver assembly, parity, verify harness | The registry (FEAT-015) discovers specs by convention; engines are generic drivers. |
-| 3 | **Communication Model** | `core/src/regimo_core/interfaces/` (message contract), bus, **pub/sub registry** (to be materialised) | MessageHeader (socket_id, schema_id, ontology_uri, lineage, timestamp), publisher, subscriber, event, topic | Shared-kernel *contract* for all contexts; its registry model is core. |
-| 4 | **Socket Framework** | future home alongside `regimo_core` / socket runtime | socket, wire, enrichment, event reaction, remote procedure call, ingest map, emit map | Each external system gets a socket config + declarative maps; framework handles wiring, subscription, RPC dispatch. |
+| 3 | **Communication Model** | `core/src/regimo_core/interfaces/` (message contract), bus, **pub/sub registry** (`core/src/regimo_core/registry.py` — materialised 2026-12-04) | MessageHeader (socket_id, schema_id, ontology_uri, lineage, timestamp), publisher, subscriber, event, topic | Shared-kernel *contract* for all contexts; its registry model is core. Distinct from the Confluent schema-registry (see glossary). |
+| 4 | **Socket Framework** | `core/src/regimo_core/socket.py` (extracted 2026-12-04 from ad-hoc paths) + per-socket declarations (e.g. `components/socket-rdmo/…/socket_wiring.py`) | socket, wire, enrichment, event reaction, remote procedure call, ingest map, emit map, `spec_ref` | Each external system gets a socket declaration + declarative maps; framework handles wiring, registration, header derivation. Handler dispatch/RPC: Phase 3. |
 | 5 | **Notifications** | `madmp-exporter/`, DMP schemas | dmp, statement, assay plan, measurement plan, publishable knowledge form | DMP first citizen; the context owns statement-collection semantics, not the interlingua. |
 | 6 | **Questionary Capture** | `pigeon-questionary/`, `rdmo-questionary-tui` (variants, seed, bridge) | variant, catalog, questionary, answers, optionset | Ingest-map-side source for RDMO; feeds sockets via transformations. |
 | 7 | **Projection & Persistence** | `core/src/regimo_core/sync/`, fuseki/Neo4j inputs | projection, skolemization, state, graph index | Implements regimo §6 dual representation. |
@@ -103,7 +103,7 @@ Relationship patterns applied:
 
 - **Sockets ↔ external systems: Anti-Corruption Layer.** The linkml-map ingest map *is* the ACL — foreign models never leak past the map. (This makes FEAT-019's forward+inverse-pair rule the ACL's correctness proof: round trip = losslessness = no corruption.)
 - **regimo ↔ everyone: Published Language.** Canonical LinkML models under `schema/ontology/Models/`; the bus header's `ontology_uri` already points at it.
-- **Communication Model ↔ all: Shared Kernel.** The `MessageHeader` contract is small and explicitly governed (the vue-frontend `HEADER_CONTRACT` documents it independently — a good sign).
+- **Communication Model ↔ all: Shared Kernel.** The `MessageHeader` contract is small and explicitly governed (the vue-frontend `HEADER_CONTRACT` documents it independently — a good sign). As of Phase 2 the shared kernel also carries the pub/sub registry (`registry.py`) and the socket framework (`socket.py`) — the parts every socket context needs to participate in the conversation.
 - **Questionary Capture → Transformation: Conformist.** Answers adopt the answers-source-schema contract; no separate translation needed.
 - **Notifications → regimo: Conformist.** DMP statements must be expressible in regimo terms (assay/measurement/publishable-form statements).
 
@@ -126,6 +126,9 @@ Relationship patterns applied:
 | **Transformation** | One linkml-map TransformationSpecification in `schema/transformations/<source>__to__<target>/`; the unit of mapping logic. | accepted (FEAT-015) |
 | **Parity** | The verification invariant: mapped output ≡ bespoke/expected output (verify harnesses, M1 gate). | established |
 | **Enrichment** | The act of adding/normalising regimo semantics onto a foreign model at a socket's ingest map. | proposed |
+| **Pub/sub registry** | The declarative communication model as code: `core/src/regimo_core/registry.py` — sockets, topics (each bound to a `schema_id`), publications, subscriptions. Loud on undeclared topics; serialisable for browsers/tests. Materialised 2026-12-04 (Phase 2). | **accepted** |
+| **Schema registry** | The Confluent infrastructure component in `docker-compose.yml` — payload (de)serialisation and versioning at the transport level. **Not** the communication model: the pub/sub registry is the *model* of the conversation; the schema registry is plumbing underneath it. Distinction recorded 2026-12-04. | accepted |
+| **Socket framework** | The generic socket runtime in the shared kernel: `core/src/regimo_core/socket.py` — identity (`SocketSpec`) + declarative ingest/emit maps (each optionally naming a transformation `spec_ref`), registration against the pub/sub registry, header derivation on publish. Per-socket semantics stay declarative; handler dispatch/RPC is Phase 3. | **accepted** (materialised 2026-12-04) |
 
 Language frictions to retire in Phase 1 (candidates, not decisions):
 - "maDMP-lightmodel" / "madmp-edo" / "maDMP" used interchangeably → after Phase 0: **madmp-edo.yaml = the LinkML form of the DMP knowledge form**; `madmp-lightmodel` remains only as the bus `schema_id` until renamed.
@@ -148,8 +151,9 @@ Each phase = vault cards + commits on `refactor/ddd`; nothing merges to `main` w
 ## 6 · Traceability
 
 - User strategy decisions recorded 2026-12-04 (this conversation): core = semantic layer as communication enabler; socket = living concept (definition above); regimo = interlingua (keep the name); DMP = statement collection / knowledge form; bus = central (cloud of services + socket-ux); communication model = pub/sub registry.
-- Related cards: [[FEAT-015]] (registry), [[FEAT-017]] (declarative maDMP mapping), [[FEAT-019]] (forward+inverse transformations = the ACL round-trip proof), [[CF2-011]] (Pigeon→RDMO-standard mapping), [[REF-001]] (Pigeon description), [[TOOL-005]] (branching recipe).
-- Code anchors: `core/docs/regimo_resource_energy_graph_interlinked_metadata_ontology.md` · `schema/ontology/Models/` · `schema/transformations/` · `core/src/regimo_core/` (interfaces, sync) · `components/socket-rdmo/` · `components/utils/lib/kafka/roundtrip_madmp.py`.
+- Related cards: [[FEAT-015]] (registry), [[FEAT-017]] (declarative maDMP mapping), [[FEAT-019]] (forward+inverse transformations = the ACL round-trip proof), [[CF2-011]] (Pigeon→RDMO-standard mapping), [[REF-001]] (Pigeon description), [[TOOL-005]] (branching recipe), [[REF-002]] (ACL check — RDMO Django ORM behind `rdmo_bridge`, verified 2026-12-04).
+- Phase-2 materialisation (2026-12-04): pub/sub registry `core/src/regimo_core/registry.py` (+ `core/tests/test_registry.py`) · Socket framework `core/src/regimo_core/socket.py` (+ `core/tests/test_socket.py`) · first socket declaration `components/socket-rdmo/…/socket_wiring.py` · socket provenance in round-trip crates (`provenance/recipe.json` → `socket`) · ACL guard `rdmo-questionary-tui/tests/test_acl_boundary.py`.
+- Code anchors: `core/docs/regimo_resource_energy_graph_interlinked_metadata_ontology.md` · `schema/ontology/Models/` · `schema/transformations/` · `core/src/regimo_core/` (interfaces, registry, socket, sync) · `components/socket-rdmo/` · `components/utils/lib/kafka/roundtrip_madmp.py` (first socket-wired publish).
 
 ---
 
@@ -159,3 +163,5 @@ Each phase = vault cards + commits on `refactor/ddd`; nothing merges to `main` w
 2. **Notification** as the umbrella term for DMP-like statement collections — introduced by the user's edit; **confirm as final** (last open language decision).
 3. **Pub/sub registry lives in `regimo_core`** — **decided**; no separate module when the registry materialises.
 4. **`regimo` is the rename nickname for `*__to__internal` transformations** — **decided** (Phase 1 target: `dmp__to__regimo`, `columns__to__regimo`, …).
+5. **The pub/sub registry is the communication model; the Confluent schema-registry is transport plumbing** — decided (glossary distinction recorded 2026-12-04): payload (de)serialisation/versioning stays with the schema-registry; *who publishes what where* is declared in the pub/sub registry in `regimo_core`.
+6. **Socket provenance belongs in the round-trip crate** — decided (2026-12-04, WP2): `provenance/recipe.json` records which socket performed the round trip and on which topic its result is emitted (absent in pre-WP2 crates).
