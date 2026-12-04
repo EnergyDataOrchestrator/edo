@@ -1,7 +1,9 @@
 """CLI entry points for rel-status (card TOOL-001).
 
 ``rel-status collect <repo>`` — non-interactive collection → REL_STATUS.md.
-``rel-status-tui`` — the Textual app (same machinery, interactive).
+``rel-status release`` — create the parent release via gh (TOOL-004).
+``rel-status tui`` — the Textual app (same machinery, interactive).
+``rel-status-tui`` — deprecated alias for ``rel-status tui``.
 """
 
 from __future__ import annotations
@@ -146,15 +148,26 @@ def main(argv: list[str] | None = None) -> int:
     )
     release.set_defaults(func=run_release_cli)
 
+    tui_parser = sub.add_parser(
+        "tui",
+        help="Launch the interactive Textual app (replaces the legacy `rel-status-tui` command)",
+    )
+    tui_parser.set_defaults(func=lambda _args: run_tui())
+
     args = parser.parse_args(argv)
     return args.func(args)
 
 
-def tui(argv: list[str] | None = None) -> int:
-    """Entry point for ``rel-status-tui``."""
+def run_tui() -> int:
+    """Launch the Textual app (``rel-status tui``)."""
     app = RelStatusApp()
     app.run()
     return 0
+
+
+def tui(argv: list[str] | None = None) -> int:
+    """Entry point for the deprecated ``rel-status-tui`` alias."""
+    return run_tui()
 
 
 if __name__ == "__main__":
