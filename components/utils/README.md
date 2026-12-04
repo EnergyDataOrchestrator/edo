@@ -19,13 +19,29 @@ components/utils/
 ```sh
 cd components/utils
 uv sync --extra test          # or: pip install -e ".[test]"
-rel-status collect EnergyDataOrchestrator/edo-fresh   # → ./REL_STATUS.md
-rel-status collect org/edo --exclude StageHMC          # skip a submodule (repeatable)
+rel-status collect                                     # → ./REL_STATUS.md (default repo: EnergyDataOrchestrator/edo)
+rel-status collect --target v0.4.0 --exclude StageHMC  # target override + skip a submodule (repeatable)
+rel-status release --target v0.4.0 --dry-run           # preview the gh command + notes (no release created)
+rel-status release --target v0.4.0 --exclude vue-frontend  # create the parent release via gh (refuses unless harmonised)
 rel-status-tui                # or: python -m rel_status
 ```
 
 Token precedence: `--token` > `GITHUB_TOKEN` > `GH_TOKEN` (unauthenticated
 works for public repos, 60 req/h core limit).
+
+## Harmonisation (TOOL-004)
+
+The train pattern is *tag the submodules, release only the parent*. `rel-status`
+therefore reports, per repo: latest tag, subrepo HEAD revision, and the pointer
+the parent records for the submodule (contents API). `rel-status release`
+creates the parent release **only when the train is harmonised**: every repo's
+latest tag equals the target (default: the root's latest tag, override with
+`--target`) and every recorded pointer equals the subrepo HEAD. Repos outside
+the train are skipped with `--exclude`. Unknown pointer/HEAD data blocks the
+release — never a false "ready".
+
+In the TUI: `h` shows the harmonisation table + verdict, `g` previews the
+release (dry-run) and asks for confirmation before running `gh release create`.
 
 ## TUI keys
 

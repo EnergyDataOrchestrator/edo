@@ -12,6 +12,8 @@ import sys
 from . import __version__
 from .app import RelStatusApp
 from .collector import collect_statuses, parse_github_slug, render_markdown, resolve_token
+from .collector import harmonisation_report
+from .release import run_release
 
 
 def run_collect(args: argparse.Namespace) -> int:
@@ -30,12 +32,32 @@ def run_collect(args: argparse.Namespace) -> int:
         exclude=set(args.exclude),
     )
 
-    markdown = render_markdown(f"{owner}/{repo}", statuses)
+    verdict = harmonisation_report(f"{owner}/{repo}", statuses, args.target)
+    markdown = render_markdown(f"{owner}/{repo}", statuses, verdict)
     with open(args.output, "w", encoding="utf-8") as fh:
         fh.write(markdown)
 
-    print(f"Wrote {args.output} ({len(statuses)} repository/repositories inspected).")
+    state = "ready to release" if verdict.ready else "NOT ready to release"
+    print(
+        f"Wrote {args.output} ({len(statuses)} repository/repositories inspected). "
+        f"Harmonisation target {verdict.target or '(none)'}: {state}."
+    )
+    if not verdict.ready:
+        for blocker in verdict.blockers:
+            print(f"  - {blocker}")
     return 0
+
+
+def run_release_cli(args: argparse.Namespace) -> int:
+    result = run_release(
+        repo=args.repo,
+        target=args.target,
+        token=resolve_token(args.token),
+        exclude=set(args.exclude),
+        dry_run=args.dry_run,
+    )
+    print(result.message)
+    return 0 if result.ok else 1
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -49,7 +71,9 @@ def main(argv: list[str] | None = None) -> int:
     collect = sub.add_parser("collect", help="Collect release status and write REL_STATUS.md")
     collect.add_argument(
         "repo",
-        help="GitHub repository URL or 'owner/repo' (e.g., https://github.com/org/repo or org/repo)",
+        nargs="?",
+        default="EnergyDataOrchestrator/edo",
+        help="GitHub repository URL or 'owner/repo' (default: EnergyDataOrchestrator/edo)",
     )
     collect.add_argument(
         "-o",
@@ -75,11 +99,52 @@ def main(argv: list[str] | None = None) -> int:
         help="Skip a repo by 'owner/repo' slug or submodule path (repeatable, case-insensitive)",
     )
     collect.add_argument(
+        "--target",
+        default=None,
+        metavar="VX.Y.Z",
+        help="Harmonisation target version (default: the root repo's latest tag)",
+    )
+    collect.add_argument(
         "--token",
         default=None,
         help="GitHub personal access token (defaults to GITHUB_TOKEN or GH_TOKEN env var)",
     )
     collect.set_defaults(func=run_collect)
+
+    release = sub.add_parser(
+        "release",
+        help="Create the parent release via gh once the train is harmonised (TOOL-004)",
+    )
+    release.add_argument(
+        "repo",
+        nargs="?",
+        default="EnergyDataOrchestrator/edo",
+        help="GitHub repository URL or 'owner/repo' (default: EnergyDataOrchestrator/edo)",
+    )
+    release.add_argument(
+        "--target",
+        default=None,
+        metavar="VX.Y.Z",
+        help="Release version (default: the root repo's latest tag)",
+    )
+    release.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Print the exact gh command and notes without creating the release",
+    )
+    release.add_argument(
+        "--exclude",
+        action="append",
+        metavar="SLUG_OR_PATH",
+        default=[],
+        help="Skip a repo by 'owner/repo' slug or submodule path (repeatable, case-insensitive)",
+    )
+    release.add_argument(
+        "--token",
+        default=None,
+        help="GitHub personal access token (defaults to GITHUB_TOKEN or GH_TOKEN env var)",
+    )
+    release.set_defaults(func=run_release_cli)
 
     args = parser.parse_args(argv)
     return args.func(args)

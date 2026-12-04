@@ -9,6 +9,8 @@ import pytest
 from rel_status import ReleaseInfo, RepoStatus
 from rel_status.collector import (
     collect_statuses,  # noqa: F401 (used via patch below)
+    harmonisation_report,
+    latest_tag,
     parse_gitmodules,
     parse_github_slug,
     render_markdown,
@@ -221,6 +223,221 @@ def test_exclude_by_submodule_path_case_insensitive() -> None:
 
     nested = next(s for s in statuses if s.slug == "GhassenMr07/StageHMC" and s.path != "stagehmc")
     assert nested.error is None and nested.releases == []
+
+
+# --- tags (card TOOL-003, BUG-001) --------------------------------------------
+
+
+def test_collect_statuses_fetches_tags_alongside_releases() -> None:
+    responses = {
+        "/releases": [
+            {"tag_name": "v0.2.1", "name": "n", "published_at": "2026-12-02T00:00:00Z"}
+        ],
+        "/tags": [
+            {"name": "v0.2.1", "commit": {"sha": "a"}},
+            {"name": "v0.4.0", "commit": {"sha": "b"}},
+            {"name": "v0.2.0", "commit": {"sha": "c"}},
+        ],
+    }
+    with patch("rel_status.collector.github_get_json", _fake_get(responses)):
+        statuses = collect_statuses("o", "parent", token=None)
+
+    assert statuses[0].tags == ["v0.2.1", "v0.4.0", "v0.2.0"]
+    assert statuses[0].error is None
+
+
+def test_collect_statuses_tolerates_failing_tags_fetch() -> None:
+    responses = {
+        "/releases": [
+            {"tag_name": "v1.0.0", "name": "n", "published_at": "2026-12-01T00:00:00Z"}
+        ],
+        "/tags": "HTTP 500 (Server Error): {}",
+    }
+    with patch("rel_status.collector.github_get_json", _fake_get(responses)):
+        statuses = collect_statuses("o", "parent", token=None)
+
+    assert statuses[0].error is None, "a failing tags fetch must not become a repo error"
+    assert statuses[0].tags == []
+    assert statuses[0].releases[0].tag_name == "v1.0.0"
+
+
+def test_latest_tag_sorts_semver_aware() -> None:
+    assert latest_tag(["v0.2.1", "v0.10.0", "v0.9.0"]) == "v0.10.0"
+    assert latest_tag(["v0.4.0", "v0.2.0", "v1.0.0"]) == "v1.0.0"
+    assert latest_tag(["release-42", "v0.1.0"]) == "v0.1.0"  # non-numeric tags last
+    assert latest_tag([]) is None
+
+
+def test_render_markdown_shows_tag_only_repo_and_mismatch() -> None:
+    statuses = [
+        RepoStatus(
+            slug="o/tagged",
+            path="sub",
+            depth=1,
+            releases=[],
+            tags=["v0.4.0", "v0.2.1"],
+        ),
+        RepoStatus(
+            slug="o/lagging",
+            path="sub2",
+            depth=1,
+            releases=[
+                ReleaseInfo(
+                    tag_name="v0.2.1",
+                    name="old",
+                    published_at="2026-12-02T00:00:00Z",
+                    prerelease=False,
+                    draft=False,
+                    html_url="https://github.com/o/lagging/releases/tag/v0.2.1",
+                )
+            ],
+            tags=["v0.4.0", "v0.2.1"],
+        ),
+    ]
+    md = render_markdown("o/root", statuses)
+
+    # summary header carries the new column and both states are visible
+    assert "| Role / Path | Repository | Latest Tag | Latest Release |" in md
+    assert "| Submodule (`sub`) | [`o/tagged`](https://github.com/o/tagged) | `v0.4.0` | — | — | 0 | Tag only (no release) |" in md
+    assert "Tag ahead of release" in md
+    # detailed section lists the tags and names the tag-only case
+    assert "**Tags (2):** `v0.4.0`, `v0.2.1`" in md
+    assert "_No release objects (tag-only repo)._" in md
+
+
+# --- pointer/HEAD + harmonisation (card TOOL-004) -----------------------------
+
+
+def test_collect_statuses_resolves_pointer_and_head() -> None:
+    responses = {
+        "o/parent/contents/.gitmodules": _gitmodules_response(
+            "path = src\nurl = git@github.com:o/child.git"
+        ),
+        "o/child/contents/.gitmodules": [],
+        "o/child/commits": [{"sha": "b" * 40}],
+        "/releases": [],
+        "/tags": [{"name": "v0.4.0", "commit": {"sha": "x"}}],
+        "/commits": [{"sha": "a" * 40}],
+        "o/parent/contents/src": {"type": "submodule", "sha": "b" * 40},
+    }
+    with patch("rel_status.collector.github_get_json", _fake_get(responses)):
+        statuses = collect_statuses("o", "parent", token=None)
+
+    root, child = statuses
+    assert root.head_sha == "a" * 40 and root.pointer_sha is None
+    assert child.pointer_sha == "b" * 40 and child.head_sha == "b" * 40
+
+
+def test_pointer_and_head_failures_stay_none_not_errors() -> None:
+    responses = {
+        "o/parent/contents/.gitmodules": _gitmodules_response(
+            "path = src\nurl = git@github.com:o/child.git"
+        ),
+        "o/child/contents/.gitmodules": [],
+        "/releases": [],
+        "/tags": [],
+        "/commits": "HTTP 500 (Server Error): {}",
+        "o/parent/contents/src": "HTTP 404 (Not Found): {}",
+    }
+    with patch("rel_status.collector.github_get_json", _fake_get(responses)):
+        statuses = collect_statuses("o", "parent", token=None)
+
+    assert all(s.error is None for s in statuses), "best-effort fields must not error rows"
+    child = statuses[1]
+    assert child.pointer_sha is None and child.head_sha is None
+
+
+def _harmonised_fixtures() -> list[RepoStatus]:
+    return [
+        RepoStatus(slug="o/parent", path=".", depth=0, tags=["v0.4.0", "v0.2.0"],
+                   head_sha="a" * 40),
+        RepoStatus(slug="o/child", path="src", depth=1, tags=["v0.4.0"],
+                   pointer_sha="b" * 40, head_sha="b" * 40),
+    ]
+
+
+def test_harmonisation_ready_when_all_at_target_and_synced() -> None:
+    verdict = harmonisation_report("o/parent", _harmonised_fixtures())
+    assert verdict.target == "v0.4.0"
+    assert verdict.ready and verdict.blockers == []
+
+
+def test_harmonisation_blocks_on_tag_mismatch_and_pointer_drift() -> None:
+    statuses = _harmonised_fixtures()
+    statuses[1].tags = ["v0.2.1"]
+    statuses[1].pointer_sha = "c" * 40
+    verdict = harmonisation_report("o/parent", statuses, target="v0.4.0")
+
+    assert not verdict.ready
+    assert any("v0.2.1 ≠ target v0.4.0" in b for b in verdict.blockers)
+    assert any("pointer c" in b for b in verdict.blockers)
+
+
+def test_harmonisation_unknown_data_blocks_never_false_ready() -> None:
+    statuses = _harmonised_fixtures()
+    statuses[1].pointer_sha = None  # contents API failed
+    verdict = harmonisation_report("o/parent", statuses)
+
+    assert not verdict.ready
+    child_row = verdict.rows[1]
+    assert child_row.sync is None
+    assert any("unknown" in b for b in verdict.blockers)
+
+
+def test_harmonisation_target_defaults_to_root_latest_tag() -> None:
+    statuses = _harmonised_fixtures()
+    statuses[0].tags = ["v1.2.3"]
+    verdict = harmonisation_report("o/parent", statuses)
+    assert verdict.target == "v1.2.3"
+
+
+def test_render_markdown_harmonisation_section_and_wording() -> None:
+    statuses = _harmonised_fixtures()
+    statuses.append(
+        RepoStatus(
+            slug="o/lagging", path="sub2", depth=1, releases=[
+                ReleaseInfo(
+                    tag_name="v0.2.1", name="old", published_at="2026-12-02T00:00:00Z",
+                    prerelease=False, draft=False,
+                    html_url="https://github.com/o/lagging/releases/tag/v0.2.1",
+                )
+            ],
+            tags=["v0.4.0"], pointer_sha="d" * 40, head_sha="d" * 40,
+        )
+    )
+    verdict = harmonisation_report("o/parent", statuses)
+    md = render_markdown("o/parent", statuses, verdict)
+
+    assert "## Harmonisation" in md
+    assert "**Target version:** `v0.4.0`" in md
+    assert "ready to release" in md
+    assert "Harmonised v0.4.0 — parent release pending" in md
+
+
+def test_render_markdown_tag_drift_wording_when_behind_target() -> None:
+    statuses = _harmonised_fixtures()
+    statuses.append(
+        RepoStatus(
+            slug="o/behind", path="sub3", depth=1, releases=[
+                ReleaseInfo(
+                    tag_name="v0.2.1", name="old", published_at="2026-12-02T00:00:00Z",
+                    prerelease=False, draft=False,
+                    html_url="https://github.com/o/behind/releases/tag/v0.2.1",
+                )
+            ],
+            tags=["v0.2.1"], pointer_sha="e" * 40, head_sha="e" * 40,
+        )
+    )
+    verdict = harmonisation_report("o/parent", statuses)
+    md = render_markdown("o/parent", statuses, verdict)
+
+    assert "Tag drift (latest v0.2.1 ≠ target v0.4.0)" in md
+    assert not verdict.ready
+
+
+def test_render_markdown_without_verdict_keeps_legacy_wording() -> None:
+    md = render_markdown("o/parent", _sample_statuses())
+    assert "Harmonisation" not in md
 
 
 # --- render_markdown ---------------------------------------------------------
