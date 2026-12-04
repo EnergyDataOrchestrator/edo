@@ -138,7 +138,7 @@ Language frictions to retire in Phase 1 (candidates, not decisions):
 
 - **Phase 0 — this document.** Context map + glossary seed + user validation. No code moves.
 - **Phase 1 — Language alignment (low risk).** Rename targets: `*__to__internal` → `*__to__regimo`; docs/READMEs adopt glossary; `schema_id` deprecation path for `madmp-lightmodel`; REF-001 filled-in feeds the Pigeon vocabulary into context 6.
-- **Phase 2 — Boundary enforcement.** Materialise the **pub/sub registry** (communication model) as code in `regimo_core` (decided 2026-12-04); extract the Socket Framework (wiring/subscription/RPC) from today's ad-hoc paths (`roundtrip_madmp.py`, TUI drivers); ACL check: RDMO Django ORM stays behind `rdmo_bridge.py` (verify no leakage).
+- **Phase 2 — Boundary enforcement.** Materialise the **pub/sub registry** (communication model) as code in `regimo_core` (decided 2026-12-04; ✅ done); extract the Socket Framework (wiring/subscription/RPC) from today's ad-hoc paths (`roundtrip_madmp.py`, TUI drivers) (✅ done 2026-12-04 — `regimo_core/socket.py`, socket provenance in the round-trip crate; handler dispatch/RPC is Phase 3); ACL check: RDMO Django ORM stays behind `rdmo_bridge.py` (✅ verified 2026-12-04, no leakage — [[REF-002]], guarded by `test_acl_boundary.py`).
 - **Phase 3 — Core deepening.** Aggregates: `Transformation` (spec + verify status + provenance), `Socket` (identity + maps + subscriptions); domain events on the bus for cross-context flow (sync/events.py already leans this way); notification registry (DMP first, extensible).
 
 Each phase = vault cards + commits on `refactor/ddd`; nothing merges to `main` without the phase's parity/tests green (TOOL-005 recipe governs the branch dance).
