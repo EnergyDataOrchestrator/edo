@@ -3,6 +3,22 @@
 All notable changes to the EDO umbrella repository are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/); versioning: SemVer.
 
+## [0.4.2] - 2026-12-04
+
+REL-004 patch cut (off-train): round-trip crate workbench + canonical ontology models.
+
+### Added
+- Choice-driven round-trip crate composer in the `rdmo-questionary-tui` (transformation/seed/destination by selection, live preview, crate browser, copyable result); round-trip crates are zipped on emission.
+- `schema/crating` — RO-Crate 1.1 profile probe (ro-crate-java) as the project deliverable for crate validation.
+- [[FEAT-019]] planning card: declarative forward + inverse transformations (lossless round trip).
+- rel-status harmonisation view + guarded `gh` release action (TOOL-003/TOOL-004).
+
+### Changed
+- Single source of truth for the maDMP schema: `schema/ontology/Models/madmp-edo.yaml`; transformations reference the canonical path; discovery anchored at the monorepo root.
+
+### Component releases
+- All five submodules harmonised at `v0.4.2`: `socket-rdmo` (composer/zip), `regimo-ontology` (canonical models), `regimo-core`, `regimo-infrastructure`, `vue-frontend` (content-neutral, vue cut on `uplift`).
+
 ## [0.3.0] - 2026-12-02
 
 R1 Foundation (REL-003) — the EDO questionary toolchain is usable end-to-end on a running RDMO.

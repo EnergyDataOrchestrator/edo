@@ -59,3 +59,6 @@ Every transformation **round trip** (run a mapping spec with one or both engines
 | Story | Tasks |
 |---|---|
 | [[CF2-014]] — Round-trip RO-Crate: emit, consume, verify | [[CF2-014-T01]] crate profile + writer (+S01/S02) · [[CF2-014-T02]] TUI consumption + reproducibility verdict (+S01/S02) · [[CF2-014-T03]] emission on every round trip + docs/tests (+S01/S02) |
+
+## Activity Log / Notes
+- *2026-12-04:* Composer (`n` binding), zip emission and copyable output shipped in the `v0.4.2` patch cut; [[CF2-014-T03]] remains open for auto-emission on every round-trip path.

@@ -39,6 +39,7 @@ A transformation can be run forward and backward purely from its linkml-map file
 - **Origin (2026-12-04):** a misunderstanding took place concerning round trips — a round trip is the application of a transformation procedure **and its inverse** to validate that the transformation is lossless and structure containing. This feature plans that properly for future sprints.
 - Builds on [[FEAT-015]] (declarative transformation registry, linkml-map-first) and [[FEAT-018]] (round-trip RO-Crate emission/provenance).
 - Current state: `answers__to__madmp` has a forward map; no inverse map exists yet, and the current parity check compares two engines (bespoke renderer vs linkml-map) rather than transformation vs inverse.
+- *2026-12-04:* Card included in the `v0.4.2` patch cut as a planning deliverable (backlog; no decomposition by user instruction).
 
 ## Parent / Context
 - **Epic:** [[CF2]]

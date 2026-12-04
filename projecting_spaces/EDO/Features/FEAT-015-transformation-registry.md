@@ -40,3 +40,4 @@ All stories done; the canonical tree documented; registry + `transforms` CLI + T
 - Registry module is stdlib + PyYAML only (no linkml dependency at discovery time); broken specs surface as loud errors, never silently dropped (doi_plan precedent).
 - The provenance specs in `projecting_spaces/.../scripts/trafos/` stay put until T01-S03 migrates them (fuseki-proto references must be updated in the same move).
 - T03 migrates the maDMP-export mapping intelligence to linkml-map section by section, starting with the cost section (baseline: the CF1-008-T01-S01 audit, 20 cost leaves).
+- *2026-12-04:* Registry hardening shipped in the `v0.4.2` patch cut: discovery is anchored at the monorepo root (CWD-independent), `answers__to__madmp` targets the canonical `schema/ontology/Models/madmp-edo.yaml`.
