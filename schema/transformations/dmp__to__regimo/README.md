@@ -1,4 +1,10 @@
-# dmp__to__internal — maDMP → EDO internal format
+# dmp__to__regimo — maDMP → regimo
+
+> Renamed from `dmp__to__internal` (2026-12-04, DDD Phase 1 language
+> alignment — regimo is the named interlingua; spec id
+> `https://w3id.org/edo/trafos/dmp-to-regimo`, formerly `dmp-to-internal`).
+> The target schema file keeps its legacy name
+> (`05_P05_S05_internal-format-schema.yaml`) for now.
 
 **Specification:** [`map.linkml-map.yaml`](map.linkml-map.yaml) — the single
 container of the transformation logic (linkml-map TransformationSpecification,

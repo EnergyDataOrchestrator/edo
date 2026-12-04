@@ -1,5 +1,5 @@
-id: https://w3id.org/edo/trafos/dmp-to-internal
-title: maDMP → EDO internal format (linkml-map transformation specification, CF2-004)
+id: https://w3id.org/edo/trafos/dmp-to-regimo
+title: maDMP → regimo (linkml-map transformation specification, CF2-004; formerly dmp-to-internal)
 description: >
   Compiles the DMP half of the transformation catalogue
   `scripts/trafos/patterns.md` (rules P1–P47) into a linkml-map

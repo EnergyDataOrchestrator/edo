@@ -22,13 +22,16 @@ schema/transformations/
 Naming rules:
 
 * Folder name: `<source>__to__<target>` (double underscore), lower-kebab
-  schema nicknames, e.g. `answers__to__madmp`, `madmp__to__internal`.
+  schema nicknames, e.g. `answers__to__madmp`, `dmp__to__regimo`.
 * The specification file is **always** `map.linkml-map.yaml` — never renamed.
 * `source_schema` / `target_schema` inside the spec point at the canonical
   LinkML schemas (repo paths or URIs).
 
-Current transformations: `columns__to__internal` (UPL-004 Stage 2 A, C1–C5),
-`dmp__to__internal` (CF2-004, P1–P47), `sms__to__internal` (CF2-004, S1–S16).
+Current transformations: `columns__to__regimo` (UPL-004 Stage 2 A, C1–C5),
+`dmp__to__regimo` (CF2-004, P1–P47), `sms__to__regimo` (CF2-004, S1–S16).
+(Renamed from `*__to__internal` 2026-12-04, DDD Phase 1 — `regimo` is the
+named interlingua; the target schema file
+`05_P05_S05_internal-format-schema.yaml` keeps its legacy name for now.)
 
 ## Legacy flat specs
 

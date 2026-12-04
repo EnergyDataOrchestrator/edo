@@ -93,7 +93,7 @@ graph TD
     NOT -- "published as events" --> COM
     COM <--> SOC
     COM <--> UX
-    QC -- "answers → regimo (inlet)" --> TRA
+    QC -- "answers → regimo (ingest map)" --> TRA
     PRJ -- "projects regimo" --> REG
     ADM -.-> QC
     REL -.-> COM

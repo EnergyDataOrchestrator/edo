@@ -1,5 +1,5 @@
-id: https://w3id.org/edo/trafos/sms-to-internal
-title: SMS device → EDO internal format (linkml-map transformation specification, CF2-004)
+id: https://w3id.org/edo/trafos/sms-to-regimo
+title: SMS device → regimo (linkml-map transformation specification, CF2-004; formerly sms-to-internal)
 description: >
   Compiles the SMS half of the transformation catalogue
   `scripts/trafos/patterns.md` (rules S1–S16) into a linkml-map
@@ -7,7 +7,7 @@ description: >
   `fuseki-proto agnostic-trip` (tool/src/fuseki_proto/agnostic_trip.py) as the
   map-driven twin of the hand-coded `trip.py` transform (CF2-003).
 
-  Conventions of this specification (same as dmp-to-internal.linkml-map.yaml):
+  Conventions of this specification (same as dmp-to-regimo.linkml-map.yaml):
 
   * Class derivations are keyed by the *target* class name and carry
     `populated_from` = the *source* class name.

@@ -1,5 +1,5 @@
-id: https://w3id.org/edo/trafos/columns-to-internal
-title: Columns manifest -> EDO internal format (linkml-map transformation specification, C1-C5)
+id: https://w3id.org/edo/trafos/columns-to-regimo
+title: Columns manifest -> regimo (linkml-map transformation specification, C1-C5; formerly columns-to-internal)
 description: >
   Compiles the column half of the transformation catalogue
   `scripts/trafos/patterns.md` (rules C1-C5) into a linkml-map
@@ -10,7 +10,7 @@ description: >
   matching is outside the map, same pattern as the SMS JSON:API unwrapping
   in the S half).
 
-  Conventions (same as dmp-to-internal / sms-to-internal):
+  Conventions (same as dmp-to-regimo / sms-to-regimo):
 
   * Class derivations are keyed by the *target* class name and carry
     `populated_from` = the *source* class name.

@@ -1,4 +1,9 @@
-# columns__to__internal — Columns manifest → EDO internal format
+# columns__to__regimo — Columns manifest → regimo
+
+> Renamed from `columns__to__internal` (2026-12-04, DDD Phase 1 — spec id
+> `https://w3id.org/edo/trafos/columns-to-regimo`, formerly
+> `columns-to-internal`). The target schema file keeps its legacy name
+> (`05_P05_S05_internal-format-schema.yaml`) for now.
 
 **Specification:** [`map.linkml-map.yaml`](map.linkml-map.yaml) — the single
 container of the transformation logic (linkml-map TransformationSpecification,
@@ -24,7 +29,7 @@ rules C1–C5 of the catalogue `../patterns.md`).
 ## Verification
 
 Column round-trips are exercised by the CF2-004 scenario runs (see
-`dmp__to__internal/README.md`); the manifest→Column mapping is verified by the
+`dmp__to__regimo/README.md`); the manifest→Column mapping is verified by the
 same 41/41 round-trip checks on the 2026-11-19 run.
 
 ## Related cards
