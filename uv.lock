@@ -3087,6 +3087,7 @@ source = { editable = "components/socket-rdmo/rdmo-questionary-tui" }
 dependencies = [
     { name = "pyyaml" },
     { name = "rdmo-madmp-exporter" },
+    { name = "regimo-core" },
     { name = "textual" },
 ]
 
@@ -3100,6 +3101,7 @@ requires-dist = [
     { name = "pytest", marker = "extra == 'test'", specifier = ">=7.0" },
     { name = "pyyaml", specifier = ">=6.0" },
     { name = "rdmo-madmp-exporter", editable = "components/socket-rdmo/madmp-exporter" },
+    { name = "regimo-core", editable = "core" },
     { name = "textual", specifier = ">=0.80" },
 ]
 provides-extras = ["test"]
