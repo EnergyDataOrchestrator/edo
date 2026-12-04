@@ -14,7 +14,7 @@ dependencies = [
     "regimo-core",        # workspace member: core/ (ontology-aware Kafka bus library)
     "fuseki-proto-tool",  # workspace member: infrastructure/fuseki-proto/tool (maDMP -> internal format)
     "edo-infra",          # workspace member: infrastructure/edo_infra (maintenance CLI)
-    "rdmo-questionary-tui",  # workspace member: components/socket-rdmo/rdmo-questionary-tui (datasteward RDMO TUI)
+    "rdmo-questionary",  # workspace member: components/socket-rdmo/rdmo-questionary (datasteward RDMO TUI + transformation CLI)
     "rel-status",           # workspace member: components/utils (release status collector, TOOL-001..004)
 ]
 
@@ -27,7 +27,7 @@ members = [
     "infrastructure/edo_infra",
     "infrastructure/fuseki-proto/tool",
     "components/socket-rdmo/madmp-exporter",
-    "components/socket-rdmo/rdmo-questionary-tui",
+    "components/socket-rdmo/rdmo-questionary",
     "components/utils",
 ]
 
@@ -35,7 +35,7 @@ members = [
 regimo-core = { workspace = true }
 fuseki-proto-tool = { workspace = true }
 edo-infra = { workspace = true }
-rdmo-questionary-tui = { workspace = true }
+rdmo-questionary = { workspace = true }
 rdmo-madmp-exporter = { workspace = true }
 rel-status = { workspace = true }
 

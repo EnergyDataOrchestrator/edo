@@ -1,7 +1,7 @@
 // Editor/type-checker configuration for the EDO umbrella repo.
 //
 // The EDO code follows a two-env bridge pattern: the outer packages
-// (rdmo-questionary-tui, edo_infra, madmp-exporter) are Django-free, but their
+// (rdmo-questionary, edo_infra, madmp-exporter) are Django-free, but their
 // scripts and tests import `django`/`rdmo` (and each other) only inside the
 // RDMO instance env or via runtime sys.path injection — invisible to a plain
 // analysis run. The extraPaths below make those imports resolvable so the
@@ -20,7 +20,7 @@
         "infrastructure/Servers/rdmo-app/env/lib/python3.12/site-packages",
         // src-layout packages under test / cross-imported by bridge scripts
         "components/socket-rdmo/madmp-exporter/src",
-        "components/socket-rdmo/rdmo-questionary-tui/src",
+        "components/socket-rdmo/rdmo-questionary/src",
         "infrastructure/edo_infra/src",
         // testing/rdmo/seed_project.py is exec'd by path (single seed implementation)
         "testing/rdmo"

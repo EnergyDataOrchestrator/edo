@@ -3,6 +3,11 @@
 All notable changes to the EDO umbrella repository are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/); versioning: SemVer.
 
+## [Unreleased]
+
+### Changed
+- **Command convention unified** — one distribution = one component = one command; interactive TUIs are subcommands, never `-tui` suffixed binaries. `components/socket-rdmo/rdmo-questionary-tui` is renamed to `components/socket-rdmo/rdmo-questionary` (distribution + command); the TUI is `rdmo-questionary tui`. The legacy `rdmo-questionary-tui` command is kept as a deprecated alias and will be removed in a later release. `rel-status` gains the `tui` subcommand (`rel-status-tui` stays as deprecated alias). Command map added to the root README.
+
 ## [0.4.2] - 2026-12-04
 
 REL-004 patch cut (off-train): round-trip crate workbench + canonical ontology models.
