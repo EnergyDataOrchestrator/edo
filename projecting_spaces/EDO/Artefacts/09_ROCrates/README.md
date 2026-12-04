@@ -17,12 +17,16 @@ Example: `20261207-101500-answers__to__madmp/`
 
 | Path in crate | Entity | Notes |
 |---|---|---|
-| `ro-crate-metadata.jsonld` | metadata root | profile identifier, crate context, re-execution recipe |
+| `ro-crate-metadata.json` | metadata root | RO-Crate 1.1 metadata file (`@graph` with the descriptor + root `Dataset` entity `./`, conformsTo: RO-Crate 1.1 + `https://w3id.org/edo/trafos/roundtrip-crate/1.0`) |
 | `data/inputs/` | inputs | seed answers + source/target schemas, each recorded with `sha256` + relative path |
 | `data/spec/` | spec(s) | mapping spec file(s) exactly as run (bespoke and/or linkml-map) |
 | `data/outputs/` | outputs | produced maDMP document(s) per engine |
 | `data/evidence/` | evidence | verification results (trace rows, structural checks, parity diff) — same components the tests use |
 | `provenance/recipe.json` | recipe | engines, parameters (per-section assignment, repetitions), tool versions, command — the executable provenance |
+
+Conformance probing against kit-data-manager `ro-crate-java` (the library
+novacrate embeds): see `schema/crating/README.md` in the repo root
+(`mvn -q compile exec:java -Dexec.args="<crate folder>"` from `schema/crating`).
 
 ## Self-sufficiency rule
 
