@@ -1,0 +1,59 @@
+{
+  "profile": "https://w3id.org/edo/trafos/roundtrip-crate/1.0",
+  "created_utc": "2026-12-04T11:07:55Z",
+  "transformation": {
+    "key": "answers__to__madmp",
+    "source": "answers",
+    "target": "madmp"
+  },
+  "engines": {
+    "linkml-map": {
+      "spec_file": "map.linkml-map.yaml",
+      "params": {
+        "engine": "linkml-map",
+        "sections": null,
+        "apply_currency_cv": true
+      }
+    },
+    "bespoke": {
+      "spec_file": "madmp-export.mapping.yaml",
+      "params": {
+        "engine": "bespoke",
+        "sections": null,
+        "apply_currency_cv": true
+      }
+    }
+  },
+  "manifest": [
+    {
+      "name": "seed",
+      "path": "data/inputs/ground-truth-answers.json",
+      "sha256": "93b2146ea0618dc979e6fc05a9e17c0e7cb3bddd7288a86a45369b529d33c46c"
+    },
+    {
+      "name": "spec",
+      "path": "data/spec/map.linkml-map.yaml",
+      "sha256": "ccfe6faf8eb5b1b89196ee72aa86220f3f85d881d1565a5c002fac9c4827cc22"
+    },
+    {
+      "name": "bespoke_spec",
+      "path": "data/spec/madmp-export.mapping.yaml",
+      "sha256": "c320e3b6c5f6614cd48558eb539102c6e84a5f5bb0d325a14f00921f42fd551a"
+    },
+    {
+      "name": "source_schema",
+      "path": "data/spec/answers-source-schema.yaml",
+      "sha256": "57c6f94b2824244f87810fc8296c71fa2287329f5de655772f932a5b2686322e"
+    },
+    {
+      "name": "target_schema",
+      "path": "data/spec/madmp-edo.yaml",
+      "sha256": "32c9d23fb337b42f73990b14bd2b017be65345d336138d1e495843703142c12a"
+    }
+  ],
+  "tool_versions": {
+    "rdmo-madmp-exporter": "0.1.0",
+    "rdmo-questionary-tui": "0.1.0"
+  },
+  "command": "rdmo-questionary-tui roundtrip-crate"
+}

@@ -1,0 +1,197 @@
+{
+  "@context": "https://w3id.org/ro/crate/1.1/context",
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "about": {
+        "@id": "./"
+      },
+      "conformsTo": [
+        {
+          "@id": "https://w3id.org/ro/crate/1.1"
+        },
+        {
+          "@id": "https://w3id.org/edo/trafos/roundtrip-crate/1.0"
+        }
+      ]
+    },
+    {
+      "@id": "./",
+      "@type": "Dataset",
+      "name": "Round-trip crate answers__to__madmp (2026-12-04T10:15:04Z)",
+      "hasPart": [
+        {
+          "@id": "data/"
+        },
+        {
+          "@id": "provenance/"
+        }
+      ],
+      "description": "EDO round-trip RO-Crate: answers to madmp",
+      "conformsTo": [
+        {
+          "@id": "https://w3id.org/edo/trafos/roundtrip-crate/1.0"
+        }
+      ],
+      "license": {
+        "@id": "https://spdx.org/licenses/MIT"
+      },
+      "datePublished": "2026-12-04T10:15:04Z"
+    },
+    {
+      "@id": "data/evidence/parity.json",
+      "@type": "File",
+      "name": "parity.json",
+      "encodingFormat": "application/json",
+      "contentSize": "216"
+    },
+    {
+      "@id": "data/evidence/structural.json",
+      "@type": "File",
+      "name": "structural.json",
+      "encodingFormat": "application/json",
+      "contentSize": "150"
+    },
+    {
+      "@id": "data/evidence/",
+      "@type": "Dataset",
+      "name": "data/evidence",
+      "hasPart": [
+        {
+          "@id": "data/evidence/parity.json"
+        },
+        {
+          "@id": "data/evidence/structural.json"
+        }
+      ]
+    },
+    {
+      "@id": "data/inputs/ground-truth-answers.json",
+      "@type": "File",
+      "name": "ground-truth-answers.json",
+      "encodingFormat": "application/json",
+      "contentSize": "8778"
+    },
+    {
+      "@id": "data/inputs/",
+      "@type": "Dataset",
+      "name": "data/inputs",
+      "hasPart": [
+        {
+          "@id": "data/inputs/ground-truth-answers.json"
+        }
+      ]
+    },
+    {
+      "@id": "data/outputs/bespoke.json",
+      "@type": "File",
+      "name": "bespoke.json",
+      "encodingFormat": "application/json",
+      "contentSize": "3553"
+    },
+    {
+      "@id": "data/outputs/linkml-map.json",
+      "@type": "File",
+      "name": "linkml-map.json",
+      "encodingFormat": "application/json",
+      "contentSize": "3553"
+    },
+    {
+      "@id": "data/outputs/",
+      "@type": "Dataset",
+      "name": "data/outputs",
+      "hasPart": [
+        {
+          "@id": "data/outputs/bespoke.json"
+        },
+        {
+          "@id": "data/outputs/linkml-map.json"
+        }
+      ]
+    },
+    {
+      "@id": "data/spec/05_P05_S05_madmp-schema.yaml",
+      "@type": "File",
+      "name": "05_P05_S05_madmp-schema.yaml",
+      "encodingFormat": "application/yaml",
+      "contentSize": "8516"
+    },
+    {
+      "@id": "data/spec/answers-source-schema.yaml",
+      "@type": "File",
+      "name": "answers-source-schema.yaml",
+      "encodingFormat": "application/yaml",
+      "contentSize": "3119"
+    },
+    {
+      "@id": "data/spec/madmp-export.mapping.yaml",
+      "@type": "File",
+      "name": "madmp-export.mapping.yaml",
+      "encodingFormat": "application/yaml",
+      "contentSize": "15137"
+    },
+    {
+      "@id": "data/spec/map.linkml-map.yaml",
+      "@type": "File",
+      "name": "map.linkml-map.yaml",
+      "encodingFormat": "application/yaml",
+      "contentSize": "33218"
+    },
+    {
+      "@id": "data/spec/",
+      "@type": "Dataset",
+      "name": "data/spec",
+      "hasPart": [
+        {
+          "@id": "data/spec/05_P05_S05_madmp-schema.yaml"
+        },
+        {
+          "@id": "data/spec/answers-source-schema.yaml"
+        },
+        {
+          "@id": "data/spec/madmp-export.mapping.yaml"
+        },
+        {
+          "@id": "data/spec/map.linkml-map.yaml"
+        }
+      ]
+    },
+    {
+      "@id": "data/",
+      "@type": "Dataset",
+      "name": "data",
+      "hasPart": [
+        {
+          "@id": "data/evidence/"
+        },
+        {
+          "@id": "data/inputs/"
+        },
+        {
+          "@id": "data/outputs/"
+        },
+        {
+          "@id": "data/spec/"
+        }
+      ]
+    },
+    {
+      "@id": "provenance/recipe.json",
+      "@type": "File",
+      "name": "recipe.json",
+      "encodingFormat": "application/json",
+      "contentSize": "1660"
+    },
+    {
+      "@id": "provenance/",
+      "@type": "Dataset",
+      "name": "provenance",
+      "hasPart": [
+        {
+          "@id": "provenance/recipe.json"
+        }
+      ]
+    }
+  ]
+}
