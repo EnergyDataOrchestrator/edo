@@ -1,5 +1,5 @@
 ---
-id: Create and implement a [[Mapping]] procedure from [[Pigeon questionar]]y into [[maDMP-lightmodel]]
+id: Create and implement a [[Mapping]] procedure from [[Pigeon questionar]]y into maDMP statements ([[madmp-edo]])
 type: user-story
 epic: "[[CF3]]"
 status: backlog

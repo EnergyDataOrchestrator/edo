@@ -3,7 +3,7 @@ type: sprint-plan
 sprint: "Sprint 3"
 status: planned              # planned | active | review | done
 period: "2026-12-04 → 2026-12-07"
-goal: "Cut R3 (v0.5.0) on Mon 2026-12-07: the semantic layer — the first end-to-end RDMO→maDMP data flow (Pigeon→maDMP mapping) plus the unified term/scheme layer it needs"
+goal: "Cut R3 (v0.5.0) on Mon 2026-12-07: the semantic layer — the first end-to-end RDMO→maDMP data flow (Pigeon answers→madmp-edo statements mapping) plus the unified term/scheme layer it needs"
 owner: "@me"
 created: 2026-12-04
 tags:
@@ -23,7 +23,7 @@ related:
 # Sprint 3 — Planning
 
 **Period:** 2026-12-04 → 2026-12-07 (release cut **Mon 2026-12-07**, [[REL-005]] / `v0.5.0` — pulled forward from Wed 12-16, user decision at Sprint 2 close-out)
-**Sprint Goal:** **Ship the semantic layer.** [[FEAT-004]] (Pigeon→maDMP mapping) delivers the first end-to-end RDMO→maDMP data flow; [[FEAT-012]] (schema unification + term linking, via [[CF2-011-Pigeon-RDMO-mapping]]) feeds it the machine-readable attribute mapping onto the standard RDMO domain model. The carried-in [[CF2-014-T03]] (auto-emission) closes [[FEAT-018]].
+**Sprint Goal:** **Ship the semantic layer.** [[FEAT-004]] (Pigeon answers→madmp-edo statements mapping) delivers the first end-to-end RDMO→maDMP data flow; [[FEAT-012]] (schema unification + term linking, via [[CF2-011-Pigeon-RDMO-mapping]]) feeds it the machine-readable attribute mapping onto the standard RDMO domain model. The carried-in [[CF2-014-T03]] (auto-emission) closes [[FEAT-018]].
 
 > **Re-anchor note (2026-12-04):** Sprint 2 closed 2026-12-03 (pull-forward) and the `v0.4.2` patch cut shipped 2026-12-04. The weekly Wednesday cadence is re-anchored: **R3 cuts Mon 2026-12-07** (user decision). Scope below must respect the two-sprint-of-lessons rule from Sprint 1/2 sizing: **must-have = [[FEAT-004]] decomposition + the [[CF2-011-Pigeon-RDMO-mapping]] mapping artefacts**; [[FEAT-012]]'s curation UX rolls if capacity drops. Cut rule applies: ship Monday whatever reached Done.
 
@@ -31,7 +31,7 @@ related:
 
 ## 1 · Sprint Goal & Commit
 
-- **Goal:** Ship R3 `v0.5.0` on Mon 2026-12-07 with (a) the Pigeon→maDMP mapping as a repeatable procedure driven by the canonical schema layer, (b) the [[CF2-011-Pigeon-RDMO-mapping]] per-variant mapping artefacts onto the standard RDMO domain model, and (c) [[CF2-014-T03]]'s auto-emission so every round-trip path produces a crate.
+- **Goal:** Ship R3 `v0.5.0` on Mon 2026-12-07 with (a) the Pigeon answers→madmp-edo statements mapping as a repeatable procedure driven by the canonical schema layer, (b) the [[CF2-011-Pigeon-RDMO-mapping]] per-variant mapping artefacts onto the standard RDMO domain model, and (c) [[CF2-014-T03]]'s auto-emission so every round-trip path produces a crate.
 - **Definition of Done (sprint level):**
   - [ ] The [[CF2-011-Pigeon-RDMO-mapping]] mapping artefacts exist machine-readable per variant and are consumed by the exporter / [[FEAT-004]] path
   - [ ] [[FEAT-004]] decomposed into Story/Task cards and at least its first tranche `done` (engine-equality PASS via the `verify_*.py` harness convention)
@@ -48,7 +48,7 @@ related:
   - [ ] [[CF2-014-T03]] — Emission on every round trip + docs/tests **→ [[FEAT-018]]** *(carried from Sprint 2; composer/zip/copy already shipped in `v0.4.2`)*
     - [ ] [[CF2-014-T03-S01]] — Auto-emit from the run/compare path + store one example crate
     - [ ] [[CF2-014-T03-S02]] — Documentation + regression tests (reproducibility round-trip test)
-- **[[CF2]] — Pigeon→maDMP mapping**
+- **[[CF2]] — Pigeon answers→madmp-edo statements mapping**
   - [ ] [[CF2-013-mapping-TUI]] remaining mapping-TUI slices that [[FEAT-004]] depends on (M-slices still open under [[FEAT-015]])
 - **[[FEAT-004]] — Pigeon to maDMP Mapping**
   - [ ] Decomposition sprint-limited: derive Story/Task cards from the existing mapping work ([[FEAT-017]]'s declarative per-catalog specs are R3 candidates — scope with the user before pulling cards)
@@ -70,7 +70,7 @@ related:
 > Cards consciously pushed to a later sprint so the commitment stays honest.
 
 - [ ] [[FEAT-019]] — Declarative Forward + Inverse Transformations (lossless round trip) — **planification slot only** (user instruction 2026-12-04: planned for future sprints, **no decomposition in this sprint**; carries the resolved round-trip misunderstanding: a round trip = transformation procedure + its inverse, validating losslessness and structure preservation)
-- [ ] [[CF2-002-maDMP-EDO]] maDMP-lightmodel internal data model — later sprint
+- [ ] [[CF2-002-maDMP-EDO]] maDMP (`madmp-edo`) statement collection — historical internal-data-model card, superseded by regimo as the interlingua — later sprint
 - [ ] [[FEAT-014]] schema-driven questionary generation — R4 ([[REL-006]])
 - [ ] [[FEAT-016]] remainder (3 residual gaps) — carry with the register, not a sprint commitment
 
