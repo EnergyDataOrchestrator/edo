@@ -21,6 +21,7 @@ members = [
     "rdmo-madmp-exporter",
     "rdmo-questionary-tui",
     "regimo-core",
+    "rel-status",
 ]
 
 [[package]]
@@ -799,7 +800,13 @@ dependencies = [
     { name = "quantulum3", extra = ["classifier"] },
     { name = "rdmo-questionary-tui" },
     { name = "regimo-core" },
+    { name = "rel-status" },
     { name = "schema-automator" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "pytest-asyncio" },
 ]
 
 [package.metadata]
@@ -814,8 +821,12 @@ requires-dist = [
     { name = "quantulum3", extras = ["classifier"], specifier = ">=0.10.0" },
     { name = "rdmo-questionary-tui", editable = "components/socket-rdmo/rdmo-questionary-tui" },
     { name = "regimo-core", editable = "core" },
+    { name = "rel-status", editable = "components/utils" },
     { name = "schema-automator", specifier = ">=0.5.5" },
 ]
+
+[package.metadata.requires-dev]
+dev = [{ name = "pytest-asyncio", specifier = ">=0.23" }]
 
 [[package]]
 name = "edo-infra"
@@ -825,8 +836,17 @@ dependencies = [
     { name = "click" },
 ]
 
+[package.optional-dependencies]
+tui = [
+    { name = "textual" },
+]
+
 [package.metadata]
-requires-dist = [{ name = "click", specifier = ">=8.1" }]
+requires-dist = [
+    { name = "click", specifier = ">=8.1" },
+    { name = "textual", marker = "extra == 'tui'", specifier = ">=0.58" },
+]
+provides-extras = ["tui"]
 
 [[package]]
 name = "email-validator"
@@ -2843,6 +2863,19 @@ wheels = [
 ]
 
 [[package]]
+name = "pytest-asyncio"
+version = "1.5.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "pytest" },
+    { name = "typing-extensions", marker = "python_full_version < '3.13'" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/2c/de/80724f9b5b9eca1a654179cae6edc51aaa0a355a9834a736e2a188b91780/pytest_asyncio-1.5.0.tar.gz", hash = "sha256:92c8fa83ca419fd0d4bd6a34df6520dae435841d3733c319343249492adf37f7", size = 146227, upload-time = "2026-11-12T16:35:49.845Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/27/2d/e600d8f47597a803641704aba367c7266cd621f86561ec36da9888f160ec/pytest_asyncio-1.5.0-py3-none-any.whl", hash = "sha256:557f255ee03cc84f84a8d5f438bc9c6e0f714bf86970ae743c7ecb5a38d7e07d", size = 17215, upload-time = "2026-11-12T16:35:48.446Z" },
+]
+
+[[package]]
 name = "pytest-logging"
 version = "2015.11.4"
 source = { registry = "https://pypi.org/simple" }
@@ -3112,6 +3145,28 @@ requires-dist = [
     { name = "rdflib", specifier = ">=7.0" },
 ]
 provides-extras = ["dev"]
+
+[[package]]
+name = "rel-status"
+version = "0.1.0"
+source = { editable = "components/utils" }
+dependencies = [
+    { name = "textual" },
+]
+
+[package.optional-dependencies]
+test = [
+    { name = "pytest" },
+    { name = "pytest-asyncio" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "pytest", marker = "extra == 'test'", specifier = ">=7.0" },
+    { name = "pytest-asyncio", marker = "extra == 'test'", specifier = ">=0.23" },
+    { name = "textual", specifier = ">=0.80" },
+]
+provides-extras = ["test"]
 
 [[package]]
 name = "requests"
