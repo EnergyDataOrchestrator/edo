@@ -285,6 +285,9 @@ kanban-plugin: board
 - [x] 🔴 [[CF1-015-T03]] Drop-in UX in CLI + TUI — done (new `dropin.py`; CLI `add-project` exit codes 0/2/1; TUI `DropinScreen` on `d` with catalog picker + feasibility preview; creation step ships with T04 — documented deviation; live smoke read-only: oep 9 / zenodo 12 writable, FEASIBLE)
 	  - [x] 🔴 [[CF1-015-T03-S01]] CLI `add-project` command with feasibility-only dry-run
 	  - [x] 🔴 [[CF1-015-T03-S02]] TUI DOI drop-in screen (catalog picker, feasibility preview, confirm-create)
+- [x] 🟣 DDD refactoring — Phases 0–3 complete (branch `refactor/ddd`, 2026-12-04)
+	  — Phase 0 Context Map (§1–§7 incl. glossary + 6 decisions) · Phase 1 language alignment · Phase 2 boundary enforcement: pub/sub registry + Socket framework in `regimo-core`, socket provenance in round-trip crates, ACL audit verified ([[REF-002]], AST guard 27 checks), Context Map fold-in · Phase 3 core deepening: `Transformation` aggregate + `TransformationVerified` event + notification registry + socket lifecycle + transformation board ([[REF-003]]; 94 core + 281 rdmo-questionary tests green)
+	- [x] 🟣 Component rename: `rdmo-questionary-tui` → `rdmo-questionary` (directory, distribution, primary command; TUI = `rdmo-questionary tui`; legacy command kept as deprecated alias) — command convention "one distribution = one component = one command; TUIs are subcommands" applied project-wide (also `rel-status tui`); command map added to the root README
 
 
 ## Review & Feedback
