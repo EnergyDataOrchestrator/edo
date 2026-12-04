@@ -3,11 +3,18 @@
 All notable changes to the EDO umbrella repository are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/); versioning: SemVer.
 
-## [Unreleased]
+## [0.4.3] - 2026-12-04
+
+DDD refactoring train merged to `main` (Phases 0–3, all submodules) + reactive sockets.
 
 ### Changed
 - **Command convention unified** — one distribution = one component = one command; interactive TUIs are subcommands, never `-tui` suffixed binaries. `components/socket-rdmo/rdmo-questionary-tui` is renamed to `components/socket-rdmo/rdmo-questionary` (distribution + command); the TUI is `rdmo-questionary tui`. The legacy `rdmo-questionary-tui` command is kept as a deprecated alias and will be removed in a later release. `rel-status` gains the `tui` subcommand (`rel-status-tui` stays as deprecated alias). Command map added to the root README.
 - **DDD Phase 1 language alignment complete** — bus `schema_id` `madmp-lightmodel` → `madmp-edo` (breaking wire-contract change, declared in regimo-core); prototype mirror renamed `madmp-edo.yaml`; docs adopt the glossary; `*__to__internal` transformations already renamed `*__to__regimo`. Historical feasibility-study artefacts under `07_Fragments/scripts/dmp/` keep the old names as records. REF-002/REF-003 moved from `06_Tasks/` to `05_Cards/` (descriptive cards, like REF-001).
+- **DDD refactoring merged to `main` in all 6 repos** (no-ff merge commits, no tags — tags stay with the release train): bounded contexts, pub/sub registry, Socket framework, Transformation aggregate + `TransformationVerified` event, notification registry, canonical ontology SSOT (`schema/ontology`), Fuseki prototype consolidation (`inputs/` promoted to `schema/ontology` + `prototype/`).
+
+### Added
+- **Reactive socket dispatch** (regimo-core): `Socket.handle(topic, payload)` dispatches incoming bus events to the ingest map's handler — loud on mis-wiring, transport-free; `Socket.handles()` fluent attachment pre-registration; declarative `socket-sms` identity in the communication model ([[CF1-016-T01]]).
+- Vault: `CF1-016-T01` reactive-socket card + `CF1-016-T02` backlog decomposition (first consuming loop on `Socket.handle`); FEAT-004 retargeted to **Pigeon answers → maDMP statements (`madmp-edo`)**; Context Map/Kanban fold-ins.
 
 ## [0.4.2] - 2026-12-04
 
