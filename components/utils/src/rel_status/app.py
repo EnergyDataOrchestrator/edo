@@ -20,10 +20,10 @@ from textual.screen import ModalScreen
 from textual.widgets import Button, DataTable, Footer, Header, Input, Static
 
 from .collector import RepoStatus, collect_statuses, harmonisation_report, latest_tag, render_markdown, resolve_token
-from .release import run_release
+from .release import ReleaseResult, run_release
 
 CollectFn = Callable[..., list[RepoStatus]]
-ReleaseFn = Callable[..., object]
+ReleaseFn = Callable[..., "ReleaseResult"]
 
 
 class ConfirmReleaseScreen(ModalScreen[bool]):

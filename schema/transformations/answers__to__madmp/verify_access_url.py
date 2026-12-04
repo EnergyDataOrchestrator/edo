@@ -126,11 +126,11 @@ def main() -> int:
     #     storage/uri joins the AccessUrl derivation; the driver places it on
     #     the during distribution
     storage_obj = linkml_access_url(row(STORAGE_URI_ATTR, "https://example.org/storage/dataset-1"))
-    if storage_obj is None or storage_obj.get("access_url") != "https://example.org/storage/dataset-1":
+    storage_url = storage_obj.get("access_url") if storage_obj else None
+    if storage_obj is None or storage_url != "https://example.org/storage/dataset-1":
         problems.append(f"linkml: {STORAGE_URI_ATTR} row no longer maps to AccessUrl after the "
                         "CF2-013-T01-S01 candidate extension")
-    print(f"1b. linkml {STORAGE_URI_ATTR} -> AccessUrl(access_url="
-          f"{storage_obj.get('access_url')!r}) (during candidate)")
+    print(f"1b. linkml {STORAGE_URI_ATTR} -> AccessUrl(access_url={storage_url!r}) (during candidate)")
 
     # 2. every non-candidate row -> access_url=None (driver filters, like Cost/Host)
     mapped = [r for r in rows if linkml_access_url(r) is not None]
@@ -153,7 +153,7 @@ def main() -> int:
                   if d.get("title") == "Preservation after the project"), {})
     print(f"3. engine equality: during access_url={during.get('access_url')!r} | "
           f"after access_url={after.get('access_url')!r} | "
-          f"linkml AccessUrl={obj.get('access_url')!r}")
+          f"linkml AccessUrl={(obj.get('access_url') if obj else None)!r}")
     if during.get("access_url") != "https://example.org/storage/dataset-1":
         problems.append("bespoke: during-distribution access_url from storage/uri not "
                         "emitted — baseline behaviour changed, re-check the mapped decision")

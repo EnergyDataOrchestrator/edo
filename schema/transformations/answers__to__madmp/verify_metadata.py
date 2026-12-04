@@ -148,7 +148,7 @@ def main() -> int:
     if not any(r.get("attribute") == "project/dataset/id" for r in rows_wo_standards):
         rows_wo_standards.append(dataset_row)
     datasets = bespoke_datasets(rows_wo_standards + standards_rows, mapping)
-    metadata_blocks = [d.get("metadata") for d in datasets if d.get("metadata")]
+    metadata_blocks = [m for d in datasets if (m := d.get("metadata"))]
     bespoke_standards = sorted(
         entry.get("metadata_standard_id")
         for block in metadata_blocks for entry in block
