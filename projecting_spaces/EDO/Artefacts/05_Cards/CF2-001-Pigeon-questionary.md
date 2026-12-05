@@ -49,4 +49,5 @@ tags:
 - *2026-06-10:* Started
 - *2026-06-10:* Added the file simpledc20021212.xsd as a definition for the dublin core schema.
 - *2026-11-30:* **Story done** — all five tasks (T01–T05) done; Scenario 1 confirmed by user via UI click-through on http://127.0.0.1:8000, Scenario 2 verified live via `edo-infra create-project-from-doi` (project #7, DOI 10.5445/IR/1000162908). Both acceptance scenarios met.
+- *2026-12-05:* **TUI audit revisit** (textual-tui skill) — `PreviewScreen` now builds its markdown in a worker (`asyncio.to_thread`) behind a loading placeholder; exporter removal off-loads its blocking subprocess like install does (socket-rdmo `2a43bab`). Audit also surfaced and fixed a real bug: `_selected_key` returned the package column while `get_exporter` looks up by exporter key, so install/remove on any real exporter would have raised `KeyError`. 3 headless tests added; suite 332 green. Noted, not changed: the questionary-variants `_do_add`/`_do_remove` still run their `run_in_host` subprocesses on the UI thread (pre-existing pattern, separate concern).
 
