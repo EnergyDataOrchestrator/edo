@@ -11,7 +11,7 @@ The context is the one from the internal-format linked-instance example
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, cast
 
 from pyld import jsonld
 
@@ -53,7 +53,8 @@ def project_doc(graph_jsonld: list[dict[str, Any]] | dict[str, Any], project_iri
         raise KeyError(f"project {project_iri} not found in graph")
 
     embedded = _embed(root, nodes, seen=set())
-    return jsonld.compact(embedded, INTERNAL_CONTEXT)
+    # pyld is untyped: its compact() returns the JSON-LD document mapping
+    return cast(dict[str, Any], jsonld.compact(embedded, INTERNAL_CONTEXT))
 
 
 def _flatten_graph(expanded: list[Any]) -> list[dict[str, Any]]:

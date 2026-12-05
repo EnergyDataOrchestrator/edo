@@ -24,11 +24,10 @@ a full conflict payload on stale tokens, card UPL-001 step 3).
 from __future__ import annotations
 
 import asyncio
-import contextlib
 import json
 import logging
 from contextlib import asynccontextmanager
-from typing import Any, Annotated
+from typing import TYPE_CHECKING, Any
 
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import JSONResponse, StreamingResponse
@@ -43,7 +42,10 @@ from .config import get_settings
 from .databus import DatabusStore, broker_online, list_topics
 from .events import BusEvent, EventBus, subscriber_from_settings
 from .internal_format import project_doc
-from .occ import TokenStore, canonical_digest, diff_documents
+from .occ import TokenStore, diff_documents
+
+if TYPE_CHECKING:  # httpx is imported lazily at the Fuseki call sites
+    import httpx
 
 logger = logging.getLogger(__name__)
 
@@ -138,7 +140,7 @@ def whoami() -> dict[str, Any]:
     }
 
 
-def _client(settings) -> "httpx.Client":  # noqa: F821 — typing kept lean
+def _client(settings) -> "httpx.Client":
     import httpx
 
     return httpx.Client(base_url=settings.fuseki_url)

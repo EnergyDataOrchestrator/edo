@@ -20,7 +20,7 @@ import logging
 import threading
 import datetime as _dt
 from dataclasses import dataclass, field
-from typing import Any, Callable
+from typing import Any
 
 from .databus import DatabusStore, StoredMessage
 

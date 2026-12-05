@@ -18,6 +18,8 @@
     "extraPaths": [
         // django, rdmo, rest_framework — the RDMO instance env (bridge inner phase)
         "infrastructure/Servers/rdmo-app/env/lib/python3.12/site-packages",
+        // fastapi, httpx, pyld, rocrate — the socket-ux component env
+        "components/socket-ux/.venv/lib/python3.12/site-packages",
         // src-layout packages under test / cross-imported by bridge scripts
         "components/socket-rdmo/madmp-exporter/src",
         "components/socket-rdmo/rdmo-questionary/src",
