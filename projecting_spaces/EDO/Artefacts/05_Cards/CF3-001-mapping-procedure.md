@@ -49,9 +49,9 @@ mapping stays consistent with the catalogue and reviewable pattern-by-pattern.
 ## Tasks
 > Tasks are separate cards (each visible on the board), linked here. Decomposed 2026-12-05; the **deliverable is the mapping TUI** (building on the [[CF2-013-mapping-TUI]] screens in `rdmo-questionary`).
 
-- [ ] [[CF3-001-T01]] — Pattern catalogue as TUI guidance: the 14 identifiers become interactive decision support
-	- [ ] [[CF3-001-T01-S01]] — Catalogue source of truth: structured representation of the 14 identifiers
-	- [ ] [[CF3-001-T01-S02]] — Pattern picker: catalogue-driven decision tagging in the edit flow
+- [x] [[CF3-001-T01]] — Pattern catalogue as TUI guidance: the 14 identifiers become interactive decision support
+	- [x] [[CF3-001-T01-S01]] — Catalogue source of truth: structured representation of the 14 identifiers
+	- [x] [[CF3-001-T01-S02]] — Pattern picker: catalogue-driven decision tagging in the edit flow
 - [ ] [[CF3-001-T02]] — Pattern-driven edit screens: from pattern choice to validated spec change
 	- [ ] [[CF3-001-T02-S01]] — Per-pattern interview forms (pattern → required inputs)
 	- [ ] [[CF3-001-T02-S02]] — Pattern → spec fragment emission with loud re-validation
@@ -69,3 +69,4 @@ mapping stays consistent with the catalogue and reviewable pattern-by-pattern.
 - *2026-06-30:* try the connection to an RDMO instance to get all variables belonging to a project.
 - *2026-12-05:* re-edited the card: story sharpened to the data-steward mapping-editing support; acceptance criteria now anchored to the Pattern Catalogue identifiers in `schema/transformations/patterns.md` (replaces the template placeholders).
 - *2026-12-05:* decomposed into [[CF3-001-T01]] (+S01–S02), [[CF3-001-T02]] (+S01–S02), [[CF3-001-T03]] (+S01–S02) — deliverable: the mapping TUI. T01 makes the catalogue (`schema/transformations/patterns.md`) the TUI's decision vocabulary; T02 turns pattern choices into validated spec fragments (extends [[CF2-013-T02]]); T03 closes the loop with review-by-pattern and legacy-spec tagging. Dependency: builds on the [[CF2-013-mapping-TUI]] generate/edit screens.
+- *2026-12-05:* [[CF3-001-T01]] done (S01+S02): pattern catalogue is structured data + TUI picker (binding `p` on the transformation-registry screen), 296 tests green. Next: [[CF3-001-T02]] per-pattern interviews → spec fragments.
