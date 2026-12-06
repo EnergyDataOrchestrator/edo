@@ -135,7 +135,7 @@ Relationship patterns applied:
 | **Record** | A Statement that is persisted (graph store: JSON-LD + graph index). What the Facade screens display; what a Notification's statements become once persisted. | **accepted** (user definition, 2026-12-06; introduced by the Abstract Model Trees) |
 | **Catalog** | A Questionary in the terms of RDMO — the structured question/questionset definition of the Questionary Capture context. | **accepted** (user definition, 2026-12-06) |
 | **Facade** | The read-only socket-ux projection over published Records — the browse + detail screens. Not the GoF Facade pattern: the human-facing read side of EDO. | **accepted** (user naming, 2026-12-06; concept proposed by the Abstract Model Trees) |
-| **Questionary Wizard** | The socket-ux screen for Questionary Capture: select a pigeon variant, answer (RDMO pivot), choose the publication socket and its emit map. | **proposed** (Abstract Model Trees, 2026-12-06) |
+| **Questionary Wizard** | The socket-ux screen for Questionary Capture: select a pigeon variant, answer (or display answers stored in RDMO), choose the publication socket and its emit map. | **accepted** (user definition, 2026-12-06) |
 | **Verdict** | A data steward's decision on a Notification — approve (emit to regimo) or request revisions; recorded as a bus event. | **proposed** (Abstract Model Trees, 2026-12-06) |
 | **Dry-run** | Executing a linkml-map transformation against sample data without writing to the graph store; the preview primitive of every mapping UI. | **proposed** (Abstract Model Trees, 2026-12-06) |
 

@@ -280,7 +280,7 @@ AbstractUI: ViewRecordDetail
 ```
 AbstractUI: QuestionaryWizard
 ├── WizardHeader
-│   ├── Title: "Start a Questionary Capture"
+│   ├── Title: "Questionary — capture answers or review answers stored in RDMO"
 │   ├── ProgressIndicator [steps 1-6]
 │   └── SaveDraftButton [all steps]
 │
@@ -392,7 +392,7 @@ AbstractUI: QuestionaryWizard
 
 **Model Bindings (EDO landscape):**
 - Step1 variant gallery: **source models** under `schema/source_models` — the pigeon canonical questionary and its variant families (dc-core, kit-open, zenodo, oep); each variant is one selectable family of attributes; when installed into RDMO, a variant renders as a **Catalog** (RDMO's term for the questionary structure).
-- Steps2–4: questionary rendering is delegated to the rdmo-steward (`components/socket-rdmo/rdmo-steward`); answers are RDMO attribute values (pivot model `schema/rdmo_model`).
+- Steps2–4: questionary rendering is delegated to the rdmo-steward (`components/socket-rdmo/rdmo-steward`); answers are RDMO attribute values (pivot model `schema/rdmo_model`). The wizard either captures new answers or displays answers already stored in the RDMO instance.
 - ImportFrommaDMP: lifts a normalized maDMP record (`schema/target_models/madmp`) back into answers.
 - Steps5–6: publication selects a registered **socket** and its **emit map** — a declarative linkml-map transformation (`schema/transformations/<source>__to__<target>/`); PreviewTransformationButton renders that map as a dry-run — no bespoke transformation code.
 - SubmitButton (Step6) is the **event**: the core emits the DMP **Notification** on the bus; the selected socket consumes it and its emit map triggers the transformation toward regimo.
