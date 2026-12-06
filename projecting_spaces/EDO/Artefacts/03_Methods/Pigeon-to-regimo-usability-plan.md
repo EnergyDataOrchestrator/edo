@@ -228,3 +228,8 @@ contributor statements; the PIDINST lookup returns "not resolvable" *loudly*
   (ROR), socket-instrument (PIDINST), each with its own ontology under
   `schema/ontology/`. Bus restore verified: `docker-compose.yml` present at
   repo root (identical to 4ace373), stack up, core live Kafka test green.
+- *2026-12-06 (later):* first socket batch scaffolded —
+  `components/socket-{publication,publisher,founder,instrument}` (identity
+  declarations through the `regimo_core.socket.Socket` framework; topic maps
+  pending the PID conversation design) with ontologies committed in the
+  `schema/ontology` submodule (`sockets/…`, all five LinkML stubs compile).
