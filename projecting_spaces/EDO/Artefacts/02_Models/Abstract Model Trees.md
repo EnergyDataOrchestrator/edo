@@ -548,7 +548,7 @@ AbstractUI: ReviewDashboard
 ```
 
 **Model Bindings (EDO landscape):**
-- Reads: submitted DMP notifications (madmp-edo, `schema/target_models/madmp`); the queue is the set of notifications awaiting steward review — each review ends in a verdict that either releases the notification to its subscribers or sends it back.
+- Reads: submitted DMP notifications (madmp-edo, `schema/target_models/madmp`); the queue is the set of notifications awaiting steward review — persistence is not gated: consumed statements become Records immediately, and the verdict decides whether they are released (visible in the Facade, emitted onward) or sent back.
 - CompletenessScore: coverage of required maDMP slots (LinkML `required: true`), computed by validation.
 - DomainFilter: source-model families (pigeon variants) carried through the RDMO pivot as provenance metadata.
 
@@ -617,7 +617,7 @@ AbstractUI: ReviewDetail
 
 **Model Bindings (EDO landscape):**
 - ValidationReport: LinkML validation against the madmp-edo model plus linkml-map diagnostics for the madmp → regimo transformation.
-- Approve & Publish: the **verdict** is the event — the core emits the Notification on the bus; the subscribed socket's emit map triggers the declarative madmp → regimo transformation and writes the record to the graph store (with sync events from `regimo_core`).
+- Approve & Publish: the **verdict** is the event — the core emits the release Notification on the bus; subscribed sockets react (e.g., an emit map publishes the record onward). The Records themselves were written immediately when the madmp Notification was consumed — the verdict gates release, not persistence.
 - TimelinePanel: events emitted along the transformation chain, not an ad-hoc audit log.
 
 **Role Constraints:**
