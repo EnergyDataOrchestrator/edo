@@ -115,6 +115,12 @@ def merge() -> ET.Element:
     ET.SubElement(project, "description").text = DESCRIPTION
     catalog = ET.SubElement(project, "catalog")
     catalog.set(DC + "uri", base_root.find("catalog").get(DC + "uri"))
+    # <created> and <updated> are children of <project> (after <values>) —
+    # the RDMO importer reads them with root.find('created').text.
+    for child_tag in ("created", "updated"):
+        child = base_root.find(child_tag)
+        if child is not None:
+            ET.SubElement(project, child_tag).text = (child.text or "").strip()
 
     values = ET.SubElement(project, "values")
 
