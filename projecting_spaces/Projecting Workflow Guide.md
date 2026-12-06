@@ -311,7 +311,7 @@ Widgets it provides:
 
 The strategic DDD refactoring is tracked on branch `refactor/ddd`, phased per `EDO/Artefacts/02_Models/Context Map.md` §5: **Phase 0** Context Map ✅ · **Phase 1** language alignment ✅ · **Phase 2** boundary enforcement (pub/sub registry + Socket framework in `regimo-core`, ACL audit [[REF-002-ACL-check]]) ✅ · **Phase 3** core deepening (`Transformation` aggregate, `TransformationVerified` event, notification registry, transformation board — [[REF-003-core-deepening]]) ✅.
 
-**Command convention (project-wide):** one distribution = one component = one command; interactive TUIs are **subcommands** (`<command> tui`), never `-tui`-suffixed binaries. Examples: `uv run rdmo-questionary tui`, `uv run rel-status tui`. The legacy commands `rdmo-questionary-tui` / `rel-status-tui` remain as deprecated aliases. The authoritative table lives in the root `README.md` → *Command Reference*.
+**Command convention (project-wide):** one distribution = one component = one command; interactive TUIs are **subcommands** (`<command> tui`), never `-tui`-suffixed binaries. Examples: `uv run rdmo-steward tui`, `uv run rel-status tui`. The legacy commands `rdmo-steward-tui` / `rel-status-tui` remain as deprecated aliases. The authoritative table lives in the root `README.md` → *Command Reference*.
 
 ---
 
