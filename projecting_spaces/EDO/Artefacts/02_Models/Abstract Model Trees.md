@@ -261,7 +261,7 @@ AbstractUI: ViewRecordDetail
 ```
 
 **Model Bindings (EDO landscape):**
-- Reads: a single regimo record; the metadata table is rendered from regimo slots.
+- Reads: a single regimo record — **persisted Statements** rendered through regimo slots; the metadata table is generated from those slots.
 - Provenance tab: the transformation chain that produced the record (source model → `schema/rdmo_model` pivot → maDMP → regimo) plus the event stream from `regimo_core` sync (skolemization included).
 - Files tab: checksums and access conditions come from the repository layer referenced by regimo, not modeled here.
 
