@@ -1,0 +1,131 @@
+"""Resolver tests for socket-instrument (fake transport, no network)."""
+
+from __future__ import annotations
+
+import pytest
+
+from socket_instrument.resolver import (
+    HANDLE_API,
+    PIDINSTResolver,
+    ResolverError,
+    SERVICE_MAPPINGS,
+)
+
+
+class FakeResponse:
+    def __init__(self, data=None, status_code=200):
+        self._data = data
+        self.status_code = status_code
+
+    def json(self):
+        if self._data is None:
+            raise ValueError("no body")
+        return self._data
+
+
+class FakeTransport:
+    """Routes fake GETs by URL prefix (handle API vs service records)."""
+
+    def __init__(self, records: dict[str, object]):
+        self.records = records
+        self.calls: list[str] = []
+
+    def get(self, url: str) -> FakeResponse:
+        self.calls.append(url)
+        for prefix, data in self.records.items():
+            if url.startswith(prefix):
+                return FakeResponse(data)
+        return FakeResponse(status_code=404)
+
+
+HANDLE = "21.11157/9b6cdfb9-a4fb-4269-af04-1ef94588f5a8"
+SMS_URL = "https://sms.atmohub.kit.edu/backend/api/v1/devices/67/"
+SMS_DEVICE = {
+    "data": {"attributes": {
+        "short_name": "KIT-CN-IAI-Bau445-Weather-Station-Weatherstation",
+        "long_name": "",
+        "manufacturer_name": "FuehlerSysteme eNET International GmbH",
+        "model": "FS6002",
+        "serial_number": "",
+        "device_type_name": "Weather station",
+        "description": "",
+        "persistent_identifier": HANDLE,
+    }},
+}
+
+
+def _transport(**records) -> FakeTransport:
+    base = {HANDLE_API: {"responseCode": 1, "handle": HANDLE,
+                         "values": [{"type": "URL",
+                                     "data": {"value": SMS_URL}}]},
+            SMS_URL: SMS_DEVICE}
+    base.update(records)
+    return FakeTransport(base)
+
+
+def test_resolver_maps_the_kit_sms_device_onto_the_regimo_sensor():
+    resolver = PIDINSTResolver(transport=_transport())
+    statements = resolver.resolve(HANDLE)
+    assert len(statements) == 1
+    statement = statements[0]
+    assert statement.iri == f"https://hdl.handle.net/{HANDLE}"
+    content = statement.content
+    assert content["title"] == "KIT-CN-IAI-Bau445-Weather-Station-Weatherstation"
+    assert content["manufacturer"] == "FuehlerSysteme eNET International GmbH"
+    assert content["model"] == "FS6002"
+    assert content["sensor_type"] == "Weather station"
+    assert content["identifier"] == {"identifier_value": HANDLE,
+                                     "identifier_type": "handle"}
+    # empty source fields are omitted, never invented
+    assert "serial_number" not in content
+    assert "description" not in content
+
+
+def test_resolver_fetches_the_handle_api_first():
+    transport = _transport()
+    PIDINSTResolver(transport=transport).resolve(HANDLE)
+    assert transport.calls[0] == HANDLE_API + HANDLE
+    assert SMS_URL in transport.calls
+
+
+def test_unregistered_handle_is_loud():
+    transport = FakeTransport({})
+    with pytest.raises(ResolverError, match="not registered"):
+        PIDINSTResolver(transport=transport).resolve("21.11157/unknown")
+
+
+def test_handle_without_url_value_is_loud():
+    transport = FakeTransport({HANDLE_API: {"responseCode": 1,
+                                            "values": [{"type": "EMAIL",
+                                                        "data": {}}]}})
+    with pytest.raises(ResolverError, match="no URL value"):
+        PIDINSTResolver(transport=transport).resolve(HANDLE)
+
+
+def test_unmapped_service_url_is_loud():
+    transport = FakeTransport({HANDLE_API: {"values": [{"type": "URL",
+                                                        "data": {"value":
+            "https://unknown.example.org/records/1"}}]}})
+    with pytest.raises(ResolverError, match="no PIDINST service mapping"):
+        PIDINSTResolver(transport=transport).resolve(HANDLE)
+
+
+def test_identifier_mismatch_is_loud():
+    other = dict(SMS_DEVICE["data"]["attributes"],
+                 persistent_identifier="21.11157/other")
+    transport = _transport(**{SMS_URL: {"data": {"attributes": other}}})
+    with pytest.raises(ResolverError, match="handle mismatch"):
+        PIDINSTResolver(transport=transport).resolve(HANDLE)
+
+
+def test_empty_handle_is_loud():
+    with pytest.raises(ResolverError, match="handle"):
+        PIDINSTResolver(transport=FakeTransport({})).resolve("  ")
+
+
+def test_the_declarative_mapping_table_covers_the_kit_sms_service():
+    names = [m.name for m in SERVICE_MAPPINGS]
+    assert "kit-sms" in names
+    kit_sms = next(m for m in SERVICE_MAPPINGS if m.name == "kit-sms")
+    assert kit_sms.url_prefix.startswith("https://sms.atmohub.kit.edu/")
+    assert kit_sms.identifier_path.endswith("persistent_identifier")

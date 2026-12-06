@@ -6,12 +6,14 @@ import json
 
 import pytest
 
+from regimo_core.notifications import Notification
 from regimo_core.registry import communication_model
 
 from socket_instrument import declaration, instrument_socket
 from socket_instrument.socket_wiring import (
     PID_REQUEST_TOPIC,
     PID_STATEMENTS_TOPIC,
+    SOUGHT_SCHEME,
 )
 
 
@@ -23,15 +25,19 @@ class FakeBusClient:
         self.published.append((topic, payload, header))
 
 
-def _example_request() -> dict:
-    return {"project_id": "14", "pid_kind": "pidinst",
-            "known": {"instrument_name": "Solar simulator X"}}   # noqa: AAA
+def _example_request(handle: str = "21.11157/abc-123") -> dict:
+    return {"request": {"sought": SOUGHT_SCHEME, "handle": handle},
+            "known": {"attribute_uri": f"…/instrument/{SOUGHT_SCHEME}"},
+            "project_id": "16"}
 
 
-def _example_resolver(payload: dict) -> dict:
-    return {"statements": [{"subject": "pidinst:handle/20.5000/x",
-                            "predicate": "is instrument of",
-                            "object": "project-14"}]}
+def _example_resolver(payload: dict) -> list:
+    from regimo_core.notifications import Statement
+    handle = payload["request"]["handle"]
+    return [Statement(iri=f"https://hdl.handle.net/{handle}",
+                      content={"title": "Weather station",
+                               "identifier": {"identifier_value": handle,
+                                              "identifier_type": "handle"}})]
 
 
 def test_identity_is_declared() -> None:
@@ -53,15 +59,47 @@ def test_topics_come_from_the_notification_registry() -> None:
     assert {m.topic for m in socket.emit_maps()} == {PID_STATEMENTS_TOPIC}
 
 
-def test_reaction_resolves_and_publishes() -> None:
+def test_reaction_resolves_and_publishes_the_pid_notification() -> None:
     client = FakeBusClient()
     socket = instrument_socket(bus_client=client, resolver=_example_resolver)
     socket.register(communication_model())
-    statements = socket.handle(PID_REQUEST_TOPIC, _example_request())
-    assert statements["statements"]
+    result = socket.handle(PID_REQUEST_TOPIC, _example_request())
+    # the reaction is a serialized Notification (kind pid)…
+    rehydrated = Notification.from_dict(result)
+    assert rehydrated.kind == "pid"
+    assert rehydrated.project_id == "16"
+    assert rehydrated.statements[0].iri == \
+        "https://hdl.handle.net/21.11157/abc-123"
+    # …published on edo.pid.v1 with the regimo schema_id
     topic, payload, header = client.published[0]
     assert topic == PID_STATEMENTS_TOPIC
     assert header.schema_id == "regimo"
+    assert Notification.from_dict(payload).notification_id == \
+        rehydrated.notification_id
+
+
+def test_reaction_dry_run_resolves_without_publishing() -> None:
+    socket = instrument_socket(resolver=_example_resolver)
+    socket.register(communication_model())
+    result = socket.handle(PID_REQUEST_TOPIC, _example_request())
+    assert Notification.from_dict(result).statements
+
+
+def test_reaction_is_loud_on_a_foreign_sought_scheme() -> None:
+    socket = instrument_socket(resolver=_example_resolver)
+    socket.register(communication_model())
+    request = _example_request()
+    request["request"]["sought"] = "orcid"
+    with pytest.raises(ValueError, match="orcid"):
+        socket.handle(PID_REQUEST_TOPIC, request)
+
+
+def test_reaction_is_loud_on_a_request_without_a_handle() -> None:
+    socket = instrument_socket(resolver=_example_resolver)
+    socket.register(communication_model())
+    with pytest.raises(Exception):
+        socket.handle(PID_REQUEST_TOPIC, {"request": {"sought": "pidinst"},
+                                          "project_id": "16"})
 
 
 def test_reaction_without_resolver_is_loud() -> None:

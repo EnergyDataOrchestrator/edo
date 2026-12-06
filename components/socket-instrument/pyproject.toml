@@ -21,6 +21,9 @@ regimo-core = { workspace = true }
 [project.optional-dependencies]
 test = ["pytest>=7.0"]
 
+[project.scripts]
+socket-instrument = "socket_instrument.cli:main"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 

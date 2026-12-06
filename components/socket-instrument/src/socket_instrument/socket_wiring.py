@@ -8,16 +8,21 @@ The **reaction** (the reactive half, driven generically by
 triggers actions as reactions, no bespoke driver here):
 
     request on ``edo.pid.request.v1``            (instrument knowns)
-      → ``resolver(payload)``                    (PIDINST mapping — pending)
-      → statements published on ``edo.pid.v1``   (schema ``regimo``)
+      → ``PIDINSTResolver.resolve(handle)``      (handle.net → SMS/B2INST,
+                                                  declarative mapping table)
+      → statements on ``edo.pid.v1``             (schema ``regimo``)
 
-Note: SMS/B2INST instances need credentials — the steward provides them when
-this socket is built out (usability plan §5, decision 5). Registering a
-*new* instrument PID (minting) is a follow-up capability beyond resolving.
+The reaction is a **Notification** (kind ``pid``): emitted here, marked
+consumed and recorded by the core's recorder (``regimo-core pid-record``) —
+its statements become Records immediately (Context Map §7.7) and are
+serialized into the graph store with the regimo-schema-driven serializer.
 
-Until the resolver lands, the reaction is **loud**: a request without a
-resolver raises ``NotImplementedError`` instead of answering with silence
-(no fabricated answers, CF1-013 rule).
+Loud contract (CF1-013 — no fabricated answers): a request without a handle,
+a sought scheme this socket does not serve, or an unresolvable handle raises
+instead of answering with silence. Without a ``bus_client`` the reaction
+resolves and returns the serialized notification without publishing
+(dry-run). Registering a *new* instrument PID (minting) is a follow-up
+capability beyond resolving.
 
 Ontology: ``schema/ontology/sockets/socket-instrument/`` (the PIDINST
 instrument knowledge this socket brings onto the bus).
@@ -25,9 +30,13 @@ instrument knowledge this socket brings onto the bus).
 
 from __future__ import annotations
 
-from typing import Any, Callable, Dict, Optional
+from typing import Any, Callable, Dict, List, Optional
 
-from regimo_core.notifications import notification_registry
+from regimo_core.notifications import (
+    Notification,
+    Statement,
+    notification_registry,
+)
 from regimo_core.registry import SocketSpec
 from regimo_core.socket import Socket
 
@@ -36,20 +45,23 @@ from regimo_core.socket import Socket
 PID_REQUEST_TOPIC = notification_registry().kind("pid-request").topic
 PID_STATEMENTS_TOPIC = notification_registry().kind("pid").topic
 
-#: A resolver turns what is known into regimo statements; loud on
-#: "cannot resolve" (raise) — never silent, never fabricated.
-Resolver = Callable[[Dict[str, Any]], Dict[str, Any]]
+#: the PID scheme this socket serves (a request for anything else is refused
+#: loudly instead of being ignored).
+SOUGHT_SCHEME = "pidinst"
 
 
 def instrument_socket(bus_client: Any = None,
-                      resolver: Optional[Resolver] = None) -> Socket:
+                      resolver: Optional[Callable[[Dict[str, Any]],
+                                                  List[Statement]]] = None,
+                      ) -> Socket:
     """The socket-instrument declaration with its reaction wired.
 
     ``bus_client`` is the transport for the emit leg (duck-typed like
     :meth:`Socket.publish` expects — e.g. ``regimo_core.lib.bus.BusClient``);
-    without it the reaction resolves and returns the statements without
-    publishing (dry-run). ``resolver`` is the declarative PIDINST mapping
-    (pending); without it the reaction raises loudly.
+    without it the reaction resolves and returns the serialized notification
+    without publishing (dry-run). ``resolver`` maps a request payload to the
+    resolved statements — use :class:`socket_instrument.resolver.PIDINSTResolver`;
+    without it the reaction raises loudly.
     """
     socket = Socket(
         SocketSpec(
@@ -68,13 +80,26 @@ def instrument_socket(bus_client: Any = None,
     def react(payload: Dict[str, Any]) -> Dict[str, Any]:
         if resolver is None:
             raise NotImplementedError(
-                "socket-instrument has no resolver yet; the PIDINST "
-                "mapping table is pending (FEAT-015 paradigm)")
+                "socket-instrument has no resolver; wire one with "
+                "instrument_socket(resolver=PIDINSTResolver(...))")
+        request = payload.get("request") or {}
+        sought = str(request.get("sought") or "")
+        if sought != SOUGHT_SCHEME:
+            raise ValueError(
+                f"socket-instrument serves {SOUGHT_SCHEME!r} requests, "
+                f"not {sought!r} — refuse loudly, never half-serve")
         statements = resolver(payload)
+        notification = Notification.emit(
+            kind="pid",
+            statements=statements,
+            project_id=str(payload.get("project_id", "")),
+            triggered_by="socket-instrument",
+        )
         if bus_client is not None:
-            socket.publish(bus_client, PID_STATEMENTS_TOPIC, statements,
-                           project_id=str(payload.get("project_id", "")))
-        return statements
+            socket.publish(bus_client, PID_STATEMENTS_TOPIC,
+                           notification.to_dict(),
+                           project_id=notification.project_id)
+        return notification.to_dict()
 
     return socket.ingests(PID_REQUEST_TOPIC, handler=react)
 
