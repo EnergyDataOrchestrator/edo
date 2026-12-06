@@ -395,6 +395,7 @@ AbstractUI: QuestionaryWizard
 - Steps2–4: questionary rendering is delegated to the rdmo-steward (`components/socket-rdmo/rdmo-steward`); answers are RDMO attribute values (pivot model `schema/rdmo_model`).
 - ImportFrommaDMP: lifts a normalized maDMP record (`schema/target_models/madmp`) back into answers.
 - Steps5–6: publication selects a registered **socket** and its **emit map** — a declarative linkml-map transformation (`schema/transformations/<source>__to__<target>/`); PreviewTransformationButton renders that map as a dry-run — no bespoke transformation code.
+- SubmitButton (Step6) publishes the DMP **Notification** on the bus: the selected socket subscribes to the topic and its emit map triggers the transformation toward regimo.
 
 **Role Constraints:**
 - `research_fellow`: Full wizard access for own datasets
@@ -547,7 +548,7 @@ AbstractUI: ReviewDashboard
 ```
 
 **Model Bindings (EDO landscape):**
-- Reads: submitted DMP notifications (madmp-edo, `schema/target_models/madmp`); the queue is the set of notifications awaiting steward review.
+- Reads: submitted DMP notifications (madmp-edo, `schema/target_models/madmp`); the queue is the set of notifications awaiting steward review — each review ends in a verdict that either releases the notification to its subscribers or sends it back.
 - CompletenessScore: coverage of required maDMP slots (LinkML `required: true`), computed by validation.
 - DomainFilter: source-model families (pigeon variants) carried through the RDMO pivot as provenance metadata.
 
@@ -616,7 +617,7 @@ AbstractUI: ReviewDetail
 
 **Model Bindings (EDO landscape):**
 - ValidationReport: LinkML validation against the madmp-edo model plus linkml-map diagnostics for the madmp → regimo transformation.
-- Approve & Publish: triggers the declarative maDMP → regimo transformation and writes the resulting record to the graph store (with sync events from `regimo_core`).
+- Approve & Publish: the **verdict** publishes the Notification on the bus; the subscribed socket's emit map triggers the declarative madmp → regimo transformation and writes the record to the graph store (with sync events from `regimo_core`).
 - TimelinePanel: events emitted along the transformation chain, not an ad-hoc audit log.
 
 **Role Constraints:**
