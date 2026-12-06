@@ -1,6 +1,6 @@
 # Abstract Model Trees for EDO User Interface
 
-*Generated: 2026-08-12*
+*Generated: 2026-08-12 · adapted to the EDO model landscape and ubiquitous language: 2026-12-06*
 
 This document defines the Abstract Model Trees for Model-Driven User Interface Development (MDUID) in EDO. The models describe the user interface structure required to realize user cases derived from the Core Functions (CF1-CF4), organized by FAIR Data Lifecycle phases and constrained by user roles.
 
@@ -95,17 +95,15 @@ This document focuses on **Abstract UI Models** (AUI), which define:
 
 ## Role-Based Access Control Matrix
 
-Here is the Markdown table converted from your text:
-
 | **Model**                    | **FAIR Phase**   | **Core Functions** | **Primary Roles**                           |
 | ---------------------------- | ---------------- | ------------------ | ------------------------------------------- |
 | **1. BrowseCatalog**         | SHARE/REUSE      | CF1, CF2, CF4      | guest_viewer, research_fellow, data_steward |
-| **2. ViewDatasetDetail**     | REUSE            | CF1, CF2, CF4      | all roles (read-only for guests)            |
-| **3. CreateMetadataWizard**  | PLAN/COLLECT     | CF1, CF2, CF3      | research_fellow, data_steward               |
-| **4. EditMetadata**          | PROCESS/PRESERVE | CF1–CF4            | research_fellow, data_steward               |
+| **2. ViewRecordDetail**      | REUSE            | CF1, CF2, CF4      | all roles (read-only for guests)            |
+| **3. QuestionaryWizard**     | PLAN/COLLECT     | CF1, CF2, CF3      | research_fellow, data_steward               |
+| **4. EditNotification**      | PROCESS/PRESERVE | CF1–CF4            | research_fellow, data_steward               |
 | **5. ReviewDashboard**       | PRESERVE         | CF2–CF4            | data_steward                                |
 | **6. ReviewDetail**          | PRESERVE         | CF2–CF4            | data_steward                                |
-| **7. PlatformConfiguration** | SHARE            | CF2, CF4           | admin, data_steward (limited)               |
+| **7. ConfigureSockets**      | SHARE            | CF2, CF4           | admin, data_steward (limited)               |
 | **8. SystemAdministration**  | Infrastructure   | CF1, CF2, CF4      | admin                                       |
 
 Access to Abstract UI Components is determined by user roles:
@@ -113,12 +111,12 @@ Access to Abstract UI Components is determined by user roles:
 | AUI Component      | guest_viewer | research_fellow | data_steward | admin |
 | ------------------ | ------------ | --------------- | ------------ | ----- |
 | BrowseCatalog      | ✅            | ✅               | ✅            | ✅     |
-| SearchDatasets     | ✅            | ✅               | ✅            | ✅     |
-| CreateMetadata     | ❌            | ✅               | ✅            | ❌     |
-| EditOwnMetadata    | ❌            | ✅               | ✅            | ❌     |
-| ReviewMetadata     | ❌            | ❌               | ✅            | ❌     |
-| ConfigurePlatforms | ❌            | ❌               | ⚠️ Select    | ✅     |
-| ManagePlugins      | ❌            | ❌               | ❌            | ✅     |
+| SearchRecords      | ✅            | ✅               | ✅            | ✅     |
+| CaptureQuestionary | ❌            | ✅               | ✅            | ❌     |
+| EditOwnNotification | ❌           | ✅               | ✅            | ❌     |
+| ReviewRecords      | ❌            | ❌               | ✅            | ❌     |
+| ConfigureSockets   | ❌            | ❌               | ⚠️ Select    | ✅     |
+| ManageSockets      | ❌            | ❌               | ❌            | ✅     |
 | SystemConfig       | ❌            | ❌               | ❌            | ✅     |
 | UserManagement     | ❌            | ❌               | ❌            | ✅     |
 
@@ -135,9 +133,9 @@ Access to Abstract UI Components is determined by user roles:
 AbstractUI: BrowseCatalog
 ├── NavigationBar
 │   ├── Logo [link: Home]
-│   ├── SearchBox [action: SearchDatasets]
+│   ├── SearchBox [action: SearchRecords]
 │   ├── BrowseMenu
-│   │   ├── ByDomain
+│   │   ├── ByActivity
 │   │   ├── ByInstitution
 │   │   ├── ByAuthor
 │   │   └── RecentlyPublished
@@ -147,14 +145,14 @@ AbstractUI: BrowseCatalog
 │
 ├── MainContent
 │   ├── FilterPanel
-│   │   ├── DomainFilter [multi-select]
+│   │   ├── ActivityFilter [ResearchActivity, multi-select]
 │   │   ├── DateRangeFilter [start, end]
 │   │   ├── LicenseFilter [checkboxes]
 │   │   └── AccessTypeFilter [open, embargoed, restricted]
 │   │
 │   ├── ResultsGrid
-│   │   └── DatasetCard [repeater]
-│   │       ├── Title [link: ViewDatasetDetail]
+│   │       └── RecordCard [repeater]
+│   │       ├── Title [link: ViewRecordDetail]
 │   │       ├── Authors [list with ORCiD badges]
 │   │       ├── Institution [ROR badge]
 │   │       ├── PublicationDate
@@ -174,8 +172,8 @@ AbstractUI: BrowseCatalog
 
 **Model Bindings (EDO landscape):**
 - Reads: published records from the **regimo interlingua** (`schema/target_models/regimo`, rendered as `regimo.ttl`) via the graph store.
-- Filter facets (domain, license, access type) are derived from regimo classes and slots — never from a platform-specific schema.
-- Every displayed dataset is the end point of one transformation chain: source questionary → RDMO pivot → maDMP → regimo.
+- Filter facets (activity, license, access type) are derived from regimo classes and slots — never from a platform-specific schema.
+- Every displayed record is the end point of one transformation chain: source questionary → RDMO pivot → maDMP → regimo.
 
 **Role Constraints:**
 - `guest_viewer`: Full access to BrowseCatalog
@@ -183,20 +181,20 @@ AbstractUI: BrowseCatalog
 
 ---
 
-## Abstract Model Tree 2: Dataset Detail View (FAIR Phase: REUSE)
+## Abstract Model Tree 2: Record Detail View (FAIR Phase: REUSE)
 
 **Supported Core Functions:** CF1, CF2, CF4  
 **Primary Roles:** `guest_viewer`, `research_fellow`, `data_steward`
 
 ```
-AbstractUI: ViewDatasetDetail
+AbstractUI: ViewRecordDetail
 ├── BreadcrumbNav
-│   └── Path: Home > Domain > Dataset Title
+│   └── Path: Home > Activity > Record Title
 │
 ├── HeaderSection
 │   ├── Title [h1]
 │   ├── DOI [with copy button]
-│   ├── BadgeCluster [domain, license, access-type]
+│   ├── BadgeCluster [source family, license, access type]
 │   └── ActionToolbar [role-dependent]
 │       ├── CiteButton [all roles]
 │       ├── ExportButton [all roles] → ExportFormatModal
@@ -211,7 +209,7 @@ AbstractUI: ViewDatasetDetail
 │   │   └── RelatedPublications [list with DOIs]
 │   │
 │   ├── Tab: Metadata
-│   │   ├── SchemaInfo [name, version]
+│   │   ├── InterlinguaInfo [regimo class, schema version]
 │   │   ├── MetadataTable [key-value pairs]
 │   │   │   ├── Creator [ORCiD-linked]
 │   │   │   ├── Contributor [list]
@@ -220,7 +218,7 @@ AbstractUI: ViewDatasetDetail
 │   │   │   ├── Subject [controlled vocabulary]
 │   │   │   ├── Instrument [PIDINST-linked]
 │   │   │   └── CustomFields [schema-dependent]
-│   │   └── ProvenanceGraph [visual]
+│   │   └── ProvenanceGraph [transformation chain + bus events]
 │   │
 │   ├── Tab: Files
 │   │   ├── FileList [repeater]
@@ -240,22 +238,22 @@ AbstractUI: ViewDatasetDetail
 │   │   │   └── CitationCount
 │   │   └── ReuseExamples [list of citing works]
 │   │
-│   └── Tab: Similar Datasets [CF4 interactive search]
+│   └── Tab: Similar Records [CF4 interactive search]
 │       ├── SimilarityCriteria [selectable]
 │       │   ├── SameAuthor
 │       │   ├── SameDomain
 │       │   ├── SameInstrument
 │       │   └── SemanticSimilarity
 │       │
-│       └── SimilarResults [repeater of DatasetCard]
-│           └── [link: ViewDatasetDetail] (recursive)
+│       └── SimilarResults [repeater of RecordCard]
+│           └── [link: ViewRecordDetail] (recursive)
 │
 └── Sidebar
     ├── AuthorProfileCard
     │   ├── Name
     │   ├── ORCiD [link]
     │   ├── Institution [ROR link]
-    │   └── OtherDatasets [count + link]
+    │   └── OtherRecords [count + link]
     │
     └── ShareWidget
         ├── SocialShareButtons
@@ -269,32 +267,32 @@ AbstractUI: ViewDatasetDetail
 
 **Role Constraints:**
 - `guest_viewer`: Read-only access; DownloadFiles only if open access
-- `research_fellow`: Full access + EditButton for own datasets
-- `data_steward`: Full access + EditButton for all datasets (review mode)
+- `research_fellow`: Full access + EditButton for own records
+- `data_steward`: Full access + EditButton for all records (review mode)
 
 ---
 
-## Abstract Model Tree 3: Metadata Creation Wizard (FAIR Phase: PLAN/COLLECT)
+## Abstract Model Tree 3: Questionary Wizard (FAIR Phase: PLAN/COLLECT)
 
 **Supported Core Functions:** CF1, CF2, CF3  
 **Primary Roles:** `research_fellow`, `data_steward`
 
 ```
-AbstractUI: CreateMetadataWizard
+AbstractUI: QuestionaryWizard
 ├── WizardHeader
-│   ├── Title: "Create New Dataset Metadata"
+│   ├── Title: "Start a Questionary Capture"
 │   ├── ProgressIndicator [steps 1-6]
 │   └── SaveDraftButton [all steps]
 │
-├── Step1: SelectTemplate
-│   ├── TemplateGallery [grid]
-│   │   └── TemplateCard [repeater]
-│   │       ├── SchemaName [e.g., DataCite, DCAT, domain-specific]
-│   │       ├── DomainBadge
+├── Step1: SelectVariant
+│   ├── VariantGallery [grid]
+│   │   └── VariantCard [repeater]
+│   │       ├── VariantFamily [dc-core | kit-open | zenodo | oep]
+│   │       ├── VariantBadge
 │   │       ├── FieldCount
 │   │       └── SelectButton [action: load template]
 │   │
-│   └── CustomSchemaOption [upload JSON schema]
+│   └── CustomVariantOption [register a new pigeon variant]
 │
 ├── Step2: BasicInformation [CF3 - context-aware UI]
 │   ├── FormGroup: Identification
@@ -328,17 +326,17 @@ AbstractUI: CreateMetadataWizard
 │   │   ├── MethodDescription [textarea]
 │   │   └── StandardOperatingProcedure [file upload or URL]
 │   │
-│   └── RecommendationPanel [CF3 - from iKG]
+│   └── RecommendationPanel [CF3 - enrichment suggestions]
 │       ├── SuggestedVocabularies [click-to-apply]
-│       ├── SimilarDatasets [for reference]
+│       ├── SimilarRecords [for reference]
 │       └── MissingContextAlerts [validation-driven]
 │
-├── Step4: TechnicalMetadata [CF1 - ELN/SMS integration]
+├── Step4: TechnicalMetadata [CF1 - socket integration]
 │   ├── DataSourceSelector
 │   │   ├── ManualEntry [default]
-│   │   ├── ImportFromELN [button] → ELNConnectionModal
+│   │   ├── ImportFromELN [button, future socket] → SocketConnectionModal
 │   │   ├── ImportFrommaDMP [button] → DMPImportModal
-│   │   └── ImportFromSMS [button] → SMSConnectionModal
+│   │   └── ImportFromSMS [button, future socket] → SocketConnectionModal
 │   │
 │   ├── FormGroup: DataCharacteristics
 │   │   ├── DataTypes [checkboxes: numerical, textual, images, etc.]
@@ -368,17 +366,16 @@ AbstractUI: CreateMetadataWizard
 │       ├── AcknowledgementRequirements [textarea]
 │       └── DocumentationLinks [repeating URL]
 │
-├── Step6: TargetPlatforms [CF4 - publication config]
-│   ├── PlatformSelector [multi-select with plugin status]
-│   │   └── PlatformCheckbox [repeater]
-│   │       ├── PlatformName
-│   │       ├── PluginStatus [installed | missing → InstallButton]
-│   │       ├── SchemaCompatibility [compatible | requires mapping]
-│   │       └── PreviewMappingButton → MappingPreviewModal
-│   │
-│   ├── MappingConfiguration [per selected platform]
-│   │   ├── FieldMappingTable [source → target]
-│   │   ├── TransformationRules [editable]
+├── Step6: PublicationTargets [CF4 - publication config]
+│   ├── SocketSelector [multi-select of emit-capable sockets]
+│   │   └── SocketEntry [repeater]
+│   │       ├── SocketName
+│   │       ├── SocketStatus [registered | declared | missing → RegisterButton]
+│   │       ├── MapCompatibility [direct | requires transformation]
+│   │       └── PreviewTransformationButton → TransformationPreviewModal
+│   ├── EmitMapConfiguration [per selected socket]
+│   │   ├── FieldMappingTable [source slots → regimo slots]
+│   │   ├── TransformationRules [linkml-map spec — edited in rdmo-steward]
 │   │   └── ValidationPreview [errors/warnings]
 │   │
 │   └── PublicationSchedule
@@ -394,10 +391,10 @@ AbstractUI: CreateMetadataWizard
 ```
 
 **Model Bindings (EDO landscape):**
-- Step1 template gallery: **source models** under `schema/source_models` — the pigeon canonical questionary and its variant families (dc-core, kit-open, zenodo, oep).
-- Steps2–4: questionary rendering is delegated to `components/socket-rdmo/rdmo-questionary`; answers are RDMO attribute values (pivot model `schema/rdmo_model`).
+- Step1 variant gallery: **source models** under `schema/source_models` — the pigeon canonical questionary and its variant families (dc-core, kit-open, zenodo, oep); each variant is one selectable family of attributes.
+- Steps2–4: questionary rendering is delegated to the rdmo-steward (`components/socket-rdmo/rdmo-steward`); answers are RDMO attribute values (pivot model `schema/rdmo_model`).
 - ImportFrommaDMP: lifts a normalized maDMP record (`schema/target_models/madmp`) back into answers.
-- Steps5–6: mapping configuration selects a declarative **linkml-map** transformation (`schema/transformations/<source>__to__<target>/`); PreviewMappingButton renders that map — no bespoke transformation code.
+- Steps5–6: publication selects a registered **socket** and its **emit map** — a declarative linkml-map transformation (`schema/transformations/<source>__to__<target>/`); PreviewTransformationButton renders that map as a dry-run — no bespoke transformation code.
 
 **Role Constraints:**
 - `research_fellow`: Full wizard access for own datasets
@@ -411,16 +408,16 @@ AbstractUI: CreateMetadataWizard
 
 ---
 
-## Abstract Model Tree 4: Metadata Editor (FAIR Phase: PROCESS/PRESERVE)
+## Abstract Model Tree 4: Notification Editor (FAIR Phase: PROCESS/PRESERVE)
 
 **Supported Core Functions:** CF1, CF2, CF3, CF4  
 **Primary Roles:** `research_fellow`, `data_steward`
 
 ```
-AbstractUI: EditMetadata
+AbstractUI: EditNotification
 ├── EditorHeader
-│   ├── DatasetTitle [editable inline]
-│   ├── StatusBadge [draft | published | under-review]
+│   ├── RecordTitle [editable inline]
+│   ├── StatusBadge [draft | under-review | published]
 │   ├── VersionInfo [v1.2 | compare versions link]
 │   └── ActionToolbar
 │       ├── PreviewButton
@@ -430,8 +427,8 @@ AbstractUI: EditMetadata
 │       └── DiscardChangesButton
 │
 ├── TwoColumnLayout
-│   ├── LeftPanel: FormEditor [CF3 - RO-Crate based]
-│   │   ├── SectionTabs [grouped by schema]
+│   ├── LeftPanel: FormEditor [CF3 - LinkML-driven]
+│   │   ├── SectionTabs [grouped by madmp-edo sections]
 │   │   │   ├── Identification
 │   │   │   ├── Creators
 │   │   │   ├── Content
@@ -453,7 +450,7 @@ AbstractUI: EditMetadata
 │   │   └── InlineValidation
 │   │       ├── RequiredFieldMarkers [*]
 │   │       ├── FormatValidationMessages
-│   │       └── SuggestionHints [from iKG]
+│   │       └── SuggestionHints [from enrichment]
 │   │
 │   └── RightPanel: AssistanceTools [CF1, CF3, CF4]
 │       ├── RecommendationsWidget [CF3]
@@ -461,7 +458,7 @@ AbstractUI: EditMetadata
 │       │   ├── RecommendedVocabularies
 │       │   └── CompletenessScore [progress ring]
 │       │
-│       ├── SimilarDatasetsWidget [CF4]
+│       ├── SimilarRecordsWidget [CF4]
 │       │   ├── SearchCriteriaSummary
 │       │   ├── SimilarResults [mini cards]
 │       │   └── CompareButton → ComparisonModal
@@ -476,14 +473,14 @@ AbstractUI: EditMetadata
 │           ├── RecentChanges [timeline]
 │           └── CompareVersionsButton
 │
-└── BottomPanel: RO-CratePreview
-    ├── JSON-LDView [collapsible code editor]
+└── BottomPanel: InterlinguaPreview
+    ├── JSON-LDView [regimo JSON-LD, collapsible]
     ├── GraphVisualization [nodes: entities, edges: relationships]
-    └── ExportOptions [download RO-Crate package]
+    └── ExportOptions [round-trip crate: provenance + parity evidence]
 ```
 
 **Model Bindings (EDO landscape):**
-- Edits: RDMO attribute answers (pivot `schema/rdmo_model`) and the resulting maDMP record (`schema/target_models/madmp`).
+- Edits: RDMO attribute answers (pivot `schema/rdmo_model`) and the resulting DMP statement collection (madmp-edo model, `schema/target_models/madmp`).
 - Validation: LinkML validation against the maDMP master model; errors are shown per section.
 - BottomPanel preview: a dry-run projection of the record into the regimo interlingua via the selected linkml-map transformation.
 
@@ -499,7 +496,7 @@ AbstractUI: EditMetadata
 
 ---
 
-## Abstract Model Tree 5: Metadata Review Dashboard (FAIR Phase: PRESERVE)
+## Abstract Model Tree 5: Notification Review Dashboard (FAIR Phase: PRESERVE)
 
 **Supported Core Functions:** CF2, CF3, CF4  
 **Primary Roles:** `data_steward`
@@ -507,11 +504,11 @@ AbstractUI: EditMetadata
 ```
 AbstractUI: ReviewDashboard
 ├── DashboardHeader
-│   ├── Title: "Metadata Review Queue"
+│   ├── Title: "Notification Review Queue"
 │   ├── FilterBar
 │   │   ├── StatusFilter [pending | in-review | approved | revisions-requested]
 │   │   ├── DateRangeFilter
-│   │   ├── DomainFilter
+│   │   ├── SourceFamilyFilter [pigeon variant]
 │   │   └── ResearcherFilter [search]
 │   │
 │   └── StatsWidgets [row]
@@ -534,7 +531,7 @@ AbstractUI: ReviewDashboard
 │       ├── TitleCell [link: ReviewDetail]
 │       ├── SubmitterCell [with ORCiD]
 │       ├── DateCell
-│       ├── DomainCell [badge]
+│       ├── SourceFamilyCell [badge]
 │       ├── ScoreCell [progress bar]
 │       ├── StatusCell [badge with color]
 │       └── ActionsCell
@@ -550,7 +547,7 @@ AbstractUI: ReviewDashboard
 ```
 
 **Model Bindings (EDO landscape):**
-- Reads: submitted maDMP records (`schema/target_models/madmp`); queue is the set of records awaiting steward review.
+- Reads: submitted DMP notifications (madmp-edo, `schema/target_models/madmp`); the queue is the set of notifications awaiting steward review.
 - CompletenessScore: coverage of required maDMP slots (LinkML `required: true`), computed by validation.
 - DomainFilter: source-model families (pigeon variants) carried through the RDMO pivot as provenance metadata.
 
@@ -576,12 +573,13 @@ AbstractUI: ReviewDetail
 │
 ├── SplitView
 │   ├── LeftPanel: MetadataReadOnly
-│   │   └── [Same structure as ViewDatasetDetail]
+│   │   └── [Same structure as ViewRecordDetail]
 │   │
 │   └── RightPanel: ReviewTools
 │       ├── ValidationReport
-│       │   ├── SchemaValidation [pass/fail per section]
+│       │   ├── SchemaValidation [LinkML vs madmp-edo, pass/fail per section]
 │       │   ├── FAIRnessScore [F,A,I,R subscores]
+│       │   ├── ParityStatus [transformation parity: verified | unverified]
 │       │   └── QualityChecks [warnings, errors]
 │       │
 │       ├── ReviewChecklist
@@ -617,7 +615,7 @@ AbstractUI: ReviewDetail
 ```
 
 **Model Bindings (EDO landscape):**
-- ValidationReport: LinkML validation against the maDMP model plus linkml-map diagnostics for the maDMP → regimo transformation.
+- ValidationReport: LinkML validation against the madmp-edo model plus linkml-map diagnostics for the madmp → regimo transformation.
 - Approve & Publish: triggers the declarative maDMP → regimo transformation and writes the resulting record to the graph store (with sync events from `regimo_core`).
 - TimelinePanel: events emitted along the transformation chain, not an ad-hoc audit log.
 
@@ -626,23 +624,23 @@ AbstractUI: ReviewDetail
 
 ---
 
-## Abstract Model Tree 7: Platform Configuration (FAIR Phase: SHARE)
+## Abstract Model Tree 7: Socket Configuration (FAIR Phase: SHARE)
 
 **Supported Core Functions:** CF2, CF4  
 **Primary Roles:** `admin`, `data_steward` (limited)
 
 ```
-AbstractUI: PlatformConfiguration
+AbstractUI: ConfigureSockets
 ├── ConfigHeader
-│   ├── Title: "Target Platform Management"
-│   └── AddPlatformButton → PlatformSelectorModal
+│   ├── Title: "Target Socket Management"
+│   └── AddSocketButton → SocketSelectorModal
 │
-├── PlatformList
-│   └── PlatformCard [repeater]
-│       ├── PlatformInfo
-│       │   ├── PlatformName
-│       │   ├── DomainBadge
-│       │   ├── PluginVersion
+├── SocketList
+│   └── SocketCard [repeater]
+│       ├── SocketInfo
+│       │   ├── SocketName
+│       │   ├── SourceModelBadge [pigeon | rdmo | madmp]
+│       │   ├── SocketStatus [registered | declared]
 │       │   └── ConnectionStatus [connected | error | not-configured]
 │       │
 │       ├── ConfigurationSection [collapsible]
@@ -652,10 +650,10 @@ AbstractUI: PlatformConfiguration
 │       │   │   ├── CredentialsManager → CredentialVaultModal
 │       │   │   └── TestConnectionButton
 │       │   │
-│       │   ├── SchemaMapping
-│       │   │   ├── SourceSchema [EDO internal]
-│       │   │   ├── TargetSchema [platform-specific]
-│       │   │   ├── MappingEditor → MappingMatrixWidget
+│       │   ├── DeclarativeMaps
+│       │   │   ├── IngestMap [linkml-map spec path]
+│       │   │   ├── EmitMap [linkml-map spec path]
+│       │   │   ├── TransformationDryRunButton → TransformationPreviewModal
 │       │   │   └── ValidationRules [editable list]
 │       │   │
 │       │   └── PublicationDefaults
@@ -669,21 +667,21 @@ AbstractUI: PlatformConfiguration
 │           ├── DisableButton
 │           └── DeleteButton [with confirmation]
 │
-└── PluginManagement [admin only]
-    ├── InstalledPlugins [table]
-    ├── AvailablePlugins [catalog browser] → PluginCatalogModal
-    └── InstallPluginButton
+└── SocketManagement [admin only]
+    ├── RegisteredSockets [table]
+    ├── AvailableSocketDeclarations [catalog browser] → SocketCatalogModal
+    └── RegisterSocketButton
 ```
 
 **Model Bindings (EDO landscape):**
-- SchemaMapping: source and target schemas are LinkML models; the mapping editor edits `map.linkml-map.yaml` under `schema/transformations/<source>__to__<target>/`.
-- TestPublicationButton: a dry-run of the selected linkml-map transformation followed by the target adapter — no hidden transformation logic.
-- Invariant: no transformation knowledge may live outside LinkML/linkml-map files (see `schema/ontology/README.md` and `[[Context Map]]`).
+- DeclarativeMaps: source and target schemas are LinkML models; the UI edits `map.linkml-map.yaml` under `schema/transformations/<source>__to__<target>/` (or defers to the rdmo-steward).
+- Dry-run: executes the selected linkml-map transformation against sample data before anything is published — no hidden transformation logic.
+- Invariant: no transformation knowledge may live outside LinkML/linkml-map files (see `schema/README.md` and `[[Context Map]]`).
 
 **Role Constraints:**
 - `admin`: Full access including plugin installation
 - `data_steward`: Can configure existing platforms, cannot install plugins
-- `research_fellow`: Can select from configured platforms during metadata creation (see CreateMetadataWizard Step6)
+- `research_fellow`: Can select from configured sockets during questionary capture (see QuestionaryWizard Step6)
 - `guest_viewer`: No access
 
 ---
@@ -698,8 +696,8 @@ AbstractUI: SystemAdministration
 ├── AdminNav
 │   ├── UsersAndRoles
 │   ├── InformationSources
-│   ├── KnowledgeGraph
-│   ├── PluginsAndIntegrations
+│   ├── InterlinguaRegistry
+│   ├── SocketsAndIntegrations
 │   ├── SystemMonitoring
 │   └── BackupAndRecovery
 │
@@ -715,37 +713,42 @@ AbstractUI: SystemAdministration
 │   ├── AddUserButton → CreateUserModal
 │   └── BulkRoleAssignmentTool
 │
-├── Panel: InformationSources [CF1 configuration]
-│   ├── SourceConnectorList
-│   │   └── ConnectorCard [type: maDMP | ELN | SMS | IdentityProvider]
-│   │       ├── ConnectorName
+├── Panel: Sockets [CF1 configuration]
+│   ├── SocketList
+│   │   └── SocketCard [type: rdmo | sms | orcid | alex | orkg]
+│   │       ├── SocketName
 │   │       ├── ConnectionStatus
 │   │       ├── LastSyncTime
-│   │       ├── ConfigurationButton → ConnectorConfigModal
+│   │       ├── ConfigurationButton → SocketConfigModal
 │   │       └── TestConnectionButton
 │   │
 │   └── SyncScheduleConfig
 │       ├── FrequencySelector [hourly | daily | weekly | manual]
 │       └── RunNowButton
 │
-├── Panel: KnowledgeGraph [CF2 infrastructure]
+├── Panel: InterlinguaRegistry [CF2 infrastructure]
 │   ├── KGStats
 │   │   ├── EntityCount
 │   │   ├── RelationshipCount
 │   │   └── LastUpdateTime
 │   │
-│   ├── OntologyManagement
-│   │   ├── LoadedOntologies [list]
-│   │   ├── UploadOntologyButton
+│   ├── InterlinguaManagement
+│   │   ├── LoadedSchemaVersions [regimo schema versions]
+│   │   ├── UpdateSchemaButton
 │   │   └── VocabularyEditor
 │   │
 │   └── ReasoningConfig
 │       ├── InferenceRules [editable list]
 │       └── EnableSemanticMatching [toggle]
 │
+├── Panel: CommunicationModel [pub/sub registry]
+│   ├── TopicTable [topic, schema_id, publishers, subscribers]
+│   ├── UndeclaredTopicAlerts [loud on undeclared topics]
+│   └── PublishTestEventButton
+│
 ├── Panel: SystemMonitoring
 │   ├── HealthDashboard
-│   │   ├── ServiceStatus [API | Database | Search | Queue]
+│   │   ├── ServiceStatus [API | Graph Store | Bus | Search]
 │   │   ├── ResourceUsage [CPU, Memory, Disk]
 │   │   └── ActiveUsers [real-time count]
 │   │
@@ -766,8 +769,9 @@ AbstractUI: SystemAdministration
 ```
 
 **Model Bindings (EDO landscape):**
-- InformationSources: connectors for source models — pigeon variant questionaries and RDMO instance sync (`components/socket-rdmo/rdmo-questionary` / rdmo-steward).
-- KnowledgeGraph: the regimo interlingua plus the graph store; monitoring covers `regimo_core` sync, skolemization and event emission.
+- Sockets: adapters for the external systems (rdmo, sms, orcid, alex, orkg); the rdmo-steward (`components/socket-rdmo/rdmo-steward`) wires the RDMO instance and questionary capture.
+- InterlinguaRegistry: the regimo interlingua plus the graph store; monitoring covers `regimo_core` sync, skolemization and event emission.
+- CommunicationModel: the pub/sub registry (`core/src/regimo_core/registry.py`) — who publishes what where, loud on undeclared topics.
 - BackupAndRecovery: covers the graph store and the transformation definitions under `schema/transformations/` (they are the replayable source of truth for regeneration).
 
 **Role Constraints:**
@@ -785,33 +789,33 @@ The Abstract UI models are connected through workflow transitions that mirror th
 │                                                                     │
 │  PLAN                        COLLECT/PROCESS                        │
 │  ┌──────────────┐            ┌──────────────┐                       │
-│  │CreateMetadata│───────────▶│ EditMetadata │                       │
-│  │   Wizard     │            │   (ELN/      │                       │
-│  └──────────────┘            │    SMS)      │                       │
+│  │Questionary   │───────────▶│ Notification │                       │
+│  │   Wizard     │            │   (via       │                       │
+│  └──────────────┘            │   sockets)   │                       │
 │                              └──────────────┘                       │
 │                                     │                               │
 │                                     ▼                               │
 │  PRESERVE                      ANALYZE                              │
 │  ┌───────────────┐            ┌───────────────┐                     │
-│  │ReviewDashboard│◀───────────│EditMetadata   │                     │
-│  │   (steward)   │            │(analysis link)│                     │
+│  │ReviewDashboard│◀───────────│Notification   │                     │
+│  │   (steward)   │            │(socket emit)  │                     │
 │  └───────────────┘            └───────────────┘                     │
 │         │                                                           │
 │         ▼                                                           │
 │  SHARE                         REUSE                                │
 │  ┌───────────────┐            ┌──────────────┐                      │
-│  │PlatformConfig │───────────▶│BrowseCatalog │                      │
+│  │SocketConfig   │───────────▶│BrowseCatalog │                      │
 │  └───────────────┘            └──────────────┘                      │
 │                                     │                               │
 │                                     ▼                               │
-│                              ┌─────────────────┐                    │
-│                              │ViewDatasetDetail│                    │
-│                              └─────────────────┘                    │
+│                              ┌────────────────┐                    │
+│                              │ViewRecordDetail │                    │
+│                              └────────────────┘                    │
 │                                     │                               │
 │                                     └──────────────┐                │
 │                                                    ▼                │
 │                                             ┌───────────────┐       │
-│                                             │CreateMetadata │       │
+│                                             │Questionary    │       │
 │                                             │(new iteration)│       │
 │                                             └───────────────┘       │
 └─────────────────────────────────────────────────────────────────────┘
@@ -821,14 +825,14 @@ The Abstract UI models are connected through workflow transitions that mirror th
 
 | From UI | To UI | Trigger | Role Constraint |
 |---------|-------|---------|-----------------|
-| CreateMetadataWizard | EditMetadata | Save Draft | research_fellow, data_steward |
-| EditMetadata | ReviewDashboard | Submit for Review | research_fellow |
+| QuestionaryWizard | EditNotification | Save Draft | research_fellow, data_steward |
+| EditNotification | ReviewDashboard | Submit for Review | research_fellow |
 | ReviewDashboard | ReviewDetail | Click Review | data_steward |
-| ReviewDetail | EditMetadata | Request Revisions | data_steward → research_fellow |
-| ReviewDetail | ViewDatasetDetail | Approve & Publish | data_steward |
-| ViewDatasetDetail | CreateMetadataWizard | Create Similar Dataset | research_fellow |
-| BrowseCatalog | ViewDatasetDetail | Click Dataset Card | all roles |
-| PlatformConfiguration | CreateMetadataWizard | Select during creation | research_fellow (select), admin (configure) |
+| ReviewDetail | EditNotification | Request Revisions | data_steward → research_fellow |
+| ReviewDetail | ViewRecordDetail | Approve & Publish | data_steward |
+| ViewRecordDetail | QuestionaryWizard | Create Similar Dataset | research_fellow |
+| BrowseCatalog | ViewRecordDetail | Click Record Card | all roles |
+| ConfigureSockets | QuestionaryWizard | Select during capture | research_fellow (select), admin (configure) |
 
 ---
 
@@ -861,10 +865,10 @@ All text content in Abstract UI models:
 
 These Abstract UI models will be transformed into:
 
-1. **Concrete UI Models:** Platform-specific implementations (React web app, iOS app, etc.)
+1. **Concrete UI Models:** Per-runtime implementations (vue-frontend web app, steward TUIs)
 2. **Final UI:** Rendered interfaces with actual styling and branding
-3. **Interaction Logic:** Event handlers, state management, API integrations
+3. **Interaction Logic:** Event handlers, state management, bus subscriptions — every screen is a subscriber and a publisher in the Communication Model; the human participates via socket-ux
 
 ---
 
-*This document serves as the authoritative Abstract UI model specification for EDO, linking core functions, user roles, and FAIR lifecycle phases to concrete interface designs.*
+*This document is the authoritative Abstract UI model specification for EDO: core functions, roles and FAIR phases bound to the model landscape, expressed in the ubiquitous language of [[Context Map]].*
