@@ -91,7 +91,12 @@ B2INST_RECORD = {
         "Identifier": {"identifierType": "Handle",
                        "identifierValue": HANDLE},
         "InstrumentType": [
-            {"instrumentTypeName": "Weatherstation"}],
+            {"instrumentTypeName": "Weatherstation",
+             "instrumentTypeIdentifier": {
+                 "instrumentTypeIdentifierType": "URL",
+                 "instrumentTypeIdentifierValue":
+                     "https://sms-cv.helmholtz.cloud/sms/cv/api/v1/"
+                     "equipmenttypes/108/"}}],
         "Manufacturer": [
             {"manufacturerName":
              "FuehlerSysteme eNET International GmbH"}],
@@ -111,7 +116,8 @@ def test_resolver_maps_the_b2inst_record_onto_the_regimo_sensor():
     assert content["title"] == B2INST_RECORD["metadata"]["Name"]
     assert content["manufacturer"] == \
         "FuehlerSysteme eNET International GmbH"
-    assert content["sensor_type"] == "Weatherstation"
+    assert content["sensor_type"] == \
+        "https://sms-cv.helmholtz.cloud/sms/cv/api/v1/equipmenttypes/108/"
     assert content["identifier"] == {"identifier_value": HANDLE,
                                      "identifier_type": "handle"}
     # the resolved human page was rewritten to the JSON API before fetching

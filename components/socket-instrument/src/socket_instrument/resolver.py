@@ -91,7 +91,11 @@ SERVICE_MAPPINGS = (
         fields={
             "title": ["metadata/Name"],
             "manufacturer": ["metadata/Manufacturer/0/manufacturerName"],
-            "sensor_type": ["metadata/InstrumentType/0/instrumentTypeName"],
+            # the schema range is uriorcurie — the SMS CV equipment-type URI,
+            # never the plain name (a name would become a relative IRI)
+            "sensor_type": [
+                "metadata/InstrumentType/0/instrumentTypeIdentifier/"
+                "instrumentTypeIdentifierValue"],
         },
         identifier_path="metadata/Identifier/identifierValue",
     ),
