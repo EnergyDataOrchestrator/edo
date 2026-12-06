@@ -58,7 +58,12 @@ def consume(kafka_servers, group_id, max_events, verbose):
     click.echo(f"reacting to: {PID_REQUEST_TOPIC}")
     client = BusClient(bootstrap_servers=kafka_servers, group_id=group_id)
     try:
-        handled = run_consuming_loop(socket, client, max_events=max_events)
+        # a standing socket must survive a poisoned event: an unresolvable
+        # handle (loud ResolverError) is logged, the loop stays alive —
+        # knowledge is never fabricated (CF1-013), the offset moves on.
+        handled = run_consuming_loop(socket, client, max_events=max_events,
+                                     on_error=lambda exc: logging.error(
+                                         "socket-instrument: %s", exc))
     except KeyboardInterrupt:
         handled = None
     finally:
