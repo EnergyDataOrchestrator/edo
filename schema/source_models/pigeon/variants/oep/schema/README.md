@@ -20,26 +20,31 @@ an OEP-suitable, machine-readable dataset description.
 
 Every property in the schema carries a **`badge`** annotation
 (“A badge of either Iron, Bronze, Silver, Gold or Platinum is used to label the
-quality of the metadata”). Counts in this file (as parsed on 2026-11-30):
+quality of the metadata”); the energy-system extension fields carry a
+**`Module`** badge. Counts in this file (as parsed on **2026-12-06**; the
+drop of 2026-11-30 said Silver 27 / Gold 22 / Platinum 22 and had no Module
+tier — the upstream schema drifted):
 
 | Badge | badged schema nodes | meaning for the questionary |
 |---|---|---|
 | **Iron** | 14 | minimum data-table structure: dataset `name`, `resources` (name, `schema.fields` name/type/nullable, `primaryKey`, `foreignKeys` incl. reference) |
-| **Bronze** | 53 | descriptive metadata: `title`, `description`, `topics`, `contributors`, `datasetLicenses`, `projectContext.publisher`, `resources` path/publicationDate/`embargoPeriod`/`sources`/`resourceLicenses` |
-| Silver | 27 | not asked yet — future work |
-| Gold | 22 | not asked yet — future work |
-| Platinum | 22 | not asked yet — future work |
+| **Bronze** | 53 | descriptive metadata: `title`, `description`, `topics`, `contributors`, `datasetLicenses`, `projectContext.publisher`, `resources` path/publicationDate/`embargoPeriod`/`sources`/`resourceLicenses`/`topics` |
+| **Silver** | 29 | coverage + packaging: `keywords`, `version`, `referenceDate`, `spatialCoverage`, `resources[].title/description/keywords`, `spatial` (location/extent), `temporal` (incl. `timeseries`), `dialect` |
+| **Gold** | 22 | project context + formats: `projectContext` (title/homepage/documentation/sourceCode/publisherLogo/contact/fundingAgency/fundingAgencyLogo/grantNo), `image`, `languages`, `resources[].type/format/encoding`, lat/lon, bounding box, CRS |
+| **Platinum** | 25 | ontology/identity: `@context`, `databusId`, `subject[]` (dataset + resource level), spatial/temporal/extent IRIs |
+| **Module** | 38 | OEP energy-system extension: `moduleEnergySystems` (supply technologies, storage technologies, supply grid, final energy carrier, demand sectors), `moduleMeasurementData`, `moduleDataTransformationSoftware` |
 
-The **OEP Metadata (Iron & Bronze)** section of the questionary
+The **OEP Metadata** section of the questionary
 (`../xml/sections.xml`, attributes under `…/domain/project/dataset/oep/…`)
-asks exactly the Iron and Bronze badged fields; the questionset structure
-mirrors the JSON arrays (contributors, licenses, resources, sources, fields,
-foreign keys). `is_optional=False` is used **only where the schema itself
-requires** a field (`schema.fields[].{name,type,nullable}`, `primaryKey`,
-`foreignKeys[].fields`, `foreignKeys[].reference.{resource,fields}`); all other
-Iron/Bronze fields are optional per the schema (top-level `required` is only
-`["resources"]`). The full field-by-field mapping lives in
-`../rdmo_mapping.md`.
+asks **every badged field of every tier** — Iron, Bronze, Silver, Gold,
+Platinum and Module; the questionset structure mirrors the JSON arrays
+(subject, contributors, licenses, resources, sources, fields, foreign keys,
+energy modules, measurement data, transformation software).
+`is_optional=False` is used **only where the schema itself requires** a field
+(`schema.fields[].{name,type,nullable}`, `primaryKey`, `foreignKeys[].fields`,
+`foreignKeys[].reference.{resource,fields}`); all other fields are optional
+per the schema (top-level `required` is only `["resources"]`). The
+full field-by-field mapping lives in `../rdmo_mapping.md`.
 
 ## Honest caveats
 
@@ -55,10 +60,17 @@ Iron/Bronze fields are optional per the schema (top-level `required` is only
   as documented in `../rdmo_mapping.md`.
 - `$id` says `latest`; pin the exact OEMetadata version when the export mapping
   (FEAT-008) is written.
+- **Schema drift:** upstream re-badges fields between releases (this drop
+  moved fields between Silver/Gold/Platinum and added the `Module` tier plus
+  the top-level `databusId`, `path`, `spatialCoverage`, `referenceDate`,
+  `image` fields). The questionary is grounded in the **paths** of this
+  `schema.json`; if upstream adds paths, re-run the variant workflow
+  (`.agents/skills/rdmo-questionary-variant/SKILL.md`) to extend it.
 
 ## Next step
 
 When the OEP LinkML map (FEAT-008) is written, extend this folder with the
-mapping so it stays the single anchor for the OEP variant; then decide whether
-the Silver/Gold/Platinum badged fields (spatial, temporal, subjects, languages,
-keywords, projectContext details, …) should be asked too.
+mapping so it stays the single anchor for the OEP variant. The questionary
+side is complete (all badged fields are asked); remaining work is the
+export/transform direction (answers → OEMetadata JSON) and pinning the
+OEMetadata version.

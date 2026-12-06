@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/OpenEnergyPlatform/oemetadata/production/oemetadata/latest/schema.json",
+  "$id": "https://raw.githubusercontent.com/OpenEnergyPlatform/oemetadata/production/oemetadata/v2/v21/schema.json",
   "description": "Open Energy Metadata (OEMetadata) - metadata schema",
   "type": "object",
   "required": [
@@ -20,19 +20,32 @@
       "title": "@context",
       "readOnly": true
     },
-    "@id": {
-      "description": "A unique identifier (UUID/DOI) for the collection.",
+    "databusId": {
+      "description": "The identifier of this dataset on the Open Energy Databus, an instance of the DBpedia Databus. The value is the Databus Artifact URI. Assigned by the platform on publication.",
       "type": [
         "string",
         "null"
       ],
       "examples": [
-        "https://databus.openenergyplatform.org/oeplatform/supply/wri_global_power_plant_database/"
+        "https://databus.openenergyplatform.org/oeplatform/supply/wri_global_power_plant_database"
       ],
       "badge": "Platinum",
-      "title": "Dataset Identifier",
+      "title": "Databus Identifier (Dataset)",
       "format": "uri",
+      "pattern": "^(https://databus\\.openenergyplatform\\.org/[^/]+/[^/]+/[^/]+)?$",
       "readOnly": true
+    },
+    "path": {
+      "description": "A unique identifier for the dataset.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "examples": [
+        "https://openenergyplatform.org/database/tables/oemetadata_table_template"
+      ],
+      "badge": "Bronze",
+      "title": "Dataset Name"
     },
     "name": {
       "description": "A filename or database conform dataset name.",
@@ -53,7 +66,7 @@
         "null"
       ],
       "examples": [
-        "OEP OEMetadata"
+        "OEP OEMetadata Dataset"
       ],
       "badge": "Bronze",
       "title": "Dataset Title"
@@ -70,23 +83,49 @@
       "badge": "Bronze",
       "title": "Dataset Description"
     },
-    "topics": {
-      "description": "An array of predefined topics that correspond to the database schemas of the OEP.",
-      "type": "array",
-      "items": {
-        "description": "The topics are used to group the data in the database.",
-        "type": [
-          "string",
-          "null"
-        ],
-        "examples": [
-          "model_draft"
-        ],
-        "badge": "Bronze",
-        "title": "Topic"
-      },
-      "badge": "Bronze",
-      "title": "Topics"
+    "spatialCoverage": {
+      "description": "An object that describes a covered area or region of the dataset.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "description": "The name of the spatial coverage of the dataset.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "examples": [
+            "Europe"
+          ],
+          "badge": "Silver",
+          "title": "Dataset Extent Name"
+        },
+        "id": {
+          "description": "A URI reference for the region of the dataset.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "examples": [
+            "https://www.wikidata.org/wiki/Q458"
+          ],
+          "format": "uri",
+          "badge": "Platinum",
+          "title": "Dataset Extent Identifier"
+        }
+      }
+    },
+    "referenceDate": {
+      "description": "A base year, month or day. The time for which the dataset should be accurate. Date Format is ISO 8601.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "examples": [
+        "2020-01-01"
+      ],
+      "badge": "Silver",
+      "title": "Dataset Reference Date",
+      "format": "date"
     },
     "languages": {
       "description": "An array of languages used within the described data structures (e.g. titles, descriptions) or metadata.",
@@ -149,7 +188,7 @@
             "badge": "Platinum",
             "title": "Subject Name"
           },
-          "@id": {
+          "id": {
             "description": "A unique identifier (URI/IRI) of the ontology class.",
             "type": [
               "string",
@@ -402,7 +441,7 @@
               "null"
             ],
             "examples": [
-              "data and metadata"
+              "dataset, data, metadata"
             ],
             "badge": "Bronze",
             "title": "Object"
@@ -420,11 +459,390 @@
             "title": "Comment"
           }
         },
+        "required": [
+          "title"
+        ],
         "badge": "Bronze",
         "title": "Contributor"
+      }
+    },
+    "moduleEnergySystems": {
+      "description": "An Object that describes the main concepts of an energy system.",
+      "type": "object",
+      "properties": {
+        "supplyTechnologies": {
+          "description": "A supply technology describes how specific technical components and processes are combined to generate or provide energy.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "description": "A class label of the ontology term.",
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "examples": [
+                  "energy transformation"
+                ],
+                "badge": "Module",
+                "title": "Supply Technologies Subject Name"
+              },
+              "@id": {
+                "description": "A unique identifier (URI/IRI) of the ontology class.",
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "examples": [
+                  "https://openenergyplatform.org/ontology/oeo/OEO_00020003"
+                ],
+                "badge": "Module",
+                "title": "Supply Technologies Subject Identifier",
+                "format": "uri"
+              }
+            },
+            "badge": "Module",
+            "title": "Supply Technologies Subject"
+          },
+          "badge": "Module",
+          "title": "Supply Technologies"
+        },
+        "storageTechnologies": {
+          "description": "An energy storage technology describes how energy storage components and energy carriers are combined to charge, store, and discharge energy for temporary use.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "description": "A class label of the ontology term.",
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "examples": [
+                  "energy storage technology"
+                ],
+                "badge": "Module",
+                "title": "Storage Technologies Subject Name"
+              },
+              "@id": {
+                "description": "A unique identifier (URI/IRI) of the ontology class.",
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "examples": [
+                  "https://openenergyplatform.org/ontology/oeo/OEO_00020366"
+                ],
+                "badge": "Module",
+                "title": "Storage Technologies Subject Identifier",
+                "format": "uri"
+              }
+            },
+            "badge": "Module",
+            "title": "Storage Technologies Subject"
+          },
+          "badge": "Module",
+          "title": "Storage Technologies"
+        },
+        "supplyGrid": {
+          "description": "A supply grid is a system of interconnected technical components that together enable the distribution and delivery of energy.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "description": "A class label of the ontology term.",
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "examples": [
+                  "supply grid"
+                ],
+                "badge": "Module",
+                "title": "Supply Grid Subject Name"
+              },
+              "@id": {
+                "description": "A unique identifier (URI/IRI) of the ontology class.",
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "examples": [
+                  "https://openenergyplatform.org/ontology/oeo/OEO_00000200"
+                ],
+                "badge": "Module",
+                "title": "Supply Grid Subject Identifier",
+                "format": "uri"
+              }
+            },
+            "badge": "Module",
+            "title": "Supply Grid Subject"
+          },
+          "badge": "Module",
+          "title": "Supply Grid"
+        },
+        "finalEnergyCarrier": {
+          "description": "A final energy carrier is an energy carrier that is delivered to and directly used by end users without further transformation.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "description": "A class label of the ontology term.",
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "examples": [
+                  "final energy carrier"
+                ],
+                "badge": "Module",
+                "title": "Final Energy Carrier Subject Name"
+              },
+              "@id": {
+                "description": "A unique identifier (URI/IRI) of the ontology class.",
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "examples": [
+                  "https://openenergyplatform.org/ontology/oeo/OEO_00140080"
+                ],
+                "badge": "Module",
+                "title": "Final Energy Carrier Subject Identifier",
+                "format": "uri"
+              }
+            },
+            "badge": "Module",
+            "title": "Final Energy Carrier Subject"
+          },
+          "badge": "Module",
+          "title": "Final Energy Carrier"
+        },
+        "demandSectors": {
+          "description": "An energy demand sector is a sector of the energy system that groups together energy consumers with similar usage characteristics.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "description": "A class label of the ontology term.",
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "examples": [
+                  "energy demand sector"
+                ],
+                "badge": "Module",
+                "title": "Demand Sectors Subject Name"
+              },
+              "@id": {
+                "description": "A unique identifier (URI/IRI) of the ontology class.",
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "examples": [
+                  "https://openenergyplatform.org/ontology/oeo/OEO_00000128"
+                ],
+                "badge": "Module",
+                "title": "Demand Sectors Subject Identifier",
+                "format": "uri"
+              }
+            },
+            "badge": "Module",
+            "title": "Demand Sectors Subject"
+          },
+          "badge": "Module",
+          "title": "Demand Sectors"
+        },
+        "moduleDescription": {
+          "description": "A description of the module. It should be usable as summary information for the module that is described by the metadata.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "examples": [
+            "Example module for an energy system dataset"
+          ],
+          "badge": "Module",
+          "title": "Energy Systems Module Description"
+        }
       },
-      "badge": "Bronze",
-      "title": "Contributors"
+      "badge": "Module",
+      "title": "Energy Systems Module"
+    },
+    "moduleMeasurementData": {
+      "description": "An Object that describes the instruments used in the measurement.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "instrumentIdentifier": {
+            "description": "Unique string that identifies the instrument instance.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "http://hdl.handle.net/21.11157/a9250866-bbec-4542-86b3-a5f78c0c6922"
+            ],
+            "badge": "Module",
+            "title": "Instrument Identifier"
+          },
+          "instrumentPath": {
+            "description": "A landing page that the identifier resolves to.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "https://sms.atmohub.kit.edu/devices/961"
+            ],
+            "badge": "Module",
+            "title": "Instrument Path",
+            "format": "uri"
+          },
+          "instrumentName": {
+            "description": "Name by which the instrument instance is known.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "MFC_001000_02 - Merck KGaA - FC-2926V - DH9806004"
+            ],
+            "badge": "Module",
+            "title": "Instrument Name"
+          },
+          "instrumentOwner": {
+            "description": "Institution(s) responsible for the management of the instrument. This may include the legal owner, the operator, or an institute providing access to the instrument.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "Karlsruhe Institute of Technology (KIT)"
+            ],
+            "badge": "Module",
+            "title": "Instrument Owner"
+          },
+          "manufacturerName": {
+            "description": "Full name of the manufacturer.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "Merck KGaA"
+            ],
+            "badge": "Module",
+            "title": "Manufacturer Name"
+          },
+          "moduleDescription": {
+            "description": "A description of the module. It should be usable as summary information for the module that is described by the metadata.",
+            "type": "string",
+            "examples": [
+              "Example instrument of PIDINST schema."
+            ],
+            "badge": "Module",
+            "title": "Module Description"
+          }
+        },
+        "badge": "Module",
+        "title": "Instrument"
+      },
+      "badge": "Module",
+      "title": "Measurement Data Module"
+    },
+    "moduleDataTransformationSoftware": {
+      "description": "An Object that describes a software used for data transformations.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "softwareName": {
+            "description": "Name of the software.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "open-mastr"
+            ],
+            "badge": "Module",
+            "title": "Software Name"
+          },
+          "softwarePath": {
+            "description": "A link or identifier to download or access the software.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "https://github.com/OpenEnergyPlatform/open-MaStR"
+            ],
+            "badge": "Module",
+            "title": "Software Path"
+          },
+          "softwareVersion": {
+            "description": "The version of the software instance.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "0.17.1"
+            ],
+            "badge": "Module",
+            "title": "Software Version"
+          },
+          "softwareType": {
+            "description": "Type of software application.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "Library"
+            ],
+            "badge": "Module",
+            "title": "Software Type (ERSmeta)"
+          },
+          "programmingLanguage": {
+            "description": "Type of software application.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "Python"
+            ],
+            "badge": "Module",
+            "title": "Software Type (ERSmeta)"
+          },
+          "moduleDescription": {
+            "description": "A description of the module. It should be usable as summary information for the module that is described by the metadata.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "Example data transformation software."
+            ],
+            "badge": "Module",
+            "title": "Module Description"
+          }
+        },
+        "badge": "Module",
+        "title": "Software"
+      },
+      "badge": "Module",
+      "title": "Data Transformation Software Module"
     },
     "datasetLicenses": {
       "description": "An array of objects of licenses under which the described data is provided.",
@@ -507,10 +925,10 @@
           }
         },
         "badge": "Bronze",
-        "title": "License"
+        "title": "Dataset License"
       },
       "badge": "Bronze",
-      "title": "Licenses"
+      "title": "Dataset Licenses"
     },
     "review": {
       "description": "The metadata on the OEP can go through an open peer review process. See the Academy course [Open Peer Review](https://openenergyplatform.github.io/academy/courses/09_peer_review/) for further information.",
@@ -523,7 +941,7 @@
             "null"
           ],
           "examples": [
-            "https://openenergyplatform.org/dataedit/view/model_draft/oep_table_example/open_peer_review/"
+            "https://openenergyplatform.org/database/"
           ],
           "badge": null,
           "title": "Path",
@@ -553,8 +971,8 @@
       "items": {
         "type": "object",
         "properties": {
-          "@id": {
-            "description": "A Uniform Resource Identifier (URI) that links the resource via the OpenEnergyDatabus (DBpedia Databus).",
+          "databusId": {
+            "description": "The identifier of this resource on the Open Energy Databus, an instance of the DBpedia Databus. The value is the Databus Distribution URI of the file, nested inside a Databus Version. Assigned by the platform on publication.",
             "type": [
               "string",
               "null"
@@ -563,7 +981,8 @@
               "https://databus.openenergyplatform.org/oeplatform/supply/wri_global_power_plant_database/2022-11-07/wri_global_power_plant_database_variant=data.csv"
             ],
             "badge": "Platinum",
-            "title": "@Id",
+            "title": "Databus Identifier (Resource)",
+            "pattern": "^(https://databus\\.openenergyplatform\\.org/[^/]+/[^/]+/[^/]+/[^/]+/[^/]+)?$",
             "readOnly": true
           },
           "path": {
@@ -573,10 +992,10 @@
               "null"
             ],
             "examples": [
-              "http://openenergyplatform.org/dataedit/view/model_draft/oemetadata_table_template"
+              "example.csv"
             ],
             "badge": "Bronze",
-            "title": "Path",
+            "title": "Dataset Path",
             "readOnly": true
           },
           "name": {
@@ -586,7 +1005,7 @@
               "null"
             ],
             "examples": [
-              "oemetadata_table_template"
+              "oemetadata_table_example"
             ],
             "badge": "Iron",
             "title": "Name"
@@ -598,7 +1017,7 @@
               "null"
             ],
             "examples": [
-              "OEMetadata Table Template"
+              "OEMetadata Table Example"
             ],
             "badge": "Silver",
             "title": "Title"
@@ -610,7 +1029,7 @@
               "null"
             ],
             "examples": [
-              "Example table used to illustrate the OEMetadata structure and features."
+              "Example metadata and table used to illustrate the OEMetadata structure and features."
             ],
             "badge": "Silver",
             "title": "Description"
@@ -627,6 +1046,24 @@
             "badge": "Bronze",
             "title": "Publication Date",
             "format": "date"
+          },
+          "topics": {
+            "description": "An array of predefined topics that correspond to the database schemas of the OEP.",
+            "type": "array",
+            "items": {
+              "description": "The topics are used to group the data in the database.",
+              "type": [
+                "string",
+                "null"
+              ],
+              "examples": [
+                "model_draft"
+              ],
+              "badge": "Bronze",
+              "title": "Topic"
+            },
+            "badge": "Bronze",
+            "title": "Topics"
           },
           "subject": {
             "description": "An array of objects that references to the subjects of the resource in ontology terms.",
@@ -646,7 +1083,7 @@
                   "badge": "Platinum",
                   "title": "Subject Name"
                 },
-                "@id": {
+                "id": {
                   "description": "A unique identifier (URI/IRI) of the ontology class.",
                   "type": [
                     "string",
@@ -737,11 +1174,11 @@
             "type": "object",
             "properties": {
               "location": {
-                "description": "An object that describes a covered area or region.",
+                "description": "An object that describes the area, region or site covered by the data, either by a postal address, by a reference to an entity in an external knowledge base, or both.",
                 "type": "object",
                 "properties": {
                   "address": {
-                    "description": "An address of the location of the data. May be specified with street name, house number, zip code, and city name.",
+                    "description": "A postal address of the location of the data. May be specified with street name, house number, zip code, and city name.",
                     "type": [
                       "string",
                       "null"
@@ -752,17 +1189,18 @@
                     "badge": "Silver",
                     "title": "Address"
                   },
-                  "@id": {
-                    "description": "A path or URI to a specific location. It can use Wikidata or OpenStreetMap.",
+                  "id": {
+                    "description": "An absolute IRI identifying the location in an external knowledge base. Wikidata concept IRI is preferred. OpenStreetMap elements may be used where no Wikidata item exists.",
                     "type": [
                       "string",
                       "null"
                     ],
                     "examples": [
-                      "https://www.wikidata.org/wiki/Q77077223"
+                      "http://www.wikidata.org/entity/Q77077223"
                     ],
+                    "format": "uri",
                     "badge": "Platinum",
-                    "title": "Address Identifier"
+                    "title": "Location Identifier"
                   },
                   "latitude": {
                     "description": "The latitude (lat) information of the location. Specifies the north / south position of the geometry.",
@@ -808,7 +1246,7 @@
                     "badge": "Silver",
                     "title": "Extent Name"
                   },
-                  "@id": {
+                  "id": {
                     "description": "A URI reference for the region.",
                     "type": [
                       "string",
@@ -846,13 +1284,18 @@
                     "title": "Spatial Resolution Unit"
                   },
                   "boundingBox": {
-                    "description": "The covered area specified by the coordinates of a bounding box. The format is [minLon, minLat, maxLon, maxLat] or [W,S,E,N].",
-                    "type": "array",
+                    "description": "The covered area, specified by the coordinates of a bounding box. Format: [minLon, minLat, maxLon, maxLat] or [W,S,E,N].",
+                    "type": [
+                      "array",
+                      "null"
+                    ],
                     "examples": [
-                      13.08825,
-                      52.33859,
-                      13.76104,
-                      52.6754
+                      [
+                        13.08825,
+                        52.33859,
+                        13.76104,
+                        52.6754
+                      ]
                     ],
                     "items": {
                       "type": "number"
@@ -868,11 +1311,12 @@
                       "string",
                       "null"
                     ],
+                    "pattern": "^(EPSG:[0-9]{4,6})?$",
                     "examples": [
                       "EPSG:4326"
                     ],
                     "badge": "Gold",
-                    "title": " Coordinate Reference System (CRS)"
+                    "title": "Coordinate Reference System (CRS)"
                   }
                 },
                 "badge": "Silver",
@@ -1266,7 +1710,7 @@
               "null"
             ],
             "examples": [
-              "CSV"
+              "csv"
             ],
             "badge": "Gold",
             "title": "Format",
@@ -1380,7 +1824,7 @@
                             "badge": "Platinum",
                             "title": "Is About Name"
                           },
-                          "@id": {
+                          "iri": {
                             "description": "The path of the ontology term (IRI).",
                             "type": [
                               "string",
@@ -1392,6 +1836,26 @@
                             "badge": "Platinum",
                             "title": "Is About Identifier",
                             "format": "uri"
+                          },
+                          "mappingRelation": {
+                            "description": "Using SKOS mapping properties to state mapping (alignment).",
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "enum": [
+                              "skos:exactMatch",
+                              "skos:narrowMatch",
+                              "skos:broadMatch",
+                              "skos:closeMatch",
+                              "skos:relatedMatch",
+                              null
+                            ],
+                            "examples": [
+                              "skos:closeMatch"
+                            ],
+                            "badge": "Platinum",
+                            "title": "Is About SKOS Mapping Relation"
                           }
                         },
                         "badge": "Platinum",
@@ -1430,7 +1894,7 @@
                             "badge": "Platinum",
                             "title": "Value Reference Name"
                           },
-                          "@id": {
+                          "iri": {
                             "description": "The path of the ontology term (IRI) in the column.",
                             "type": [
                               "string",
@@ -1442,6 +1906,18 @@
                             "badge": "Platinum",
                             "title": "Value Reference Identifier",
                             "format": "uri"
+                          },
+                          "mappingRelation": {
+                            "description": "Using SKOS mapping properties to state mapping (alignment).",
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "examples": [
+                              "skos:exactMatch"
+                            ],
+                            "badge": "Platinum",
+                            "title": "Value Reference SKOS Mapping Relation"
                           }
                         },
                         "badge": "Platinum",
@@ -1495,7 +1971,6 @@
                           "null"
                         ],
                         "examples": [
-                          "id",
                           "version"
                         ],
                         "badge": "Iron",
@@ -1515,7 +1990,7 @@
                             "null"
                           ],
                           "examples": [
-                            "model_draft.oep_oemetadata_table_example_version"
+                            "example_version.csv"
                           ],
                           "badge": "Iron",
                           "title": "Foreign Resource"
@@ -1530,7 +2005,6 @@
                               "null"
                             ],
                             "examples": [
-                              "id",
                               "version"
                             ],
                             "badge": "Iron",
@@ -1608,7 +2082,7 @@
                   "null"
                 ],
                 "examples": [
-                  "https://openenergyplatform.org/dataedit/view/model_draft/oep_table_example/open_peer_review/"
+                  "https://openenergyplatform.org/database/"
                 ],
                 "badge": null,
                 "title": "Path",

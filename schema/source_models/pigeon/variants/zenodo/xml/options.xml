@@ -1159,4 +1159,51 @@
         <text lang="en">Other</text>
         <additional_input/>
     </option>
+    <optionset dc:uri="https://kit.edu/terms/options/zenodo_date_types">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>zenodo_date_types</uri_path>
+        <key>zenodo_date_types</key>
+        <title lang="en">Zenodo Date Types</title>
+        <dc:description xml:lang="en">Controlled vocabulary of the type field of Zenodo date intervals (Collected, Valid, Withdrawn).</dc:description>
+        <provider_key></provider_key>
+        <options>
+            <option dc:uri="https://kit.edu/terms/options/option/zenodo_zenodo_date_types_Collected" order="0"/>
+            <option dc:uri="https://kit.edu/terms/options/option/zenodo_zenodo_date_types_Valid" order="1"/>
+            <option dc:uri="https://kit.edu/terms/options/option/zenodo_zenodo_date_types_Withdrawn" order="2"/>
+        </options>
+        <conditions/>
+    </optionset>
+    <option dc:uri="https://kit.edu/terms/options/option/zenodo_zenodo_date_types_Collected">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>option/zenodo_zenodo_date_types_Collected</uri_path>
+        <key>zenodo_zenodo_date_types_Collected</key>
+        <path>zenodo_zenodo_date_types_Collected</path>
+        <order>0</order>
+        <title lang="en">Collected</title>
+        <help lang="en">Zenodo metadata value “Collected”.</help>
+        <text lang="en">Collected</text>
+        <additional_input/>
+    </option>
+    <option dc:uri="https://kit.edu/terms/options/option/zenodo_zenodo_date_types_Valid">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>option/zenodo_zenodo_date_types_Valid</uri_path>
+        <key>zenodo_zenodo_date_types_Valid</key>
+        <path>zenodo_zenodo_date_types_Valid</path>
+        <order>1</order>
+        <title lang="en">Valid</title>
+        <help lang="en">Zenodo metadata value “Valid”.</help>
+        <text lang="en">Valid</text>
+        <additional_input/>
+    </option>
+    <option dc:uri="https://kit.edu/terms/options/option/zenodo_zenodo_date_types_Withdrawn">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>option/zenodo_zenodo_date_types_Withdrawn</uri_path>
+        <key>zenodo_zenodo_date_types_Withdrawn</key>
+        <path>zenodo_zenodo_date_types_Withdrawn</path>
+        <order>2</order>
+        <title lang="en">Withdrawn</title>
+        <help lang="en">Zenodo metadata value “Withdrawn”.</help>
+        <text lang="en">Withdrawn</text>
+        <additional_input/>
+    </option>
 </rdmo>

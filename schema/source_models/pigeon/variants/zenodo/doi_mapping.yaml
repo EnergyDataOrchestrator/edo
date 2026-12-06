@@ -3,7 +3,18 @@
 # Serialises a DOI's DataCite metadata into answers of THIS catalog.
 # Format is documented in ../README.md ("DOI drop-in mapping").
 # Attribute paths are relative to `prefix` and grounded in this variant's
-# xml/attributes.xml (verified 2026-11-30, see rdmo_mapping.md).
+# xml/attributes.xml (verified 2026-11-30, extended 2026-12-06 with the full
+# Zenodo deposit-metadata field set — journal/conference/imprint/partof/
+# thesis/subjects/dates/locations/notes/method/references/prereserve_doi —
+# see rdmo_mapping.md).
+#
+# Scope note: the drop-in plan is built from the fixed intent set in
+# rdmo_steward.doi_plan.build_value_plan (see ../README.md). The catalog now
+# *asks* every Zenodo deposit-metadata field, but only the intents below can
+# be filled automatically; the remaining questions (journal, conference,
+# thesis, subjects, dates, locations, notes, method, references, …) are
+# answered manually or by future engine intents. Unmapped intents are never
+# silently dropped — they surface in the feasibility report.
 
 variant: zenodo
 schema: schema/deposit_metadata.md
@@ -12,24 +23,31 @@ prefix: https://kit.edu/terms/domain/
 intents:
   creator:
     attribute: project/dataset/publication/zenodo/creator/name
+    note: the engine joins DataCite given/family names as "Given Family"; Zenodo expects "Family, Given" — check the value after the drop-in
   abstract:
     attribute: project/dataset/publication/zenodo/description
   keyword:
     attribute: project/dataset/publication/zenodo/keywords
+    note: the question is a repeatable collection — one entry per keyword (collection_index)
   publication_year:
     attribute: project/dataset/publication/zenodo/publication_date
-    note: year only; the attribute expects a publication date
-  publisher: {}
+    note: DataCite gives the year only; the attribute expects a full date (YYYY-MM-DD)
+  publisher:
+    note: Zenodo sets the publisher of the record itself; the deposit metadata has no publisher field
   language:
     attribute: project/dataset/publication/zenodo/language
-  resource_type: {}
-  rights: {}
+  resource_type:
+    note: DataCite resourceTypeGeneral has no defined translation into the zenodo_upload_types options — stays open (no fabricated answers)
+  rights:
+    note: the license question expects a Zenodo SPDX license id (e.g. cc-by-4.0); a DataCite rights name/URI is not one — stays open
   landing_page:
     attribute: project/dataset/publication/zenodo/related_identifier/identifier
+    note: only the identifier is filled; the required relation (e.g. isIdenticalTo) must be chosen manually
   funder_name:
     note: Zenodo asks grant ids, not funder names
   funder_id:
     attribute: project/dataset/publication/zenodo/grant/id
+    note: DataCite fundingReferences beyond the first are not planned by the engine
   dataset_description:
     attribute: project/dataset/publication/zenodo/title
     note: Zenodo deposit title — description text is truncated to it
@@ -37,4 +55,5 @@ intents:
     attribute: project/dataset/publication/zenodo/doi
   license:
     attribute: project/dataset/publication/zenodo/license
-  dataset_repository: {}
+  dataset_repository:
+    note: the repository is implied by the record (Zenodo); the deposit metadata has no repository field

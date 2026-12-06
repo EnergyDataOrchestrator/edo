@@ -130,4 +130,75 @@
         <text lang="en">application/vnd.apache.parquet</text>
         <additional_input/>
     </option>
+    <optionset dc:uri="https://kit.edu/terms/options/oep_skos_mapping_relations">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>oep_skos_mapping_relations</uri_path>
+        <key>oep_skos_mapping_relations</key>
+        <title lang="en">SKOS Mapping Relations</title>
+        <dc:description xml:lang="en">Controlled vocabulary of the OEMetadata isAbout/valueReference mappingRelation field (SKOS mapping properties).</dc:description>
+        <provider_key></provider_key>
+        <options>
+            <option dc:uri="https://kit.edu/terms/options/option/oep_skos_mapping_relations_skos_exactMatch" order="0"/>
+            <option dc:uri="https://kit.edu/terms/options/option/oep_skos_mapping_relations_skos_narrowMatch" order="1"/>
+            <option dc:uri="https://kit.edu/terms/options/option/oep_skos_mapping_relations_skos_broadMatch" order="2"/>
+            <option dc:uri="https://kit.edu/terms/options/option/oep_skos_mapping_relations_skos_closeMatch" order="3"/>
+            <option dc:uri="https://kit.edu/terms/options/option/oep_skos_mapping_relations_skos_relatedMatch" order="4"/>
+        </options>
+        <conditions/>
+    </optionset>
+    <option dc:uri="https://kit.edu/terms/options/option/oep_skos_mapping_relations_skos_exactMatch">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>option/oep_skos_mapping_relations_skos_exactMatch</uri_path>
+        <key>oep_skos_mapping_relations_skos_exactMatch</key>
+        <path>oep_skos_mapping_relations_skos_exactMatch</path>
+        <order>0</order>
+        <title lang="en">skos:exactMatch</title>
+        <help lang="en">SKOS mapping relation “skos:exactMatch” (OEMetadata mappingRelation).</help>
+        <text lang="en">skos:exactMatch</text>
+        <additional_input/>
+    </option>
+    <option dc:uri="https://kit.edu/terms/options/option/oep_skos_mapping_relations_skos_narrowMatch">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>option/oep_skos_mapping_relations_skos_narrowMatch</uri_path>
+        <key>oep_skos_mapping_relations_skos_narrowMatch</key>
+        <path>oep_skos_mapping_relations_skos_narrowMatch</path>
+        <order>1</order>
+        <title lang="en">skos:narrowMatch</title>
+        <help lang="en">SKOS mapping relation “skos:narrowMatch” (OEMetadata mappingRelation).</help>
+        <text lang="en">skos:narrowMatch</text>
+        <additional_input/>
+    </option>
+    <option dc:uri="https://kit.edu/terms/options/option/oep_skos_mapping_relations_skos_broadMatch">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>option/oep_skos_mapping_relations_skos_broadMatch</uri_path>
+        <key>oep_skos_mapping_relations_skos_broadMatch</key>
+        <path>oep_skos_mapping_relations_skos_broadMatch</path>
+        <order>2</order>
+        <title lang="en">skos:broadMatch</title>
+        <help lang="en">SKOS mapping relation “skos:broadMatch” (OEMetadata mappingRelation).</help>
+        <text lang="en">skos:broadMatch</text>
+        <additional_input/>
+    </option>
+    <option dc:uri="https://kit.edu/terms/options/option/oep_skos_mapping_relations_skos_closeMatch">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>option/oep_skos_mapping_relations_skos_closeMatch</uri_path>
+        <key>oep_skos_mapping_relations_skos_closeMatch</key>
+        <path>oep_skos_mapping_relations_skos_closeMatch</path>
+        <order>3</order>
+        <title lang="en">skos:closeMatch</title>
+        <help lang="en">SKOS mapping relation “skos:closeMatch” (OEMetadata mappingRelation).</help>
+        <text lang="en">skos:closeMatch</text>
+        <additional_input/>
+    </option>
+    <option dc:uri="https://kit.edu/terms/options/option/oep_skos_mapping_relations_skos_relatedMatch">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>option/oep_skos_mapping_relations_skos_relatedMatch</uri_path>
+        <key>oep_skos_mapping_relations_skos_relatedMatch</key>
+        <path>oep_skos_mapping_relations_skos_relatedMatch</path>
+        <order>4</order>
+        <title lang="en">skos:relatedMatch</title>
+        <help lang="en">SKOS mapping relation “skos:relatedMatch” (OEMetadata mappingRelation).</help>
+        <text lang="en">skos:relatedMatch</text>
+        <additional_input/>
+    </option>
 </rdmo>

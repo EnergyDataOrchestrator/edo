@@ -17,10 +17,10 @@ schema (`../pigeon-schema.yaml`) — see `../README.md` for the layering.
 
 | folder | RDMO catalog (title) | catalog URI | scope |
 |---|---|---|---|
-| `oep/` | OEP Catalog | `…/questions/catalog/pigeon` | full: Publication Target + Instrument Identification + repeatable Dataset Description (OEP/maDMP) + OEP Metadata (Iron & Bronze badged OEMetadata fields) |
-| `kit/` | KIT Publication Catalog | `…/questions/catalog/pigeon_kit` | Publication Target + Instrument Identification + RADAR Publication Record (mandatory fields per RADAR 9.3) |
+| `oep/` | OEP Catalog | `…/questions/catalog/pigeon` | full: Publication Target + Instrument Identification + repeatable Dataset Description (OEP/maDMP) + OEP Metadata (the full badged OEMetadata field set: Iron/Bronze/Silver/Gold/Platinum + energy-system Module tier) |
+| `kit/` | KIT Publication Catalog | `…/questions/catalog/pigeon_kit` | Publication Target + Instrument Identification + RADAR Publication Record (the full RADAR 9.3 metadata record incl. the RadarTypes.xsd controlled vocabularies) |
 | `dublin-core/` | Dublin-Core Catalog | `…/questions/catalog/pigeon_dc` | same sections as OEP, grounded in the Simple Dublin-Core schema |
-| `zenodo/` | Zenodo Deposit Catalog | `…/questions/catalog/pigeon_zenodo` | Publication Target + Instrument Identification + Zenodo Deposit Record (deposit metadata Zenodo requires + related material/funding) |
+| `zenodo/` | Zenodo Deposit Catalog | `…/questions/catalog/pigeon_zenodo` | Publication Target + Instrument Identification + Zenodo Deposit Record (the full documented deposit metadata field set: required fields + journal/conference/book/thesis metadata, subjects, locations, dates, method, references, related material, funding, notes) |
 
 All URIs live under the internal namespace `https://kit.edu/terms`.
 
@@ -90,11 +90,15 @@ Rules:
 variants (they define the `kit.edu/terms` domain/option extension used by
 every variant; only the section wiring and catalog differ). This is no longer
 true: the **kit** variant now carries its own additions — the `radar/*`
-attribute subtree (RADAR Publication Record) and the `identifier_types` option
-set — and its option-set titles are de-Pigeoned. The **zenodo** variant
+attribute subtree (the full RADAR 9.3 publication record), the
+`identifier_types` option set and the fourteen `kit_*` RADAR vocabulary
+option sets — and its option-set titles are de-Pigeoned. The **zenodo** variant
 carries the `publication/zenodo/*` attribute subtree and the six
-`zenodo_*` option sets. OEP and Dublin-Core still
-share identical copies of the original files. **Any change to the shared
+`zenodo_*` option sets. The **OEP** variant now also carries its own
+extensions — the `oep/*` attribute subtree (the badged OEMetadata fields incl.
+the Module tier) and the `oep_skos_mapping_relations` option set — while
+Dublin-Core still shares the original identical copies of the primitive
+files. **Any change to the shared
 primitive subtrees (publication, instrument, distribution, column, data
 formats, platforms) must still be replicated to all variants**;
 `test_xml_files_resolve_to_existing_sources` in the TUI package guards
@@ -114,7 +118,7 @@ graph TD
     CAT --> S2[Section: Instrument Identification]
     CAT --> S3[Section: Dataset Description - OEP / Dublin-Core only]
     CAT --> S4[Section: RADAR Publication Record - KIT only]
-    CAT --> S5[Section: OEP Metadata Iron and Bronze - OEP only]
+    CAT --> S5[Section: OEP Metadata - OEP only]
     CAT --> S6[Section: Zenodo Deposit Record - Zenodo only]
 
     S1 --> P1[Page: Target platform]

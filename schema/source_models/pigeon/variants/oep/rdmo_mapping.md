@@ -4,17 +4,21 @@ The **OEP variant** (catalog `https://kit.edu/terms/questions/catalog/pigeon`,
 shown in RDMO as **“OEP Catalog”**) is the full questionary: it covers the
 Publication Target, Instrument Identification, a repeatable **Dataset
 Description** section whose answers feed an OEP / maDMP-style dataset
-description, and the **OEP Metadata (Iron & Bronze)** section asking every
-OEMetadata field badged **Iron** or **Bronze** (see `schema/README.md`).
+description, and the **OEP Metadata** section asking **every badged OEMetadata
+field** — Iron, Bronze, Silver, Gold, Platinum *and* the Module tier (see
+`schema/README.md`).
 
-## OEP Metadata (Iron & Bronze)
+## OEP Metadata (all badges)
 
 The **OEP Metadata** section mirrors the OEMetadata JSON schema
-(`schema/schema.json`) for all Iron and Bronze badged fields. Attributes sit
+(`schema/schema.json`) for **all badged fields**. Attributes sit
 under the parent `project/dataset/oep/…`; the questionset structure mirrors
 the JSON arrays (repeatable questionsets), and structural 1:1 JSON objects
-(`embargoPeriod`, `schema`, `projectContext`) are kept as attribute-path
-segments while their leaves are asked directly.
+(`embargoPeriod`, `schema`, `projectContext`, `spatialCoverage`, `spatial`,
+`temporal`, `dialect`, `moduleEnergySystems`) are kept as attribute-path
+segments while their leaves are asked directly. The only schema fields **not**
+asked are the unbadged structural ones (`review`, `metaMetadata`) and the
+top-level array/aggregate containers themselves.
 
 ### Page “Dataset”
 
@@ -78,6 +82,96 @@ Nested repeatable questionsets:
   *(multi-value, required)*, plus a nested **Reference** questionset
   (`…/foreign_keys/reference/{resource,fields}`, both required, `fields`
   multi-value) — Iron (`resources[].schema.foreignKeys[]`).
+- **Subject** (`…/oep/resources/subject`): name + id (IRI) in ontology terms —
+  Platinum (`resources[].subject[]`).
+- **Timeseries** (`…/oep/resources/temporal/timeseries`): start, end,
+  resolution value/unit, alignment, aggregation type — Silver
+  (`resources[].temporal.timeseries[]`).
+
+Additional direct questions on each resource (Silver/Gold/Platinum tiers):
+
+| Question | RDMO attribute | Badge | OEMetadata path |
+|---|---|---|---|
+| What is the human-readable title of this resource? | `…/oep/resources/title` | Silver | `resources[].title` |
+| Please describe this resource. *(textarea)* | `…/oep/resources/description` | Silver | `resources[].description` |
+| What is the identifier of this resource on the Open Energy Databus? | `…/oep/resources/databus_id` | Platinum | `resources[].databusId` |
+| What is the type of this resource (e.g. 'table')? | `…/oep/resources/type` | Gold | `resources[].type` |
+| What is the file format of this resource? | `…/oep/resources/format` | Gold | `resources[].format` |
+| Which character encoding does this resource use? | `…/oep/resources/encoding` | Gold | `resources[].encoding` |
+| Which predefined OEP topic(s) does this resource belong to? *(multi-value)* | `…/oep/resources/topics` | Bronze | `resources[].topics[]` |
+| Which freely selectable keywords describe this resource? *(multi-value)* | `…/oep/resources/keywords` | Silver | `resources[].keywords[]` |
+| What is the reference date of this resource? *(ISO 8601)* | `…/oep/resources/temporal/reference_date` | Silver | `resources[].temporal.referenceDate` |
+| What is the postal address of the location of this resource? | `…/oep/resources/spatial/location/address` | Silver | `resources[].spatial.location.address` |
+| Which IRI (e.g. Wikidata) identifies the location? *(url)* | `…/oep/resources/spatial/location/id` | Platinum | `resources[].spatial.location.id` |
+| What is the latitude of the location? | `…/oep/resources/spatial/location/latitude` | Gold | `resources[].spatial.location.latitude` |
+| What is the longitude of the location? | `…/oep/resources/spatial/location/longitude` | Gold | `resources[].spatial.location.longitude` |
+| What is the name of the region covered by this resource? | `…/oep/resources/spatial/extent/name` | Silver | `resources[].spatial.extent.name` |
+| What is the URI reference for the region? *(url)* | `…/oep/resources/spatial/extent/id` | Platinum | `resources[].spatial.extent.id` |
+| What is the value of the spatial resolution? | `…/oep/resources/spatial/extent/resolution_value` | Silver | `resources[].spatial.extent.resolutionValue` |
+| What is the unit of the spatial resolution? | `…/oep/resources/spatial/extent/resolution_unit` | Silver | `resources[].spatial.extent.resolutionUnit` |
+| Which bounding box [minLon, minLat, maxLon, maxLat] covers this resource? | `…/oep/resources/spatial/extent/bounding_box` | Gold | `resources[].spatial.extent.boundingBox[]` |
+| Which coordinate reference system (EPSG code) applies? | `…/oep/resources/spatial/extent/crs` | Gold | `resources[].spatial.extent.crs` |
+| Which character sequence separates the fields of this resource? | `…/oep/resources/dialect/delimiter` | Silver | `resources[].dialect.delimiter` |
+| Which symbol separates the integer from the fractional part of numbers? | `…/oep/resources/dialect/decimal_separator` | Silver | `resources[].dialect.decimalSeparator` |
+
+### Page “Context & Coverage” — dataset-level Silver/Gold/Platinum fields
+
+| Question | RDMO attribute | Widget | Badge | OEMetadata path |
+|---|---|---|---|---|
+| What is the unique identifier (path) of the dataset? | `…/oep/path` | text | Bronze | `path` |
+| What is the identifier of this dataset on the Open Energy Databus? | `…/oep/databus_id` | text | Platinum | `databusId` |
+| What is the @context IRI explaining the metadata keys in ontology terms? | `…/oep/at_context` | text (url) | Platinum | `@context` |
+| What is the name of the spatial coverage of the dataset? | `…/oep/spatial_coverage/name` | text | Silver | `spatialCoverage.name` |
+| What is the URI reference for the region covered by the dataset? | `…/oep/spatial_coverage/id` | text (url) | Platinum | `spatialCoverage.id` |
+| What is the reference date of the dataset? *(ISO 8601)* | `…/oep/reference_date` | text | Silver | `referenceDate` |
+| Which version string identifies this dataset? | `…/oep/version` | text | Silver | `version` |
+| Which image should be used for this data package (URL)? | `…/oep/image` | text (url) | Gold | `image` |
+| Which language(s) are used in the data structures or metadata? *(multi-value)* | `…/oep/languages` | text | Gold | `languages[]` |
+| Which freely selectable keywords describe this dataset? *(multi-value)* | `…/oep/keywords` | text | Silver | `keywords[]` |
+
+plus a repeatable **Subject** questionset (`…/oep/subject`): name + id (IRI)
+in ontology terms — Platinum (`subject[]`).
+
+### Page “Project Context” — Gold projectContext fields
+
+All attributes under `…/oep/project_context/…` (`projectContext.*`):
+
+| Question | RDMO attribute | Widget | Badge | OEMetadata path |
+|---|---|---|---|---|
+| What is the title of the project associated with this dataset? | `…/oep/project_context/title` | text | Gold | `projectContext.title` |
+| What is the homepage URL of the project? | `…/oep/project_context/homepage` | text (url) | Gold | `projectContext.homepage` |
+| What is the URL of the project documentation? | `…/oep/project_context/documentation` | text (url) | Gold | `projectContext.documentation` |
+| What is the URL of the project's source code? | `…/oep/project_context/source_code` | text (url) | Gold | `projectContext.sourceCode` |
+| What is the URL of the publisher's logo? | `…/oep/project_context/publisher_logo` | text (url) | Gold | `projectContext.publisherLogo` |
+| Who can be contacted about this dataset (email or GitHub handle)? | `…/oep/project_context/contact` | text | Gold | `projectContext.contact` |
+| Which entity provides the funding for this project? | `…/oep/project_context/funding_agency` | text | Gold | `projectContext.fundingAgency` |
+| What is the URL of the funding agency's logo? | `…/oep/project_context/funding_agency_logo` | text (url) | Gold | `projectContext.fundingAgencyLogo` |
+| What is the grant number assigned by the funding agency? | `…/oep/project_context/grant_no` | text | Gold | `projectContext.grantNo` |
+
+(`projectContext.publisher` — Bronze — is asked on the “Dataset” page.)
+
+### Page “Energy Modules” — Module-tier OEMetadata extensions
+
+The Module badge labels the OEP energy-system extension fields. The page asks
+`moduleEnergySystems.moduleDescription` directly and wires the arrays as
+repeatable questionsets, each with `name` + ontology `@id` (`at_id`):
+
+| Questionset | RDMO attribute | OEMetadata path |
+|---|---|---|
+| Supply Technology | `…/oep/module_energy_systems/supply_technologies` | `moduleEnergySystems.supplyTechnologies[]` |
+| Storage Technology | `…/oep/module_energy_systems/storage_technologies` | `moduleEnergySystems.storageTechnologies[]` |
+| Supply Grid | `…/oep/module_energy_systems/supply_grid` | `moduleEnergySystems.supplyGrid[]` |
+| Final Energy Carrier | `…/oep/module_energy_systems/final_energy_carrier` | `moduleEnergySystems.finalEnergyCarrier[]` |
+| Demand Sector | `…/oep/module_energy_systems/demand_sectors` | `moduleEnergySystems.demandSectors[]` |
+
+plus two repeatable questionsets for the other Module objects:
+
+- **Measurement Data** (`…/oep/module_measurement_data`):
+  instrument identifier/name/path/owner, manufacturer name, module description
+  (`moduleMeasurementData[]`).
+- **Transformation Software** (`…/oep/module_data_transformation_software`):
+  software name/path/version/type, programming language, module description
+  (`moduleDataTransformationSoftware[]`).
 
 ### Requiredness and honesty notes
 
@@ -87,15 +181,31 @@ Nested repeatable questionsets:
   The schema’s top-level `required` is only `["resources"]`, so dataset
   `name`/`title`/`description` stay optional even though they are Iron/Bronze
   — an OEP upload in practice needs them, but the questionary follows the
-  schema, not folklore.
-- **Silver, Gold and Platinum badged fields are not asked** (spatial, temporal,
-  subjects, languages, keywords, projectContext details, metaMetadata, …);
-  documented as future work in `schema/README.md`.
-- No enums exist in the schema for `topics`, `roles`, license `name` or field
-  `type`, so they are free text; controlled option sets can be added when the
-  OEP vocabularies are pinned.
-- The badge tier counts used for this mapping are recorded in
-  `schema/README.md` (Iron 14, Bronze 53, Silver 27, Gold 22, Platinum 22).
+  schema, not folklore. **Every** Silver/Gold/Platinum/Module field is asked
+  optional — none of them is in a schema `required` list.
+- The only controlled vocabulary in the schema is
+  `schema.fields[].isAbout[].mappingRelation`
+  (`skos:exactMatch / skos:narrowMatch / skos:broadMatch / skos:closeMatch /
+  skos:relatedMatch`); it is asked as a select backed by the
+  `oep_skos_mapping_relations` option set (`xml/options.xml`). The same option
+  set also backs `valueReference[].mappingRelation` (the schema defines no
+  enum there — both questions offer the SKOS set).
+- No enums exist for `topics`, `roles`, license `name`, field `type`, resource
+  `format`/`encoding`, so they stay free text; controlled option sets can be
+  added when the OEP vocabularies are pinned.
+- Badge counts drift between OEMetadata releases — the counts used for this
+  mapping are recorded in `schema/README.md` (as parsed 2026-12-06: Iron 14,
+  Bronze 53, Silver 29, Gold 22, Platinum 25, Module 38). The **questionary
+  follows the schema paths, not the badge counts**, so a badge re-labelling in
+  a future OEMetadata drop only affects the badge labels shown in question
+  texts, not the structure.
+- Dates (`publicationDate`, `embargoPeriod.start/end`, `referenceDate`,
+  `contributors.date`) are plain text questions (ISO 8601 noted in the
+  question text); a date widget can be introduced when the export format is
+  fixed (FEAT-008).
+- The schema has **no instrument/platform elements** — the Publication Target
+  and Instrument Identification sections stay EDO-internal (routing/
+  provenance), as documented below.
 
 ## How the questionary maps onto the RDMO domain
 

@@ -2,11 +2,12 @@
 <rdmo xmlns:dc="http://purl.org/dc/elements/1.1/" created="2026-11-30T12:00:00.000000+02:00" required="2.1.0" version="2.4.0">
 
     <!-- Zenodo Deposit Record: collects the deposit metadata Zenodo
-         requires (plus the most valuable optional fields), as derived
-         from the Zenodo deposit metadata documentation (see
-         ../schema/README.md). The shared Publication Target / Instrument
-         Identification sections are re-defined here (get-or-create
-         makes them shared by URI). -->
+         requires plus the full optional field set (journal, conference,
+         book/imprint, thesis, subjects, dates, locations, notes, method,
+         references, prereserved DOI), as derived from the Zenodo deposit
+         metadata documentation (see ../schema/README.md). The shared
+         Publication Target / Instrument Identification sections are
+         re-defined here (get-or-create makes them shared by URI). -->
 
     <section dc:uri="https://kit.edu/terms/questions/sections/pigeon_publication_settings">
         <uri_prefix>https://kit.edu/terms</uri_prefix>
@@ -96,6 +97,12 @@
             <page dc:uri="https://kit.edu/terms/questions/pages/pigeon_zenodo_page_access" order="3"/>
             <page dc:uri="https://kit.edu/terms/questions/pages/pigeon_zenodo_page_related" order="4"/>
             <page dc:uri="https://kit.edu/terms/questions/pages/pigeon_zenodo_page_funding" order="5"/>
+            <page dc:uri="https://kit.edu/terms/questions/pages/pigeon_zenodo_page_journal" order="6"/>
+            <page dc:uri="https://kit.edu/terms/questions/pages/pigeon_zenodo_page_conference" order="7"/>
+            <page dc:uri="https://kit.edu/terms/questions/pages/pigeon_zenodo_page_book" order="8"/>
+            <page dc:uri="https://kit.edu/terms/questions/pages/pigeon_zenodo_page_thesis" order="9"/>
+            <page dc:uri="https://kit.edu/terms/questions/pages/pigeon_zenodo_page_context" order="10"/>
+            <page dc:uri="https://kit.edu/terms/questions/pages/pigeon_zenodo_page_notes" order="11"/>
         </pages>
     </section>
     <page dc:uri="https://kit.edu/terms/questions/pages/pigeon_zenodo_page_type">
@@ -188,8 +195,9 @@
             <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_description" order="2"/>
             <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_keywords" order="3"/>
             <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_doi" order="4"/>
-            <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_version" order="5"/>
-            <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_language" order="6"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_prereserve_doi" order="5"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_version" order="6"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_language" order="7"/>
         </questions>
     </page>
     <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_title">
@@ -250,9 +258,9 @@
         <uri_prefix>https://kit.edu/terms</uri_prefix>
         <uri_path>pigeon_zenodo_keywords</uri_path>
         <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/keywords"/>
-        <is_collection>False</is_collection>
+        <is_collection>True</is_collection>
         <is_optional>True</is_optional>
-        <text lang="en">Which free-form keywords describe this deposit? (comma-separated)</text>
+        <text lang="en">Which free-form keywords describe this deposit? (one keyword per entry)</text>
         <verbose_name lang="en">keyword</verbose_name>
         <verbose_name_plural lang="en">keywords</verbose_name_plural>
         <widget_type>text</widget_type>
@@ -718,6 +726,800 @@
         <text lang="en">What is the identifier of the Zenodo community? (required)</text>
         <verbose_name lang="en">community identifier</verbose_name>
         <verbose_name_plural lang="en">community identifiers</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_prereserve_doi">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_zenodo_prereserve_doi</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/prereserve_doi"/>
+        <is_collection>False</is_collection>
+        <is_optional>True</is_optional>
+        <text lang="en">Should Zenodo pre-reserve a DOI for this deposit? (useful when the DOI must be cited in the deposited files or communicated to a publisher before publishing)</text>
+        <verbose_name lang="en">pre-reserve DOI</verbose_name>
+        <verbose_name_plural lang="en">pre-reserve DOIs</verbose_name_plural>
+        <widget_type>yesno</widget_type>
+        <value_type>boolean</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <page dc:uri="https://kit.edu/terms/questions/pages/pigeon_zenodo_page_journal">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pages/pigeon_zenodo_page_journal</uri_path>
+        <is_collection>False</is_collection>
+        <title lang="en">Journal Publication</title>
+        <short_title lang="en">Journal</short_title>
+        <help lang="en">Only relevant when this deposit is a published journal article: the bibliographic details of the journal.</help>
+        <questionsets>
+        </questionsets>
+        <questions>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_journal_title" order="0"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_journal_volume" order="1"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_journal_issue" order="2"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_journal_pages" order="3"/>
+        </questions>
+    </page>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_journal_title">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_zenodo_journal_title</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/journal_title"/>
+        <is_collection>False</is_collection>
+        <is_optional>True</is_optional>
+        <text lang="en">What is the title of the journal this deposit was published in?</text>
+        <verbose_name lang="en">journal title</verbose_name>
+        <verbose_name_plural lang="en">journal titles</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_journal_volume">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_zenodo_journal_volume</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/journal_volume"/>
+        <is_collection>False</is_collection>
+        <is_optional>True</is_optional>
+        <text lang="en">What is the volume of the journal?</text>
+        <verbose_name lang="en">journal volume</verbose_name>
+        <verbose_name_plural lang="en">journal volumes</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_journal_issue">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_zenodo_journal_issue</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/journal_issue"/>
+        <is_collection>False</is_collection>
+        <is_optional>True</is_optional>
+        <text lang="en">What is the issue of the journal?</text>
+        <verbose_name lang="en">journal issue</verbose_name>
+        <verbose_name_plural lang="en">journal issues</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_journal_pages">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_zenodo_journal_pages</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/journal_pages"/>
+        <is_collection>False</is_collection>
+        <is_optional>True</is_optional>
+        <text lang="en">Which pages of the journal does the article span? (e.g. 105-120)</text>
+        <verbose_name lang="en">journal pages</verbose_name>
+        <verbose_name_plural lang="en">journal pages</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <page dc:uri="https://kit.edu/terms/questions/pages/pigeon_zenodo_page_conference">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pages/pigeon_zenodo_page_conference</uri_path>
+        <is_collection>False</is_collection>
+        <title lang="en">Conference Publication</title>
+        <short_title lang="en">Conference</short_title>
+        <help lang="en">Only relevant for conference-related deposits. Zenodo requires the conference title or acronym whenever dates, place or session are given.</help>
+        <questionsets>
+        </questionsets>
+        <questions>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_conference_title" order="0"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_conference_acronym" order="1"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_conference_dates" order="2"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_conference_place" order="3"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_conference_url" order="4"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_conference_session" order="5"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_conference_session_part" order="6"/>
+        </questions>
+    </page>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_conference_title">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_zenodo_conference_title</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/conference_title"/>
+        <is_collection>False</is_collection>
+        <is_optional>True</is_optional>
+        <text lang="en">What is the title of the conference? (e.g. 20th International Conference on Computing in High Energy and Nuclear Physics)</text>
+        <verbose_name lang="en">conference title</verbose_name>
+        <verbose_name_plural lang="en">conference titles</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_conference_acronym">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_zenodo_conference_acronym</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/conference_acronym"/>
+        <is_collection>False</is_collection>
+        <is_optional>True</is_optional>
+        <text lang="en">What is the acronym of the conference? (e.g. CHEP'13)</text>
+        <verbose_name lang="en">conference acronym</verbose_name>
+        <verbose_name_plural lang="en">conference acronyms</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_conference_dates">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_zenodo_conference_dates</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/conference_dates"/>
+        <is_collection>False</is_collection>
+        <is_optional>True</is_optional>
+        <text lang="en">When did the conference take place? (e.g. 14-18 October 2013)</text>
+        <verbose_name lang="en">conference dates</verbose_name>
+        <verbose_name_plural lang="en">conference dates</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_conference_place">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_zenodo_conference_place</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/conference_place"/>
+        <is_collection>False</is_collection>
+        <is_optional>True</is_optional>
+        <text lang="en">Where did the conference take place? (format: city, country — e.g. Amsterdam, The Netherlands)</text>
+        <verbose_name lang="en">conference place</verbose_name>
+        <verbose_name_plural lang="en">conference places</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_conference_url">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_zenodo_conference_url</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/conference_url"/>
+        <is_collection>False</is_collection>
+        <is_optional>True</is_optional>
+        <text lang="en">What is the URL of the conference? (e.g. http://www.chep2013.org/)</text>
+        <verbose_name lang="en">conference URL</verbose_name>
+        <verbose_name_plural lang="en">conference URLs</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_conference_session">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_zenodo_conference_session</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/conference_session"/>
+        <is_collection>False</is_collection>
+        <is_optional>True</is_optional>
+        <text lang="en">Which session within the conference does this deposit belong to? (e.g. VI)</text>
+        <verbose_name lang="en">conference session</verbose_name>
+        <verbose_name_plural lang="en">conference sessions</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_conference_session_part">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_zenodo_conference_session_part</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/conference_session_part"/>
+        <is_collection>False</is_collection>
+        <is_optional>True</is_optional>
+        <text lang="en">Which part within the session does this deposit belong to? (e.g. 1)</text>
+        <verbose_name lang="en">conference session part</verbose_name>
+        <verbose_name_plural lang="en">conference session parts</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <page dc:uri="https://kit.edu/terms/questions/pages/pigeon_zenodo_page_book">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pages/pigeon_zenodo_page_book</uri_path>
+        <is_collection>False</is_collection>
+        <title lang="en">Book, Report &amp; Part-of</title>
+        <short_title lang="en">Book &amp; Report</short_title>
+        <help lang="en">Only relevant for books, reports and book chapters: the imprint of the publication and the book a chapter is part of.</help>
+        <questionsets>
+        </questionsets>
+        <questions>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_imprint_publisher" order="0"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_imprint_place" order="1"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_imprint_isbn" order="2"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_partof_title" order="3"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_partof_pages" order="4"/>
+        </questions>
+    </page>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_imprint_publisher">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_zenodo_imprint_publisher</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/imprint_publisher"/>
+        <is_collection>False</is_collection>
+        <is_optional>True</is_optional>
+        <text lang="en">Who is the publisher of the book/report/chapter?</text>
+        <verbose_name lang="en">imprint publisher</verbose_name>
+        <verbose_name_plural lang="en">imprint publishers</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_imprint_place">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_zenodo_imprint_place</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/imprint_place"/>
+        <is_collection>False</is_collection>
+        <is_optional>True</is_optional>
+        <text lang="en">Where was the book/report/chapter published? (format: city, country)</text>
+        <verbose_name lang="en">imprint place</verbose_name>
+        <verbose_name_plural lang="en">imprint places</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_imprint_isbn">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_zenodo_imprint_isbn</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/imprint_isbn"/>
+        <is_collection>False</is_collection>
+        <is_optional>True</is_optional>
+        <text lang="en">What is the ISBN of the book/report?</text>
+        <verbose_name lang="en">imprint ISBN</verbose_name>
+        <verbose_name_plural lang="en">imprint ISBNs</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_partof_title">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_zenodo_partof_title</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/partof_title"/>
+        <is_collection>False</is_collection>
+        <is_optional>True</is_optional>
+        <text lang="en">What is the title of the book this chapter is part of?</text>
+        <verbose_name lang="en">part-of title</verbose_name>
+        <verbose_name_plural lang="en">part-of titles</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_partof_pages">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_zenodo_partof_pages</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/partof_pages"/>
+        <is_collection>False</is_collection>
+        <is_optional>True</is_optional>
+        <text lang="en">Which pages of the book does the chapter span?</text>
+        <verbose_name lang="en">part-of pages</verbose_name>
+        <verbose_name_plural lang="en">part-of pages</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <page dc:uri="https://kit.edu/terms/questions/pages/pigeon_zenodo_page_thesis">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pages/pigeon_zenodo_page_thesis</uri_path>
+        <is_collection>False</is_collection>
+        <title lang="en">Thesis</title>
+        <short_title lang="en">Thesis</short_title>
+        <help lang="en">Only relevant for theses: the awarding university and the supervisors of the thesis.</help>
+        <questionsets>
+            <questionset dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_thesis_supervisor_set" order="0"/>
+        </questionsets>
+        <questions>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_thesis_university" order="0"/>
+        </questions>
+    </page>
+    <questionset dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_thesis_supervisor_set">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_zenodo_thesis_supervisor_set</uri_path>
+        <key>pigeon_zenodo_thesis_supervisor_set</key>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/thesis_supervisor"/>
+        <is_collection>True</is_collection>
+        <title lang="en">Thesis supervisor</title>
+        <verbose_name lang="en">thesis supervisor</verbose_name>
+        <verbose_name_plural lang="en">thesis supervisors</verbose_name_plural>
+        <conditions/>
+        <questions>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_thesis_supervisor_name" order="0"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_thesis_supervisor_affiliation" order="1"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_thesis_supervisor_orcid" order="2"/>
+        </questions>
+    </questionset>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_thesis_university">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_zenodo_thesis_university</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/thesis_university"/>
+        <is_collection>False</is_collection>
+        <is_optional>True</is_optional>
+        <text lang="en">Which university awarded the thesis?</text>
+        <verbose_name lang="en">thesis university</verbose_name>
+        <verbose_name_plural lang="en">thesis universities</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_thesis_supervisor_name">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_zenodo_thesis_supervisor_name</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/thesis_supervisor/name"/>
+        <is_collection>True</is_collection>
+        <is_optional>False</is_optional>
+        <text lang="en">What is the name of this thesis supervisor? (format: Family name, Given names — required)</text>
+        <verbose_name lang="en">supervisor name</verbose_name>
+        <verbose_name_plural lang="en">supervisor names</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_thesis_supervisor_affiliation">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_zenodo_thesis_supervisor_affiliation</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/thesis_supervisor/affiliation"/>
+        <is_collection>True</is_collection>
+        <is_optional>True</is_optional>
+        <text lang="en">What is the affiliation of this thesis supervisor?</text>
+        <verbose_name lang="en">supervisor affiliation</verbose_name>
+        <verbose_name_plural lang="en">supervisor affiliations</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_thesis_supervisor_orcid">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_zenodo_thesis_supervisor_orcid</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/thesis_supervisor/orcid"/>
+        <is_collection>True</is_collection>
+        <is_optional>True</is_optional>
+        <text lang="en">What is the ORCID of this thesis supervisor?</text>
+        <verbose_name lang="en">supervisor ORCID</verbose_name>
+        <verbose_name_plural lang="en">supervisor ORCIDs</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <page dc:uri="https://kit.edu/terms/questions/pages/pigeon_zenodo_page_context">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pages/pigeon_zenodo_page_context</uri_path>
+        <is_collection>False</is_collection>
+        <title lang="en">Subjects, Dates &amp; Locations</title>
+        <short_title lang="en">Context</short_title>
+        <help lang="en">Optional context of the deposit: subjects from a taxonomy or controlled vocabulary, the date intervals of the underlying research, and the geographic locations the data relates to.</help>
+        <questionsets>
+            <questionset dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_subject_set" order="0"/>
+            <questionset dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_date_set" order="1"/>
+            <questionset dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_location_set" order="2"/>
+        </questionsets>
+        <questions>
+        </questions>
+    </page>
+    <questionset dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_subject_set">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_zenodo_subject_set</uri_path>
+        <key>pigeon_zenodo_subject_set</key>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/subject"/>
+        <is_collection>True</is_collection>
+        <title lang="en">Subject</title>
+        <verbose_name lang="en">subject</verbose_name>
+        <verbose_name_plural lang="en">subjects</verbose_name_plural>
+        <conditions/>
+        <questions>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_subject_term" order="0"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_subject_identifier" order="1"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_subject_scheme" order="2"/>
+        </questions>
+    </questionset>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_subject_term">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_zenodo_subject_term</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/subject/term"/>
+        <is_collection>True</is_collection>
+        <is_optional>False</is_optional>
+        <text lang="en">What is the term from the taxonomy or controlled vocabulary? (required; for free-form text use the keywords question)</text>
+        <verbose_name lang="en">subject term</verbose_name>
+        <verbose_name_plural lang="en">subject terms</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_subject_identifier">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_zenodo_subject_identifier</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/subject/identifier"/>
+        <is_collection>True</is_collection>
+        <is_optional>True</is_optional>
+        <text lang="en">What is the unique identifier of this subject term? (e.g. http://id.loc.gov/authorities/subjects/sh85009003)</text>
+        <verbose_name lang="en">subject identifier</verbose_name>
+        <verbose_name_plural lang="en">subject identifiers</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_subject_scheme">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_zenodo_subject_scheme</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/subject/scheme"/>
+        <is_collection>True</is_collection>
+        <is_optional>True</is_optional>
+        <text lang="en">Which persistent identifier scheme does the subject identifier use? (automatically detected by Zenodo, e.g. url)</text>
+        <verbose_name lang="en">subject scheme</verbose_name>
+        <verbose_name_plural lang="en">subject schemes</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <questionset dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_date_set">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_zenodo_date_set</uri_path>
+        <key>pigeon_zenodo_date_set</key>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/date"/>
+        <is_collection>True</is_collection>
+        <title lang="en">Date interval</title>
+        <verbose_name lang="en">date interval</verbose_name>
+        <verbose_name_plural lang="en">date intervals</verbose_name_plural>
+        <conditions/>
+        <questions>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_date_start" order="0"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_date_end" order="1"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_date_type" order="2"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_date_description" order="3"/>
+        </questions>
+    </questionset>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_date_start">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_zenodo_date_start</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/date/start"/>
+        <is_collection>True</is_collection>
+        <is_optional>True</is_optional>
+        <text lang="en">When did this interval start? (YYYY-MM-DD — at least a start or an end date is required; for an exact date use the same value for both)</text>
+        <verbose_name lang="en">interval start</verbose_name>
+        <verbose_name_plural lang="en">interval starts</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_date_end">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_zenodo_date_end</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/date/end"/>
+        <is_collection>True</is_collection>
+        <is_optional>True</is_optional>
+        <text lang="en">When did this interval end? (YYYY-MM-DD — at least a start or an end date is required; for an exact date use the same value for both)</text>
+        <verbose_name lang="en">interval end</verbose_name>
+        <verbose_name_plural lang="en">interval ends</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_date_type">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_zenodo_date_type</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/date/type"/>
+        <is_collection>True</is_collection>
+        <is_optional>False</is_optional>
+        <text lang="en">What is the type of this date interval? (required)</text>
+        <verbose_name lang="en">interval type</verbose_name>
+        <verbose_name_plural lang="en">interval types</verbose_name_plural>
+        <widget_type>select</widget_type>
+        <value_type>option</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets>
+            <optionset dc:uri="https://kit.edu/terms/options/zenodo_date_types"/>
+        </optionsets>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_date_description">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_zenodo_date_description</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/date/description"/>
+        <is_collection>True</is_collection>
+        <is_optional>True</is_optional>
+        <text lang="en">How would you describe this date interval? (e.g. Specimen A5 collection period.)</text>
+        <verbose_name lang="en">interval description</verbose_name>
+        <verbose_name_plural lang="en">interval descriptions</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <questionset dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_location_set">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_zenodo_location_set</uri_path>
+        <key>pigeon_zenodo_location_set</key>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/location"/>
+        <is_collection>True</is_collection>
+        <title lang="en">Location</title>
+        <verbose_name lang="en">location</verbose_name>
+        <verbose_name_plural lang="en">locations</verbose_name_plural>
+        <conditions/>
+        <questions>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_location_place" order="0"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_location_lat" order="1"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_location_lon" order="2"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_location_description" order="3"/>
+        </questions>
+    </questionset>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_location_place">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_zenodo_location_place</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/location/place"/>
+        <is_collection>True</is_collection>
+        <is_optional>False</is_optional>
+        <text lang="en">What is the name of this place? (required)</text>
+        <verbose_name lang="en">place name</verbose_name>
+        <verbose_name_plural lang="en">place names</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_location_lat">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_zenodo_location_lat</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/location/lat"/>
+        <is_collection>True</is_collection>
+        <is_optional>True</is_optional>
+        <text lang="en">What is the latitude of this place? (decimal degrees)</text>
+        <verbose_name lang="en">latitude</verbose_name>
+        <verbose_name_plural lang="en">latitudes</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>float</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_location_lon">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_zenodo_location_lon</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/location/lon"/>
+        <is_collection>True</is_collection>
+        <is_optional>True</is_optional>
+        <text lang="en">What is the longitude of this place? (decimal degrees)</text>
+        <verbose_name lang="en">longitude</verbose_name>
+        <verbose_name_plural lang="en">longitudes</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>float</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_location_description">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_zenodo_location_description</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/location/description"/>
+        <is_collection>True</is_collection>
+        <is_optional>True</is_optional>
+        <text lang="en">How would you describe this place? (e.g. Sample found 100ft from the foot of the mountain.)</text>
+        <verbose_name lang="en">place description</verbose_name>
+        <verbose_name_plural lang="en">place descriptions</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <page dc:uri="https://kit.edu/terms/questions/pages/pigeon_zenodo_page_notes">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pages/pigeon_zenodo_page_notes</uri_path>
+        <is_collection>False</is_collection>
+        <title lang="en">Notes, Method &amp; References</title>
+        <short_title lang="en">Notes &amp; Method</short_title>
+        <help lang="en">Optional additions: additional notes, the methodology employed for the study or research, and the list of references.</help>
+        <questionsets>
+        </questionsets>
+        <questions>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_notes" order="0"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_method" order="1"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_references" order="2"/>
+        </questions>
+    </page>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_notes">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_zenodo_notes</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/notes"/>
+        <is_collection>False</is_collection>
+        <is_optional>True</is_optional>
+        <text lang="en">Do you have additional notes for this deposit?</text>
+        <verbose_name lang="en">notes</verbose_name>
+        <verbose_name_plural lang="en">notes</verbose_name_plural>
+        <widget_type>textarea</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_method">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_zenodo_method</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/method"/>
+        <is_collection>False</is_collection>
+        <is_optional>True</is_optional>
+        <text lang="en">What methodology was employed for the study or research?</text>
+        <verbose_name lang="en">method</verbose_name>
+        <verbose_name_plural lang="en">methods</verbose_name_plural>
+        <widget_type>textarea</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_zenodo_references">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_zenodo_references</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/references"/>
+        <is_collection>True</is_collection>
+        <is_optional>True</is_optional>
+        <text lang="en">Please add the references of this deposit. (one reference per entry, e.g. Doe J (2014). Title. Publisher. DOI)</text>
+        <verbose_name lang="en">reference</verbose_name>
+        <verbose_name_plural lang="en">references</verbose_name_plural>
         <widget_type>text</widget_type>
         <value_type>text</value_type>
         <maximum/>

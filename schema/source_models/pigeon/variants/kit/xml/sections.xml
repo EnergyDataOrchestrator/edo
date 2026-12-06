@@ -64,13 +64,12 @@
         <value_type>text</value_type>
     </question>
 
-    <!-- RADAR Publication Record: collects the mandatory fields of a RADAR
-         (FIZ Karlsruhe) publication record, as derived from
-         ../schema/RadarElements.xsd. The creator block is a repeatable
-         is_collection questionset (RADAR allows multiple creators);
-         all other questions are single-valued. Controlled vocabularies
-         (subject areas, rights) live in RadarTypes.xsd, which is not yet
-         available, so those questions are free text for now. -->
+    <!-- RADAR Publication Record: the full RADAR 9.3 metadata record
+         (../schema/RadarElements.xsd), grounded in the controlled
+         vocabularies of ../schema/RadarTypes.xsd. Mandatory fields are
+         is_optional=False with "(required)" in the text; repeatable values
+         are collection questions, repeatable records are collection
+         questionsets with collection-valued members. -->
     <section dc:uri="https://kit.edu/terms/questions/sections/pigeon_kit_radar_record">
         <uri_prefix>https://kit.edu/terms</uri_prefix>
         <uri_path>sections/pigeon_kit_radar_record</uri_path>
@@ -79,6 +78,10 @@
         <pages>
             <page dc:uri="https://kit.edu/terms/questions/pages/pigeon_kit_radar_publication" order="0"/>
             <page dc:uri="https://kit.edu/terms/questions/pages/pigeon_kit_radar_resource" order="1"/>
+            <page dc:uri="https://kit.edu/terms/questions/pages/pigeon_kit_radar_people" order="2"/>
+            <page dc:uri="https://kit.edu/terms/questions/pages/pigeon_kit_radar_descriptions" order="3"/>
+            <page dc:uri="https://kit.edu/terms/questions/pages/pigeon_kit_radar_related" order="4"/>
+            <page dc:uri="https://kit.edu/terms/questions/pages/pigeon_kit_radar_processing" order="5"/>
         </pages>
     </section>
 
@@ -88,9 +91,10 @@
         <is_collection>False</is_collection>
         <title lang="en">Publication</title>
         <short_title lang="en">Publication</short_title>
-        <help lang="en">Mandatory publication metadata required by RADAR (identifier, title, creators, publisher, year).</help>
+        <help lang="en">Publication metadata of the RADAR record. Identifier, identifier type, title, publisher and publication year are required (RADAR 9.3); creators, additional titles and the remaining fields are repeatable or optional.</help>
         <questionsets>
             <questionset dc:uri="https://kit.edu/terms/questions/pigeon_kit_creator_set" order="0"/>
+            <questionset dc:uri="https://kit.edu/terms/questions/pigeon_kit_additional_title_set" order="1"/>
         </questionsets>
         <questions>
             <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_identifier" order="0"/>
@@ -98,6 +102,89 @@
             <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_title" order="2"/>
             <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_publisher" order="3"/>
             <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_publication_year" order="4"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_production_year" order="5"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_version" order="6"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_language" order="7"/>
+        </questions>
+    </page>
+
+    <page dc:uri="https://kit.edu/terms/questions/pages/pigeon_kit_radar_resource">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pages/pigeon_kit_radar_resource</uri_path>
+        <is_collection>False</is_collection>
+        <title lang="en">Data Resource</title>
+        <short_title lang="en">Data Resource</short_title>
+        <help lang="en">Data-resource metadata. Resource name, resource type, subject area and rights are required; subject area, rights and resource type use the controlled RADAR vocabularies; rights holders and data sources are repeatable.</help>
+        <questionsets>
+            <questionset dc:uri="https://kit.edu/terms/questions/pigeon_kit_subject_area_set" order="0"/>
+            <questionset dc:uri="https://kit.edu/terms/questions/pigeon_kit_rights_holder_set" order="1"/>
+        </questionsets>
+        <questions>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_resource" order="0"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_resource_type" order="1"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_controlled_rights" order="2"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_additional_rights" order="3"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_data_source" order="4"/>
+        </questions>
+    </page>
+
+    <page dc:uri="https://kit.edu/terms/questions/pages/pigeon_kit_radar_people">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pages/pigeon_kit_radar_people</uri_path>
+        <is_collection>False</is_collection>
+        <title lang="en">People &amp; Contributions</title>
+        <short_title lang="en">Contributions</short_title>
+        <help lang="en">Contributors to the resource (repeatable): name and contributor type (controlled RADAR vocabulary) are required per entry.</help>
+        <questionsets>
+            <questionset dc:uri="https://kit.edu/terms/questions/pigeon_kit_contributor_set" order="0"/>
+        </questionsets>
+        <questions/>
+    </page>
+
+    <page dc:uri="https://kit.edu/terms/questions/pages/pigeon_kit_radar_descriptions">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pages/pigeon_kit_radar_descriptions</uri_path>
+        <is_collection>False</is_collection>
+        <title lang="en">Descriptions &amp; Keywords</title>
+        <short_title lang="en">Descriptions</short_title>
+        <help lang="en">Descriptions (repeatable, each with a controlled RADAR description type) and keywords (repeatable free text).</help>
+        <questionsets>
+            <questionset dc:uri="https://kit.edu/terms/questions/pigeon_kit_description_set" order="0"/>
+        </questionsets>
+        <questions>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_keyword" order="0"/>
+        </questions>
+    </page>
+
+    <page dc:uri="https://kit.edu/terms/questions/pages/pigeon_kit_radar_related">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pages/pigeon_kit_radar_related</uri_path>
+        <is_collection>False</is_collection>
+        <title lang="en">Related Resources &amp; Geolocation</title>
+        <short_title lang="en">Related</short_title>
+        <help lang="en">Alternate identifiers, related identifiers (with controlled RADAR identifier and relation types) and geolocations — all repeatable; identifier value, type and relation are required per related-identifier entry.</help>
+        <questionsets>
+            <questionset dc:uri="https://kit.edu/terms/questions/pigeon_kit_alternate_identifier_set" order="0"/>
+            <questionset dc:uri="https://kit.edu/terms/questions/pigeon_kit_related_identifier_set" order="1"/>
+            <questionset dc:uri="https://kit.edu/terms/questions/pigeon_kit_geo_location_set" order="2"/>
+        </questionsets>
+        <questions/>
+    </page>
+
+    <page dc:uri="https://kit.edu/terms/questions/pages/pigeon_kit_radar_processing">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pages/pigeon_kit_radar_processing</uri_path>
+        <is_collection>False</is_collection>
+        <title lang="en">Software, Processing &amp; Funding</title>
+        <short_title lang="en">Software</short_title>
+        <help lang="en">Software used (repeatable), data-processing steps (repeatable), related information (repeatable) and funding references (repeatable).</help>
+        <questionsets>
+            <questionset dc:uri="https://kit.edu/terms/questions/pigeon_kit_software_set" order="0"/>
+            <questionset dc:uri="https://kit.edu/terms/questions/pigeon_kit_related_information_set" order="1"/>
+            <questionset dc:uri="https://kit.edu/terms/questions/pigeon_kit_funding_reference_set" order="2"/>
+        </questionsets>
+        <questions>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_data_processing" order="0"/>
         </questions>
     </page>
 
@@ -114,7 +201,188 @@
         <questions>
             <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_creator_name" order="0"/>
             <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_creator_name_identifier" order="1"/>
-            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_creator_affiliation" order="2"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_creator_name_identifier_scheme" order="2"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_creator_affiliation" order="3"/>
+        </questions>
+    </questionset>
+    <questionset dc:uri="https://kit.edu/terms/questions/pigeon_kit_additional_title_set">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_additional_title_set</uri_path>
+        <key>pigeon_kit_additional_title_set</key>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/additional_title"/>
+        <is_collection>True</is_collection>
+        <title lang="en">Additional Title</title>
+        <verbose_name lang="en">additional title</verbose_name>
+        <verbose_name_plural lang="en">additional titles</verbose_name_plural>
+        <conditions/>
+        <questions>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_additional_title_text" order="0"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_additional_title_type" order="1"/>
+        </questions>
+    </questionset>
+    <questionset dc:uri="https://kit.edu/terms/questions/pigeon_kit_subject_area_set">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_subject_area_set</uri_path>
+        <key>pigeon_kit_subject_area_set</key>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/subject_area"/>
+        <is_collection>True</is_collection>
+        <title lang="en">Subject Area</title>
+        <verbose_name lang="en">subject area</verbose_name>
+        <verbose_name_plural lang="en">subject areas</verbose_name_plural>
+        <conditions/>
+        <questions>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_subject_area_controlled" order="0"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_subject_area_additional" order="1"/>
+        </questions>
+    </questionset>
+    <questionset dc:uri="https://kit.edu/terms/questions/pigeon_kit_rights_holder_set">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_rights_holder_set</uri_path>
+        <key>pigeon_kit_rights_holder_set</key>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/rights_holder"/>
+        <is_collection>True</is_collection>
+        <title lang="en">Rights Holder</title>
+        <verbose_name lang="en">rights holder</verbose_name>
+        <verbose_name_plural lang="en">rights holders</verbose_name_plural>
+        <conditions/>
+        <questions>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_rights_holder_name" order="0"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_rights_holder_name_identifier" order="1"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_rights_holder_name_identifier_scheme" order="2"/>
+        </questions>
+    </questionset>
+    <questionset dc:uri="https://kit.edu/terms/questions/pigeon_kit_contributor_set">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_contributor_set</uri_path>
+        <key>pigeon_kit_contributor_set</key>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/contributor"/>
+        <is_collection>True</is_collection>
+        <title lang="en">Contributor</title>
+        <verbose_name lang="en">contributor</verbose_name>
+        <verbose_name_plural lang="en">contributors</verbose_name_plural>
+        <conditions/>
+        <questions>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_contributor_name" order="0"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_contributor_type" order="1"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_contributor_name_identifier" order="2"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_contributor_name_identifier_scheme" order="3"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_contributor_affiliation" order="4"/>
+        </questions>
+    </questionset>
+    <questionset dc:uri="https://kit.edu/terms/questions/pigeon_kit_description_set">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_description_set</uri_path>
+        <key>pigeon_kit_description_set</key>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/description"/>
+        <is_collection>True</is_collection>
+        <title lang="en">Description</title>
+        <verbose_name lang="en">description</verbose_name>
+        <verbose_name_plural lang="en">descriptions</verbose_name_plural>
+        <conditions/>
+        <questions>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_description_text" order="0"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_description_type" order="1"/>
+        </questions>
+    </questionset>
+    <questionset dc:uri="https://kit.edu/terms/questions/pigeon_kit_alternate_identifier_set">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_alternate_identifier_set</uri_path>
+        <key>pigeon_kit_alternate_identifier_set</key>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/alternate_identifier"/>
+        <is_collection>True</is_collection>
+        <title lang="en">Alternate Identifier</title>
+        <verbose_name lang="en">alternate identifier</verbose_name>
+        <verbose_name_plural lang="en">alternate identifiers</verbose_name_plural>
+        <conditions/>
+        <questions>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_alternate_identifier_value" order="0"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_alternate_identifier_type" order="1"/>
+        </questions>
+    </questionset>
+    <questionset dc:uri="https://kit.edu/terms/questions/pigeon_kit_related_identifier_set">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_related_identifier_set</uri_path>
+        <key>pigeon_kit_related_identifier_set</key>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/related_identifier"/>
+        <is_collection>True</is_collection>
+        <title lang="en">Related Identifier</title>
+        <verbose_name lang="en">related identifier</verbose_name>
+        <verbose_name_plural lang="en">related identifiers</verbose_name_plural>
+        <conditions/>
+        <questions>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_related_identifier_value" order="0"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_related_identifier_type" order="1"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_related_identifier_relation" order="2"/>
+        </questions>
+    </questionset>
+    <questionset dc:uri="https://kit.edu/terms/questions/pigeon_kit_geo_location_set">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_geo_location_set</uri_path>
+        <key>pigeon_kit_geo_location_set</key>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/geo_location"/>
+        <is_collection>True</is_collection>
+        <title lang="en">Geolocation</title>
+        <verbose_name lang="en">geolocation</verbose_name>
+        <verbose_name_plural lang="en">geolocations</verbose_name_plural>
+        <conditions/>
+        <questions>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_geo_location_country" order="0"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_geo_location_region" order="1"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_geo_location_point" order="2"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_geo_location_box_south_west" order="3"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_geo_location_box_north_east" order="4"/>
+        </questions>
+    </questionset>
+    <questionset dc:uri="https://kit.edu/terms/questions/pigeon_kit_software_set">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_software_set</uri_path>
+        <key>pigeon_kit_software_set</key>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/software"/>
+        <is_collection>True</is_collection>
+        <title lang="en">Software</title>
+        <verbose_name lang="en">software</verbose_name>
+        <verbose_name_plural lang="en">software</verbose_name_plural>
+        <conditions/>
+        <questions>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_software_name" order="0"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_software_version" order="1"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_software_type" order="2"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_software_alternative_name" order="3"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_software_alternative_version" order="4"/>
+        </questions>
+    </questionset>
+    <questionset dc:uri="https://kit.edu/terms/questions/pigeon_kit_related_information_set">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_related_information_set</uri_path>
+        <key>pigeon_kit_related_information_set</key>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/related_information"/>
+        <is_collection>True</is_collection>
+        <title lang="en">Related Information</title>
+        <verbose_name lang="en">related information</verbose_name>
+        <verbose_name_plural lang="en">related information entries</verbose_name_plural>
+        <conditions/>
+        <questions>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_related_information_value" order="0"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_related_information_type" order="1"/>
+        </questions>
+    </questionset>
+    <questionset dc:uri="https://kit.edu/terms/questions/pigeon_kit_funding_reference_set">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_funding_reference_set</uri_path>
+        <key>pigeon_kit_funding_reference_set</key>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/funding_reference"/>
+        <is_collection>True</is_collection>
+        <title lang="en">Funding Reference</title>
+        <verbose_name lang="en">funding reference</verbose_name>
+        <verbose_name_plural lang="en">funding references</verbose_name_plural>
+        <conditions/>
+        <questions>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_funding_reference_funder_name" order="0"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_funding_reference_funder_identifier" order="1"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_funding_reference_funder_identifier_type" order="2"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_funding_reference_award_number" order="3"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_funding_reference_award_uri" order="4"/>
+            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_funding_reference_award_title" order="5"/>
         </questions>
     </questionset>
     <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_creator_name">
@@ -123,7 +391,7 @@
         <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/creator/name"/>
         <is_collection>True</is_collection>
         <is_optional>False</is_optional>
-        <text lang="en">What is the name of this creator? (family name, given name)</text>
+        <text lang="en">What is the name of this creator? (family name, given name) (required)</text>
         <verbose_name lang="en">creator name</verbose_name>
         <verbose_name_plural lang="en">creator names</verbose_name_plural>
         <widget_type>text</widget_type>
@@ -153,6 +421,25 @@
         <optionsets/>
         <conditions/>
     </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_creator_name_identifier_scheme">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_radar_creator_name_identifier_scheme</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/creator/name_identifier_scheme"/>
+        <is_optional>True</is_optional>
+        <text lang="en">Which scheme does this name identifier use?</text>
+        <verbose_name lang="en">name identifier scheme</verbose_name>
+        <verbose_name_plural lang="en">name identifier schemes</verbose_name_plural>
+        <widget_type>select</widget_type>
+        <value_type>option</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets>
+            <optionset dc:uri="https://kit.edu/terms/options/kit_name_identifier_schemes"/>
+        </optionsets>
+        <conditions/>
+    </question>
     <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_creator_affiliation">
         <uri_prefix>https://kit.edu/terms</uri_prefix>
         <uri_path>pigeon_kit_radar_creator_affiliation</uri_path>
@@ -171,13 +458,791 @@
         <optionsets/>
         <conditions/>
     </question>
-
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_additional_title_text">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_radar_additional_title_text</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/additional_title/text"/>
+        <is_optional>False</is_optional>
+        <text lang="en">What is the additional title? (required)</text>
+        <verbose_name lang="en">additional title</verbose_name>
+        <verbose_name_plural lang="en">additional titles</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_additional_title_type">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_radar_additional_title_type</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/additional_title/type"/>
+        <is_optional>False</is_optional>
+        <text lang="en">What type is this additional title? (required)</text>
+        <verbose_name lang="en">additional title type</verbose_name>
+        <verbose_name_plural lang="en">additional title types</verbose_name_plural>
+        <widget_type>select</widget_type>
+        <value_type>option</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets>
+            <optionset dc:uri="https://kit.edu/terms/options/kit_additional_title_types"/>
+        </optionsets>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_subject_area_controlled">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_radar_subject_area_controlled</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/subject_area/controlled"/>
+        <is_optional>False</is_optional>
+        <text lang="en">Which controlled subject area does this entry describe? (required)</text>
+        <verbose_name lang="en">subject area</verbose_name>
+        <verbose_name_plural lang="en">subject areas</verbose_name_plural>
+        <widget_type>select</widget_type>
+        <value_type>option</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets>
+            <optionset dc:uri="https://kit.edu/terms/options/kit_subject_areas"/>
+        </optionsets>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_subject_area_additional">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_radar_subject_area_additional</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/subject_area/additional"/>
+        <is_optional>True</is_optional>
+        <text lang="en">Which additional subject area name should be recorded for this entry?</text>
+        <verbose_name lang="en">additional subject area</verbose_name>
+        <verbose_name_plural lang="en">additional subject areas</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_rights_holder_name">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_radar_rights_holder_name</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/rights_holder/name"/>
+        <is_optional>False</is_optional>
+        <text lang="en">Who is this rights holder? (required)</text>
+        <verbose_name lang="en">rights holder</verbose_name>
+        <verbose_name_plural lang="en">rights holders</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_rights_holder_name_identifier">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_radar_rights_holder_name_identifier</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/rights_holder/name_identifier"/>
+        <is_optional>True</is_optional>
+        <text lang="en">What is the name identifier of this rights holder?</text>
+        <verbose_name lang="en">name identifier</verbose_name>
+        <verbose_name_plural lang="en">name identifiers</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_rights_holder_name_identifier_scheme">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_radar_rights_holder_name_identifier_scheme</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/rights_holder/name_identifier_scheme"/>
+        <is_optional>True</is_optional>
+        <text lang="en">Which scheme does this name identifier use?</text>
+        <verbose_name lang="en">name identifier scheme</verbose_name>
+        <verbose_name_plural lang="en">name identifier schemes</verbose_name_plural>
+        <widget_type>select</widget_type>
+        <value_type>option</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets>
+            <optionset dc:uri="https://kit.edu/terms/options/kit_name_identifier_schemes"/>
+        </optionsets>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_resource">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_radar_resource</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/resource"/>
+        <is_optional>False</is_optional>
+        <text lang="en">What is the name of the data resource being published? (required)</text>
+        <verbose_name lang="en">resource</verbose_name>
+        <verbose_name_plural lang="en">resources</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_resource_type">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_radar_resource_type</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/resource_type"/>
+        <is_optional>False</is_optional>
+        <text lang="en">What is the type of the data resource (e.g. dataset)? (required)</text>
+        <verbose_name lang="en">resource type</verbose_name>
+        <verbose_name_plural lang="en">resource types</verbose_name_plural>
+        <widget_type>select</widget_type>
+        <value_type>option</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets>
+            <optionset dc:uri="https://kit.edu/terms/options/kit_resource_types"/>
+        </optionsets>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_controlled_rights">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_radar_controlled_rights</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/controlled_rights"/>
+        <is_optional>False</is_optional>
+        <text lang="en">Under which rights (licence) is the data resource published? (required)</text>
+        <verbose_name lang="en">rights</verbose_name>
+        <verbose_name_plural lang="en">rights</verbose_name_plural>
+        <widget_type>select</widget_type>
+        <value_type>option</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets>
+            <optionset dc:uri="https://kit.edu/terms/options/kit_rights_types"/>
+        </optionsets>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_additional_rights">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_radar_additional_rights</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/additional_rights"/>
+        <is_optional>True</is_optional>
+        <text lang="en">Which additional rights statement should be recorded?</text>
+        <verbose_name lang="en">additional rights</verbose_name>
+        <verbose_name_plural lang="en">additional rights</verbose_name_plural>
+        <widget_type>textarea</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_data_source">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_radar_data_source</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/data_source"/>
+        <is_collection>True</is_collection>
+        <is_optional>True</is_optional>
+        <text lang="en">What is the origin of the data contained in the resource? (one entry per data source)</text>
+        <verbose_name lang="en">data source</verbose_name>
+        <verbose_name_plural lang="en">data sources</verbose_name_plural>
+        <widget_type>select</widget_type>
+        <value_type>option</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets>
+            <optionset dc:uri="https://kit.edu/terms/options/kit_data_source_details"/>
+        </optionsets>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_contributor_name">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_radar_contributor_name</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/contributor/name"/>
+        <is_optional>False</is_optional>
+        <text lang="en">What is the name of this contributor? (family name, given name) (required)</text>
+        <verbose_name lang="en">contributor name</verbose_name>
+        <verbose_name_plural lang="en">contributor names</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_contributor_type">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_radar_contributor_type</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/contributor/type"/>
+        <is_optional>False</is_optional>
+        <text lang="en">What is the role of this contributor? (required)</text>
+        <verbose_name lang="en">contributor type</verbose_name>
+        <verbose_name_plural lang="en">contributor types</verbose_name_plural>
+        <widget_type>select</widget_type>
+        <value_type>option</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets>
+            <optionset dc:uri="https://kit.edu/terms/options/kit_contributor_types"/>
+        </optionsets>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_contributor_name_identifier">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_radar_contributor_name_identifier</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/contributor/name_identifier"/>
+        <is_optional>True</is_optional>
+        <text lang="en">What is the name identifier of this contributor (e.g. ORCID)?</text>
+        <verbose_name lang="en">name identifier</verbose_name>
+        <verbose_name_plural lang="en">name identifiers</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_contributor_name_identifier_scheme">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_radar_contributor_name_identifier_scheme</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/contributor/name_identifier_scheme"/>
+        <is_optional>True</is_optional>
+        <text lang="en">Which scheme does this name identifier use?</text>
+        <verbose_name lang="en">name identifier scheme</verbose_name>
+        <verbose_name_plural lang="en">name identifier schemes</verbose_name_plural>
+        <widget_type>select</widget_type>
+        <value_type>option</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets>
+            <optionset dc:uri="https://kit.edu/terms/options/kit_name_identifier_schemes"/>
+        </optionsets>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_contributor_affiliation">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_radar_contributor_affiliation</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/contributor/affiliation"/>
+        <is_optional>True</is_optional>
+        <text lang="en">What is the affiliation of this contributor?</text>
+        <verbose_name lang="en">affiliation</verbose_name>
+        <verbose_name_plural lang="en">affiliations</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_description_text">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_radar_description_text</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/description/text"/>
+        <is_optional>False</is_optional>
+        <text lang="en">What is the description text? (required)</text>
+        <verbose_name lang="en">description</verbose_name>
+        <verbose_name_plural lang="en">descriptions</verbose_name_plural>
+        <widget_type>textarea</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_description_type">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_radar_description_type</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/description/type"/>
+        <is_optional>False</is_optional>
+        <text lang="en">What type is this description? (required)</text>
+        <verbose_name lang="en">description type</verbose_name>
+        <verbose_name_plural lang="en">description types</verbose_name_plural>
+        <widget_type>select</widget_type>
+        <value_type>option</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets>
+            <optionset dc:uri="https://kit.edu/terms/options/kit_description_types"/>
+        </optionsets>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_keyword">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_radar_keyword</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/keyword"/>
+        <is_collection>True</is_collection>
+        <is_optional>True</is_optional>
+        <text lang="en">Which keyword describes the subject focus of the resource? (one entry per keyword)</text>
+        <verbose_name lang="en">keyword</verbose_name>
+        <verbose_name_plural lang="en">keywords</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_alternate_identifier_value">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_radar_alternate_identifier_value</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/alternate_identifier/value"/>
+        <is_optional>False</is_optional>
+        <text lang="en">What is this alternate identifier? (required)</text>
+        <verbose_name lang="en">alternate identifier</verbose_name>
+        <verbose_name_plural lang="en">alternate identifiers</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_alternate_identifier_type">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_radar_alternate_identifier_type</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/alternate_identifier/type"/>
+        <is_optional>False</is_optional>
+        <text lang="en">What type is this alternate identifier (e.g. arXiv, ISBN)? (required)</text>
+        <verbose_name lang="en">alternate identifier type</verbose_name>
+        <verbose_name_plural lang="en">alternate identifier types</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_related_identifier_value">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_radar_related_identifier_value</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/related_identifier/value"/>
+        <is_optional>False</is_optional>
+        <text lang="en">What is the identifier of the related resource? (required)</text>
+        <verbose_name lang="en">related identifier</verbose_name>
+        <verbose_name_plural lang="en">related identifiers</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_related_identifier_type">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_radar_related_identifier_type</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/related_identifier/type"/>
+        <is_optional>False</is_optional>
+        <text lang="en">What type is this related identifier? (required)</text>
+        <verbose_name lang="en">related identifier type</verbose_name>
+        <verbose_name_plural lang="en">related identifier types</verbose_name_plural>
+        <widget_type>select</widget_type>
+        <value_type>option</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets>
+            <optionset dc:uri="https://kit.edu/terms/options/kit_related_identifier_types"/>
+        </optionsets>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_related_identifier_relation">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_radar_related_identifier_relation</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/related_identifier/relation"/>
+        <is_optional>False</is_optional>
+        <text lang="en">How is the resource related to it? (required)</text>
+        <verbose_name lang="en">relation type</verbose_name>
+        <verbose_name_plural lang="en">relation types</verbose_name_plural>
+        <widget_type>select</widget_type>
+        <value_type>option</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets>
+            <optionset dc:uri="https://kit.edu/terms/options/kit_relation_types"/>
+        </optionsets>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_geo_location_country">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_radar_geo_location_country</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/geo_location/country"/>
+        <is_optional>True</is_optional>
+        <text lang="en">In which country did the data originate (ISO 3166 name)?</text>
+        <verbose_name lang="en">country</verbose_name>
+        <verbose_name_plural lang="en">countries</verbose_name_plural>
+        <widget_type>select</widget_type>
+        <value_type>option</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets>
+            <optionset dc:uri="https://kit.edu/terms/options/kit_geo_countries"/>
+        </optionsets>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_geo_location_region">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_radar_geo_location_region</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/geo_location/region"/>
+        <is_optional>True</is_optional>
+        <text lang="en">Which region did the data originate from?</text>
+        <verbose_name lang="en">region</verbose_name>
+        <verbose_name_plural lang="en">regions</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_geo_location_point">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_radar_geo_location_point</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/geo_location/point"/>
+        <is_optional>True</is_optional>
+        <text lang="en">Which point does the data refer to (latitude, longitude)?</text>
+        <verbose_name lang="en">point</verbose_name>
+        <verbose_name_plural lang="en">points</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_geo_location_box_south_west">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_radar_geo_location_box_south_west</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/geo_location/box_south_west"/>
+        <is_optional>True</is_optional>
+        <text lang="en">Which is the south-west corner of the bounding box (latitude, longitude)?</text>
+        <verbose_name lang="en">south-west point</verbose_name>
+        <verbose_name_plural lang="en">south-west points</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_geo_location_box_north_east">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_radar_geo_location_box_north_east</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/geo_location/box_north_east"/>
+        <is_optional>True</is_optional>
+        <text lang="en">Which is the north-east corner of the bounding box (latitude, longitude)?</text>
+        <verbose_name lang="en">north-east point</verbose_name>
+        <verbose_name_plural lang="en">north-east points</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_software_name">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_radar_software_name</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/software/name"/>
+        <is_optional>False</is_optional>
+        <text lang="en">What is the name of this software? (required)</text>
+        <verbose_name lang="en">software name</verbose_name>
+        <verbose_name_plural lang="en">software names</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_software_version">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_radar_software_version</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/software/version"/>
+        <is_optional>False</is_optional>
+        <text lang="en">Which version of this software was used? (required)</text>
+        <verbose_name lang="en">software version</verbose_name>
+        <verbose_name_plural lang="en">software versions</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_software_type">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_radar_software_type</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/software/type"/>
+        <is_optional>False</is_optional>
+        <text lang="en">What was this software used for? (required)</text>
+        <verbose_name lang="en">software type</verbose_name>
+        <verbose_name_plural lang="en">software types</verbose_name_plural>
+        <widget_type>select</widget_type>
+        <value_type>option</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets>
+            <optionset dc:uri="https://kit.edu/terms/options/kit_software_types"/>
+        </optionsets>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_software_alternative_name">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_radar_software_alternative_name</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/software/alternative_name"/>
+        <is_optional>True</is_optional>
+        <text lang="en">Which alternative name does this software have?</text>
+        <verbose_name lang="en">alternative software name</verbose_name>
+        <verbose_name_plural lang="en">alternative software names</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_software_alternative_version">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_radar_software_alternative_version</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/software/alternative_version"/>
+        <is_optional>True</is_optional>
+        <text lang="en">Which alternative version of this software exists?</text>
+        <verbose_name lang="en">alternative software version</verbose_name>
+        <verbose_name_plural lang="en">alternative software versions</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_data_processing">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_radar_data_processing</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/data_processing"/>
+        <is_collection>True</is_collection>
+        <is_optional>True</is_optional>
+        <text lang="en">Which data processing steps were used to create the data? (one entry per step)</text>
+        <verbose_name lang="en">data processing</verbose_name>
+        <verbose_name_plural lang="en">data processing steps</verbose_name_plural>
+        <widget_type>textarea</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_related_information_value">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_radar_related_information_value</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/related_information/value"/>
+        <is_optional>False</is_optional>
+        <text lang="en">What is the related information? (required)</text>
+        <verbose_name lang="en">related information</verbose_name>
+        <verbose_name_plural lang="en">related information entries</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_related_information_type">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_radar_related_information_type</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/related_information/type"/>
+        <is_optional>True</is_optional>
+        <text lang="en">Which type of related information is this?</text>
+        <verbose_name lang="en">related information type</verbose_name>
+        <verbose_name_plural lang="en">related information types</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_funding_reference_funder_name">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_radar_funding_reference_funder_name</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/funding_reference/funder_name"/>
+        <is_optional>False</is_optional>
+        <text lang="en">Who funded this work? (required)</text>
+        <verbose_name lang="en">funder name</verbose_name>
+        <verbose_name_plural lang="en">funder names</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_funding_reference_funder_identifier">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_radar_funding_reference_funder_identifier</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/funding_reference/funder_identifier"/>
+        <is_optional>True</is_optional>
+        <text lang="en">Which identifier does this funder have (e.g. ROR)?</text>
+        <verbose_name lang="en">funder identifier</verbose_name>
+        <verbose_name_plural lang="en">funder identifiers</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_funding_reference_funder_identifier_type">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_radar_funding_reference_funder_identifier_type</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/funding_reference/funder_identifier_type"/>
+        <is_optional>True</is_optional>
+        <text lang="en">Which type is this funder identifier?</text>
+        <verbose_name lang="en">funder identifier type</verbose_name>
+        <verbose_name_plural lang="en">funder identifier types</verbose_name_plural>
+        <widget_type>select</widget_type>
+        <value_type>option</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets>
+            <optionset dc:uri="https://kit.edu/terms/options/kit_funder_identifier_types"/>
+        </optionsets>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_funding_reference_award_number">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_radar_funding_reference_award_number</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/funding_reference/award_number"/>
+        <is_optional>True</is_optional>
+        <text lang="en">Which award number covers this work?</text>
+        <verbose_name lang="en">award number</verbose_name>
+        <verbose_name_plural lang="en">award numbers</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_funding_reference_award_uri">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_radar_funding_reference_award_uri</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/funding_reference/award_uri"/>
+        <is_optional>True</is_optional>
+        <text lang="en">Which award URI covers this work?</text>
+        <verbose_name lang="en">award URI</verbose_name>
+        <verbose_name_plural lang="en">award URIs</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_funding_reference_award_title">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>pigeon_kit_radar_funding_reference_award_title</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/funding_reference/award_title"/>
+        <is_optional>True</is_optional>
+        <text lang="en">What is the title of the award?</text>
+        <verbose_name lang="en">award title</verbose_name>
+        <verbose_name_plural lang="en">award titles</verbose_name_plural>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+        <maximum/>
+        <minimum/>
+        <step/>
+        <unit/>
+        <optionsets/>
+        <conditions/>
+    </question>
     <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_identifier">
         <uri_prefix>https://kit.edu/terms</uri_prefix>
         <uri_path>pigeon_kit_radar_identifier</uri_path>
         <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/identifier"/>
         <is_optional>False</is_optional>
-        <text lang="en">What is the identifier of the publication (e.g. the DOI or Handle)?</text>
+        <text lang="en">What is the identifier of the publication (e.g. the DOI or Handle)? (required)</text>
         <verbose_name lang="en">identifier</verbose_name>
         <verbose_name_plural lang="en">identifiers</verbose_name_plural>
         <widget_type>text</widget_type>
@@ -194,7 +1259,7 @@
         <uri_path>pigeon_kit_radar_identifier_type</uri_path>
         <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/identifier_type"/>
         <is_optional>False</is_optional>
-        <text lang="en">What type is the identifier of the publication?</text>
+        <text lang="en">What type is the identifier of the publication? (required)</text>
         <verbose_name lang="en">identifier type</verbose_name>
         <verbose_name_plural lang="en">identifier types</verbose_name_plural>
         <widget_type>select</widget_type>
@@ -213,7 +1278,7 @@
         <uri_path>pigeon_kit_radar_title</uri_path>
         <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/title"/>
         <is_optional>False</is_optional>
-        <text lang="en">What is the title of the publication?</text>
+        <text lang="en">What is the title of the publication? (required)</text>
         <verbose_name lang="en">title</verbose_name>
         <verbose_name_plural lang="en">titles</verbose_name_plural>
         <widget_type>text</widget_type>
@@ -230,7 +1295,7 @@
         <uri_path>pigeon_kit_radar_publisher</uri_path>
         <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/publisher"/>
         <is_optional>False</is_optional>
-        <text lang="en">Who is the publisher of the publication?</text>
+        <text lang="en">Who is the publisher of the publication? (required)</text>
         <verbose_name lang="en">publisher</verbose_name>
         <verbose_name_plural lang="en">publishers</verbose_name_plural>
         <widget_type>text</widget_type>
@@ -247,7 +1312,7 @@
         <uri_path>pigeon_kit_radar_publication_year</uri_path>
         <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/publication_year"/>
         <is_optional>False</is_optional>
-        <text lang="en">In which year was the publication published? (YYYY)</text>
+        <text lang="en">In which year was the publication published (YYYY)? (required)</text>
         <verbose_name lang="en">publication year</verbose_name>
         <verbose_name_plural lang="en">publication years</verbose_name_plural>
         <widget_type>text</widget_type>
@@ -259,31 +1324,14 @@
         <optionsets/>
         <conditions/>
     </question>
-
-    <page dc:uri="https://kit.edu/terms/questions/pages/pigeon_kit_radar_resource">
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_production_year">
         <uri_prefix>https://kit.edu/terms</uri_prefix>
-        <uri_path>pages/pigeon_kit_radar_resource</uri_path>
-        <is_collection>False</is_collection>
-        <title lang="en">Data Resource</title>
-        <short_title lang="en">Data Resource</short_title>
-        <help lang="en">Mandatory data-resource metadata required by RADAR (subject area, resource type, rights).</help>
-        <questionsets/>
-        <questions>
-            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_subject_area" order="0"/>
-            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_resource" order="1"/>
-            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_resource_type" order="2"/>
-            <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_controlled_rights" order="3"/>
-        </questions>
-    </page>
-
-    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_subject_area">
-        <uri_prefix>https://kit.edu/terms</uri_prefix>
-        <uri_path>pigeon_kit_radar_subject_area</uri_path>
-        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/subject_area"/>
-        <is_optional>False</is_optional>
-        <text lang="en">Which subject area does the data resource belong to?</text>
-        <verbose_name lang="en">subject area</verbose_name>
-        <verbose_name_plural lang="en">subject areas</verbose_name_plural>
+        <uri_path>pigeon_kit_radar_production_year</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/production_year"/>
+        <is_optional>True</is_optional>
+        <text lang="en">In which year was the resource produced (YYYY, YYYY-YYYY or “unknown”)?</text>
+        <verbose_name lang="en">production year</verbose_name>
+        <verbose_name_plural lang="en">production years</verbose_name_plural>
         <widget_type>text</widget_type>
         <value_type>text</value_type>
         <maximum/>
@@ -293,14 +1341,14 @@
         <optionsets/>
         <conditions/>
     </question>
-    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_resource">
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_version">
         <uri_prefix>https://kit.edu/terms</uri_prefix>
-        <uri_path>pigeon_kit_radar_resource</uri_path>
-        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/resource"/>
-        <is_optional>False</is_optional>
-        <text lang="en">What is the name of the data resource being published?</text>
-        <verbose_name lang="en">resource</verbose_name>
-        <verbose_name_plural lang="en">resources</verbose_name_plural>
+        <uri_path>pigeon_kit_radar_version</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/version"/>
+        <is_optional>True</is_optional>
+        <text lang="en">Which version of the resource is being published?</text>
+        <verbose_name lang="en">version</verbose_name>
+        <verbose_name_plural lang="en">versions</verbose_name_plural>
         <widget_type>text</widget_type>
         <value_type>text</value_type>
         <maximum/>
@@ -310,38 +1358,23 @@
         <optionsets/>
         <conditions/>
     </question>
-    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_resource_type">
+    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_language">
         <uri_prefix>https://kit.edu/terms</uri_prefix>
-        <uri_path>pigeon_kit_radar_resource_type</uri_path>
-        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/resource_type"/>
-        <is_optional>False</is_optional>
-        <text lang="en">What is the type of the data resource (e.g. dataset)?</text>
-        <verbose_name lang="en">resource type</verbose_name>
-        <verbose_name_plural lang="en">resource types</verbose_name_plural>
-        <widget_type>text</widget_type>
-        <value_type>text</value_type>
+        <uri_path>pigeon_kit_radar_language</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/language"/>
+        <is_optional>True</is_optional>
+        <text lang="en">What is the main language of the resource (RADAR uses ISO 639-3 codes)?</text>
+        <verbose_name lang="en">language</verbose_name>
+        <verbose_name_plural lang="en">languages</verbose_name_plural>
+        <widget_type>select</widget_type>
+        <value_type>option</value_type>
         <maximum/>
         <minimum/>
         <step/>
         <unit/>
-        <optionsets/>
-        <conditions/>
-    </question>
-    <question dc:uri="https://kit.edu/terms/questions/pigeon_kit_radar_controlled_rights">
-        <uri_prefix>https://kit.edu/terms</uri_prefix>
-        <uri_path>pigeon_kit_radar_controlled_rights</uri_path>
-        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/controlled_rights"/>
-        <is_optional>False</is_optional>
-        <text lang="en">Under which rights (licence) is the data resource published?</text>
-        <verbose_name lang="en">rights</verbose_name>
-        <verbose_name_plural lang="en">rights</verbose_name_plural>
-        <widget_type>text</widget_type>
-        <value_type>text</value_type>
-        <maximum/>
-        <minimum/>
-        <step/>
-        <unit/>
-        <optionsets/>
+        <optionsets>
+            <optionset dc:uri="https://kit.edu/terms/options/kit_languages"/>
+        </optionsets>
         <conditions/>
     </question>
 
