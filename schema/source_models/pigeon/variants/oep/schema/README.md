@@ -57,7 +57,10 @@ full field-by-field mapping lives in `../rdmo_mapping.md`.
   is fixed (FEAT-008).
 - The schema has **no instrument/platform elements** — the Publication Target
   and Instrument Identification sections stay EDO-internal (routing/provenance),
-  as documented in `../rdmo_mapping.md`.
+  as documented in `../rdmo_mapping.md`. The instrument family's enrichment
+  slots (name, manufacturer, model, serial_number, sensor_type, location,
+  description) are fed from the PIDINST knowledge source via the bus, not from
+  the OEMetadata schema.
 - `$id` says `latest`; pin the exact OEMetadata version when the export mapping
   (FEAT-008) is written.
 - **Schema drift:** upstream re-badges fields between releases (this drop

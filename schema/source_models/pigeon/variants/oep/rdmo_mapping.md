@@ -217,6 +217,13 @@ for the attributes). This variant installs both sides for its scope:
 |---|---|---|---|
 | On which platform do you plan to publish your data? | `project/dataset/publication/platform` | checkbox | `publication_platforms`: OEP, Zenodo (test), Internal |
 | Which instrument do you plan to use to generate your data? | `project/dataset/instrument/pidinst` | textarea | — |
+| What is the name of the instrument? | `project/dataset/instrument/name` | text | — |
+| Who manufactures the instrument? | `project/dataset/instrument/manufacturer` | text | — |
+| What is the model of the instrument? | `project/dataset/instrument/model` | text | — |
+| What is the serial number of the instrument? | `project/dataset/instrument/serial_number` | text | — |
+| What kind of sensor does the instrument use? | `project/dataset/instrument/sensor_type` | text | — |
+| Where is the instrument located? | `project/dataset/instrument/location` | text | — |
+| Describe the instrument. | `project/dataset/instrument/description` | textarea | — |
 | What is the title of this distribution? | `project/dataset/distribution/title` | text | — |
 | In which file format(s) is the data distributed? | `project/dataset/distribution/format` | checkbox | `data_formats`: CSV, JSON, XLSX, NetCDF, Parquet |
 | What is the access URL of this distribution? | `project/dataset/distribution/access_url` | text (url) | — |
@@ -244,6 +251,13 @@ All URIs live under the internal namespace `https://kit.edu/terms/…`
   subtrees — the extra attributes are imported with the questionary
   (`xml/attributes.xml`) and are ready for the downstream EDO components
   (maDMP lightmodel, OEP LinkML map, publishing workflow).
+- The `instrument/*` leaves beyond `pidinst` (`name`, `manufacturer`, `model`,
+  `serial_number`, `sensor_type`, `location`, `description`) are the
+  **enrichment slots**: `socket-instrument` fills them from the PIDINST
+  knowledge source (handle.net → SMS/B2INST) once the core has emitted the
+  `edo.pid.request.v1` notification and recorded the returned statements on
+  `edo.pid.v1`. They are askable questions, so a steward can also fill or
+  correct them by hand.
 
 ## Structure of this folder
 

@@ -53,6 +53,13 @@
         <questionsets/>
         <questions>
             <question dc:uri="https://kit.edu/terms/questions/pidinst_set" order="0"/>
+            <question dc:uri="https://kit.edu/terms/questions/instrument_name" order="1"/>
+            <question dc:uri="https://kit.edu/terms/questions/instrument_manufacturer" order="2"/>
+            <question dc:uri="https://kit.edu/terms/questions/instrument_model" order="3"/>
+            <question dc:uri="https://kit.edu/terms/questions/instrument_serial_number" order="4"/>
+            <question dc:uri="https://kit.edu/terms/questions/instrument_sensor_type" order="5"/>
+            <question dc:uri="https://kit.edu/terms/questions/instrument_location" order="6"/>
+            <question dc:uri="https://kit.edu/terms/questions/instrument_description" order="7"/>
         </questions>
     </page>
     <question dc:uri="https://kit.edu/terms/questions/pidinst_set">
@@ -60,6 +67,62 @@
         <uri_path>pidinst_set</uri_path>
         <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/instrument/pidinst"/>
         <text lang="en">Which instrument do you plan to use to generate your data?</text>
+        <widget_type>textarea</widget_type>
+        <value_type>text</value_type>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/instrument_name">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>instrument_name</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/instrument/name"/>
+        <text lang="en">What is the name of the instrument?</text>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/instrument_manufacturer">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>instrument_manufacturer</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/instrument/manufacturer"/>
+        <text lang="en">Who manufactures the instrument?</text>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/instrument_model">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>instrument_model</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/instrument/model"/>
+        <text lang="en">What is the model of the instrument?</text>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/instrument_serial_number">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>instrument_serial_number</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/instrument/serial_number"/>
+        <text lang="en">What is the serial number of the instrument?</text>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/instrument_sensor_type">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>instrument_sensor_type</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/instrument/sensor_type"/>
+        <text lang="en">What kind of sensor does the instrument use?</text>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/instrument_location">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>instrument_location</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/instrument/location"/>
+        <text lang="en">Where is the instrument located?</text>
+        <widget_type>text</widget_type>
+        <value_type>text</value_type>
+    </question>
+    <question dc:uri="https://kit.edu/terms/questions/instrument_description">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>instrument_description</uri_path>
+        <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/instrument/description"/>
+        <text lang="en">Describe the instrument.</text>
         <widget_type>textarea</widget_type>
         <value_type>text</value_type>
     </question>

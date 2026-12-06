@@ -36,6 +36,58 @@
         <parent dc:uri="https://kit.edu/terms/domain/project/dataset/instrument" />
     </attribute>
 
+    <!-- Enrichment slots for the instrument family: these are the places the
+         socket-instrument knowledge (PIDINST -> handle.net -> SMS/B2INST)
+         writes back to once the core has recorded the statements on the bus. -->
+    <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/instrument/name">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>domain/project/dataset/instrument/name</uri_path>
+        <key>name</key>
+        <parent dc:uri="https://kit.edu/terms/domain/project/dataset/instrument" />
+    </attribute>
+
+    <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/instrument/manufacturer">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>domain/project/dataset/instrument/manufacturer</uri_path>
+        <key>manufacturer</key>
+        <parent dc:uri="https://kit.edu/terms/domain/project/dataset/instrument" />
+    </attribute>
+
+    <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/instrument/model">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>domain/project/dataset/instrument/model</uri_path>
+        <key>model</key>
+        <parent dc:uri="https://kit.edu/terms/domain/project/dataset/instrument" />
+    </attribute>
+
+    <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/instrument/serial_number">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>domain/project/dataset/instrument/serial_number</uri_path>
+        <key>serial_number</key>
+        <parent dc:uri="https://kit.edu/terms/domain/project/dataset/instrument" />
+    </attribute>
+
+    <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/instrument/sensor_type">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>domain/project/dataset/instrument/sensor_type</uri_path>
+        <key>sensor_type</key>
+        <parent dc:uri="https://kit.edu/terms/domain/project/dataset/instrument" />
+    </attribute>
+
+    <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/instrument/location">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>domain/project/dataset/instrument/location</uri_path>
+        <key>location</key>
+        <parent dc:uri="https://kit.edu/terms/domain/project/dataset/instrument" />
+    </attribute>
+
+    <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/instrument/description">
+        <uri_prefix>https://kit.edu/terms</uri_prefix>
+        <uri_path>domain/project/dataset/instrument/description</uri_path>
+        <key>description</key>
+        <parent dc:uri="https://kit.edu/terms/domain/project/dataset/instrument" />
+    </attribute>
+
     <attribute dc:uri="https://kit.edu/terms/domain/project/dataset/column/name">
         <uri_prefix>https://kit.edu/terms</uri_prefix>
         <uri_path>domain/project/dataset/column/name</uri_path>
