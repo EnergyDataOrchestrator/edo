@@ -233,3 +233,15 @@ contributor statements; the PIDINST lookup returns "not resolvable" *loudly*
   declarations through the `regimo_core.socket.Socket` framework; topic maps
   pending the PID conversation design) with ontologies committed in the
   `schema/ontology` submodule (`sockets/…`, all five LinkML stubs compile).
+- *2026-12-06 (later):* steward accepted the two PID topics; the PID
+  conversation landed in core (`edo.pid.request.v1` request kind +
+  `edo.pid.v1` knowledge kind, socket-ux bootstrap now mirrors the registry
+  SSOT) and the four sockets' **reactions** are wired through the engine in
+  core (`run_consuming_loop`): request in → resolver → regimo statements out
+  (resolvers pending, loud `NotImplementedError` until then).
+- *2026-12-06 (later):* pigeon seed merged (decision: merge, not fabricate) —
+  `testing/rdmo/pigeon-seed/pigeon-seed.project.xml`: one pigeon-catalog
+  project, 4 datasets (Semantico in all four variant families, two Zenodo
+  publications, PV Measurement 02), provenance per value in `external_id`,
+  regenerable via `merge_examples.py`; instantiable through
+  `testing/rdmo/seed_project.py`.
