@@ -15,6 +15,10 @@ dependencies = [
     "fuseki-proto-tool",  # workspace member: infrastructure/fuseki-proto/tool (maDMP -> internal format)
     "edo-infra",          # workspace member: infrastructure/edo_infra (maintenance CLI)
     "rdmo-steward",  # workspace member: components/socket-rdmo/rdmo-steward (datasteward RDMO TUI + transformation CLI)
+    "socket-publication",  # workspace member: components/socket-publication (DOI/DataCite enrichment socket)
+    "socket-publisher",    # workspace member: components/socket-publisher (ORCID/ROR person+org enrichment socket)
+    "socket-founder",      # workspace member: components/socket-founder (ROR funder enrichment socket)
+    "socket-instrument",   # workspace member: components/socket-instrument (PIDINST instrument enrichment socket)
     "rel-status",           # workspace member: components/utils (release status collector, TOOL-001..004)
 ]
 
@@ -28,6 +32,10 @@ members = [
     "infrastructure/fuseki-proto/tool",
     "components/socket-rdmo/madmp-exporter",
     "components/socket-rdmo/rdmo-steward",
+    "components/socket-publication",
+    "components/socket-publisher",
+    "components/socket-founder",
+    "components/socket-instrument",
     "components/utils",
 ]
 
@@ -37,6 +45,10 @@ fuseki-proto-tool = { workspace = true }
 edo-infra = { workspace = true }
 rdmo-steward = { workspace = true }
 rdmo-madmp-exporter = { workspace = true }
+socket-publication = { workspace = true }
+socket-publisher = { workspace = true }
+socket-founder = { workspace = true }
+socket-instrument = { workspace = true }
 rel-status = { workspace = true }
 
 # shared test tooling for workspace members' suites run from the root env

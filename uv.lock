@@ -22,6 +22,10 @@ members = [
     "rdmo-steward",
     "regimo-core",
     "rel-status",
+    "socket-founder",
+    "socket-instrument",
+    "socket-publication",
+    "socket-publisher",
 ]
 
 [[package]]
@@ -802,6 +806,10 @@ dependencies = [
     { name = "regimo-core" },
     { name = "rel-status" },
     { name = "schema-automator" },
+    { name = "socket-founder" },
+    { name = "socket-instrument" },
+    { name = "socket-publication" },
+    { name = "socket-publisher" },
 ]
 
 [package.dev-dependencies]
@@ -823,6 +831,10 @@ requires-dist = [
     { name = "regimo-core", editable = "core" },
     { name = "rel-status", editable = "components/utils" },
     { name = "schema-automator", specifier = ">=0.5.5" },
+    { name = "socket-founder", editable = "components/socket-founder" },
+    { name = "socket-instrument", editable = "components/socket-instrument" },
+    { name = "socket-publication", editable = "components/socket-publication" },
+    { name = "socket-publisher", editable = "components/socket-publisher" },
 ]
 
 [package.metadata.requires-dev]
@@ -3605,6 +3617,86 @@ sdist = { url = "https://files.pythonhosted.org/packages/43/f8/0a71edf031f03c40d
 wheels = [
     { url = "https://files.pythonhosted.org/packages/4c/07/2ebca9b11fb9be7340a818d8d6f63feaebb146be2c4afbd6061701d6df6e/snowballstemmer-3.1.1-py3-none-any.whl", hash = "sha256:7e207fa178741da09cdee59d3ecec3827ad5f92b1fc5c9ff3755b639f71f5752", size = 104164, upload-time = "2026-06-03T00:56:38.614Z" },
 ]
+
+[[package]]
+name = "socket-founder"
+version = "0.1.0"
+source = { editable = "components/socket-founder" }
+dependencies = [
+    { name = "regimo-core" },
+]
+
+[package.optional-dependencies]
+test = [
+    { name = "pytest" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "pytest", marker = "extra == 'test'", specifier = ">=7.0" },
+    { name = "regimo-core", editable = "core" },
+]
+provides-extras = ["test"]
+
+[[package]]
+name = "socket-instrument"
+version = "0.1.0"
+source = { editable = "components/socket-instrument" }
+dependencies = [
+    { name = "regimo-core" },
+]
+
+[package.optional-dependencies]
+test = [
+    { name = "pytest" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "pytest", marker = "extra == 'test'", specifier = ">=7.0" },
+    { name = "regimo-core", editable = "core" },
+]
+provides-extras = ["test"]
+
+[[package]]
+name = "socket-publication"
+version = "0.1.0"
+source = { editable = "components/socket-publication" }
+dependencies = [
+    { name = "regimo-core" },
+]
+
+[package.optional-dependencies]
+test = [
+    { name = "pytest" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "pytest", marker = "extra == 'test'", specifier = ">=7.0" },
+    { name = "regimo-core", editable = "core" },
+]
+provides-extras = ["test"]
+
+[[package]]
+name = "socket-publisher"
+version = "0.1.0"
+source = { editable = "components/socket-publisher" }
+dependencies = [
+    { name = "regimo-core" },
+]
+
+[package.optional-dependencies]
+test = [
+    { name = "pytest" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "pytest", marker = "extra == 'test'", specifier = ">=7.0" },
+    { name = "regimo-core", editable = "core" },
+]
+provides-extras = ["test"]
 
 [[package]]
 name = "soupsieve"

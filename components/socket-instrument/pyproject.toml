@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "socket-instrument"
+version = "0.1.0"
+description = "Instrument enrichment socket: resolves PIDINST instrument metadata via SMS/B2INST and emits it as regimo statements on the bus (pigeon-to-regimo usability plan, Phase 4)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "EDO/Regimo — ot2661 (KIT)" }]
+keywords = ["pidinst", "sms", "b2inst", "instrument", "socket", "pid", "edo", "regimo"]
+dependencies = [
+    "regimo-core>=0.3.0",  # Socket framework + pub/sub registry
+]
+
+[tool.uv.sources]
+regimo-core = { workspace = true }
+
+[project.optional-dependencies]
+test = ["pytest>=7.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
