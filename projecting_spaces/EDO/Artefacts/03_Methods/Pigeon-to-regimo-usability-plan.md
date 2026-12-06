@@ -181,28 +181,38 @@ contributor statements; the PIDINST lookup returns "not resolvable" *loudly*
 | Records flow | Context Map §7.7, Phase-3 aggregates (decision §7.8) |
 | Wizard integration | Questionary Wizard (Abstract Model Tree 3), [[CF2-001-Pigeon-questionary]] |
 
-## 5 · Open questions (blocking acceptance, not the plan shape)
+## 5 · Decisions (answered 2026-12-06 by the steward)
 
-1. **Pipeline entry:** the seed answers are already *standard-RDMO* paths —
-   is Phase 1's entry "RDMO answers → pivot instance" (seed project as
-   example), with `pigeon__to__rdmo` authored in parallel for the
-   kit.edu/terms variant attributes? Or must everything first pass through a
-   pigeon-variant capture?
-2. **`rdmo__to__madmp` vs exporter:** should the declarative map *replace*
-   the in-RDMO `madmp-exporter` renderer over time (single source of the
-   maDMP shape), or do both live with a parity gate (exporter inside the
-   instance, map outside)?
-3. **PID topics:** new topics `edo.pid.request.v1` (requests) +
-   `edo.pid.v1` (resolved statements) in the communication model — or reuse
-   `edo.dmp.v1` with a PID notification kind? (New topics keep the bus
-   conversation explicit; reusing keeps the registry small.)
-4. **PID priority:** DOI first (machinery exists), then ORCID, Handle,
-   PIDINST — agreed? Which authority instances are reachable from the dev
-   machine (DataCite REST is public; ORCID public API; Handle.NET needs a
-   resolver only for reads; SMS/B2INST need instance credentials)?
-5. **Seed project scope:** is the PV seed project + the KIT DOI
-   `10.5445/IR/1000162908` the canonical example, or should a second seed
-   (zenodo DOI `10.5281/zenodo.10671031`) exercise a second variant?
+1. **Pipeline entry = an RDMO project** whose questions were answered
+   according to a **pigeon-variant catalog**. The attributes flow through the
+   pipeline as defined (pigeon answers → RDMO pivot → maDMP → regimo
+   Records). The existing seed projects (`project-measurement-02`, the
+   `doi-*.project.xml` examples) are *not* pigeon-projects — the canonical
+   pigeon seed still has to be fabricated (the steward offers to answer
+   questions) or merged out of the existing examples
+   (`testing/rdmo/doi-10.5445-ir-1000162908.pigeon-catalog.project.xml` is a
+   starting point). **Open: merge existing examples vs. fabricate fresh.**
+2. **`rdmo__to__madmp` lives in parallel to the `madmp-exporter`** — both
+   stay, with a parity gate (exporter inside the RDMO instance, declarative
+   map outside).
+3. **Bus before topics.** The bus (infrastructure, materialised through
+   `docker-compose.yml`) is restored and verified first; the communication
+   model / topic design is only discussed afterwards.
+4. **Sockets to realise now** (names as decreed; each with an ontology under
+   `schema/ontology/`):
+   * **socket-publication** — DOI enrichment,
+   * **socket-publisher** — ORCID *and* ROR enrichment,
+   * **socket-founder** — ROR (funder) enrichment,
+   * **socket-instrument** — PIDINST (SMS / B2INST) enrichment.
+   Handle.net remains a named example of a PID source (future socket);
+   it is not in this first batch. Topic names (`edo.pid.request.v1` /
+   `edo.pid.v1`) stay *proposals* until the bus/topics are designed.
+5. **PID priority:** DOI machinery exists partially — a DOI can already
+   *persist* a project on the RDMO side (FEAT-013 drop-in); the goal is
+   **interactive enrichment** of a project from a DOI knowledge server, which
+   does not exist yet. DataCite REST is public; ORCID public API is
+   reachable; ROR is public; SMS/B2INST need instance credentials (to be
+   provided when socket-instrument is built).
 
 ---
 
@@ -211,3 +221,10 @@ contributor statements; the PIDINST lookup returns "not resolvable" *loudly*
 - *2026-12-06:* plan drafted after the user's directive (pigeon usable,
   chain to regimo records, PID sources as notification-triggered sockets);
   `rdmo__to__madmp` folder scaffolded as the chain's missing link.
+- *2026-12-06 (later):* steward answered §5 — §5 renamed to *Decisions*;
+  pipeline entry fixed to a pigeon-variant RDMO project; exporter parity
+  gate accepted; bus restore prioritised over topics; socket batch fixed to
+  socket-publication (DOI), socket-publisher (ORCID+ROR), socket-founder
+  (ROR), socket-instrument (PIDINST), each with its own ontology under
+  `schema/ontology/`. Bus restore verified: `docker-compose.yml` present at
+  repo root (identical to 4ace373), stack up, core live Kafka test green.
