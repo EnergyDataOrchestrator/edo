@@ -253,6 +253,24 @@ contributor statements; the PIDINST lookup returns "not resolvable" *loudly*
   `schema/ontology/Models/` + `dmp__to__regimo` locations (infrastructure
   `ae02eed`), and the `madmp__to__regimo` map lacked a `Cost` class
   derivation, which skipped every project carrying a cost entry (umbrella
-  `e2de3ec`). `regimo-core sync --once` then created **all 82 RDMO projects
+  regimo-core sync --once` then created **all 82 RDMO projects
   as records** — including the pigeon seed (project 16) — Fuseki `/projects`
   grew 221 -> 1098 triples.
+- *2026-12-07:* **PIDINST enrichment round (project 16, KIT AtmoHub weather
+  station).** The oep variant's instrument family gained the enrichment
+  slots (name, manufacturer, model, serial_number, sensor_type, location,
+  description — askable questions, the write-back places for the acquired
+  knowledge). Core side: `RDMOClient.get_values`, PID discovery over the
+  project values (attribute-URI suffix table, default
+  `…/instrument/pidinst`), `regimo-core pid-request` emitting the request
+  notifications on `edo.pid.request.v1`, and `regimo-core pid-record`
+  consuming `edo.pid.v1` — reactions are marked consumed, become Records
+  (Context Map §7.7) and are serialized into Fuseki with the
+  regimo-schema-driven `GraphSerializer` (class inferred from the instance
+  keys, loud on nonconforming payloads). Socket side: the **resolver landed**
+  (`socket-instrument.resolver.PIDINSTResolver`) — handle.net REST API →
+  resolved URL → declarative `SERVICE_MAPPINGS` table (kit-sms first:
+  SMS device record → regimo `Sensor` slots; the record's
+  `persistent_identifier` must repeat the requested handle), reaction emits
+  the `pid` Notification; `socket-instrument consume` drives the loop.
+  Suits: core 183 tests, socket-instrument 16 tests green.
