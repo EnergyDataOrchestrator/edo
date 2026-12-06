@@ -131,6 +131,20 @@ class_derivations:
         description: "P17/P18: type -> dcterms:type (CV pass-through via IdentifierTypeEnum)."
         populated_from: type
 
+  Cost:
+    populated_from: Cost
+    description: "P9: maDMP cost entry -> edo:Cost (title/value/currency; the RDMO-side exporter emits maDMP 1.2 fields, so currency_code is preferred over currency)."
+    slot_derivations:
+      title:
+        description: "P9a: cost/title -> edo:Cost title (1:1)."
+        populated_from: title
+      value:
+        description: "P9b: cost/value -> edo:Cost value (1:1; decimal cast by the serialiser)."
+        populated_from: value
+      currency:
+        description: "P9c: currency_code (maDMP 1.2) preferred, falls back to the legacy currency free-text; absent -> omitted."
+        expr: "currency_code or currency or None"
+
   Person:
     populated_from: Contact
     description: "P6/P10/P11: maDMP dmp/contact -> foaf:Person (the contact-fallback in the exporter mapping now populates it for the DOI-based projects)."
