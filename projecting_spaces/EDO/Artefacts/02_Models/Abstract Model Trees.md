@@ -23,7 +23,7 @@ next MDUID iteration; this document is its UI-models block.
 | **Schema Models** (`schema/`) | source (`pigeon` + variants), pivot (`rdmo`), targets (`maDMP`, `regimo` interlingua) | LinkML slots become **form fields**; class relationships become **steppers/wizards**; enumerations become **selects**. The schemas are the *data* contracts of every screen. |
 | **Transformation Models** (`schema/transformations/`) | linkml-map specs, Pattern Catalogue, generic engines | The UI that edits mappings (`rdmo-steward transformations`, `PreviewTransformationScreen`) is itself model-driven: specs are data, patterns are offered choices. |
 | **Communication Model** | message contract, pub/sub registry, bus topics | Screens are **subscribers** (live updates) and **publishers** (user actions) — the same model as services; no special UI data path. |
-| **Projection & Persistence** (`core/sync`) | JSON-LD + graph index | Read models for catalog/browse screens; queries over regimo.ttl. |
+| **Projection & Persistence** (`core/sync`) | JSON-LD + graph index | Read model backing the **Facade** (browse + detail screens); queries over regimo.ttl. |
 | **UI Models — MDUID** (this document) | task models, AUI trees, RBAC matrix, FAIR phases | The abstraction chain (Cameleon): Task → AUI → CUI → FUI — seeded by the eight AUI trees below. |
 | **Human Socket & UI Runtimes** | vue-frontend, steward TUIs, madmp-exporter, regimo.ttl view | The FUI targets — each abstraction level must be plannable *per runtime*. |
 
@@ -97,7 +97,7 @@ This document focuses on **Abstract UI Models** (AUI), which define:
 
 | **Model**                    | **FAIR Phase**   | **Core Functions** | **Primary Roles**                           |
 | ---------------------------- | ---------------- | ------------------ | ------------------------------------------- |
-| **1. BrowseCatalog**         | SHARE/REUSE      | CF1, CF2, CF4      | guest_viewer, research_fellow, data_steward |
+| **1. BrowseFacade**          | SHARE/REUSE      | CF1, CF2, CF4      | guest_viewer, research_fellow, data_steward |
 | **2. ViewRecordDetail**      | REUSE            | CF1, CF2, CF4      | all roles (read-only for guests)            |
 | **3. QuestionaryWizard**     | PLAN/COLLECT     | CF1, CF2, CF3      | research_fellow, data_steward               |
 | **4. EditNotification**      | PROCESS/PRESERVE | CF1–CF4            | research_fellow, data_steward               |
@@ -110,7 +110,7 @@ Access to Abstract UI Components is determined by user roles:
 
 | AUI Component      | guest_viewer | research_fellow | data_steward | admin |
 | ------------------ | ------------ | --------------- | ------------ | ----- |
-| BrowseCatalog      | ✅            | ✅               | ✅            | ✅     |
+| BrowseFacade       | ✅            | ✅               | ✅            | ✅     |
 | SearchRecords      | ✅            | ✅               | ✅            | ✅     |
 | CaptureQuestionary | ❌            | ✅               | ✅            | ❌     |
 | EditOwnNotification | ❌           | ✅               | ✅            | ❌     |
@@ -124,13 +124,13 @@ Access to Abstract UI Components is determined by user roles:
 
 ---
 
-## Abstract Model Tree 1: Catalog Browsing (FAIR Phase: SHARE/REUSE)
+## Abstract Model Tree 1: Facade Browsing (FAIR Phase: SHARE/REUSE)
 
 **Supported Core Functions:** CF1, CF2, CF4  
 **Primary Roles:** `guest_viewer`, `research_fellow`, `data_steward`
 
 ```
-AbstractUI: BrowseCatalog
+AbstractUI: BrowseFacade
 ├── NavigationBar
 │   ├── Logo [link: Home]
 │   ├── SearchBox [action: SearchRecords]
@@ -171,12 +171,12 @@ AbstractUI: BrowseCatalog
 ```
 
 **Model Bindings (EDO landscape):**
-- Reads: published records from the **regimo interlingua** (`schema/target_models/regimo`, rendered as `regimo.ttl`) via the graph store.
+- Reads: published Records from the **regimo interlingua** (`schema/target_models/regimo`, rendered as `regimo.ttl`) via the graph store — this screen and ViewRecordDetail together form the **Facade**, the read-only socket-ux projection over published Records.
 - Filter facets (activity, license, access type) are derived from regimo classes and slots — never from a platform-specific schema.
 - Every displayed record is the end point of one transformation chain: source questionary → RDMO pivot → maDMP → regimo.
 
 **Role Constraints:**
-- `guest_viewer`: Full access to BrowseCatalog
+- `guest_viewer`: Full access to BrowseFacade
 - All authenticated roles: Additional personalized features (saved searches, alerts)
 
 ---
@@ -261,7 +261,7 @@ AbstractUI: ViewRecordDetail
 ```
 
 **Model Bindings (EDO landscape):**
-- Reads: a single regimo record — **persisted Statements** rendered through regimo slots; the metadata table is generated from those slots.
+- Reads: a single regimo record — **persisted Statements** rendered through regimo slots; the metadata table is generated from those slots. Part of the **Facade**.
 - Provenance tab: the transformation chain that produced the record (source model → `schema/rdmo_model` pivot → maDMP → regimo) plus the event stream from `regimo_core` sync (skolemization included).
 - Files tab: checksums and access conditions come from the repository layer referenced by regimo, not modeled here.
 
@@ -391,7 +391,7 @@ AbstractUI: QuestionaryWizard
 ```
 
 **Model Bindings (EDO landscape):**
-- Step1 variant gallery: **source models** under `schema/source_models` — the pigeon canonical questionary and its variant families (dc-core, kit-open, zenodo, oep); each variant is one selectable family of attributes.
+- Step1 variant gallery: **source models** under `schema/source_models` — the pigeon canonical questionary and its variant families (dc-core, kit-open, zenodo, oep); each variant is one selectable family of attributes; when installed into RDMO, a variant renders as a **Catalog** (RDMO's term for the questionary structure).
 - Steps2–4: questionary rendering is delegated to the rdmo-steward (`components/socket-rdmo/rdmo-steward`); answers are RDMO attribute values (pivot model `schema/rdmo_model`).
 - ImportFrommaDMP: lifts a normalized maDMP record (`schema/target_models/madmp`) back into answers.
 - Steps5–6: publication selects a registered **socket** and its **emit map** — a declarative linkml-map transformation (`schema/transformations/<source>__to__<target>/`); PreviewTransformationButton renders that map as a dry-run — no bespoke transformation code.
@@ -670,7 +670,7 @@ AbstractUI: ConfigureSockets
 │
 └── SocketManagement [admin only]
     ├── RegisteredSockets [table]
-    ├── AvailableSocketDeclarations [catalog browser] → SocketCatalogModal
+    │   ├── AvailableSocketDeclarations [declaration browser] → SocketDeclarationsModal
     └── RegisterSocketButton
 ```
 
@@ -805,7 +805,7 @@ The Abstract UI models are connected through workflow transitions that mirror th
 │         ▼                                                           │
 │  SHARE                         REUSE                                │
 │  ┌───────────────┐            ┌──────────────┐                      │
-│  │SocketConfig   │───────────▶│BrowseCatalog │                      │
+│  │SocketConfig   │───────────▶│BrowseFacade  │                      │
 │  └───────────────┘            └──────────────┘                      │
 │                                     │                               │
 │                                     ▼                               │
@@ -832,7 +832,7 @@ The Abstract UI models are connected through workflow transitions that mirror th
 | ReviewDetail | EditNotification | Request Revisions | data_steward → research_fellow |
 | ReviewDetail | ViewRecordDetail | Approve & Publish | data_steward |
 | ViewRecordDetail | QuestionaryWizard | Create Similar Dataset | research_fellow |
-| BrowseCatalog | ViewRecordDetail | Click Record Card | all roles |
+| BrowseFacade | ViewRecordDetail | Click Record Card | all roles |
 | ConfigureSockets | QuestionaryWizard | Select during capture | research_fellow (select), admin (configure) |
 
 ---
