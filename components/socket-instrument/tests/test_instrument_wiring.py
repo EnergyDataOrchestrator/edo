@@ -45,13 +45,19 @@ def _legacy_request(handle: str = "21.11157/abc-123") -> dict:
             "project_id": "16"}
 
 
-def _example_resolver(payload: dict) -> list:
-    from regimo_core.notifications import Statement
-    handle = payload["request"]["handle"]
-    return [Statement(iri=f"https://hdl.handle.net/{handle}",
-                      content={"title": "Weather station",
-                               "identifier": {"identifier_value": handle,
-                                              "identifier_type": "handle"}})]
+class _FakeResolver:
+    """The resolver protocol: resolve(handle) -> statements (no network)."""
+
+    def __init__(self) -> None:
+        self.resolved: list[str] = []
+
+    def resolve(self, handle: str) -> list:
+        self.resolved.append(handle)
+        return [Statement(iri=f"https://hdl.handle.net/{handle}",
+                          content={"title": "Weather station",
+                                   "identifier": {"identifier_value": handle,
+                                                  "identifier_type":
+                                                      "handle"}})]
 
 
 def test_identity_is_declared() -> None:
@@ -75,7 +81,7 @@ def test_topics_come_from_the_notification_registry() -> None:
 
 def test_reaction_resolves_and_publishes_the_pid_notification() -> None:
     client = FakeBusClient()
-    socket = instrument_socket(bus_client=client, resolver=_example_resolver)
+    socket = instrument_socket(bus_client=client, resolver=_FakeResolver())
     socket.register(communication_model())
     result = socket.handle(PID_REQUEST_TOPIC, _example_request())
     # the reaction is a serialized Notification (kind pid)…
@@ -93,7 +99,7 @@ def test_reaction_resolves_and_publishes_the_pid_notification() -> None:
 
 
 def test_reaction_dry_run_resolves_without_publishing() -> None:
-    socket = instrument_socket(resolver=_example_resolver)
+    socket = instrument_socket(resolver=_FakeResolver())
     socket.register(communication_model())
     result = socket.handle(PID_REQUEST_TOPIC, _example_request())
     assert Notification.from_dict(result).statements
@@ -101,14 +107,14 @@ def test_reaction_dry_run_resolves_without_publishing() -> None:
 
 def test_reaction_accepts_the_legacy_plain_request_form() -> None:
     client = FakeBusClient()
-    socket = instrument_socket(bus_client=client, resolver=_example_resolver)
+    socket = instrument_socket(bus_client=client, resolver=_FakeResolver())
     socket.register(communication_model())
     result = socket.handle(PID_REQUEST_TOPIC, _legacy_request())
     assert Notification.from_dict(result).statements
 
 
 def test_reaction_is_loud_on_a_foreign_sought_scheme() -> None:
-    socket = instrument_socket(resolver=_example_resolver)
+    socket = instrument_socket(resolver=_FakeResolver())
     socket.register(communication_model())
     notification = Notification.emit(
         kind="pid-request",
@@ -121,7 +127,7 @@ def test_reaction_is_loud_on_a_foreign_sought_scheme() -> None:
 
 
 def test_reaction_is_loud_on_a_request_without_a_handle() -> None:
-    socket = instrument_socket(resolver=_example_resolver)
+    socket = instrument_socket(resolver=_FakeResolver())
     socket.register(communication_model())
     with pytest.raises(Exception):
         socket.handle(PID_REQUEST_TOPIC, {"request": {"sought": "pidinst"},

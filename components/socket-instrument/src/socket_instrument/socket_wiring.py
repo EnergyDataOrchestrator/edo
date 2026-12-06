@@ -32,11 +32,10 @@ instrument knowledge this socket brings onto the bus).
 
 from __future__ import annotations
 
-from typing import Any, Callable, Dict, List, Optional
+from typing import Any, Dict, Optional
 
 from regimo_core.notifications import (
     Notification,
-    Statement,
     notification_registry,
 )
 from regimo_core.pid import PIDRequest
@@ -54,17 +53,17 @@ SOUGHT_SCHEME = "pidinst"
 
 
 def instrument_socket(bus_client: Any = None,
-                      resolver: Optional[Callable[[Dict[str, Any]],
-                                                  List[Statement]]] = None,
+                      resolver: Optional[Any] = None,
                       ) -> Socket:
     """The socket-instrument declaration with its reaction wired.
 
     ``bus_client`` is the transport for the emit leg (duck-typed like
     :meth:`Socket.publish` expects — e.g. ``regimo_core.lib.bus.BusClient``);
     without it the reaction resolves and returns the serialized notification
-    without publishing (dry-run). ``resolver`` maps a request payload to the
-    resolved statements — use :class:`socket_instrument.resolver.PIDINSTResolver`;
-    without it the reaction raises loudly.
+    without publishing (dry-run). ``resolver`` turns a resolved handle into
+    statements — anything with ``resolve(handle) -> List[Statement]``, e.g.
+    :class:`socket_instrument.resolver.PIDINSTResolver`; without it the
+    reaction raises loudly.
     """
     socket = Socket(
         SocketSpec(
@@ -92,7 +91,7 @@ def instrument_socket(bus_client: Any = None,
             raise ValueError(
                 f"socket-instrument serves {SOUGHT_SCHEME!r} requests, "
                 f"not {request.sought!r} — refuse loudly, never half-serve")
-        statements = resolver(request.payload())
+        statements = resolver.resolve(request.handle)
         notification = Notification.emit(
             kind="pid",
             statements=statements,
