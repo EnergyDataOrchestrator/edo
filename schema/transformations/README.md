@@ -27,10 +27,27 @@ Naming rules:
 * `source_schema` / `target_schema` inside the spec point at the canonical
   LinkML schemas (repo paths or URIs).
 
-Current transformations: `columns__to__regimo` (UPL-004 Stage 2 A, C1–C5),
-`dmp__to__regimo` (CF2-004, P1–P47), `sms__to__regimo` (CF2-004, S1–S16).
-(Renamed from `*__to__internal` 2026-12-04, DDD Phase 1 — `regimo` is the
-named interlingua; the target schema file
+Current transformations (domain layering — questionary → RDMO → maDMP →
+regimo, see `schema/ontology/README.md`):
+
+* `madmp__to__regimo` (CF2-004, P1–P47; renamed from `dmp__to__regimo`,
+  2026-12-06) — maDMP → regimo, fully declarative (no driver knowledge).
+* `pigeon__to__rdmo` — pigeon → standard RDMO domain. **To be authored.**
+* `pigeon__to__madmp` — pigeon → maDMP. **To be re-authored declaratively**
+  (legacy baseline in the folder).
+
+Removed 2026-12-06 — their specs carried transformation knowledge *outside*
+linkml/linkml-map (driver assembly, engine-level adaptation), which violates
+the FEAT-015 paradigm; recoverable from git history, and their knowledge is
+to be re-expressed inside the maps of the chain above:
+
+* `answers__to__madmp` (driver assembly concerns; bespoke
+  `transformation_madmp.py` + `verify_*.py`)
+* `columns__to__regimo` (rule C6 node matching done by the executing tool)
+* `sms__to__regimo` (SMS JSON:API envelope unwrapping done by the engine)
+
+(Legacy note: renamed from `*__to__internal` 2026-12-04, DDD Phase 1 —
+`regimo` is the named interlingua; the target schema file
 `regimo-schema.yaml` in `schema/ontology/Models/`.)
 
 ## Legacy flat specs

@@ -210,7 +210,7 @@ Result of run `20261119-173927`:
 
 * Card: `../../05_Cards/CF2-003.md` (activity log documents the runs)
 * Catalogue: `patterns.md` in this directory
-* Internal-format spec: `../ontology/Docs/04_P04_S04_internal-format-spec.md`
+* Internal-format spec: `../../../projecting_spaces/EDO/Artefacts/07_Fragments/internal-format-spec.md`
 * Fuseki prototype: `../fuseki-proto/` (+ `tool/README.md` for the CLI,
   incl. the `trip` command)
 * Run artifacts: `../fuseki-proto/data/trip/<timestamp>/`
@@ -322,7 +322,7 @@ schema was reconciled to the realisation (each an explicit finding):
 > `metamodel_version` 1.12.0 → 1.11.0. The provenance of this version (copies
 > of the two files, references to everything that shaped it, the generation
 > run as `CreateAction`) is documented in the RO-Crate
-> `../ontology/Docs/provenance/05_P05_S05_internal-format-json-schema-crate/` (see its
+> `../../../projecting_spaces/EDO/Artefacts/09_ROCrates/05_P05_S05_internal-format-json-schema-crate/` (see its
 > README.md). The crate is self-sufficient for the generation step: it
 > contains `reproduce.sh`, the pinned environment (`environment/pip-freeze.txt`,
 > linkml 1.11.1 / linkml-runtime 1.11.1) and the `linkml:types` module resolved
@@ -406,8 +406,8 @@ not fail the run (same policy as CF2-003).
 | F8 | linkml-map 0.5.2's specification language is the *old* datamodel (class/slot/enum derivations with `populated_from`/`expr`); preconditions/class rules are not yet usable. Version-pinned: the maps are only guaranteed against 0.5.x. | Documented |
 | F9 | `str()` in a restricted `expr` distributes over lists (linkml-map `_distributing`), so substring tests over list-valued slots must join first — the maps use `(' '.join(format or [])).lower()` / `(' / '.join(role or [''])).lower()` instead of `str(format)`. | Compiled into the maps |
 | F10 | P34 as a substring test over the joined labels refines trip.py's regex word boundaries (`\bcsv\b`) — equivalent on this data, to be kept in mind for free-text formats like "scsv". Same for P8. | Documented in the maps |
-| F11 | The internal-format schema edits (§9) make the generated JSON Schema stale; regenerate before the next JSON-Schema consumer. | Closed 2026-11-19: regenerated with linkml 1.11.1; provenance in the RO-Crate `../ontology/Docs/provenance/05_P05_S05_internal-format-json-schema-crate/`. |
-| F12 | P30 (dataset↔sensor link, gap #18) and S6/P18 subject minting stay outside the maps — a future spec revision with machine-readable links should move them into the map (target schema slots) as well. | **P30 linkage decision made (CF2-005, 2026-11-19):** link lives in the internal format as reference (`Dataset prov:wasGeneratedBy Sensor`, `Sensor sosa:observes MeasuredProperty`), join key = sensor PID; strategy + exemplified instance in `../ontology/Docs/linkage-strategy.md` / `linked-instance.example.json`. Becomes map-able once the DMP carries the PID machine-readably (CF2-001/002). **S6/P18 subject minting:** still Open (spec). |
+| F11 | The internal-format schema edits (§9) make the generated JSON Schema stale; regenerate before the next JSON-Schema consumer. | Closed 2026-11-19: regenerated with linkml 1.11.1; provenance in the RO-Crate `../../../projecting_spaces/EDO/Artefacts/09_ROCrates/05_P05_S05_internal-format-json-schema-crate/`. |
+| F12 | P30 (dataset↔sensor link, gap #18) and S6/P18 subject minting stay outside the maps — a future spec revision with machine-readable links should move them into the map (target schema slots) as well. | **P30 linkage decision made (CF2-005, 2026-11-19):** link lives in the internal format as reference (`Dataset prov:wasGeneratedBy Sensor`, `Sensor sosa:observes MeasuredProperty`), join key = sensor PID; strategy + exemplified instance in `../../../projecting_spaces/EDO/Artefacts/07_Fragments/linkage-strategy.md` / `../../../projecting_spaces/EDO/Artefacts/04_Instantiations/linked-instance.example.json`. Becomes map-able once the DMP carries the PID machine-readably (CF2-001/002). **S6/P18 subject minting:** still Open (spec). |
 
 ## 14. Related artefacts (CF2-004)
 

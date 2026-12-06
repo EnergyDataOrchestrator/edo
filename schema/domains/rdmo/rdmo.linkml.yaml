@@ -1,0 +1,1242 @@
+id: https://w3id.org/edo/domains/rdmo
+name: rdmo-schema
+description: The standard RDMO domain (pivot layer) — generated from an RDMO attributes
+  XML export by rdmo-questionary (rdmo_attributes_to_linkml). Every RDMO attribute
+  with children is a class; every leaf attribute is a generic top-level slot referenced
+  by all classes sharing its key.
+prefixes:
+  linkml: https://w3id.org/linkml/
+  rdmo: https://w3id.org/edo/rdmo/terms/
+default_range: string
+classes:
+  Project:
+    description: RDMO attribute `project`.
+    slots:
+    - acronym
+    - external_services
+    - physical_objects
+    - project_url
+    - title
+    attributes:
+      additional_rdm_policy:
+        description: RDMO attribute `project/additional_rdm_policy`.
+        range: AdditionalRdmPolicy
+      contributor:
+        description: RDMO attribute `project/contributor`.
+        range: Contributor
+      coordination:
+        description: RDMO attribute `project/coordination`.
+        range: Coordination
+      costs:
+        description: RDMO attribute `project/costs`.
+        range: Costs
+      data_management:
+        description: RDMO attribute `project/data_management`.
+        range: DataManagement
+      dataset:
+        description: RDMO attribute `project/dataset`.
+        range: Dataset
+      dmp:
+        description: RDMO attribute `project/dmp`.
+        range: Dmp
+      funder:
+        description: RDMO attribute `project/funder`.
+        range: Funder
+      legal_aspects:
+        description: RDMO attribute `project/legal_aspects`.
+        range: LegalAspects
+      other_research_output:
+        description: RDMO attribute `project/other_research_output`.
+        range: ProjectOtherResearchOutput
+      partner:
+        description: RDMO attribute `project/partner`.
+        range: Partner
+      pi:
+        description: RDMO attribute `project/pi`.
+        range: Pi
+      preservation:
+        description: RDMO attribute `project/preservation`.
+        range: ProjectPreservation
+      research_field:
+        description: RDMO attribute `project/research_field`.
+        range: ResearchField
+      research_question:
+        description: RDMO attribute `project/research_question`.
+        range: ResearchQuestion
+      schedule:
+        description: RDMO attribute `project/schedule`.
+        range: Schedule
+      support:
+        description: RDMO attribute `project/support`.
+        range: Support
+  AdditionalRdmPolicy:
+    description: RDMO attribute `project/additional_rdm_policy`.
+    slots:
+    - requirements
+    - yesno
+  Contributor:
+    description: RDMO attribute `project/contributor`.
+    slots:
+    - email
+    - family_name
+    - given_name
+    - id
+    - name
+    - orcid
+    - orcid-autocomplete
+    - person_or_entity
+    - role
+    - task
+    attributes:
+      identifier:
+        description: RDMO attribute `project/contributor/identifier`.
+        range: Identifier
+      organization:
+        description: RDMO attribute `project/contributor/organization`.
+        range: Organization
+  Identifier:
+    description: RDMO attribute `project/contributor/identifier`.
+    slots:
+    - type
+    - value
+  Organization:
+    description: RDMO attribute `project/contributor/organization`.
+    slots:
+    - address
+    - name
+    - ror
+    - ror-autocomplete
+    - url
+    attributes:
+      identifier:
+        description: RDMO attribute `project/contributor/organization/identifier`.
+        range: OrganizationIdentifier
+  OrganizationIdentifier:
+    description: RDMO attribute `project/contributor/organization/identifier`.
+    slots:
+    - type
+    - value
+  Coordination:
+    description: RDMO attribute `project/coordination`.
+    slots:
+    - email
+    - family_name
+    - given_name
+    - name
+    - orcid
+    - organization
+  Costs:
+    description: RDMO attribute `project/costs`.
+    slots:
+    - description
+    - value
+    attributes:
+      creation:
+        description: RDMO attribute `project/costs/creation`.
+        range: Creation
+      ipr:
+        description: RDMO attribute `project/costs/ipr`.
+        range: Ipr
+      metadata:
+        description: RDMO attribute `project/costs/metadata`.
+        range: Metadata
+      other_research_output:
+        description: RDMO attribute `project/costs/other_research_output`.
+        range: OtherResearchOutput
+      pid:
+        description: RDMO attribute `project/costs/pid`.
+        range: Pid
+      preservation:
+        description: RDMO attribute `project/costs/preservation`.
+        range: Preservation
+      sensitive_data:
+        description: RDMO attribute `project/costs/sensitive_data`.
+        range: SensitiveData
+      storage:
+        description: RDMO attribute `project/costs/storage`.
+        range: Storage
+      usage:
+        description: RDMO attribute `project/costs/usage`.
+        range: Usage
+  Creation:
+    description: RDMO attribute `project/costs/creation`.
+    slots:
+    - non_personnel
+    - personnel
+  Ipr:
+    description: RDMO attribute `project/costs/ipr`.
+    slots:
+    - ipr_differences
+    - non_personnel
+    - personnel
+  Metadata:
+    description: RDMO attribute `project/costs/metadata`.
+    slots:
+    - differences
+    - non_personnel
+    - personnel
+  OtherResearchOutput:
+    description: RDMO attribute `project/costs/other_research_output`.
+    slots:
+    - non_personnel
+    - personnel
+  Pid:
+    description: RDMO attribute `project/costs/pid`.
+    slots:
+    - non_personnel
+    - personnel
+    - pid_costs_differences
+  Preservation:
+    description: RDMO attribute `project/costs/preservation`.
+    slots:
+    - costs_differences
+    - cover_how
+    - non_personnel
+    - personnel
+  SensitiveData:
+    description: RDMO attribute `project/costs/sensitive_data`.
+    slots:
+    - costs_differences
+    attributes:
+      anonymization:
+        description: RDMO attribute `project/costs/sensitive_data/anonymization`.
+        range: Anonymization
+      security:
+        description: RDMO attribute `project/costs/sensitive_data/security`.
+        range: Security
+  Anonymization:
+    description: RDMO attribute `project/costs/sensitive_data/anonymization`.
+    slots:
+    - non_personnel
+    - personnel
+  Security:
+    description: RDMO attribute `project/costs/sensitive_data/security`.
+    slots:
+    - non_personnel
+    - personnel
+  Storage:
+    description: RDMO attribute `project/costs/storage`.
+    slots:
+    - non_personnel
+    - personnel
+  Usage:
+    description: RDMO attribute `project/costs/usage`.
+    slots:
+    - differences
+    - non_personnel
+    - personnel
+  DataManagement:
+    description: RDMO attribute `project/data_management`.
+    slots:
+    - mbox
+    - name
+  Dataset:
+    description: RDMO attribute `project/dataset`.
+    slots:
+    - collaboration_organisation
+    - collaboration_tools
+    - collaboration_yesno
+    - control_tool
+    - creation_methods
+    - data_analysis_end
+    - data_analysis_start
+    - data_cleansing_end
+    - data_cleansing_start
+    - data_collection_end
+    - data_collection_start
+    - data_date_difference
+    - data_publication_date
+    - data_publication_pid
+    - description
+    - documentation_on_request
+    - format
+    - id
+    - include_software
+    - integration
+    - interoperability
+    - method
+    - origin_license
+    - quality_assurance
+    - rate
+    - reproducibility
+    - reuse_existing
+    - reuse_scenario
+    - reuse_scenario_usage
+    - software_documentation
+    - sources
+    - structure
+    - title
+    - type
+    - uri
+    - usage_description
+    - usage_frequency
+    - usage_infrastructure
+    - usage_support
+    - versioning_strategy
+    - versioning_tool
+    - versioning_versions_differences
+    - versioning_yesno
+    - volume_rate_difference
+    attributes:
+      creator:
+        description: RDMO attribute `project/dataset/creator`.
+        range: Creator
+      curation:
+        description: RDMO attribute `project/dataset/curation`.
+        range: Curation
+      data_security:
+        description: RDMO attribute `project/dataset/data_security`.
+        range: DataSecurity
+      datacomponent:
+        description: RDMO attribute `project/dataset/datacomponent`.
+        range: Datacomponent
+      documentation:
+        description: RDMO attribute `project/dataset/documentation`.
+        range: Documentation
+      ipr:
+        description: RDMO attribute `project/dataset/ipr`.
+        range: DatasetIpr
+      metadata:
+        description: RDMO attribute `project/dataset/metadata`.
+        range: DatasetMetadata
+      origin:
+        description: RDMO attribute `project/dataset/origin`.
+        range: Origin
+      pids:
+        description: RDMO attribute `project/dataset/pids`.
+        range: Pids
+      preservation:
+        description: RDMO attribute `project/dataset/preservation`.
+        range: DatasetPreservation
+      provenance:
+        description: RDMO attribute `project/dataset/provenance`.
+        range: Provenance
+      sensitive_data:
+        description: RDMO attribute `project/dataset/sensitive_data`.
+        range: DatasetSensitiveData
+      sharing:
+        description: RDMO attribute `project/dataset/sharing`.
+        range: Sharing
+      size:
+        description: RDMO attribute `project/dataset/size`.
+        range: Size
+      storage:
+        description: RDMO attribute `project/dataset/storage`.
+        range: DatasetStorage
+      usage_technology:
+        description: RDMO attribute `project/dataset/usage_technology`.
+        range: UsageTechnology
+  Creator:
+    description: RDMO attribute `project/dataset/creator`.
+    slots:
+    - name
+  Curation:
+    description: RDMO attribute `project/dataset/curation`.
+    attributes:
+      responsible_person:
+        description: RDMO attribute `project/dataset/curation/responsible_person`.
+        range: ResponsiblePerson
+  ResponsiblePerson:
+    description: RDMO attribute `project/dataset/curation/responsible_person`.
+    slots:
+    - name
+  DataSecurity:
+    description: RDMO attribute `project/dataset/data_security`.
+    slots:
+    - access_permissions
+    - risks
+    - security_measures
+    - security_measures_explanation
+    attributes:
+      backup_responsible:
+        description: RDMO attribute `project/dataset/data_security/backup_responsible`.
+        range: BackupResponsible
+      backups:
+        description: RDMO attribute `project/dataset/data_security/backups`.
+        range: Backups
+  BackupResponsible:
+    description: RDMO attribute `project/dataset/data_security/backup_responsible`.
+    slots:
+    - name
+  Backups:
+    description: RDMO attribute `project/dataset/data_security/backups`.
+    slots:
+    - frequency
+  Datacomponent:
+    description: RDMO attribute `project/dataset/datacomponent`.
+    slots:
+    - description
+  Documentation:
+    description: RDMO attribute `project/dataset/documentation`.
+    slots:
+    - where
+  DatasetIpr:
+    description: RDMO attribute `project/dataset/ipr`.
+    slots:
+    - copyrights
+    - other_rights
+    - status
+    attributes:
+      owner:
+        description: RDMO attribute `project/dataset/ipr/owner`.
+        range: Owner
+  Owner:
+    description: RDMO attribute `project/dataset/ipr/owner`.
+    slots:
+    - name
+  DatasetMetadata:
+    description: RDMO attribute `project/dataset/metadata`.
+    slots:
+    - access_info
+    - available_without_data
+    - creation
+    - creation_automatic
+    - creation_manual
+    - creation_semi_automatic
+    - harvesting
+    - license_for_metadata
+    - mappings
+    - public
+    - quality_assurance
+    - references_to_normdata
+    - references_to_other_data
+    - scope
+    - search_keywords
+    - standards
+    - vocabularies_open
+    attributes:
+      responsible_person:
+        description: RDMO attribute `project/dataset/metadata/responsible_person`.
+        range: MetadataResponsiblePerson
+  MetadataResponsiblePerson:
+    description: RDMO attribute `project/dataset/metadata/responsible_person`.
+    slots:
+    - name
+  Origin:
+    description: RDMO attribute `project/dataset/origin`.
+    slots:
+    - source_name
+  Pids:
+    description: RDMO attribute `project/dataset/pids`.
+    slots:
+    - resolver
+    - subentities
+    - system
+    - yesno
+    attributes:
+      responsible_person:
+        description: RDMO attribute `project/dataset/pids/responsible_person`.
+        range: PidsResponsiblePerson
+  PidsResponsiblePerson:
+    description: RDMO attribute `project/dataset/pids/responsible_person`.
+    slots:
+    - name
+  DatasetPreservation:
+    description: RDMO attribute `project/dataset/preservation`.
+    slots:
+    - access_authentication
+    - certification
+    - data_archiving_date
+    - duration
+    - purpose
+    - repository
+    - repository_arrangements
+    - reuse_duration
+    - trusted
+    - yesno
+    attributes:
+      embargo_period:
+        description: RDMO attribute `project/dataset/preservation/embargo_period`.
+        range: EmbargoPeriod
+      responsible_person:
+        description: RDMO attribute `project/dataset/preservation/responsible_person`.
+        range: PreservationResponsiblePerson
+  EmbargoPeriod:
+    description: RDMO attribute `project/dataset/preservation/embargo_period`.
+    slots:
+    - end_date
+    - start_date
+  PreservationResponsiblePerson:
+    description: RDMO attribute `project/dataset/preservation/responsible_person`.
+    slots:
+    - email
+    - name
+  Provenance:
+    description: RDMO attribute `project/dataset/provenance`.
+    slots:
+    - content
+    - standards
+  DatasetSensitiveData:
+    description: RDMO attribute `project/dataset/sensitive_data`.
+    attributes:
+      other:
+        description: RDMO attribute `project/dataset/sensitive_data/other`.
+        range: Other
+      personal_data:
+        description: RDMO attribute `project/dataset/sensitive_data/personal_data`.
+        range: PersonalData
+      personal_data_yesno:
+        description: RDMO attribute `project/dataset/sensitive_data/personal_data_yesno`.
+        range: PersonalDataYesno
+  Other:
+    description: RDMO attribute `project/dataset/sensitive_data/other`.
+    slots:
+    - description
+    - yesno
+  PersonalData:
+    description: RDMO attribute `project/dataset/sensitive_data/personal_data`.
+    slots:
+    - anonymization
+    - bdsg_3_9
+    - deletion
+    attributes:
+      consent:
+        description: RDMO attribute `project/dataset/sensitive_data/personal_data/consent`.
+        range: Consent
+  Consent:
+    description: RDMO attribute `project/dataset/sensitive_data/personal_data/consent`.
+    slots:
+    - extent
+    - record
+    - statement
+  PersonalDataYesno:
+    description: RDMO attribute `project/dataset/sensitive_data/personal_data_yesno`.
+    slots:
+    - yesno
+  Sharing:
+    description: RDMO attribute `project/dataset/sharing`.
+    slots:
+    - conditions
+    - explanation
+    - findability
+    - repository
+    - restrictions_explanation
+    - sharing_license
+    - uri
+    - why_no
+    - why_yes
+    - yesno
+  Size:
+    description: RDMO attribute `project/dataset/size`.
+    slots:
+    - number_files
+    - volume
+  DatasetStorage:
+    description: RDMO attribute `project/dataset/storage`.
+    slots:
+    - naming_policy
+    - organisation_policy
+    - type
+    - uri
+  UsageTechnology:
+    description: RDMO attribute `project/dataset/usage_technology`.
+    slots:
+    - geo_location
+  Dmp:
+    description: RDMO attribute `project/dmp`.
+    slots:
+    - dmp_date
+    - dmp_date_modification
+    - dmp_version
+    - name
+  Funder:
+    description: RDMO attribute `project/funder`.
+    slots:
+    - grant_nr
+    - id
+    - name
+    - rdm_policy
+    - yesno
+    attributes:
+      programme:
+        description: RDMO attribute `project/funder/programme`.
+        range: Programme
+  Programme:
+    description: RDMO attribute `project/funder/programme`.
+    slots:
+    - title
+    - url
+  LegalAspects:
+    description: RDMO attribute `project/legal_aspects`.
+    slots:
+    - international_yesno
+    attributes:
+      ethical_issues:
+        description: RDMO attribute `project/legal_aspects/ethical_issues`.
+        range: EthicalIssues
+      ipr:
+        description: RDMO attribute `project/legal_aspects/ipr`.
+        range: LegalAspectsIpr
+      official_approval:
+        description: RDMO attribute `project/legal_aspects/official_approval`.
+        range: OfficialApproval
+      sensitive_data:
+        description: RDMO attribute `project/legal_aspects/sensitive_data`.
+        range: LegalAspectsSensitiveData
+  EthicalIssues:
+    description: RDMO attribute `project/legal_aspects/ethical_issues`.
+    slots:
+    - description
+  LegalAspectsIpr:
+    description: RDMO attribute `project/legal_aspects/ipr`.
+    slots:
+    - yesno
+  OfficialApproval:
+    description: RDMO attribute `project/legal_aspects/official_approval`.
+    slots:
+    - data_access_committee
+    - ethics_committee
+    attributes:
+      statutatory_approval:
+        description: RDMO attribute `project/legal_aspects/official_approval/statutatory_approval`.
+        range: StatutatoryApproval
+  StatutatoryApproval:
+    description: RDMO attribute `project/legal_aspects/official_approval/statutatory_approval`.
+    slots:
+    - agency
+    - conditions
+    - title
+    - yesno
+  LegalAspectsSensitiveData:
+    description: RDMO attribute `project/legal_aspects/sensitive_data`.
+    slots:
+    - privacy_law
+    - yesno
+    attributes:
+      other:
+        description: RDMO attribute `project/legal_aspects/sensitive_data/other`.
+        range: SensitiveDataOther
+      personal_data:
+        description: RDMO attribute `project/legal_aspects/sensitive_data/personal_data`.
+        range: SensitiveDataPersonalData
+  SensitiveDataOther:
+    description: RDMO attribute `project/legal_aspects/sensitive_data/other`.
+    slots:
+    - yesno
+  SensitiveDataPersonalData:
+    description: RDMO attribute `project/legal_aspects/sensitive_data/personal_data`.
+    slots:
+    - yesno
+  ProjectOtherResearchOutput:
+    description: RDMO attribute `project/other_research_output`.
+    slots:
+    - fair
+    - plan
+  Partner:
+    description: RDMO attribute `project/partner`.
+    slots:
+    - address
+    - agreement
+    - id
+    - name
+    - rdm_policy
+    - responsibilities
+    - ror
+    - url
+    attributes:
+      contact_person:
+        description: RDMO attribute `project/partner/contact_person`.
+        range: ContactPerson
+  ContactPerson:
+    description: RDMO attribute `project/partner/contact_person`.
+    slots:
+    - name
+    - phone
+  Pi:
+    description: RDMO attribute `project/pi`.
+    slots:
+    - family_name
+    - given_name
+    attributes:
+      identifier:
+        description: RDMO attribute `project/pi/identifier`.
+        range: PiIdentifier
+      organization:
+        description: RDMO attribute `project/pi/organization`.
+        range: PiOrganization
+  PiIdentifier:
+    description: RDMO attribute `project/pi/identifier`.
+    slots:
+    - orcid
+    - type
+    - value
+  PiOrganization:
+    description: RDMO attribute `project/pi/organization`.
+    slots:
+    - ror
+    attributes:
+      identifier:
+        description: RDMO attribute `project/pi/organization/identifier`.
+        range: PiOrganizationIdentifier
+  PiOrganizationIdentifier:
+    description: RDMO attribute `project/pi/organization/identifier`.
+    slots:
+    - type
+    - value
+  ProjectPreservation:
+    description: RDMO attribute `project/preservation`.
+    slots:
+    - retained
+    - selection_criteria
+    - selection_format
+    attributes:
+      archive:
+        description: RDMO attribute `project/preservation/archive`.
+        range: Archive
+      responsible_person:
+        description: RDMO attribute `project/preservation/responsible_person`.
+        range: ProjectPreservationResponsiblePerson
+  Archive:
+    description: RDMO attribute `project/preservation/archive`.
+    slots:
+    - fair_archive
+    - yesno
+    attributes:
+      nonprofit:
+        description: RDMO attribute `project/preservation/archive/nonprofit`.
+        range: Nonprofit
+  Nonprofit:
+    description: RDMO attribute `project/preservation/archive/nonprofit`.
+    slots:
+    - explanation
+    - yesno
+  ProjectPreservationResponsiblePerson:
+    description: RDMO attribute `project/preservation/responsible_person`.
+    slots:
+    - name
+  ResearchField:
+    description: RDMO attribute `project/research_field`.
+    slots:
+    - title
+  ResearchQuestion:
+    description: RDMO attribute `project/research_question`.
+    slots:
+    - date_differences
+    - keywords_explanation
+    - title
+    attributes:
+      keywords:
+        description: RDMO attribute `project/research_question/keywords`.
+        range: Keywords
+  Keywords:
+    description: RDMO attribute `project/research_question/keywords`.
+    slots:
+    - gnd
+    - other
+    - wikidata
+  Schedule:
+    description: RDMO attribute `project/schedule`.
+    slots:
+    - project_end
+    - project_start
+  Support:
+    description: RDMO attribute `project/support`.
+    slots:
+    - costs
+    - yesno
+  Smp:
+    description: RDMO attribute `smp`.
+    slots:
+    - application-class
+    - buy-or-make
+    - coding-standards
+    - community-requirements
+    - contribute-software
+    - decision-releasing
+    - development-process
+    - dual-use
+    - external-components
+    - external-software-rights
+    - feedback-process
+    - governance-model
+    - infrastructure-existing
+    - infrastructure-required
+    - institutional-requirements
+    - language
+    - peer-review
+    - preservation
+    - publish-smp
+    - qualified-references
+    - re-usable
+    - relation-SMP-DMP
+    - releasing-who
+    - safety
+    - security
+    - software-license
+    - software-metadata
+    - software-pid
+    - software-property-rights
+    - software-repository
+    - software-sharing
+    - specification-sheet
+    - store-software
+    - support-for-software
+    - technical-support
+    - test-documentation
+    - test-strategy
+    - third-party-licenses
+    - track-external-software
+    - track-tasks
+    - versioning
+    - web-services
+    attributes:
+      documentation:
+        description: RDMO attribute `smp/documentation`.
+        range: SmpDocumentation
+  SmpDocumentation:
+    description: RDMO attribute `smp/documentation`.
+    slots:
+    - documentation-stored
+    - who-is-responsible
+slots:
+  acronym:
+    description: RDMO attribute `project/acronym`.
+  external_services:
+    description: RDMO attribute `project/external_services`.
+  physical_objects:
+    description: RDMO attribute `project/physical_objects`.
+  project_url:
+    description: RDMO attribute `project/project_url`.
+  title:
+    description: 'RDMO attribute `title` — shared by the contexts: project/title;
+      project/dataset/title; project/funder/programme/title; project/legal_aspects/official_approval/statutatory_approval/title;
+      project/research_field/title; project/research_question/title.'
+  requirements:
+    description: RDMO attribute `project/additional_rdm_policy/requirements`.
+  yesno:
+    description: 'RDMO attribute `yesno` — shared by the contexts: project/additional_rdm_policy/yesno;
+      project/dataset/pids/yesno; project/dataset/preservation/yesno; project/dataset/sensitive_data/other/yesno;
+      project/dataset/sensitive_data/personal_data_yesno/yesno; project/dataset/sharing/yesno;
+      project/funder/yesno; project/legal_aspects/ipr/yesno; project/legal_aspects/official_approval/statutatory_approval/yesno;
+      project/legal_aspects/sensitive_data/yesno; project/legal_aspects/sensitive_data/other/yesno;
+      project/legal_aspects/sensitive_data/personal_data/yesno; project/preservation/archive/yesno;
+      project/preservation/archive/nonprofit/yesno; project/support/yesno.'
+  email:
+    description: 'RDMO attribute `email` — shared by the contexts: project/contributor/email;
+      project/coordination/email; project/dataset/preservation/responsible_person/email.'
+  family_name:
+    description: 'RDMO attribute `family_name` — shared by the contexts: project/contributor/family_name;
+      project/coordination/family_name; project/pi/family_name.'
+  given_name:
+    description: 'RDMO attribute `given_name` — shared by the contexts: project/contributor/given_name;
+      project/coordination/given_name; project/pi/given_name.'
+  id:
+    description: 'RDMO attribute `id` — shared by the contexts: project/contributor/id;
+      project/dataset/id; project/funder/id; project/partner/id.'
+  name:
+    description: 'RDMO attribute `name` — shared by the contexts: project/contributor/name;
+      project/contributor/organization/name; project/coordination/name; project/data_management/name;
+      project/dataset/creator/name; project/dataset/curation/responsible_person/name;
+      project/dataset/data_security/backup_responsible/name; project/dataset/ipr/owner/name;
+      project/dataset/metadata/responsible_person/name; project/dataset/pids/responsible_person/name;
+      project/dataset/preservation/responsible_person/name; project/dmp/name; project/funder/name;
+      project/partner/name; project/partner/contact_person/name; project/preservation/responsible_person/name.'
+  orcid:
+    description: 'RDMO attribute `orcid` — shared by the contexts: project/contributor/orcid;
+      project/coordination/orcid; project/pi/identifier/orcid.'
+  orcid-autocomplete:
+    description: RDMO attribute `project/contributor/orcid-autocomplete`.
+  person_or_entity:
+    description: RDMO attribute `project/contributor/person_or_entity`.
+  role:
+    description: RDMO attribute `project/contributor/role`.
+  task:
+    description: RDMO attribute `project/contributor/task`.
+  type:
+    description: 'RDMO attribute `type` — shared by the contexts: project/contributor/identifier/type;
+      project/contributor/organization/identifier/type; project/dataset/type; project/dataset/storage/type;
+      project/pi/identifier/type; project/pi/organization/identifier/type.'
+  value:
+    description: 'RDMO attribute `value` — shared by the contexts: project/contributor/identifier/value;
+      project/contributor/organization/identifier/value; project/costs/value; project/pi/identifier/value;
+      project/pi/organization/identifier/value.'
+  address:
+    description: 'RDMO attribute `address` — shared by the contexts: project/contributor/organization/address;
+      project/partner/address.'
+  ror:
+    description: 'RDMO attribute `ror` — shared by the contexts: project/contributor/organization/ror;
+      project/partner/ror; project/pi/organization/ror.'
+  ror-autocomplete:
+    description: RDMO attribute `project/contributor/organization/ror-autocomplete`.
+  url:
+    description: 'RDMO attribute `url` — shared by the contexts: project/contributor/organization/url;
+      project/funder/programme/url; project/partner/url.'
+  organization:
+    description: RDMO attribute `project/coordination/organization`.
+  description:
+    description: 'RDMO attribute `description` — shared by the contexts: project/costs/description;
+      project/dataset/description; project/dataset/datacomponent/description; project/dataset/sensitive_data/other/description;
+      project/legal_aspects/ethical_issues/description.'
+  non_personnel:
+    description: 'RDMO attribute `non_personnel` — shared by the contexts: project/costs/creation/non_personnel;
+      project/costs/ipr/non_personnel; project/costs/metadata/non_personnel; project/costs/other_research_output/non_personnel;
+      project/costs/pid/non_personnel; project/costs/preservation/non_personnel; project/costs/sensitive_data/anonymization/non_personnel;
+      project/costs/sensitive_data/security/non_personnel; project/costs/storage/non_personnel;
+      project/costs/usage/non_personnel.'
+  personnel:
+    description: 'RDMO attribute `personnel` — shared by the contexts: project/costs/creation/personnel;
+      project/costs/ipr/personnel; project/costs/metadata/personnel; project/costs/other_research_output/personnel;
+      project/costs/pid/personnel; project/costs/preservation/personnel; project/costs/sensitive_data/anonymization/personnel;
+      project/costs/sensitive_data/security/personnel; project/costs/storage/personnel;
+      project/costs/usage/personnel.'
+  ipr_differences:
+    description: RDMO attribute `project/costs/ipr/ipr_differences`.
+  differences:
+    description: 'RDMO attribute `differences` — shared by the contexts: project/costs/metadata/differences;
+      project/costs/usage/differences.'
+  pid_costs_differences:
+    description: RDMO attribute `project/costs/pid/pid_costs_differences`.
+  costs_differences:
+    description: 'RDMO attribute `costs_differences` — shared by the contexts: project/costs/preservation/costs_differences;
+      project/costs/sensitive_data/costs_differences.'
+  cover_how:
+    description: RDMO attribute `project/costs/preservation/cover_how`.
+  mbox:
+    description: RDMO attribute `project/data_management/mbox`.
+  collaboration_organisation:
+    description: RDMO attribute `project/dataset/collaboration_organisation`.
+  collaboration_tools:
+    description: RDMO attribute `project/dataset/collaboration_tools`.
+  collaboration_yesno:
+    description: RDMO attribute `project/dataset/collaboration_yesno`.
+  control_tool:
+    description: RDMO attribute `project/dataset/control_tool`.
+  creation_methods:
+    description: RDMO attribute `project/dataset/creation_methods`.
+  data_analysis_end:
+    description: RDMO attribute `project/dataset/data_analysis_end`.
+  data_analysis_start:
+    description: RDMO attribute `project/dataset/data_analysis_start`.
+  data_cleansing_end:
+    description: RDMO attribute `project/dataset/data_cleansing_end`.
+  data_cleansing_start:
+    description: RDMO attribute `project/dataset/data_cleansing_start`.
+  data_collection_end:
+    description: RDMO attribute `project/dataset/data_collection_end`.
+  data_collection_start:
+    description: RDMO attribute `project/dataset/data_collection_start`.
+  data_date_difference:
+    description: RDMO attribute `project/dataset/data_date_difference`.
+  data_publication_date:
+    description: RDMO attribute `project/dataset/data_publication_date`.
+  data_publication_pid:
+    description: RDMO attribute `project/dataset/data_publication_pid`.
+  documentation_on_request:
+    description: RDMO attribute `project/dataset/documentation_on_request`.
+  format:
+    description: RDMO attribute `project/dataset/format`.
+  include_software:
+    description: RDMO attribute `project/dataset/include_software`.
+  integration:
+    description: RDMO attribute `project/dataset/integration`.
+  interoperability:
+    description: RDMO attribute `project/dataset/interoperability`.
+  method:
+    description: RDMO attribute `project/dataset/method`.
+  origin_license:
+    description: RDMO attribute `project/dataset/origin_license`.
+  quality_assurance:
+    description: 'RDMO attribute `quality_assurance` — shared by the contexts: project/dataset/quality_assurance;
+      project/dataset/metadata/quality_assurance.'
+  rate:
+    description: RDMO attribute `project/dataset/rate`.
+  reproducibility:
+    description: RDMO attribute `project/dataset/reproducibility`.
+  reuse_existing:
+    description: RDMO attribute `project/dataset/reuse_existing`.
+  reuse_scenario:
+    description: RDMO attribute `project/dataset/reuse_scenario`.
+  reuse_scenario_usage:
+    description: RDMO attribute `project/dataset/reuse_scenario_usage`.
+  software_documentation:
+    description: RDMO attribute `project/dataset/software_documentation`.
+  sources:
+    description: RDMO attribute `project/dataset/sources`.
+  structure:
+    description: RDMO attribute `project/dataset/structure`.
+  uri:
+    description: 'RDMO attribute `uri` — shared by the contexts: project/dataset/uri;
+      project/dataset/sharing/uri; project/dataset/storage/uri.'
+  usage_description:
+    description: RDMO attribute `project/dataset/usage_description`.
+  usage_frequency:
+    description: RDMO attribute `project/dataset/usage_frequency`.
+  usage_infrastructure:
+    description: RDMO attribute `project/dataset/usage_infrastructure`.
+  usage_support:
+    description: RDMO attribute `project/dataset/usage_support`.
+  versioning_strategy:
+    description: RDMO attribute `project/dataset/versioning_strategy`.
+  versioning_tool:
+    description: RDMO attribute `project/dataset/versioning_tool`.
+  versioning_versions_differences:
+    description: RDMO attribute `project/dataset/versioning_versions_differences`.
+  versioning_yesno:
+    description: RDMO attribute `project/dataset/versioning_yesno`.
+  volume_rate_difference:
+    description: RDMO attribute `project/dataset/volume_rate_difference`.
+  access_permissions:
+    description: RDMO attribute `project/dataset/data_security/access_permissions`.
+  risks:
+    description: RDMO attribute `project/dataset/data_security/risks`.
+  security_measures:
+    description: RDMO attribute `project/dataset/data_security/security_measures`.
+  security_measures_explanation:
+    description: RDMO attribute `project/dataset/data_security/security_measures_explanation`.
+  frequency:
+    description: RDMO attribute `project/dataset/data_security/backups/frequency`.
+  where:
+    description: RDMO attribute `project/dataset/documentation/where`.
+  copyrights:
+    description: RDMO attribute `project/dataset/ipr/copyrights`.
+  other_rights:
+    description: RDMO attribute `project/dataset/ipr/other_rights`.
+  status:
+    description: RDMO attribute `project/dataset/ipr/status`.
+  access_info:
+    description: RDMO attribute `project/dataset/metadata/access_info`.
+  available_without_data:
+    description: RDMO attribute `project/dataset/metadata/available_without_data`.
+  creation:
+    description: RDMO attribute `project/dataset/metadata/creation`.
+  creation_automatic:
+    description: RDMO attribute `project/dataset/metadata/creation_automatic`.
+  creation_manual:
+    description: RDMO attribute `project/dataset/metadata/creation_manual`.
+  creation_semi_automatic:
+    description: RDMO attribute `project/dataset/metadata/creation_semi_automatic`.
+  harvesting:
+    description: RDMO attribute `project/dataset/metadata/harvesting`.
+  license_for_metadata:
+    description: RDMO attribute `project/dataset/metadata/license_for_metadata`.
+  mappings:
+    description: RDMO attribute `project/dataset/metadata/mappings`.
+  public:
+    description: RDMO attribute `project/dataset/metadata/public`.
+  references_to_normdata:
+    description: RDMO attribute `project/dataset/metadata/references_to_normdata`.
+  references_to_other_data:
+    description: RDMO attribute `project/dataset/metadata/references_to_other_data`.
+  scope:
+    description: RDMO attribute `project/dataset/metadata/scope`.
+  search_keywords:
+    description: RDMO attribute `project/dataset/metadata/search_keywords`.
+  standards:
+    description: 'RDMO attribute `standards` — shared by the contexts: project/dataset/metadata/standards;
+      project/dataset/provenance/standards.'
+  vocabularies_open:
+    description: RDMO attribute `project/dataset/metadata/vocabularies_open`.
+  source_name:
+    description: RDMO attribute `project/dataset/origin/source_name`.
+  resolver:
+    description: RDMO attribute `project/dataset/pids/resolver`.
+  subentities:
+    description: RDMO attribute `project/dataset/pids/subentities`.
+  system:
+    description: RDMO attribute `project/dataset/pids/system`.
+  access_authentication:
+    description: RDMO attribute `project/dataset/preservation/access_authentication`.
+  certification:
+    description: RDMO attribute `project/dataset/preservation/certification`.
+  data_archiving_date:
+    description: RDMO attribute `project/dataset/preservation/data_archiving_date`.
+  duration:
+    description: RDMO attribute `project/dataset/preservation/duration`.
+  purpose:
+    description: RDMO attribute `project/dataset/preservation/purpose`.
+  repository:
+    description: 'RDMO attribute `repository` — shared by the contexts: project/dataset/preservation/repository;
+      project/dataset/sharing/repository.'
+  repository_arrangements:
+    description: RDMO attribute `project/dataset/preservation/repository_arrangements`.
+  reuse_duration:
+    description: RDMO attribute `project/dataset/preservation/reuse_duration`.
+  trusted:
+    description: RDMO attribute `project/dataset/preservation/trusted`.
+  end_date:
+    description: RDMO attribute `project/dataset/preservation/embargo_period/end_date`.
+  start_date:
+    description: RDMO attribute `project/dataset/preservation/embargo_period/start_date`.
+  content:
+    description: RDMO attribute `project/dataset/provenance/content`.
+  anonymization:
+    description: RDMO attribute `project/dataset/sensitive_data/personal_data/anonymization`.
+  bdsg_3_9:
+    description: RDMO attribute `project/dataset/sensitive_data/personal_data/bdsg_3_9`.
+  deletion:
+    description: RDMO attribute `project/dataset/sensitive_data/personal_data/deletion`.
+  extent:
+    description: RDMO attribute `project/dataset/sensitive_data/personal_data/consent/extent`.
+  record:
+    description: RDMO attribute `project/dataset/sensitive_data/personal_data/consent/record`.
+  statement:
+    description: RDMO attribute `project/dataset/sensitive_data/personal_data/consent/statement`.
+  conditions:
+    description: 'RDMO attribute `conditions` — shared by the contexts: project/dataset/sharing/conditions;
+      project/legal_aspects/official_approval/statutatory_approval/conditions.'
+  explanation:
+    description: 'RDMO attribute `explanation` — shared by the contexts: project/dataset/sharing/explanation;
+      project/preservation/archive/nonprofit/explanation.'
+  findability:
+    description: RDMO attribute `project/dataset/sharing/findability`.
+  restrictions_explanation:
+    description: RDMO attribute `project/dataset/sharing/restrictions_explanation`.
+  sharing_license:
+    description: RDMO attribute `project/dataset/sharing/sharing_license`.
+  why_no:
+    description: RDMO attribute `project/dataset/sharing/why_no`.
+  why_yes:
+    description: RDMO attribute `project/dataset/sharing/why_yes`.
+  number_files:
+    description: RDMO attribute `project/dataset/size/number_files`.
+  volume:
+    description: RDMO attribute `project/dataset/size/volume`.
+  naming_policy:
+    description: RDMO attribute `project/dataset/storage/naming_policy`.
+  organisation_policy:
+    description: RDMO attribute `project/dataset/storage/organisation_policy`.
+  geo_location:
+    description: RDMO attribute `project/dataset/usage_technology/geo_location`.
+  dmp_date:
+    description: RDMO attribute `project/dmp/dmp_date`.
+  dmp_date_modification:
+    description: RDMO attribute `project/dmp/dmp_date_modification`.
+  dmp_version:
+    description: RDMO attribute `project/dmp/dmp_version`.
+  grant_nr:
+    description: RDMO attribute `project/funder/grant_nr`.
+  rdm_policy:
+    description: 'RDMO attribute `rdm_policy` — shared by the contexts: project/funder/rdm_policy;
+      project/partner/rdm_policy.'
+  international_yesno:
+    description: RDMO attribute `project/legal_aspects/international_yesno`.
+  data_access_committee:
+    description: RDMO attribute `project/legal_aspects/official_approval/data_access_committee`.
+  ethics_committee:
+    description: RDMO attribute `project/legal_aspects/official_approval/ethics_committee`.
+  agency:
+    description: RDMO attribute `project/legal_aspects/official_approval/statutatory_approval/agency`.
+  privacy_law:
+    description: RDMO attribute `project/legal_aspects/sensitive_data/privacy_law`.
+  fair:
+    description: RDMO attribute `project/other_research_output/fair`.
+  plan:
+    description: RDMO attribute `project/other_research_output/plan`.
+  agreement:
+    description: RDMO attribute `project/partner/agreement`.
+  responsibilities:
+    description: RDMO attribute `project/partner/responsibilities`.
+  phone:
+    description: RDMO attribute `project/partner/contact_person/phone`.
+  retained:
+    description: RDMO attribute `project/preservation/retained`.
+  selection_criteria:
+    description: RDMO attribute `project/preservation/selection_criteria`.
+  selection_format:
+    description: RDMO attribute `project/preservation/selection_format`.
+  fair_archive:
+    description: RDMO attribute `project/preservation/archive/fair_archive`.
+  date_differences:
+    description: RDMO attribute `project/research_question/date_differences`.
+  keywords_explanation:
+    description: RDMO attribute `project/research_question/keywords_explanation`.
+  gnd:
+    description: RDMO attribute `project/research_question/keywords/gnd`.
+  other:
+    description: RDMO attribute `project/research_question/keywords/other`.
+  wikidata:
+    description: RDMO attribute `project/research_question/keywords/wikidata`.
+  project_end:
+    description: RDMO attribute `project/schedule/project_end`.
+  project_start:
+    description: RDMO attribute `project/schedule/project_start`.
+  costs:
+    description: RDMO attribute `project/support/costs`.
+  application-class:
+    description: RDMO attribute `smp/application-class`.
+  buy-or-make:
+    description: RDMO attribute `smp/buy-or-make`.
+  coding-standards:
+    description: RDMO attribute `smp/coding-standards`.
+  community-requirements:
+    description: RDMO attribute `smp/community-requirements`.
+  contribute-software:
+    description: RDMO attribute `smp/contribute-software`.
+  decision-releasing:
+    description: RDMO attribute `smp/decision-releasing`.
+  development-process:
+    description: RDMO attribute `smp/development-process`.
+  dual-use:
+    description: RDMO attribute `smp/dual-use`.
+  external-components:
+    description: RDMO attribute `smp/external-components`.
+  external-software-rights:
+    description: RDMO attribute `smp/external-software-rights`.
+  feedback-process:
+    description: RDMO attribute `smp/feedback-process`.
+  governance-model:
+    description: RDMO attribute `smp/governance-model`.
+  infrastructure-existing:
+    description: RDMO attribute `smp/infrastructure-existing`.
+  infrastructure-required:
+    description: RDMO attribute `smp/infrastructure-required`.
+  institutional-requirements:
+    description: RDMO attribute `smp/institutional-requirements`.
+  language:
+    description: RDMO attribute `smp/language`.
+  peer-review:
+    description: RDMO attribute `smp/peer-review`.
+  preservation:
+    description: RDMO attribute `smp/preservation`.
+  publish-smp:
+    description: RDMO attribute `smp/publish-smp`.
+  qualified-references:
+    description: RDMO attribute `smp/qualified-references`.
+  re-usable:
+    description: RDMO attribute `smp/re-usable`.
+  relation-SMP-DMP:
+    description: RDMO attribute `smp/relation-SMP-DMP`.
+  releasing-who:
+    description: RDMO attribute `smp/releasing-who`.
+  safety:
+    description: RDMO attribute `smp/safety`.
+  security:
+    description: RDMO attribute `smp/security`.
+  software-license:
+    description: RDMO attribute `smp/software-license`.
+  software-metadata:
+    description: RDMO attribute `smp/software-metadata`.
+  software-pid:
+    description: RDMO attribute `smp/software-pid`.
+  software-property-rights:
+    description: RDMO attribute `smp/software-property-rights`.
+  software-repository:
+    description: RDMO attribute `smp/software-repository`.
+  software-sharing:
+    description: RDMO attribute `smp/software-sharing`.
+  specification-sheet:
+    description: RDMO attribute `smp/specification-sheet`.
+  store-software:
+    description: RDMO attribute `smp/store-software`.
+  support-for-software:
+    description: RDMO attribute `smp/support-for-software`.
+  technical-support:
+    description: RDMO attribute `smp/technical-support`.
+  test-documentation:
+    description: RDMO attribute `smp/test-documentation`.
+  test-strategy:
+    description: RDMO attribute `smp/test-strategy`.
+  third-party-licenses:
+    description: RDMO attribute `smp/third-party-licenses`.
+  track-external-software:
+    description: RDMO attribute `smp/track-external-software`.
+  track-tasks:
+    description: RDMO attribute `smp/track-tasks`.
+  versioning:
+    description: RDMO attribute `smp/versioning`.
+  web-services:
+    description: RDMO attribute `smp/web-services`.
+  documentation-stored:
+    description: RDMO attribute `smp/documentation/documentation-stored`.
+  who-is-responsible:
+    description: RDMO attribute `smp/documentation/who-is-responsible`.

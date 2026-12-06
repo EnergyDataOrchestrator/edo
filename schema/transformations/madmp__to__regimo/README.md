@@ -1,8 +1,11 @@
-# dmp__to__regimo — maDMP → regimo
+# madmp__to__regimo — maDMP → regimo
 
-> Renamed from `dmp__to__internal` (2026-12-04, DDD Phase 1 language
-> alignment — regimo is the named interlingua; spec id
-> `https://w3id.org/edo/trafos/dmp-to-regimo`, formerly `dmp-to-internal`).
+> Renamed twice: `dmp__to__internal` → `dmp__to__regimo` (2026-12-04, DDD
+> Phase 1 language alignment — regimo is the named interlingua) and
+> `dmp__to__regimo` → `madmp__to__regimo` (2026-12-06, domain layering — the
+> source layer is the machine-actionable DMP, one link in the chain
+> pigeon → RDMO → maDMP → regimo; see `schema/ontology/README.md`). Spec id
+> `https://w3id.org/edo/trafos/dmp-to-regimo`, formerly `dmp-to-internal`.
 > The target schema is `regimo-schema.yaml` in `schema/ontology/Models/` (formerly
 > `05_P05_S05_internal-format-schema.yaml`).
 
@@ -21,7 +24,7 @@ rules P1–P47 of the catalogue `../patterns.md`).
   folder layout by **CF2-012-T01-S03** (2026-12-04).
 * **Historical snapshot:** a git-blob-pinned copy lives in the fuseki-proto
   RO-crate at
-  `infrastructure/fuseki-proto/inputs/linkml/../ontology/Docs/provenance/05_P05_S05_internal-format-json-schema-crate/references/dmp-to-internal.linkml-map.yaml`
+  `projecting_spaces/EDO/Artefacts/09_ROCrates/05_P05_S05_internal-format-json-schema-crate/references/dmp-to-internal.linkml-map.yaml`
   (do not edit — provenance artefact).
 
 ## Engine
