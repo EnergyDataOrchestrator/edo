@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:dc="http://purl.org/dc/elements/1.1/" created="2026-12-06T23:42:25.527021+01:00" required="2.1.0" version="2.5.2">
+	<title>Publicly Available Datasets for Predictive Maintenance in the Energy Sector: A Review [zenodo]</title>
+	<description/>
+	<catalog dc:uri="https://kit.edu/terms/questions/catalog/pigeon_zenodo"/>
+	<values>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/creator/name"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>Eda Jovicic</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:25.522454+01:00</created>
+			<updated>2026-12-06T23:42:25.522455+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/doi"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>https://doi.org/10.1109/access.2023.3295113</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:25.522903+01:00</created>
+			<updated>2026-12-06T23:42:25.522904+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/grant/id"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>https://helmholtz-metadaten.de/about-hmc</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:25.522836+01:00</created>
+			<updated>2026-12-06T23:42:25.522836+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/license"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>https://creativecommons.org/licenses/by-nc-nd/4.0/</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:25.522969+01:00</created>
+			<updated>2026-12-06T23:42:25.522970+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/publication_date"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>2023</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:25.522663+01:00</created>
+			<updated>2026-12-06T23:42:25.522664+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/related_identifier/identifier"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>https://doi.org/10.1109/access.2023.3295113</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:25.522755+01:00</created>
+			<updated>2026-12-06T23:42:25.522756+01:00</updated>
+		</value>
+	</values>
+	<created>2026-12-06T23:42:25.521824+01:00</created>
+	<updated>2026-12-06T23:42:25.521962+01:00</updated>
+</project>

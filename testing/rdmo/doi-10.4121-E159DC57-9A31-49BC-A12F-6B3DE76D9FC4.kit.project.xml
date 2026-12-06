@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:dc="http://purl.org/dc/elements/1.1/" created="2026-12-06T23:45:51.950336+01:00" required="2.1.0" version="2.5.2">
+	<title>Experimental data, Green's function correction code and numerical setups used in Wave propagation modelling approach for improved assessment of the acoustic field in closed test section wind tunnels</title>
+	<description>This dataset contains experimental acoustic data recorded in a Low Turbulence wind Tunnel (LTT) 2020 campaign. This data was collected with a phased-microphone array. The goal of the campaign was to investigate the influence of reflections and any acoustic disturbances (such as background noise) on the accuracy of the acoustic results. Numerical acoustic simulations were run to predict the acoustic response of the wind tunnel test section. Based on the results from the numerical simulations, the post-processing of experimental acoustic data was improved, by correcting the Green's function used in Beamforming. The numerical setups, the numerical results and the MATLAB code used to calculate the Green's function correction are included in this dataset.This experimental data, numerical simulations and post-processing code provide the basis for the results of the publication: Mourão Bento, H. F., et. al. Wave propagation modelling approach for improved assessment of the acoustic field in closed test section wind tunnels. Journal of Sound and Vibration (2025).The numerical setups can be opened with COMSOL Multiphysics software.This dataset includes:&lt;strong&gt;dataset_main.7z:&lt;/strong&gt; COMSOL acoustic numerical setups and their results. Post-processing MATLAB code to calculate a Green's function correction from the numerical acoustic data.&lt;strong&gt;LTT_experimental_data.7z&lt;/strong&gt;: Experimental phased-microphone array acoustic data collected during the LTT campaign.&lt;strong&gt;README File:&lt;/strong&gt; This file provides an overview of the content of the folder, explanation of the data format, and the relevant context for understanding the dataset. This file also contains citation guidelines</description>
+	<catalog dc:uri="https://kit.edu/terms/questions/catalog/pigeon_kit"/>
+	<values>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/additional_rights"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>Creative Commons Attribution 4.0 International</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:51.945471+01:00</created>
+			<updated>2026-12-06T23:45:51.945472+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/creator/name"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>Hugo F. Mourão Bento</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:51.943988+01:00</created>
+			<updated>2026-12-06T23:45:51.943989+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/description/text"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>This dataset contains experimental acoustic data recorded in a Low Turbulence wind Tunnel (LTT) 2020 campaign. This data was collected with a phased-microphone array. The goal of the campaign was to investigate the influence of reflections and any acoustic disturbances (such as background noise) on the accuracy of the acoustic results. Numerical acoustic simulations were run to predict the acoustic response of the wind tunnel test section. Based on the results from the numerical simulations, the post-processing of experimental acoustic data was improved, by correcting the Green's function used in Beamforming. The numerical setups, the numerical results and the MATLAB code used to calculate the Green's function correction are included in this dataset.This experimental data, numerical simulations and post-processing code provide the basis for the results of the publication: Mourão Bento, H. F., et. al. Wave propagation modelling approach for improved assessment of the acoustic field in closed test section wind tunnels. Journal of Sound and Vibration (2025).The numerical setups can be opened with COMSOL Multiphysics software.This dataset includes:&lt;strong&gt;dataset_main.7z:&lt;/strong&gt; COMSOL acoustic numerical setups and their results. Post-processing MATLAB code to calculate a Green's function correction from the numerical acoustic data.&lt;strong&gt;LTT_experimental_data.7z&lt;/strong&gt;: Experimental phased-microphone array acoustic data collected during the LTT campaign.&lt;strong&gt;README File:&lt;/strong&gt; This file provides an overview of the content of the folder, explanation of the data format, and the relevant context for understanding the dataset. This file also contains citation guidelines</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:51.944213+01:00</created>
+			<updated>2026-12-06T23:45:51.944214+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/funding_reference/funder_identifier"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>https://helmholtz-metadaten.de/about-hmc</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:51.945615+01:00</created>
+			<updated>2026-12-06T23:45:51.945616+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/funding_reference/funder_name"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>Helmholtz Metadata Collaboration</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:51.945543+01:00</created>
+			<updated>2026-12-06T23:45:51.945543+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/identifier"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>https://doi.org/10.4121/e159dc57-9a31-49bc-a12f-6b3de76d9fc4</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:51.945784+01:00</created>
+			<updated>2026-12-06T23:45:51.945784+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/keyword"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>Aerospace Engineering</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:51.944317+01:00</created>
+			<updated>2026-12-06T23:45:51.944317+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/keyword"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>1</collection_index>
+			<text>FOS: Mechanical engineering</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:51.944415+01:00</created>
+			<updated>2026-12-06T23:45:51.944415+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/keyword"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>2</collection_index>
+			<text>Engineering</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:51.944497+01:00</created>
+			<updated>2026-12-06T23:45:51.944498+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/keyword"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>3</collection_index>
+			<text>Green's function</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:51.944574+01:00</created>
+			<updated>2026-12-06T23:45:51.944574+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/keyword"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>4</collection_index>
+			<text>Green's function correction</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:51.944659+01:00</created>
+			<updated>2026-12-06T23:45:51.944659+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/keyword"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>5</collection_index>
+			<text>Acoustic modelling</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:51.944735+01:00</created>
+			<updated>2026-12-06T23:45:51.944735+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/keyword"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>6</collection_index>
+			<text>Reflections</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:51.944815+01:00</created>
+			<updated>2026-12-06T23:45:51.944816+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/keyword"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>7</collection_index>
+			<text>Closed test section wind tunnel</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:51.944888+01:00</created>
+			<updated>2026-12-06T23:45:51.944888+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/keyword"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>8</collection_index>
+			<text>Aeroacoustic testing</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:51.944968+01:00</created>
+			<updated>2026-12-06T23:45:51.944969+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/keyword"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>9</collection_index>
+			<text>Acoustic measurements</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:51.945043+01:00</created>
+			<updated>2026-12-06T23:45:51.945043+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/keyword"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>10</collection_index>
+			<text>Beamforming</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:51.945111+01:00</created>
+			<updated>2026-12-06T23:45:51.945111+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/keyword"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>11</collection_index>
+			<text>Wind tunnel</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:51.945187+01:00</created>
+			<updated>2026-12-06T23:45:51.945187+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/keyword"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>12</collection_index>
+			<text>Reverberant room</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:51.945260+01:00</created>
+			<updated>2026-12-06T23:45:51.945260+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/publication_year"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>2025</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:51.945330+01:00</created>
+			<updated>2026-12-06T23:45:51.945331+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/publisher"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>4TU.ResearchData</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:51.945401+01:00</created>
+			<updated>2026-12-06T23:45:51.945401+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/title"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>This dataset contains experimental acoustic data recorded in a Low Turbulence wind Tunnel (LTT) 2020 campaign. This data was collected with a phased-microphone array. The goal of the campaign was to investigate the influence of reflections and any acoustic disturbances (such as background noise) on the accuracy of the acoustic results. Numerical acoustic simulations were run to predict the acoustic response of the wind tunnel test section. Based on the results from the numerical simulations, the post-processing of experimental acoustic data was improved, by correcting the Green's function used in Beamforming. The numerical setups, the numerical results and the MATLAB code used to calculate the Green's function correction are included in this dataset.This experimental data, numerical simulations and post-processing code provide the basis for the results of the publication: Mourão Bento, H. F., et. al. Wave propagation modelling approach for improved assessment of the acoustic field in closed test section wind tunnels. Journal of Sound and Vibration (2025).The numerical setups can be opened with COMSOL Multiphysics software.This dataset includes:&lt;strong&gt;dataset_main.7z:&lt;/strong&gt; COMSOL acoustic numerical setups and their results. Post-processing MATLAB code to calculate a Green's function correction from the numerical acoustic data.&lt;strong&gt;LTT_experimental_data.7z&lt;/strong&gt;: Experimental phased-microphone array acoustic data collected during the LTT campaign.&lt;strong&gt;README File:&lt;/strong&gt; This file provides an overview of the content of the folder, explanation of the data format, and the relevant context for understanding the dataset. This file also contains citation guidelines (Dataset, published via 4TU.ResearchData, 2025).</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:51.945709+01:00</created>
+			<updated>2026-12-06T23:45:51.945709+01:00</updated>
+		</value>
+	</values>
+	<created>2026-12-06T23:45:51.943326+01:00</created>
+	<updated>2026-12-06T23:45:51.943442+01:00</updated>
+</project>

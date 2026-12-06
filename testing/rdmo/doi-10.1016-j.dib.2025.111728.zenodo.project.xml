@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:dc="http://purl.org/dc/elements/1.1/" created="2026-12-06T23:42:44.621424+01:00" required="2.1.0" version="2.5.2">
+	<title>Dataset of non-linear household loads for Validation of Active Power Filters [zenodo]</title>
+	<description/>
+	<catalog dc:uri="https://kit.edu/terms/questions/catalog/pigeon_zenodo"/>
+	<values>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/creator/name"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>Vrindarani Nuñez-Ramírez</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:44.617293+01:00</created>
+			<updated>2026-12-06T23:42:44.617294+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/doi"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>https://doi.org/10.1016/j.dib.2025.111728</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:44.617809+01:00</created>
+			<updated>2026-12-06T23:42:44.617810+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/grant/id"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>https://helmholtz-metadaten.de/about-hmc</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:44.617742+01:00</created>
+			<updated>2026-12-06T23:42:44.617742+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/language"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>en</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:44.617597+01:00</created>
+			<updated>2026-12-06T23:42:44.617597+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/license"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>https://www.elsevier.com/tdm/userlicense/1.0/</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:44.617877+01:00</created>
+			<updated>2026-12-06T23:42:44.617878+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/publication_date"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>2025</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:44.617503+01:00</created>
+			<updated>2026-12-06T23:42:44.617504+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/related_identifier/identifier"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>https://doi.org/10.1016/j.dib.2025.111728</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:44.617672+01:00</created>
+			<updated>2026-12-06T23:42:44.617672+01:00</updated>
+		</value>
+	</values>
+	<created>2026-12-06T23:42:44.616642+01:00</created>
+	<updated>2026-12-06T23:42:44.616776+01:00</updated>
+</project>

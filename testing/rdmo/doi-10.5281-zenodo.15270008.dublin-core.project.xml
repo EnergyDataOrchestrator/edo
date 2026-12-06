@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:dc="http://purl.org/dc/elements/1.1/" created="2026-12-06T23:42:13.083580+01:00" required="2.1.0" version="2.5.2">
+	<title>Energy Domain Datasets [dublin-core]</title>
+	<description>This is new benchmark datasets derived from real‑world energy industry sources, comprising manually validated ground‑truth annotations aligned with the energy domain ontology, to foster reproducible evaluation and accelerate future research.</description>
+	<catalog dc:uri="https://kit.edu/terms/questions/catalog/pigeon_dc"/>
+	<values>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/distribution/access_url"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>https://zenodo.org/doi/10.5281/zenodo.15270008</text>
+			<option/>
+			<file/>
+			<value_type>url</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:13.079365+01:00</created>
+			<updated>2026-12-06T23:42:13.079366+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/distribution/title"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>This is new benchmark datasets derived from real‑world energy industry sources, comprising manually validated ground‑truth annotations aligned with the energy domain ontology, to foster reproducible evaluation and accelerate future research. (Dataset, published via Zenodo, 2025).</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:13.079541+01:00</created>
+			<updated>2026-12-06T23:42:13.079542+01:00</updated>
+		</value>
+	</values>
+	<created>2026-12-06T23:42:13.078788+01:00</created>
+	<updated>2026-12-06T23:42:13.078919+01:00</updated>
+</project>

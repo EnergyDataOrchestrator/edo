@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:dc="http://purl.org/dc/elements/1.1/" created="2026-12-06T23:42:35.973740+01:00" required="2.1.0" version="2.5.2">
+	<title>Hybrid Energy Storage Dataset [zenodo]</title>
+	<description>This repository contains the dataset and implementation code used in the study entitled “Explainable Multi-Task LSTM–GRU Framework for Power Loss Prediction and Energy Efficiency Assessment in Hybrid Renewable Energy Storage Systems.”
+
+The dataset contains time-ordered observations recorded at 5-minute intervals and represents the operational behaviour of a synthetic Hybrid Energy Storage System (HESS). It includes renewable energy generation, grid power, energy storage conditions, hydrogen production, load demand, supplied power, power loss, and efficiency-class information.
+
+The main variables include solar power, wind power, grid power, battery state of charge, supercapacitor charge, hydrogen production, load demand, power supplied, and power loss. The efficiency classes are defined using the following power-loss thresholds:
+
+High efficiency: power loss ≤ 2 kWMedium efficiency: power loss between 2 and 4 kWLow efficiency: power loss &gt; 4 kW
+
+The accompanying Jupyter Notebook implements the preprocessing, time-series sliding-window construction, multi-task LSTM and GRU architectures, regression and classification analyses, statistical evaluation, and SHAP- and LIME-based explainability analyses reported in the associated manuscript.
+
+Original dataset source:Ziya (Kaggle username: ziya07), “Hybrid Energy Storage Dataset,” Kaggle.https://www.kaggle.com/datasets/ziya07/hybrid-energy-storage-datasetAccessed: 3 August 2026.
+
+The original dataset is distributed on Kaggle under the CC0: Public Domain license. The dataset is archived here together with the implementation code to preserve the exact version used in the study and to support transparency, accessibility, and reproducibility.
+
+The dataset is synthetic and does not contain personal, confidential, human-subject, or geographically identifiable information.</description>
+	<catalog dc:uri="https://kit.edu/terms/questions/catalog/pigeon_zenodo"/>
+	<values>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/creator/name"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>Ziya07</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:35.969418+01:00</created>
+			<updated>2026-12-06T23:42:35.969419+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/description"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>This repository contains the dataset and implementation code used in the study entitled “Explainable Multi-Task LSTM–GRU Framework for Power Loss Prediction and Energy Efficiency Assessment in Hybrid Renewable Energy Storage Systems.”
+
+The dataset contains time-ordered observations recorded at 5-minute intervals and represents the operational behaviour of a synthetic Hybrid Energy Storage System (HESS). It includes renewable energy generation, grid power, energy storage conditions, hydrogen production, load demand, supplied power, power loss, and efficiency-class information.
+
+The main variables include solar power, wind power, grid power, battery state of charge, supercapacitor charge, hydrogen production, load demand, power supplied, and power loss. The efficiency classes are defined using the following power-loss thresholds:
+
+High efficiency: power loss ≤ 2 kWMedium efficiency: power loss between 2 and 4 kWLow efficiency: power loss &gt; 4 kW
+
+The accompanying Jupyter Notebook implements the preprocessing, time-series sliding-window construction, multi-task LSTM and GRU architectures, regression and classification analyses, statistical evaluation, and SHAP- and LIME-based explainability analyses reported in the associated manuscript.
+
+Original dataset source:Ziya (Kaggle username: ziya07), “Hybrid Energy Storage Dataset,” Kaggle.https://www.kaggle.com/datasets/ziya07/hybrid-energy-storage-datasetAccessed: 3 August 2026.
+
+The original dataset is distributed on Kaggle under the CC0: Public Domain license. The dataset is archived here together with the implementation code to preserve the exact version used in the study and to support transparency, accessibility, and reproducibility.
+
+The dataset is synthetic and does not contain personal, confidential, human-subject, or geographically identifiable information.</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:35.969600+01:00</created>
+			<updated>2026-12-06T23:42:35.969601+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/doi"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>https://doi.org/10.5281/zenodo.21805274</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:35.969990+01:00</created>
+			<updated>2026-12-06T23:42:35.969990+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/grant/id"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>https://helmholtz-metadaten.de/about-hmc</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:35.969853+01:00</created>
+			<updated>2026-12-06T23:42:35.969854+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/license"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>Creative Commons Attribution 4.0 International</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:35.970056+01:00</created>
+			<updated>2026-12-06T23:42:35.970056+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/publication_date"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>2026</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:35.969691+01:00</created>
+			<updated>2026-12-06T23:42:35.969691+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/related_identifier/identifier"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>https://zenodo.org/doi/10.5281/zenodo.21805274</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:35.969767+01:00</created>
+			<updated>2026-12-06T23:42:35.969768+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/title"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>This repository contains the dataset and implementation code used in the study entitled “Explainable Multi-Task LSTM–GRU Framework for Power Loss Prediction and Energy Efficiency Assessment in Hybrid Renewable Energy Storage Systems.”
+
+The dataset contains time-ordered observations recorded at 5-minute intervals and represents the operational behaviour of a synthetic Hybrid Energy Storage System (HESS). It includes renewable energy generation, grid power, energy storage conditions, hydrogen production, load demand, supplied power, power loss, and efficiency-class information.
+
+The main variables include solar power, wind power, grid power, battery state of charge, supercapacitor charge, hydrogen production, load demand, power supplied, and power loss. The efficiency classes are defined using the following power-loss thresholds:
+
+High efficiency: power loss ≤ 2 kWMedium efficiency: power loss between 2 and 4 kWLow efficiency: power loss &gt; 4 kW
+
+The accompanying Jupyter Notebook implements the preprocessing, time-series sliding-window construction, multi-task LSTM and GRU architectures, regression and classification analyses, statistical evaluation, and SHAP- and LIME-based explainability analyses reported in the associated manuscript.
+
+Original dataset source:Ziya (Kaggle username: ziya07), “Hybrid Energy Storage Dataset,” Kaggle.https://www.kaggle.com/datasets/ziya07/hybrid-energy-storage-datasetAccessed: 3 August 2026.
+
+The original dataset is distributed on Kaggle under the CC0: Public Domain license. The dataset is archived here together with the implementation code to preserve the exact version used in the study and to support transparency, accessibility, and reproducibility.
+
+The dataset is synthetic and does not contain personal, confidential, human-subject, or geographically identifiable information. (Dataset, published via Zenodo, 2026).</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:35.969920+01:00</created>
+			<updated>2026-12-06T23:42:35.969921+01:00</updated>
+		</value>
+	</values>
+	<created>2026-12-06T23:42:35.968812+01:00</created>
+	<updated>2026-12-06T23:42:35.968944+01:00</updated>
+</project>

@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:dc="http://purl.org/dc/elements/1.1/" created="2026-12-06T23:42:15.616471+01:00" required="2.1.0" version="2.5.2">
+	<title>Electric Vehicle Charging Session Data of Large Office Parking Lot [oep]</title>
+	<description>The dataset corresponds to the a.s.r. living lab of the SmoothEMS met GridShield project. The living lab is an office parking lot located in Utrecht, the Netherlands, that hosts EV charging infrastructure for employees and visitors. All datapoints describe electric vehicle charging sessions recorded on-site. The data was collected between August 25th, 2020 and October 2nd, 2024. At the end of the measurement period, about 300 charging points were installed on-site.</description>
+	<catalog dc:uri="https://kit.edu/terms/questions/catalog/pigeon"/>
+	<values>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/distribution/access_url"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>https://data.4tu.nl/datasets/80ef3824-3f5d-4e45-8794-3b8791efbd13</text>
+			<option/>
+			<file/>
+			<value_type>url</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:15.612220+01:00</created>
+			<updated>2026-12-06T23:42:15.612221+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/distribution/title"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>The dataset corresponds to the a.s.r. living lab of the SmoothEMS met GridShield project. The living lab is an office parking lot located in Utrecht, the Netherlands, that hosts EV charging infrastructure for employees and visitors. All datapoints describe electric vehicle charging sessions recorded on-site. The data was collected between August 25th, 2020 and October 2nd, 2024. At the end of the measurement period, about 300 charging points were installed on-site. (Dataset, published via 4TU.ResearchData, 2025).</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:15.612286+01:00</created>
+			<updated>2026-12-06T23:42:15.612286+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/dataset_licenses/name"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>Creative Commons Attribution Non Commercial Share Alike 4.0 International</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:15.612350+01:00</created>
+			<updated>2026-12-06T23:42:15.612351+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/description"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>The dataset corresponds to the a.s.r. living lab of the SmoothEMS met GridShield project. The living lab is an office parking lot located in Utrecht, the Netherlands, that hosts EV charging infrastructure for employees and visitors. All datapoints describe electric vehicle charging sessions recorded on-site. The data was collected between August 25th, 2020 and October 2nd, 2024. At the end of the measurement period, about 300 charging points were installed on-site.</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:15.610887+01:00</created>
+			<updated>2026-12-06T23:42:15.610888+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/languages"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>en</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:15.612158+01:00</created>
+			<updated>2026-12-06T23:42:15.612158+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/project_context/publisher"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>4TU.ResearchData</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:15.612095+01:00</created>
+			<updated>2026-12-06T23:42:15.612095+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/resources/publication_date"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>2025</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:15.612026+01:00</created>
+			<updated>2026-12-06T23:42:15.612026+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/topics"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>Environmentally Sustainable Transport</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:15.611074+01:00</created>
+			<updated>2026-12-06T23:42:15.611075+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/topics"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>1</collection_index>
+			<text>Transport</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:15.611163+01:00</created>
+			<updated>2026-12-06T23:42:15.611164+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/topics"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>2</collection_index>
+			<text>Energy</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:15.611241+01:00</created>
+			<updated>2026-12-06T23:42:15.611242+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/topics"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>3</collection_index>
+			<text>electric vehicle</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:15.611312+01:00</created>
+			<updated>2026-12-06T23:42:15.611312+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/topics"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>4</collection_index>
+			<text>energy consumption</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:15.611380+01:00</created>
+			<updated>2026-12-06T23:42:15.611380+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/topics"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>5</collection_index>
+			<text>energy profile</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:15.611447+01:00</created>
+			<updated>2026-12-06T23:42:15.611447+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/topics"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>6</collection_index>
+			<text>gridshield</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:15.611514+01:00</created>
+			<updated>2026-12-06T23:42:15.611515+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/topics"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>7</collection_index>
+			<text>charging session</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:15.611579+01:00</created>
+			<updated>2026-12-06T23:42:15.611579+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/topics"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>8</collection_index>
+			<text>office</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:15.611643+01:00</created>
+			<updated>2026-12-06T23:42:15.611643+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/topics"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>9</collection_index>
+			<text>parking lot</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:15.611707+01:00</created>
+			<updated>2026-12-06T23:42:15.611707+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/topics"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>10</collection_index>
+			<text>charging station</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:15.611773+01:00</created>
+			<updated>2026-12-06T23:42:15.611773+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/topics"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>11</collection_index>
+			<text>smart charging</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:15.611837+01:00</created>
+			<updated>2026-12-06T23:42:15.611838+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/topics"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>12</collection_index>
+			<text>employee parking</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:15.611900+01:00</created>
+			<updated>2026-12-06T23:42:15.611901+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/topics"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>13</collection_index>
+			<text>Time: August 25th 2020 - October 2nd 2024</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:15.611962+01:00</created>
+			<updated>2026-12-06T23:42:15.611963+01:00</updated>
+		</value>
+	</values>
+	<created>2026-12-06T23:42:15.610246+01:00</created>
+	<updated>2026-12-06T23:42:15.610398+01:00</updated>
+</project>

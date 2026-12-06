@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:dc="http://purl.org/dc/elements/1.1/" created="2026-12-06T23:45:51.435307+01:00" required="2.1.0" version="2.5.2">
+	<title>Field Measurement Dataset of a PV–Wind–Battery DC Microgrid with a Concentrated Solar Thermoelectric Branch, UNT Discovery Park, Texas</title>
+	<description>Minimal dataset supporting the manuscript “Field Evaluation of a Photovoltaic–Wind Turbine–Battery DC Microgrid with a Concentrated Solar Thermoelectric Branch” (submitted to Energies, MDPI). Field measurements from the University of North Texas Discovery Park renewable power and environmental monitoring site (Denton, Texas, USA): a PV–wind turbine–battery DC microgrid (24 V DC bus) with a concentrated solar thermoelectric (CSP-TEG) branch. Includes hourly PV, wind and load energy for the 12 Aug – 13 Sep 2026 campaign, night-time wind coverage, LPSP storage sweep results, CSP-TEG trial records, focal-spot and absorber-plate temperature surveys, and site weather (14–25 Jun 2026). Provided as an Excel workbook (with formulas reproducing the reported results) and one CSV per sheet. See README.txt for file descriptions, units and conventions. Full-resolution raw logger records are available from the corresponding author on request.</description>
+	<catalog dc:uri="https://kit.edu/terms/questions/catalog/pigeon_kit"/>
+	<values>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/additional_rights"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>Creative Commons Attribution 4.0 International</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:51.430208+01:00</created>
+			<updated>2026-12-06T23:45:51.430208+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/creator/name"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>Ovis Daniel Irefu</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:51.429121+01:00</created>
+			<updated>2026-12-06T23:45:51.429121+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/description/text"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>Minimal dataset supporting the manuscript “Field Evaluation of a Photovoltaic–Wind Turbine–Battery DC Microgrid with a Concentrated Solar Thermoelectric Branch” (submitted to Energies, MDPI). Field measurements from the University of North Texas Discovery Park renewable power and environmental monitoring site (Denton, Texas, USA): a PV–wind turbine–battery DC microgrid (24 V DC bus) with a concentrated solar thermoelectric (CSP-TEG) branch. Includes hourly PV, wind and load energy for the 12 Aug – 13 Sep 2026 campaign, night-time wind coverage, LPSP storage sweep results, CSP-TEG trial records, focal-spot and absorber-plate temperature surveys, and site weather (14–25 Jun 2026). Provided as an Excel workbook (with formulas reproducing the reported results) and one CSV per sheet. See README.txt for file descriptions, units and conventions. Full-resolution raw logger records are available from the corresponding author on request.</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:51.429312+01:00</created>
+			<updated>2026-12-06T23:45:51.429313+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/funding_reference/funder_identifier"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>https://helmholtz-metadaten.de/about-hmc</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:51.430332+01:00</created>
+			<updated>2026-12-06T23:45:51.430333+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/funding_reference/funder_name"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>Helmholtz Metadata Collaboration</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:51.430269+01:00</created>
+			<updated>2026-12-06T23:45:51.430270+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/identifier"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>https://doi.org/10.5281/zenodo.23666287</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:51.430461+01:00</created>
+			<updated>2026-12-06T23:45:51.430462+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/keyword"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>hybrid microgrid</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:51.429407+01:00</created>
+			<updated>2026-12-06T23:45:51.429408+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/keyword"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>1</collection_index>
+			<text>photovoltaic</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:51.429492+01:00</created>
+			<updated>2026-12-06T23:45:51.429493+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/keyword"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>2</collection_index>
+			<text>wind turbine</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:51.429569+01:00</created>
+			<updated>2026-12-06T23:45:51.429570+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/keyword"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>3</collection_index>
+			<text>battery storage</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:51.429657+01:00</created>
+			<updated>2026-12-06T23:45:51.429657+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/keyword"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>4</collection_index>
+			<text>DC microgrid</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:51.429722+01:00</created>
+			<updated>2026-12-06T23:45:51.429722+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/keyword"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>5</collection_index>
+			<text>concentrated solar power</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:51.429789+01:00</created>
+			<updated>2026-12-06T23:45:51.429790+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/keyword"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>6</collection_index>
+			<text>thermoelectric generator</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:51.429855+01:00</created>
+			<updated>2026-12-06T23:45:51.429856+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/keyword"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>7</collection_index>
+			<text>reliability</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:51.429919+01:00</created>
+			<updated>2026-12-06T23:45:51.429920+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/keyword"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>8</collection_index>
+			<text>field measurements</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:51.429984+01:00</created>
+			<updated>2026-12-06T23:45:51.429984+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/publication_year"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>2026</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:51.430062+01:00</created>
+			<updated>2026-12-06T23:45:51.430062+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/publisher"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>Zenodo</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:51.430144+01:00</created>
+			<updated>2026-12-06T23:45:51.430144+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/title"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>Minimal dataset supporting the manuscript “Field Evaluation of a Photovoltaic–Wind Turbine–Battery DC Microgrid with a Concentrated Solar Thermoelectric Branch” (submitted to Energies, MDPI). Field measurements from the University of North Texas Discovery Park renewable power and environmental monitoring site (Denton, Texas, USA): a PV–wind turbine–battery DC microgrid (24 V DC bus) with a concentrated solar thermoelectric (CSP-TEG) branch. Includes hourly PV, wind and load energy for the 12 Aug – 13 Sep 2026 campaign, night-time wind coverage, LPSP storage sweep results, CSP-TEG trial records, focal-spot and absorber-plate temperature surveys, and site weather (14–25 Jun 2026). Provided as an Excel workbook (with formulas reproducing the reported results) and one CSV per sheet. See README.txt for file descriptions, units and conventions. Full-resolution raw logger records are available from the corresponding author on request. (Dataset, published via Zenodo, 2026).</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:51.430397+01:00</created>
+			<updated>2026-12-06T23:45:51.430397+01:00</updated>
+		</value>
+	</values>
+	<created>2026-12-06T23:45:51.428560+01:00</created>
+	<updated>2026-12-06T23:45:51.428672+01:00</updated>
+</project>

@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:dc="http://purl.org/dc/elements/1.1/" created="2026-12-06T23:42:39.887391+01:00" required="2.1.0" version="2.5.2">
+	<title>Data underlying the publication: Sizing batteries for power flow management in distribution grids [oep]</title>
+	<description>Includes the following datasets:The IEEE Test Grid Excel file which is read into the Python model to generate the test grid (.xlsx file).Load Patterns used for consumer connections in the Python model, with variable simultaneity (simultaneity % is indicated after the '_' in the file name) (.csv files).A generation pattern file used in the Python model. The file is currently filled with 0's, but can be adapted to test decentral generation effects (.csv file).The final results and data analysis (.xlsm file).&lt;br&gt;Also included is the .py file with the code used to simulate power flows in the grid.&lt;br&gt;This work is supported by Hanze University of Applied Sciences.</description>
+	<catalog dc:uri="https://kit.edu/terms/questions/catalog/pigeon"/>
+	<values>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/distribution/access_url"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>https://data.4tu.nl/datasets/4a9dac6d-dd4e-4dc2-a5ba-72e35d86ac93/2</text>
+			<option/>
+			<file/>
+			<value_type>url</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:39.883023+01:00</created>
+			<updated>2026-12-06T23:42:39.883024+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/distribution/title"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>Includes the following datasets:The IEEE Test Grid Excel file which is read into the Python model to generate the test grid (.xlsx file).Load Patterns used for consumer connections in the Python model, with variable simultaneity (simultaneity % is indicated after the '_' in the file name) (.csv files).A generation pattern file used in the Python model. The file is currently filled with 0's, but can be adapted to test decentral generation effects (.csv file).The final results and data analysis (.xlsm file).&lt;br&gt;Also included is the .py file with the code used to simulate power flows in the grid.&lt;br&gt;This work is supported by Hanze University of Applied Sciences. (Dataset, published via 4TU.ResearchData, 2023).</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:39.883110+01:00</created>
+			<updated>2026-12-06T23:42:39.883110+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/dataset_licenses/name"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>Creative Commons Attribution 4.0 International</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:39.883204+01:00</created>
+			<updated>2026-12-06T23:42:39.883204+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/description"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>Includes the following datasets:The IEEE Test Grid Excel file which is read into the Python model to generate the test grid (.xlsx file).Load Patterns used for consumer connections in the Python model, with variable simultaneity (simultaneity % is indicated after the '_' in the file name) (.csv files).A generation pattern file used in the Python model. The file is currently filled with 0's, but can be adapted to test decentral generation effects (.csv file).The final results and data analysis (.xlsm file).&lt;br&gt;Also included is the .py file with the code used to simulate power flows in the grid.&lt;br&gt;This work is supported by Hanze University of Applied Sciences.</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:39.881953+01:00</created>
+			<updated>2026-12-06T23:42:39.881954+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/languages"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>en</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:39.882952+01:00</created>
+			<updated>2026-12-06T23:42:39.882952+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/project_context/publisher"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>4TU.ResearchData</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:39.882880+01:00</created>
+			<updated>2026-12-06T23:42:39.882880+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/resources/publication_date"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>2023</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:39.882804+01:00</created>
+			<updated>2026-12-06T23:42:39.882805+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/topics"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>Energy Storage, Distribution and Supply</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:39.882170+01:00</created>
+			<updated>2026-12-06T23:42:39.882171+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/topics"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>1</collection_index>
+			<text>Energy</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:39.882266+01:00</created>
+			<updated>2026-12-06T23:42:39.882267+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/topics"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>2</collection_index>
+			<text>Battery Energy Storage</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:39.882350+01:00</created>
+			<updated>2026-12-06T23:42:39.882350+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/topics"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>3</collection_index>
+			<text>Distribution Systems</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:39.882428+01:00</created>
+			<updated>2026-12-06T23:42:39.882428+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/topics"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>4</collection_index>
+			<text>Modelling</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:39.882502+01:00</created>
+			<updated>2026-12-06T23:42:39.882503+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/topics"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>5</collection_index>
+			<text>Energy Resilience</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:39.882576+01:00</created>
+			<updated>2026-12-06T23:42:39.882577+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/topics"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>6</collection_index>
+			<text>Power Flow Management</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:39.882656+01:00</created>
+			<updated>2026-12-06T23:42:39.882657+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/topics"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>7</collection_index>
+			<text>Power Flow Simultaneity</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:39.882731+01:00</created>
+			<updated>2026-12-06T23:42:39.882731+01:00</updated>
+		</value>
+	</values>
+	<created>2026-12-06T23:42:39.881299+01:00</created>
+	<updated>2026-12-06T23:42:39.881436+01:00</updated>
+</project>

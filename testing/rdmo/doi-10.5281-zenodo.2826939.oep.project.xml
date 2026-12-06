@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:dc="http://purl.org/dc/elements/1.1/" created="2026-12-06T23:42:17.223146+01:00" required="2.1.0" version="2.5.2">
+	<title>A comprehensive dataset for the accelerated development and benchmarking of solar forecasting methods [oep]</title>
+	<description>&lt;strong&gt;Description&lt;/strong&gt;&lt;br&gt;
+This repository contains a comprehensive solar irradiance, imaging, and forecasting dataset. &lt;br&gt;
+The goal with this release is to provide standardized solar and meteorological datasets to the research community for the accelerated development and benchmarking of forecasting methods. &lt;br&gt;
+The data consist of three years (2014–2016) of quality-controlled, 1-min resolution global horizontal irradiance and direct normal irradiance ground measurements in California. &lt;br&gt;
+In addition, we provide overlapping data from commonly used exogenous variables, including sky images, satellite imagery, Numerical Weather Prediction forecasts, and weather data. &lt;br&gt;
+We also include sample codes of baseline models for benchmarking of more elaborated models.
+
+&lt;strong&gt;Data usage&lt;/strong&gt;&lt;br&gt;
+The usage of the datasets and sample codes presented here is intended for research and development purposes only and implies explicit reference to the paper:&lt;br&gt;
+&lt;em&gt;Pedro, H.T.C., Larson, D.P., Coimbra, C.F.M., 2019. A comprehensive dataset for the accelerated development and benchmarking of solar forecasting methods. Journal of Renewable and Sustainable Energy 11, 036102. https://doi.org/10.1063/1.5094494&lt;/em&gt;
+
+Although every effort was made to ensure the quality of the data, no guarantees or liabilities are implied by the authors or publishers of the data.
+
+&lt;strong&gt;Sample code&lt;/strong&gt;&lt;br&gt;
+As part of the data release, we are also including the sample code written in Python 3. &lt;br&gt;
+The preprocessed data used in the scripts are also provided. &lt;br&gt;
+The code can be used to reproduce the results presented in this work and as a starting point for future studies. &lt;br&gt;
+Besides the standard scientific Python packages (numpy, scipy, and matplotlib), the code depends on pandas for time-series operations, pvlib for common solar-related tasks, and scikit-learn for Machine Learning models. &lt;br&gt;
+All required Python packages are readily available on Mac, Linux, and Windows and can be installed via, e.g., pip. 
+
+&lt;strong&gt;Units&lt;/strong&gt;&lt;br&gt;
+All time stamps are in UTC (YYYY-MM-DD HH:MM:SS).&lt;br&gt;
+All irradiance and weather data are in SI units.&lt;br&gt;
+Sky image features are derived from 8-bit RGB (256 color levels) data.&lt;br&gt;
+Satellite images are derived from 8-bit gray-scale (256 color levels) data.
+
+&lt;strong&gt;Missing data&lt;/strong&gt;&lt;br&gt;
+The string &quot;NAN&quot; indicates missing data
+
+&lt;strong&gt;File formats&lt;/strong&gt;&lt;br&gt;
+All time series data files as in CSV (comma separated values)&lt;br&gt;
+Images are given in tar.bz2 files
+
+&lt;strong&gt;Files &lt;/strong&gt;
+
+
+	&lt;em&gt;Folsom_irradiance.csv&lt;/em&gt;                           Primary       One-minute GHI, DNI, and DHI data.
+	&lt;em&gt;Folsom_weather.csv &lt;/em&gt;                             Primary       One-minute weather data.
+	&lt;em&gt;Folsom_sky_images_{YEAR}.tar.bz2&lt;/em&gt;    Primary       Tar archives with daytime sky images captured at 1-min intervals for the years 2014, 2015, and 2016, compressed with bz2.
+	&lt;em&gt;Folsom_NAM_lat{LAT}_lon{LON}.csv &lt;/em&gt;   Primary       NAM forecasts for the four nodes nearest the target location. {LAT} and {LON} are replaced by the node’s coordinates listed in Table I in the paper. 
+	&lt;em&gt;Folsom_sky_image_features.csv &lt;/em&gt;          Secondary    Features derived from the sky images.
+	&lt;em&gt;Folsom_satellite.csv &lt;/em&gt;                              Secondary   10 pixel by 10 pixel GOES-15 images centered in the target location. 
+	&lt;em&gt;Irradiance_features_{horizon}.csv&lt;/em&gt;          Secondary   Irradiance features for the different forecasting horizons ({horizon} 1⁄4 {intra-hour, intra-day, day-ahead}). 
+	&lt;em&gt;Sky_image_features_intra-hour.csv&lt;/em&gt;       Secondary   Sky image features for the intra-hour forecasting issuing times. 
+	&lt;em&gt;Sat_image_features_intra-day.csv&lt;/em&gt;         Secondary   Satellite image features for the intra-day forecasting issuing times. 
+	&lt;em&gt;NAM_nearest_node_day-ahead.csv &lt;/em&gt;     Secondary   NAM forecasts (GHI, DNI computed with the DISC algorithm, and total cloud cover) for the nearest node to the target location prepared for day-ahead forecasting.
+	&lt;em&gt;Target_{horizon}.csv&lt;/em&gt;                              Secondary   Target data for the different forecasting horizons.
+	F&lt;em&gt;orecast_{horizon}.py &lt;/em&gt;                           Code            Python script used to create the forecasts for the different horizons. 
+	&lt;em&gt;Postprocess.py&lt;/em&gt;                                      Code             Python script used to compute the error metric for all the forecasts.</description>
+	<catalog dc:uri="https://kit.edu/terms/questions/catalog/pigeon"/>
+	<values>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/distribution/access_url"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>https://zenodo.org/record/2826939</text>
+			<option/>
+			<file/>
+			<value_type>url</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:17.219361+01:00</created>
+			<updated>2026-12-06T23:42:17.219361+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/distribution/title"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>&lt;strong&gt;Description&lt;/strong&gt;&lt;br&gt;
+This repository contains a comprehensive solar irradiance, imaging, and forecasting dataset. &lt;br&gt;
+The goal with this release is to provide standardized solar and meteorological datasets to the research community for the accelerated development and benchmarking of forecasting methods. &lt;br&gt;
+The data consist of three years (2014–2016) of quality-controlled, 1-min resolution global horizontal irradiance and direct normal irradiance ground measurements in California. &lt;br&gt;
+In addition, we provide overlapping data from commonly used exogenous variables, including sky images, satellite imagery, Numerical Weather Prediction forecasts, and weather data. &lt;br&gt;
+We also include sample codes of baseline models for benchmarking of more elaborated models.
+
+&lt;strong&gt;Data usage&lt;/strong&gt;&lt;br&gt;
+The usage of the datasets and sample codes presented here is intended for research and development purposes only and implies explicit reference to the paper:&lt;br&gt;
+&lt;em&gt;Pedro, H.T.C., Larson, D.P., Coimbra, C.F.M., 2019. A comprehensive dataset for the accelerated development and benchmarking of solar forecasting methods. Journal of Renewable and Sustainable Energy 11, 036102. https://doi.org/10.1063/1.5094494&lt;/em&gt;
+
+Although every effort was made to ensure the quality of the data, no guarantees or liabilities are implied by the authors or publishers of the data.
+
+&lt;strong&gt;Sample code&lt;/strong&gt;&lt;br&gt;
+As part of the data release, we are also including the sample code written in Python 3. &lt;br&gt;
+The preprocessed data used in the scripts are also provided. &lt;br&gt;
+The code can be used to reproduce the results presented in this work and as a starting point for future studies. &lt;br&gt;
+Besides the standard scientific Python packages (numpy, scipy, and matplotlib), the code depends on pandas for time-series operations, pvlib for common solar-related tasks, and scikit-learn for Machine Learning models. &lt;br&gt;
+All required Python packages are readily available on Mac, Linux, and Windows and can be installed via, e.g., pip. 
+
+&lt;strong&gt;Units&lt;/strong&gt;&lt;br&gt;
+All time stamps are in UTC (YYYY-MM-DD HH:MM:SS).&lt;br&gt;
+All irradiance and weather data are in SI units.&lt;br&gt;
+Sky image features are derived from 8-bit RGB (256 color levels) data.&lt;br&gt;
+Satellite images are derived from 8-bit gray-scale (256 color levels) data.
+
+&lt;strong&gt;Missing data&lt;/strong&gt;&lt;br&gt;
+The string &quot;NAN&quot; indicates missing data
+
+&lt;strong&gt;File formats&lt;/strong&gt;&lt;br&gt;
+All time series data files as in CSV (comma separated values)&lt;br&gt;
+Images are given in tar.bz2 files
+
+&lt;strong&gt;Files &lt;/strong&gt;
+
+
+	&lt;em&gt;Folsom_irradiance.csv&lt;/em&gt;                           Primary       One-minute GHI, DNI, and DHI data.
+	&lt;em&gt;Folsom_weather.csv &lt;/em&gt;                             Primary       One-minute weather data.
+	&lt;em&gt;Folsom_sky_images_{YEAR}.tar.bz2&lt;/em&gt;    Primary       Tar archives with daytime sky images captured at 1-min intervals for the years 2014, 2015, and 2016, compressed with bz2.
+	&lt;em&gt;Folsom_NAM_lat{LAT}_lon{LON}.csv &lt;/em&gt;   Primary       NAM forecasts for the four nodes nearest the target location. {LAT} and {LON} are replaced by the node’s coordinates listed in Table I in the paper. 
+	&lt;em&gt;Folsom_sky_image_features.csv &lt;/em&gt;          Secondary    Features derived from the sky images.
+	&lt;em&gt;Folsom_satellite.csv &lt;/em&gt;                              Secondary   10 pixel by 10 pixel GOES-15 images centered in the target location. 
+	&lt;em&gt;Irradiance_features_{horizon}.csv&lt;/em&gt;          Secondary   Irradiance features for the different forecasting horizons ({horizon} 1⁄4 {intra-hour, intra-day, day-ahead}). 
+	&lt;em&gt;Sky_image_features_intra-hour.csv&lt;/em&gt;       Secondary   Sky image features for the intra-hour forecasting issuing times. 
+	&lt;em&gt;Sat_image_features_intra-day.csv&lt;/em&gt;         Secondary   Satellite image features for the intra-day forecasting issuing times. 
+	&lt;em&gt;NAM_nearest_node_day-ahead.csv &lt;/em&gt;     Secondary   NAM forecasts (GHI, DNI computed with the DISC algorithm, and total cloud cover) for the nearest node to the target location prepared for day-ahead forecasting.
+	&lt;em&gt;Target_{horizon}.csv&lt;/em&gt;                              Secondary   Target data for the different forecasting horizons.
+	F&lt;em&gt;orecast_{horizon}.py &lt;/em&gt;                           Code            Python script used to create the forecasts for the different horizons. 
+	&lt;em&gt;Postprocess.py&lt;/em&gt;                                      Code             Python script used to compute the error metric for all the forecasts. (Dataset, published via Zenodo, 2019).</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:17.219427+01:00</created>
+			<updated>2026-12-06T23:42:17.219427+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/dataset_licenses/name"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>Creative Commons Attribution 4.0 International</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:17.219505+01:00</created>
+			<updated>2026-12-06T23:42:17.219506+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/description"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>&lt;strong&gt;Description&lt;/strong&gt;&lt;br&gt;
+This repository contains a comprehensive solar irradiance, imaging, and forecasting dataset. &lt;br&gt;
+The goal with this release is to provide standardized solar and meteorological datasets to the research community for the accelerated development and benchmarking of forecasting methods. &lt;br&gt;
+The data consist of three years (2014–2016) of quality-controlled, 1-min resolution global horizontal irradiance and direct normal irradiance ground measurements in California. &lt;br&gt;
+In addition, we provide overlapping data from commonly used exogenous variables, including sky images, satellite imagery, Numerical Weather Prediction forecasts, and weather data. &lt;br&gt;
+We also include sample codes of baseline models for benchmarking of more elaborated models.
+
+&lt;strong&gt;Data usage&lt;/strong&gt;&lt;br&gt;
+The usage of the datasets and sample codes presented here is intended for research and development purposes only and implies explicit reference to the paper:&lt;br&gt;
+&lt;em&gt;Pedro, H.T.C., Larson, D.P., Coimbra, C.F.M., 2019. A comprehensive dataset for the accelerated development and benchmarking of solar forecasting methods. Journal of Renewable and Sustainable Energy 11, 036102. https://doi.org/10.1063/1.5094494&lt;/em&gt;
+
+Although every effort was made to ensure the quality of the data, no guarantees or liabilities are implied by the authors or publishers of the data.
+
+&lt;strong&gt;Sample code&lt;/strong&gt;&lt;br&gt;
+As part of the data release, we are also including the sample code written in Python 3. &lt;br&gt;
+The preprocessed data used in the scripts are also provided. &lt;br&gt;
+The code can be used to reproduce the results presented in this work and as a starting point for future studies. &lt;br&gt;
+Besides the standard scientific Python packages (numpy, scipy, and matplotlib), the code depends on pandas for time-series operations, pvlib for common solar-related tasks, and scikit-learn for Machine Learning models. &lt;br&gt;
+All required Python packages are readily available on Mac, Linux, and Windows and can be installed via, e.g., pip. 
+
+&lt;strong&gt;Units&lt;/strong&gt;&lt;br&gt;
+All time stamps are in UTC (YYYY-MM-DD HH:MM:SS).&lt;br&gt;
+All irradiance and weather data are in SI units.&lt;br&gt;
+Sky image features are derived from 8-bit RGB (256 color levels) data.&lt;br&gt;
+Satellite images are derived from 8-bit gray-scale (256 color levels) data.
+
+&lt;strong&gt;Missing data&lt;/strong&gt;&lt;br&gt;
+The string &quot;NAN&quot; indicates missing data
+
+&lt;strong&gt;File formats&lt;/strong&gt;&lt;br&gt;
+All time series data files as in CSV (comma separated values)&lt;br&gt;
+Images are given in tar.bz2 files
+
+&lt;strong&gt;Files &lt;/strong&gt;
+
+
+	&lt;em&gt;Folsom_irradiance.csv&lt;/em&gt;                           Primary       One-minute GHI, DNI, and DHI data.
+	&lt;em&gt;Folsom_weather.csv &lt;/em&gt;                             Primary       One-minute weather data.
+	&lt;em&gt;Folsom_sky_images_{YEAR}.tar.bz2&lt;/em&gt;    Primary       Tar archives with daytime sky images captured at 1-min intervals for the years 2014, 2015, and 2016, compressed with bz2.
+	&lt;em&gt;Folsom_NAM_lat{LAT}_lon{LON}.csv &lt;/em&gt;   Primary       NAM forecasts for the four nodes nearest the target location. {LAT} and {LON} are replaced by the node’s coordinates listed in Table I in the paper. 
+	&lt;em&gt;Folsom_sky_image_features.csv &lt;/em&gt;          Secondary    Features derived from the sky images.
+	&lt;em&gt;Folsom_satellite.csv &lt;/em&gt;                              Secondary   10 pixel by 10 pixel GOES-15 images centered in the target location. 
+	&lt;em&gt;Irradiance_features_{horizon}.csv&lt;/em&gt;          Secondary   Irradiance features for the different forecasting horizons ({horizon} 1⁄4 {intra-hour, intra-day, day-ahead}). 
+	&lt;em&gt;Sky_image_features_intra-hour.csv&lt;/em&gt;       Secondary   Sky image features for the intra-hour forecasting issuing times. 
+	&lt;em&gt;Sat_image_features_intra-day.csv&lt;/em&gt;         Secondary   Satellite image features for the intra-day forecasting issuing times. 
+	&lt;em&gt;NAM_nearest_node_day-ahead.csv &lt;/em&gt;     Secondary   NAM forecasts (GHI, DNI computed with the DISC algorithm, and total cloud cover) for the nearest node to the target location prepared for day-ahead forecasting.
+	&lt;em&gt;Target_{horizon}.csv&lt;/em&gt;                              Secondary   Target data for the different forecasting horizons.
+	F&lt;em&gt;orecast_{horizon}.py &lt;/em&gt;                           Code            Python script used to create the forecasts for the different horizons. 
+	&lt;em&gt;Postprocess.py&lt;/em&gt;                                      Code             Python script used to compute the error metric for all the forecasts.</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:17.218620+01:00</created>
+			<updated>2026-12-06T23:42:17.218621+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/project_context/publisher"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>Zenodo</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:17.219296+01:00</created>
+			<updated>2026-12-06T23:42:17.219297+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/resources/publication_date"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>2019</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:17.219232+01:00</created>
+			<updated>2026-12-06T23:42:17.219233+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/topics"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>solar irradiance forecasting</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:17.218846+01:00</created>
+			<updated>2026-12-06T23:42:17.218846+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/topics"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>1</collection_index>
+			<text>sky images</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:17.218935+01:00</created>
+			<updated>2026-12-06T23:42:17.218936+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/topics"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>2</collection_index>
+			<text>satellite images</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:17.219013+01:00</created>
+			<updated>2026-12-06T23:42:17.219013+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/topics"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>3</collection_index>
+			<text>numerical weather prediction</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:17.219085+01:00</created>
+			<updated>2026-12-06T23:42:17.219086+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/topics"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>4</collection_index>
+			<text>forecast benchmarking</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:17.219166+01:00</created>
+			<updated>2026-12-06T23:42:17.219167+01:00</updated>
+		</value>
+	</values>
+	<created>2026-12-06T23:42:17.217990+01:00</created>
+	<updated>2026-12-06T23:42:17.218123+01:00</updated>
+</project>
