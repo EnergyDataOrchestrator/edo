@@ -23,6 +23,8 @@
         // src-layout packages under test / cross-imported by bridge scripts
         "components/socket-rdmo/madmp-exporter/src",
         "components/socket-rdmo/rdmo-questionary/src",
+        // the umbrella workspace env (textual, yaml, pytest, …)
+        ".venv/lib/python3.12/site-packages",
         "infrastructure/edo_infra/src",
         // testing/rdmo/seed_project.py is exec'd by path (single seed implementation)
         "testing/rdmo"
