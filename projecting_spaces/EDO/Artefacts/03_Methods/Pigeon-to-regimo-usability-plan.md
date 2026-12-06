@@ -245,3 +245,14 @@ contributor statements; the PIDINST lookup returns "not resolvable" *loudly*
   publications, PV Measurement 02), provenance per value in `external_id`,
   regenerable via `merge_examples.py`; instantiable through
   `testing/rdmo/seed_project.py`.
+- *2026-12-06 (later):* post-restart verification + first full sync round
+  after the schema restructuration. RDMO (`:8000`, 83 projects), Fuseki
+  (`:3031/projects`, healthy) and the bus stack (zookeeper/kafka/
+  schema-registry/socket-ux/novacrate) all up. Two stale-path defects
+  surfaced and fixed: `fuseki_proto` still pointed at the dissolved
+  `schema/ontology/Models/` + `dmp__to__regimo` locations (infrastructure
+  `ae02eed`), and the `madmp__to__regimo` map lacked a `Cost` class
+  derivation, which skipped every project carrying a cost entry (umbrella
+  `e2de3ec`). `regimo-core sync --once` then created **all 82 RDMO projects
+  as records** — including the pigeon seed (project 16) — Fuseki `/projects`
+  grew 221 -> 1098 triples.
