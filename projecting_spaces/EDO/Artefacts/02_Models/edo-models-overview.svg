@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1408" height="768" viewBox="0 0 1408 768"
+     font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3C4043"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1408" height="768" fill="#FFFFFF"/>
+
+  <!-- ======================= title ======================= -->
+  <text x="704" y="32" text-anchor="middle" font-size="21" font-weight="bold" fill="#202124">MODELS OF THE ENERGY DATA ORCHESTRATOR (EDO)</text>
+  <text x="704" y="52" text-anchor="middle" font-size="12" font-style="italic" fill="#5F6368">model landscape for Model-Driven User Interface Development (MDUID) — projecting_spaces/EDO/Artefacts/02_Models</text>
+  <text x="704" y="66" text-anchor="middle" font-size="10" fill="#80868B">vault: Context Map.md &#183; DDD.md &#183; mduid/abstract_model_trees.md &#183; workshop_material/ &#183; edo-models-overview.svg</text>
+
+  <!-- ======================= row 1 ======================= -->
+
+  <!-- A: bounded contexts -->
+  <rect x="20" y="76" width="330" height="194" rx="8" fill="#F3E8FD" stroke="#8E44AD" stroke-width="1.6"/>
+  <text x="185" y="95" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#4A235A">BOUNDED CONTEXTS &amp; UBIQUITOUS LANGUAGE</text>
+  <text x="185" y="108" text-anchor="middle" font-size="9.5" font-style="italic" fill="#6C3483">(Context Map.md &#183; DDD.md)</text>
+  <g font-size="10.5" fill="#202124">
+    <rect x="35" y="116" width="300" height="24" rx="4" fill="#FFFFFF" stroke="#9AA0A6"/>
+    <text x="185" y="132" text-anchor="middle">regimo Ontology — published language</text>
+    <rect x="35" y="146" width="300" height="24" rx="4" fill="#FFFFFF" stroke="#9AA0A6"/>
+    <text x="185" y="162" text-anchor="middle">Transformation &amp; Mapping</text>
+    <rect x="35" y="176" width="300" height="24" rx="4" fill="#FFFFFF" stroke="#9AA0A6"/>
+    <text x="185" y="192" text-anchor="middle">Communication Model (pub/sub registry)</text>
+    <rect x="35" y="206" width="300" height="24" rx="4" fill="#FFFFFF" stroke="#9AA0A6"/>
+    <text x="185" y="222" text-anchor="middle">Socket Framework &#183; Notifications (maDMP)</text>
+    <rect x="35" y="236" width="300" height="24" rx="4" fill="#FFFFFF" stroke="#9AA0A6"/>
+    <text x="185" y="252" text-anchor="middle">Questionary Capture &#183; Projection &#183; socket-ux</text>
+  </g>
+
+  <!-- B: transformation models -->
+  <rect x="375" y="76" width="330" height="194" rx="8" fill="#E6F4EA" stroke="#188038" stroke-width="1.6"/>
+  <text x="540" y="95" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0D652D">TRANSFORMATION MODELS</text>
+  <text x="540" y="108" text-anchor="middle" font-size="9.5" font-style="italic" fill="#188038">(schema/transformations/)</text>
+  <g font-size="10.5" fill="#202124">
+    <rect x="390" y="116" width="300" height="24" rx="4" fill="#FFFFFF" stroke="#9AA0A6"/>
+    <text x="540" y="132" text-anchor="middle">linkml-map specs &lt;source&gt;__to__&lt;target&gt;</text>
+    <rect x="390" y="146" width="300" height="24" rx="4" fill="#FFFFFF" stroke="#9AA0A6"/>
+    <text x="540" y="162" text-anchor="middle">Pattern Catalogue (mapping patterns)</text>
+    <rect x="390" y="176" width="300" height="24" rx="4" fill="#FFFFFF" stroke="#9AA0A6"/>
+    <text x="540" y="192" text-anchor="middle">generic, schema-agnostic engines</text>
+    <rect x="390" y="206" width="300" height="24" rx="4" fill="#FFFFFF" stroke="#9AA0A6"/>
+    <text x="540" y="222" text-anchor="middle">verify harnesses &#183; parity checks</text>
+    <rect x="390" y="236" width="300" height="24" rx="4" fill="#FFFFFF" stroke="#9AA0A6"/>
+    <text x="540" y="252" text-anchor="middle">inlets/outlets: schemas in, models out</text>
+  </g>
+
+  <!-- C: communication model -->
+  <rect x="730" y="76" width="330" height="194" rx="8" fill="#FEF7E0" stroke="#F9AB00" stroke-width="1.6"/>
+  <text x="895" y="95" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#B06000">COMMUNICATION MODEL</text>
+  <text x="895" y="108" text-anchor="middle" font-size="9.5" font-style="italic" fill="#B06000">(the bus + pub/sub registry)</text>
+  <g font-size="10.5" fill="#202124">
+    <rect x="745" y="116" width="300" height="24" rx="4" fill="#FFFFFF" stroke="#9AA0A6"/>
+    <text x="895" y="132" text-anchor="middle">Message contract (socket_id &#183; schema_id &#183; ontology_uri)</text>
+    <rect x="745" y="146" width="300" height="24" rx="4" fill="#FFFFFF" stroke="#9AA0A6"/>
+    <text x="895" y="162" text-anchor="middle">Pub/sub registry — publishers &#8596; subscribers</text>
+    <rect x="745" y="176" width="300" height="24" rx="4" fill="#FFFFFF" stroke="#9AA0A6"/>
+    <text x="895" y="192" text-anchor="middle">Bus topics (edo.*)</text>
+    <rect x="745" y="206" width="300" height="24" rx="4" fill="#FFFFFF" stroke="#9AA0A6"/>
+    <text x="895" y="222" text-anchor="middle">Socket wiring &#183; event reactions &#183; RPC</text>
+    <rect x="745" y="236" width="300" height="24" rx="4" fill="#FFFFFF" stroke="#9AA0A6"/>
+    <text x="895" y="252" text-anchor="middle">services and humans are equal participants</text>
+  </g>
+
+  <!-- D: human socket & UI runtimes -->
+  <rect x="1085" y="76" width="303" height="484" rx="8" fill="#F1F3F4" stroke="#5F6368" stroke-width="1.6"/>
+  <text x="1236" y="95" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#202124">HUMAN SOCKET &amp; UI RUNTIMES</text>
+  <text x="1236" y="108" text-anchor="middle" font-size="9.5" font-style="italic" fill="#5F6368">(socket-ux — the human participant)</text>
+  <g font-size="10.5" fill="#202124">
+    <rect x="1100" y="118" width="273" height="30" rx="4" fill="#FFFFFF" stroke="#9AA0A6"/>
+    <text x="1236" y="134" text-anchor="middle">frontend/vue-frontend</text>
+    <text x="1236" y="146" text-anchor="middle" font-size="9" fill="#5F6368">web user interface</text>
+    <rect x="1100" y="158" width="273" height="30" rx="4" fill="#FFFFFF" stroke="#9AA0A6"/>
+    <text x="1236" y="174" text-anchor="middle">rdmo-steward TUIs</text>
+    <text x="1236" y="186" text-anchor="middle" font-size="9" fill="#5F6368">model &#183; transformations &#183; drop-in</text>
+    <rect x="1100" y="198" width="273" height="30" rx="4" fill="#FFFFFF" stroke="#9AA0A6"/>
+    <text x="1236" y="214" text-anchor="middle">madmp-exporter</text>
+    <text x="1236" y="226" text-anchor="middle" font-size="9" fill="#5F6368">maDMP render (in-RDMO)</text>
+    <rect x="1100" y="238" width="273" height="30" rx="4" fill="#FFFFFF" stroke="#9AA0A6"/>
+    <text x="1236" y="254" text-anchor="middle">regimo.ttl — semantic graph view</text>
+    <text x="1236" y="266" text-anchor="middle" font-size="9" fill="#5F6368">schema/target_models/regimo</text>
+    <rect x="1100" y="278" width="273" height="30" rx="4" fill="#FFFFFF" stroke="#9AA0A6"/>
+    <text x="1236" y="294" text-anchor="middle">edo-infra admin TUI</text>
+    <text x="1236" y="306" text-anchor="middle" font-size="9" fill="#5F6368">instance operations</text>
+  </g>
+  <rect x="1100" y="470" width="273" height="54" rx="6" fill="none" stroke="#5F6368" stroke-dasharray="5 3"/>
+  <text x="1236" y="492" text-anchor="middle" font-size="10" fill="#202124">MDUID final UIs render here</text>
+  <text x="1236" y="508" text-anchor="middle" font-size="9" fill="#5F6368">(Cameleon chain below)</text>
+
+  <!-- ======================= row 2 ======================= -->
+
+  <!-- E: schema models -->
+  <rect x="20" y="290" width="330" height="270" rx="8" fill="#E8F0FE" stroke="#3367D6" stroke-width="1.6"/>
+  <text x="185" y="310" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#174EA6">SCHEMA MODELS</text>
+  <text x="185" y="323" text-anchor="middle" font-size="9.5" font-style="italic" fill="#3367D6">(source &#8594; pivot &#8594; target)</text>
+  <g font-size="10.5" fill="#202124">
+    <rect x="35" y="332" width="300" height="40" rx="4" fill="#FFFFFF" stroke="#9AA0A6"/>
+    <text x="185" y="348" text-anchor="middle" font-weight="bold">SOURCE MODELS — pigeon</text>
+    <text x="185" y="363" text-anchor="middle" font-size="9" fill="#5F6368">variants: dublin-core &#183; kit &#183; zenodo &#183; oep</text>
+    <rect x="35" y="382" width="300" height="40" rx="4" fill="#FFFFFF" stroke="#9AA0A6"/>
+    <text x="185" y="398" text-anchor="middle" font-weight="bold">PIVOT MODEL — rdmo</text>
+    <text x="185" y="413" text-anchor="middle" font-size="9" fill="#5F6368">schema/rdmo_model (attributes.xml &#8594; rdmo.linkml.yaml)</text>
+    <rect x="35" y="432" width="300" height="40" rx="4" fill="#FFFFFF" stroke="#9AA0A6"/>
+    <text x="185" y="448" text-anchor="middle" font-weight="bold">TARGET MODELS — maDMP</text>
+    <text x="185" y="463" text-anchor="middle" font-size="9" fill="#5F6368">schema/target_models/madmp (machine-actionable DMP)</text>
+    <rect x="35" y="482" width="300" height="40" rx="4" fill="#FFFFFF" stroke="#9AA0A6"/>
+    <text x="185" y="498" text-anchor="middle" font-weight="bold">TARGET MODELS — regimo interlingua</text>
+    <text x="185" y="513" text-anchor="middle" font-size="9" fill="#5F6368">schema/target_models/regimo (+ regimo.ttl)</text>
+  </g>
+  <g stroke="#3C4043" stroke-width="1.4" fill="none">
+    <line x1="50" y1="372" x2="50" y2="380" marker-end="url(#arr)"/>
+    <line x1="50" y1="422" x2="50" y2="430" marker-end="url(#arr)"/>
+    <line x1="50" y1="472" x2="50" y2="480" marker-end="url(#arr)"/>
+  </g>
+
+  <!-- F: UI models / MDUID -->
+  <rect x="375" y="290" width="330" height="270" rx="8" fill="#FCE8E6" stroke="#D93025" stroke-width="1.6"/>
+  <text x="540" y="310" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#A50E0E">UI MODELS — MDUID</text>
+  <text x="540" y="323" text-anchor="middle" font-size="9.5" font-style="italic" fill="#D93025">(02_Models/mduid/)</text>
+  <g font-size="10.5" fill="#202124">
+    <rect x="390" y="332" width="300" height="40" rx="4" fill="#FFFFFF" stroke="#9AA0A6"/>
+    <text x="540" y="348" text-anchor="middle" font-weight="bold">Task models</text>
+    <text x="540" y="363" text-anchor="middle" font-size="9" fill="#5F6368">derived from CF1&#8211;CF4 core functions</text>
+    <rect x="390" y="382" width="300" height="40" rx="4" fill="#FFFFFF" stroke="#9AA0A6"/>
+    <text x="540" y="398" text-anchor="middle" font-weight="bold">Abstract Model Trees (AUI)</text>
+    <text x="540" y="413" text-anchor="middle" font-size="9" fill="#5F6368">8 models: BrowseCatalog &#8230; SystemAdministration</text>
+    <rect x="390" y="432" width="300" height="40" rx="4" fill="#FFFFFF" stroke="#9AA0A6"/>
+    <text x="540" y="448" text-anchor="middle" font-weight="bold">RBAC matrix</text>
+    <text x="540" y="463" text-anchor="middle" font-size="9" fill="#5F6368">guest_viewer &#183; research_fellow &#183; data_steward &#183; admin</text>
+    <rect x="390" y="482" width="300" height="40" rx="4" fill="#FFFFFF" stroke="#9AA0A6"/>
+    <text x="540" y="498" text-anchor="middle" font-weight="bold">FAIR data lifecycle</text>
+    <text x="540" y="513" text-anchor="middle" font-size="9" fill="#5F6368">PLAN &#8594; COLLECT &#8594; PROCESS &#8594; PRESERVE &#8594; SHARE &#8594; REUSE</text>
+  </g>
+
+  <!-- G: projection & persistence -->
+  <rect x="730" y="290" width="330" height="180" rx="8" fill="#E0F2F1" stroke="#00897B" stroke-width="1.6"/>
+  <text x="895" y="310" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#00695C">PROJECTION &amp; PERSISTENCE</text>
+  <text x="895" y="323" text-anchor="middle" font-size="9.5" font-style="italic" fill="#00897B">(core/sync)</text>
+  <g font-size="10.5" fill="#202124">
+    <rect x="745" y="332" width="300" height="30" rx="4" fill="#FFFFFF" stroke="#9AA0A6"/>
+    <text x="895" y="351" text-anchor="middle">JSON-LD resources (skolemized)</text>
+    <rect x="745" y="372" width="300" height="30" rx="4" fill="#FFFFFF" stroke="#9AA0A6"/>
+    <text x="895" y="391" text-anchor="middle">graph index — Fuseki / LPG</text>
+    <rect x="745" y="412" width="300" height="30" rx="4" fill="#FFFFFF" stroke="#9AA0A6"/>
+    <text x="895" y="431" text-anchor="middle">dual representation (regimo &#167;6)</text>
+  </g>
+
+  <!-- ======================= bottom band ======================= -->
+
+  <rect x="20" y="580" width="1368" height="168" rx="8" fill="#FDF2E3" stroke="#E8710A" stroke-width="1.6"/>
+  <text x="704" y="602" text-anchor="middle" font-size="13" font-weight="bold" fill="#A0430A">MDUID ABSTRACTION CHAIN — CAMELEON REFERENCE FRAMEWORK (mduid/abstract_model_trees.md)</text>
+  <g font-size="10.5" fill="#202124">
+    <rect x="40" y="615" width="290" height="76" rx="6" fill="#FFFFFF" stroke="#9AA0A6"/>
+    <text x="185" y="637" text-anchor="middle" font-weight="bold">TASK MODELS</text>
+    <text x="185" y="653" text-anchor="middle" font-size="9.5" fill="#5F6368">WHAT to do</text>
+    <text x="185" y="668" text-anchor="middle" font-size="9" fill="#5F6368">CF1&#8211;CF4 &#183; FAIR phases &#183; roles</text>
+    <rect x="390" y="615" width="290" height="76" rx="6" fill="#FFFFFF" stroke="#9AA0A6"/>
+    <text x="535" y="637" text-anchor="middle" font-weight="bold">ABSTRACT UI (AUI)</text>
+    <text x="535" y="653" text-anchor="middle" font-size="9.5" fill="#5F6368">structure &amp; flow</text>
+    <text x="535" y="668" text-anchor="middle" font-size="9" fill="#5F6368">AUI trees &#183; RBAC matrix &#183; navigation</text>
+    <rect x="740" y="615" width="290" height="76" rx="6" fill="#FFFFFF" stroke="#9AA0A6"/>
+    <text x="885" y="637" text-anchor="middle" font-weight="bold">CONCRETE UI (CUI)</text>
+    <text x="885" y="653" text-anchor="middle" font-size="9.5" fill="#5F6368">look &amp; feel</text>
+    <text x="885" y="668" text-anchor="middle" font-size="9" fill="#5F6368">widgets &#183; layouts &#183; modalities</text>
+    <rect x="1090" y="615" width="278" height="76" rx="6" fill="#FFFFFF" stroke="#9AA0A6"/>
+    <text x="1229" y="637" text-anchor="middle" font-weight="bold">FINAL UI (FUI)</text>
+    <text x="1229" y="653" text-anchor="middle" font-size="9.5" fill="#5F6368">rendered interface</text>
+    <text x="1229" y="668" text-anchor="middle" font-size="9" fill="#5F6368">vue-frontend &#183; steward TUIs</text>
+  </g>
+  <g stroke="#3C4043" stroke-width="1.6" fill="none">
+    <line x1="330" y1="653" x2="388" y2="653" marker-end="url(#arr)"/>
+    <line x1="680" y1="653" x2="738" y2="653" marker-end="url(#arr)"/>
+    <line x1="1030" y1="653" x2="1088" y2="653" marker-end="url(#arr)"/>
+  </g>
+  <text x="704" y="722" text-anchor="middle" font-size="10" fill="#5F6368">driven by: linkml schemas (slots &#8594; forms) &#183; bounded-context language (labels, tasks) &#183; communication model (live events) &#183; CF cards (use cases)</text>
+
+  <!-- ======================= arrows between layers ======================= -->
+  <g stroke="#3C4043" stroke-width="1.6" fill="none">
+    <line x1="185" y1="270" x2="438" y2="288" marker-end="url(#arr)"/>
+    <line x1="540" y1="290" x2="540" y2="272" marker-end="url(#arr)"/>
+    <line x1="705" y1="170" x2="728" y2="170" marker-end="url(#arr)"/>
+    <line x1="1060" y1="170" x2="1083" y2="170" marker-end="url(#arr)"/>
+    <line x1="895" y1="270" x2="895" y2="288" marker-end="url(#arr)"/>
+    <line x1="350" y1="420" x2="373" y2="420" marker-end="url(#arr)"/>
+    <line x1="705" y1="520" x2="1083" y2="520" marker-end="url(#arr)"/>
+    <line x1="540" y1="560" x2="540" y2="578" marker-end="url(#arr)"/>
+    <line x1="1236" y1="524" x2="1236" y2="578" marker-end="url(#arr)" stroke-dasharray="5 3"/>
+  </g>
+  <g font-size="9" fill="#5F6368">
+    <text x="252" y="272">ubiquitous language &amp; tasks</text>
+    <text x="548" y="284">schemas</text>
+    <text x="716" y="163" text-anchor="middle">target models</text>
+    <text x="1071" y="163" text-anchor="middle">events / RPC</text>
+    <text x="903" y="284">projections</text>
+    <text x="361" y="412" text-anchor="middle">slots &#8594; forms</text>
+    <text x="894" y="512" text-anchor="middle">AUI models documented in mduid/</text>
+    <text x="548" y="574">abstract models</text>
+  </g>
+
+  <text x="20" y="762" font-size="9" font-style="italic" fill="#9AA0A6">example: stimage.jpeg (EDO architecture overview) — this picture: the EDO model landscape (02_Models) as the basis for Model-Driven UI Development planning</text>
+</svg>
