@@ -395,7 +395,7 @@ AbstractUI: QuestionaryWizard
 - Steps2–4: questionary rendering is delegated to the rdmo-steward (`components/socket-rdmo/rdmo-steward`); answers are RDMO attribute values (pivot model `schema/rdmo_model`).
 - ImportFrommaDMP: lifts a normalized maDMP record (`schema/target_models/madmp`) back into answers.
 - Steps5–6: publication selects a registered **socket** and its **emit map** — a declarative linkml-map transformation (`schema/transformations/<source>__to__<target>/`); PreviewTransformationButton renders that map as a dry-run — no bespoke transformation code.
-- SubmitButton (Step6) publishes the DMP **Notification** on the bus: the selected socket subscribes to the topic and its emit map triggers the transformation toward regimo.
+- SubmitButton (Step6) is the **event**: the core emits the DMP **Notification** on the bus; the selected socket consumes it and its emit map triggers the transformation toward regimo.
 
 **Role Constraints:**
 - `research_fellow`: Full wizard access for own datasets
@@ -617,7 +617,7 @@ AbstractUI: ReviewDetail
 
 **Model Bindings (EDO landscape):**
 - ValidationReport: LinkML validation against the madmp-edo model plus linkml-map diagnostics for the madmp → regimo transformation.
-- Approve & Publish: the **verdict** publishes the Notification on the bus; the subscribed socket's emit map triggers the declarative madmp → regimo transformation and writes the record to the graph store (with sync events from `regimo_core`).
+- Approve & Publish: the **verdict** is the event — the core emits the Notification on the bus; the subscribed socket's emit map triggers the declarative madmp → regimo transformation and writes the record to the graph store (with sync events from `regimo_core`).
 - TimelinePanel: events emitted along the transformation chain, not an ad-hoc audit log.
 
 **Role Constraints:**

@@ -117,7 +117,8 @@ Relationship patterns applied:
 | **regimo** | Resource Energy Graph Interlinked Metadata Ontology — the PID-graph interlingua for energy research artefacts. | **accepted** (user, 2026-12-04) |
 | **Interlingua** | Synonym-in-context for regimo when speaking about its *role* (the shared middle language). | accepted |
 | **DMP** | A collection of statements defining the plan for an assay, a measurement, or any activity having as result a publishable knowledge. One notification among several — *not* the internal representation. | **accepted** (user, 2026-12-04) |
-| **Notification** | A transportable collection of domain statements (DMP, …) expressed in regimo terms and moved over the bus, **in order to trigger actions on subscribed components**. | **accepted** (user definition, 2026-12-06) — replaces the earlier "knowledge form" proposal |
+| **Notification** | A transportable collection of domain statements (DMP, …) expressed in regimo terms and moved over the bus, **in order to trigger actions on subscribed components**. An **Event** triggers its emission; the core emits it. | **accepted** (user definition, 2026-12-06) — replaces the earlier "knowledge form" proposal |
+| **Event** | The trigger of a Notification: an occurrence in the system or its environment — a user hits "Publish", knowledge on a DOI is found, etc. The core responds by emitting a Notification on the bus, so that other components consume it. | **accepted** (user definition, 2026-12-06) |
 | **Communication Model** | The registry of publishers and subscribers on the bus — the model of who talks to whom about what. | **accepted** (user, 2026-12-04) |
 | **Publisher / Subscriber** | Endpoints registered on the bus; services *and* humans (via socket-ux). | accepted in principle |
 | **socket-ux** | The user interface's socket — the human participant in the communication model. | accepted in principle |
