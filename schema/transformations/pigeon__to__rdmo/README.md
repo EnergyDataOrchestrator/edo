@@ -6,14 +6,14 @@ standard RDMO domain — layer 1 of the chain
 
     pigeon (canonical questionary) → RDMO standard domain → maDMP → regimo
 
-(see the domain layering doctrine in `schema/ontology/README.md`).
+(see the domain layering doctrine in `schema/README.md`).
 
 ## What will live here
 
 * `map.linkml-map.yaml` — THE specification (all mapping logic):
-  `source_schema` = `../../sources/pigeon/pigeon-schema.yaml`,
-  `target_schema` = `../../domains/rdmo/rdmo.linkml.yaml` (generated, see
-  `schema/domains/rdmo/README.md`).
+  `source_schema` = `../../source_models/pigeon/pigeon-schema.yaml`,
+  `target_schema` = `../../rdmo_model/rdmo.linkml.yaml` (generated, see
+  `schema/rdmo_model/README.md`).
 * `README.md` — provenance (cards, engine, verification).
 
 ## Rules for the authoring
@@ -24,14 +24,14 @@ standard RDMO domain — layer 1 of the chain
   schemas or the map instead (paradigm FEAT-015,
   `../README.md`).
 * Attribute families (dublin-core, kit, zenodo, oep — see
-  `../../sources/pigeon/README.md`) are questions/attributes of the *same*
+  `../../source_models/pigeon/README.md`) are questions/attributes of the *same*
   pigeon schema; the lift must map the whole domain, not per-variant
   subsets.
 
 ## Baseline material
 
 * The pigeon questionary variants:
-  `components/socket-rdmo/pigeon-questionary/` (dublin-core, kit, oep,
+  `schema/source_models/pigeon/variants/` (dublin-core, kit, oep,
   zenodo) — the attribute families in their concrete RDMO shape.
-* Legacy groundwork: `schema/ontology/_pigeon/` (v2dmp iterations, rdmo
+* Legacy groundwork: `schema/source_models/pigeon/groundwork/` (v2dmp iterations, rdmo
   client experiments).

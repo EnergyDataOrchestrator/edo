@@ -5,8 +5,8 @@ linkml-map TransformationSpecification**. The executing engines (TUIs, the
 maDMP exporter driver, future publish pipelines) are *generic drivers* — all
 mapping intelligence lives in the map files below. A new transformation is
 "installed" by **dropping a folder into this tree**; the system recognises it
-by convention and exposes it in every TUI (e.g. `rdmo-questionary-tui
-transforms`, key `t`), with no code change.
+by convention and exposes it in every TUI (e.g. `rdmo-steward-tui
+transformations`, key `t`), with no code change.
 
 ## Layout
 
@@ -28,7 +28,7 @@ Naming rules:
   LinkML schemas (repo paths or URIs).
 
 Current transformations (domain layering — questionary → RDMO → maDMP →
-regimo, see `schema/ontology/README.md`):
+regimo, see `schema/README.md`):
 
 * `madmp__to__regimo` (CF2-004, P1–P47; renamed from `dmp__to__regimo`,
   2026-12-06) — maDMP → regimo, fully declarative (no driver knowledge).
@@ -48,7 +48,7 @@ to be re-expressed inside the maps of the chain above:
 
 (Legacy note: renamed from `*__to__internal` 2026-12-04, DDD Phase 1 —
 `regimo` is the named interlingua; the target schema file
-`regimo-schema.yaml` in `schema/ontology/Models/`.)
+`regimo-schema.yaml` in `schema/target_models/regimo/`.)
 
 ## Legacy flat specs
 
@@ -60,7 +60,7 @@ flat** anymore; new transformations must use the folder layout.
 
 ## Discovery contract
 
-`rdmo_questionary_tui.transform_registry.discover(roots)`:
+`rdmo_steward.transform_registry.discover(roots)`:
 
 1. scans each root for `**/map.linkml-map.yaml`, then `*.linkml-map.yaml`;
 2. validates each candidate (required keys `id`, `source_schema`,

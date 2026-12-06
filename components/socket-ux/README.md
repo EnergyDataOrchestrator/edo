@@ -121,7 +121,7 @@ the packaged graph file remains in `fuseki-proto`.
 | `KAFKA_TOPIC_PATTERN` | `^edo\.` | Subscription regex of the bridge consumer (CF1-012) |
 | `BUS_BUFFER_SIZE` | `100` | Per-topic ring-buffer capacity of the REST bridge |
 | `EDO_ROLE` | `guest` | RBAC role of this instance (guest/fellow/steward/admin; dev compose sets `steward`) |
-| `ONTOLOGY_PATH` | *(unset)* | Path to `regimo.ttl`; source of the `ontology_uri` header |
+| `ONTOLOGY_PATH` | *(unset)* | Path to `regimo.ttl` (`schema/target_models/regimo/regimo.ttl` in the edo-fresh repo); source of the `ontology_uri` header |
 
 ## Run
 

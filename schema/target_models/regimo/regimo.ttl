@@ -1,0 +1,1633 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix linkml: <https://w3id.org/linkml/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://schema.iai.kit.edu/edo/terms/edo-internal-format-schema> a linkml:SchemaDefinition ;
+    dcterms:license "https://creativecommons.org/publicdomain/zero/1.0/" ;
+    dcterms:title "EDO Internal Format Schema" ;
+    sh:declare [ sh:namespace "http://www.w3.org/ns/org#"^^xsd:anyURI ;
+            sh:prefix "org" ],
+        [ sh:namespace "http://www.w3.org/ns/sosa/"^^xsd:anyURI ;
+            sh:prefix "sosa" ],
+        [ sh:namespace "https://schema.org/"^^xsd:anyURI ;
+            sh:prefix "sdo" ],
+        [ sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ;
+            sh:prefix "xsd" ],
+        [ sh:namespace "http://www.w3.org/ns/prov#"^^xsd:anyURI ;
+            sh:prefix "prov" ],
+        [ sh:namespace "http://www.w3.org/ns/csvw#"^^xsd:anyURI ;
+            sh:prefix "csvw" ],
+        [ sh:namespace "http://xmlns.com/foaf/0.1/"^^xsd:anyURI ;
+            sh:prefix "foaf" ],
+        [ sh:namespace "http://www.w3.org/2004/02/skos/core#"^^xsd:anyURI ;
+            sh:prefix "skos" ],
+        [ sh:namespace "http://www.w3.org/2006/time#"^^xsd:anyURI ;
+            sh:prefix "time" ],
+        [ sh:namespace "https://schema.iai.kit.edu/edo/terms/"^^xsd:anyURI ;
+            sh:prefix "edo" ],
+        [ sh:namespace "https://w3id.org/linkml/"^^xsd:anyURI ;
+            sh:prefix "linkml" ],
+        [ sh:namespace "http://purl.org/dc/terms/"^^xsd:anyURI ;
+            sh:prefix "dcterms" ],
+        [ sh:namespace "https://sms-cv.helmholtz.cloud/sms/cv/api/v1/"^^xsd:anyURI ;
+            sh:prefix "smscv" ],
+        [ sh:namespace "http://www.w3.org/ns/dcat#"^^xsd:anyURI ;
+            sh:prefix "dcat" ],
+        [ sh:namespace "http://purl.org/spar/cito/"^^xsd:anyURI ;
+            sh:prefix "cito" ] ;
+    linkml:classes <https://schema.iai.kit.edu/edo/terms/Column>,
+        <https://schema.iai.kit.edu/edo/terms/Contribution>,
+        <https://schema.iai.kit.edu/edo/terms/Cost>,
+        <https://schema.iai.kit.edu/edo/terms/Dataset>,
+        <https://schema.iai.kit.edu/edo/terms/Distribution>,
+        <https://schema.iai.kit.edu/edo/terms/Funder>,
+        <https://schema.iai.kit.edu/edo/terms/Funding>,
+        <https://schema.iai.kit.edu/edo/terms/Host>,
+        <https://schema.iai.kit.edu/edo/terms/Identifier>,
+        <https://schema.iai.kit.edu/edo/terms/Interval>,
+        <https://schema.iai.kit.edu/edo/terms/License>,
+        <https://schema.iai.kit.edu/edo/terms/MeasuredProperty>,
+        <https://schema.iai.kit.edu/edo/terms/MeasurementSeries>,
+        <https://schema.iai.kit.edu/edo/terms/Organization>,
+        <https://schema.iai.kit.edu/edo/terms/Person>,
+        <https://schema.iai.kit.edu/edo/terms/PhysicalSample>,
+        <https://schema.iai.kit.edu/edo/terms/Project>,
+        <https://schema.iai.kit.edu/edo/terms/Publication>,
+        <https://schema.iai.kit.edu/edo/terms/SamplingPlan>,
+        <https://schema.iai.kit.edu/edo/terms/Sensor>,
+        <https://schema.iai.kit.edu/edo/terms/Software>,
+        <https://schema.iai.kit.edu/edo/terms/VocabularyTerm> ;
+    linkml:default_prefix "edo" ;
+    linkml:default_range <https://schema.iai.kit.edu/edo/terms/string> ;
+    linkml:description """The regimo interlingua (formerly "EDO intermediate format", card CF1-006, spec `projecting_spaces/EDO/Artefacts/07_Fragments/internal-format-spec.md` v0.2): the pivot between the sources (DMP via RDMO, SMS) and the targets (RO-Crate / JSON-LD / RDF-star graph, OEP). JSON-LD-compatible; class and slot `mappings` fix the vocabulary IRIs (decision deferred from CF1-006 §6).
+PID-graph alignment (2026-12-04): the node types, PID schemes and edge semantics follow the PID Graph Schema & Metadata Architecture for Energy Research Artefacts (`core/docs/energy_research_pid_graph_schema_metadata_design.md`) — DataCite 4.5+, W3C PROV-O, DCAT-AP. Additive extensions: Software, Publication, Organization, VocabularyTerm, PhysicalSample node types; PID schemes (RAiD, SWHID, IGSN, ORCID, ROR); provenance/version edges (is_derived_from, is_new_version_of, conforms_to, affiliated_with, operated_by). Source-driven classes/slots keep their CF2-00x names.
+""" ;
+    linkml:enums <https://schema.iai.kit.edu/edo/terms/CertificationEnum>,
+        <https://schema.iai.kit.edu/edo/terms/ContributorTypeEnum>,
+        <https://schema.iai.kit.edu/edo/terms/DataAccessEnum>,
+        <https://schema.iai.kit.edu/edo/terms/IdentifierTypeEnum> ;
+    linkml:generation_date "2026-12-06T13:08:54"^^xsd:dateTime ;
+    linkml:id "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:imports "linkml:types"^^xsd:anyURI ;
+    linkml:metamodel_version "1.11.0" ;
+    linkml:slots <https://schema.iai.kit.edu/edo/terms/access_url>,
+        <https://schema.iai.kit.edu/edo/terms/accuracy>,
+        <https://schema.iai.kit.edu/edo/terms/affiliated_with>,
+        <https://schema.iai.kit.edu/edo/terms/agent>,
+        <https://schema.iai.kit.edu/edo/terms/aggregation_type>,
+        <https://schema.iai.kit.edu/edo/terms/certified_with>,
+        <https://schema.iai.kit.edu/edo/terms/cites>,
+        <https://schema.iai.kit.edu/edo/terms/column_datatype>,
+        <https://schema.iai.kit.edu/edo/terms/column_description>,
+        <https://schema.iai.kit.edu/edo/terms/column_name>,
+        <https://schema.iai.kit.edu/edo/terms/column_unit>,
+        <https://schema.iai.kit.edu/edo/terms/compartment>,
+        <https://schema.iai.kit.edu/edo/terms/concept_pid>,
+        <https://schema.iai.kit.edu/edo/terms/conforms_to>,
+        <https://schema.iai.kit.edu/edo/terms/currency>,
+        <https://schema.iai.kit.edu/edo/terms/data_access>,
+        <https://schema.iai.kit.edu/edo/terms/dataset_type>,
+        <https://schema.iai.kit.edu/edo/terms/description>,
+        <https://schema.iai.kit.edu/edo/terms/dmp_id>,
+        <https://schema.iai.kit.edu/edo/terms/exact_match>,
+        <https://schema.iai.kit.edu/edo/terms/format>,
+        <https://schema.iai.kit.edu/edo/terms/funder>,
+        <https://schema.iai.kit.edu/edo/terms/funding_status>,
+        <https://schema.iai.kit.edu/edo/terms/grant_id>,
+        <https://schema.iai.kit.edu/edo/terms/has_column>,
+        <https://schema.iai.kit.edu/edo/terms/has_contact>,
+        <https://schema.iai.kit.edu/edo/terms/has_contribution>,
+        <https://schema.iai.kit.edu/edo/terms/has_cost>,
+        <https://schema.iai.kit.edu/edo/terms/has_dataset>,
+        <https://schema.iai.kit.edu/edo/terms/has_distribution>,
+        <https://schema.iai.kit.edu/edo/terms/has_funding>,
+        <https://schema.iai.kit.edu/edo/terms/has_material_type>,
+        <https://schema.iai.kit.edu/edo/terms/has_sampling_plan>,
+        <https://schema.iai.kit.edu/edo/terms/hosted_by>,
+        <https://schema.iai.kit.edu/edo/terms/identifier>,
+        <https://schema.iai.kit.edu/edo/terms/identifier_type>,
+        <https://schema.iai.kit.edu/edo/terms/identifier_value>,
+        <https://schema.iai.kit.edu/edo/terms/interval>,
+        <https://schema.iai.kit.edu/edo/terms/interval_begin>,
+        <https://schema.iai.kit.edu/edo/terms/interval_end>,
+        <https://schema.iai.kit.edu/edo/terms/is_derived_from>,
+        <https://schema.iai.kit.edu/edo/terms/is_new_version_of>,
+        <https://schema.iai.kit.edu/edo/terms/issued>,
+        <https://schema.iai.kit.edu/edo/terms/keyword>,
+        <https://schema.iai.kit.edu/edo/terms/language>,
+        <https://schema.iai.kit.edu/edo/terms/license>,
+        <https://schema.iai.kit.edu/edo/terms/license_start_date>,
+        <https://schema.iai.kit.edu/edo/terms/license_uri>,
+        <https://schema.iai.kit.edu/edo/terms/manufacturer>,
+        <https://schema.iai.kit.edu/edo/terms/mbox>,
+        <https://schema.iai.kit.edu/edo/terms/measured_quantity>,
+        <https://schema.iai.kit.edu/edo/terms/measured_quantity_name>,
+        <https://schema.iai.kit.edu/edo/terms/measuring_range_max>,
+        <https://schema.iai.kit.edu/edo/terms/measuring_range_min>,
+        <https://schema.iai.kit.edu/edo/terms/model>,
+        <https://schema.iai.kit.edu/edo/terms/name>,
+        <https://schema.iai.kit.edu/edo/terms/notation>,
+        <https://schema.iai.kit.edu/edo/terms/nullable>,
+        <https://schema.iai.kit.edu/edo/terms/observes>,
+        <https://schema.iai.kit.edu/edo/terms/operated_by>,
+        <https://schema.iai.kit.edu/edo/terms/personal_data>,
+        <https://schema.iai.kit.edu/edo/terms/pid>,
+        <https://schema.iai.kit.edu/edo/terms/pid_system>,
+        <https://schema.iai.kit.edu/edo/terms/pref_label>,
+        <https://schema.iai.kit.edu/edo/terms/preservation_statement>,
+        <https://schema.iai.kit.edu/edo/terms/programming_language>,
+        <https://schema.iai.kit.edu/edo/terms/quality_assurance>,
+        <https://schema.iai.kit.edu/edo/terms/realized_as>,
+        <https://schema.iai.kit.edu/edo/terms/repository_url>,
+        <https://schema.iai.kit.edu/edo/terms/resolution>,
+        <https://schema.iai.kit.edu/edo/terms/role>,
+        <https://schema.iai.kit.edu/edo/terms/sampling_interval>,
+        <https://schema.iai.kit.edu/edo/terms/sampling_interval_source>,
+        <https://schema.iai.kit.edu/edo/terms/sampling_media>,
+        <https://schema.iai.kit.edu/edo/terms/scheme_pid>,
+        <https://schema.iai.kit.edu/edo/terms/sensitive_data>,
+        <https://schema.iai.kit.edu/edo/terms/sensor_type>,
+        <https://schema.iai.kit.edu/edo/terms/serial_number>,
+        <https://schema.iai.kit.edu/edo/terms/spatial_coverage>,
+        <https://schema.iai.kit.edu/edo/terms/temporal_coverage>,
+        <https://schema.iai.kit.edu/edo/terms/title>,
+        <https://schema.iai.kit.edu/edo/terms/unit>,
+        <https://schema.iai.kit.edu/edo/terms/url>,
+        <https://schema.iai.kit.edu/edo/terms/value>,
+        <https://schema.iai.kit.edu/edo/terms/version>,
+        <https://schema.iai.kit.edu/edo/terms/was_generated_by> ;
+    linkml:source_file "regimo-schema.yaml" ;
+    linkml:source_file_date "2026-12-06T13:03:02"^^xsd:dateTime ;
+    linkml:source_file_size 20244 ;
+    linkml:types <https://schema.iai.kit.edu/edo/terms/boolean>,
+        <https://schema.iai.kit.edu/edo/terms/curie>,
+        <https://schema.iai.kit.edu/edo/terms/date>,
+        <https://schema.iai.kit.edu/edo/terms/date_or_datetime>,
+        <https://schema.iai.kit.edu/edo/terms/datetime>,
+        <https://schema.iai.kit.edu/edo/terms/decimal>,
+        <https://schema.iai.kit.edu/edo/terms/double>,
+        <https://schema.iai.kit.edu/edo/terms/float>,
+        <https://schema.iai.kit.edu/edo/terms/integer>,
+        <https://schema.iai.kit.edu/edo/terms/jsonpath>,
+        <https://schema.iai.kit.edu/edo/terms/jsonpointer>,
+        <https://schema.iai.kit.edu/edo/terms/ncname>,
+        <https://schema.iai.kit.edu/edo/terms/nodeidentifier>,
+        <https://schema.iai.kit.edu/edo/terms/objectidentifier>,
+        <https://schema.iai.kit.edu/edo/terms/sparqlpath>,
+        <https://schema.iai.kit.edu/edo/terms/string>,
+        <https://schema.iai.kit.edu/edo/terms/time>,
+        <https://schema.iai.kit.edu/edo/terms/uri>,
+        <https://schema.iai.kit.edu/edo/terms/uriorcurie> .
+
+<https://schema.iai.kit.edu/edo/terms/curie> a linkml:TypeDefinition ;
+    dcterms:conformsTo "https://www.w3.org/TR/curie/" ;
+    skos:editorialNote "If you are authoring schemas in LinkML YAML, the type is referenced with the lower case \"curie\"." ;
+    skos:inScheme "https://w3id.org/linkml/types"^^xsd:anyURI ;
+    skos:note "in RDF serializations this MUST be expanded to a URI",
+        "in non-RDF serializations MAY be serialized as the compact representation" ;
+    linkml:base "Curie" ;
+    linkml:definition_uri "https://w3id.org/linkml/Curie"^^xsd:anyURI ;
+    linkml:description "a compact URI" ;
+    linkml:imported_from "linkml:types" ;
+    linkml:repr "str" ;
+    linkml:uri "http://www.w3.org/2001/XMLSchema#string"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/date_or_datetime> a linkml:TypeDefinition ;
+    skos:editorialNote "If you are authoring schemas in LinkML YAML, the type is referenced with the lower case \"date_or_datetime\"." ;
+    skos:inScheme "https://w3id.org/linkml/types"^^xsd:anyURI ;
+    linkml:base "str" ;
+    linkml:definition_uri "https://w3id.org/linkml/DateOrDatetime"^^xsd:anyURI ;
+    linkml:description "Either a date or a datetime" ;
+    linkml:imported_from "linkml:types" ;
+    linkml:repr "str" ;
+    linkml:uri "https://w3id.org/linkml/DateOrDatetime"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/datetime> a linkml:TypeDefinition ;
+    skos:editorialNote "If you are authoring schemas in LinkML YAML, the type is referenced with the lower case \"datetime\"." ;
+    skos:exactMatch "schema:DateTime"^^xsd:anyURI ;
+    skos:inScheme "https://w3id.org/linkml/types"^^xsd:anyURI ;
+    linkml:base "XSDDateTime" ;
+    linkml:definition_uri "https://w3id.org/linkml/Datetime"^^xsd:anyURI ;
+    linkml:description "The combination of a date and time" ;
+    linkml:imported_from "linkml:types" ;
+    linkml:repr "str" ;
+    linkml:uri "http://www.w3.org/2001/XMLSchema#dateTime"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/double> a linkml:TypeDefinition ;
+    skos:closeMatch "schema:Float"^^xsd:anyURI ;
+    skos:editorialNote "If you are authoring schemas in LinkML YAML, the type is referenced with the lower case \"double\"." ;
+    skos:inScheme "https://w3id.org/linkml/types"^^xsd:anyURI ;
+    linkml:base "float" ;
+    linkml:definition_uri "https://w3id.org/linkml/Double"^^xsd:anyURI ;
+    linkml:description "A real number that conforms to the xsd:double specification" ;
+    linkml:imported_from "linkml:types" ;
+    linkml:uri "http://www.w3.org/2001/XMLSchema#double"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/float> a linkml:TypeDefinition ;
+    skos:editorialNote "If you are authoring schemas in LinkML YAML, the type is referenced with the lower case \"float\"." ;
+    skos:exactMatch "schema:Float"^^xsd:anyURI ;
+    skos:inScheme "https://w3id.org/linkml/types"^^xsd:anyURI ;
+    linkml:base "float" ;
+    linkml:definition_uri "https://w3id.org/linkml/Float"^^xsd:anyURI ;
+    linkml:description "A real number that conforms to the xsd:float specification" ;
+    linkml:imported_from "linkml:types" ;
+    linkml:uri "http://www.w3.org/2001/XMLSchema#float"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/igsn> linkml:description "IGSN ID — physical samples." .
+
+<https://schema.iai.kit.edu/edo/terms/integer> a linkml:TypeDefinition ;
+    skos:editorialNote "If you are authoring schemas in LinkML YAML, the type is referenced with the lower case \"integer\"." ;
+    skos:exactMatch "schema:Integer"^^xsd:anyURI ;
+    skos:inScheme "https://w3id.org/linkml/types"^^xsd:anyURI ;
+    linkml:base "int" ;
+    linkml:definition_uri "https://w3id.org/linkml/Integer"^^xsd:anyURI ;
+    linkml:description "An integer" ;
+    linkml:imported_from "linkml:types" ;
+    linkml:uri "http://www.w3.org/2001/XMLSchema#integer"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/jsonpath> a linkml:TypeDefinition ;
+    dcterms:conformsTo "https://www.ietf.org/archive/id/draft-goessner-dispatch-jsonpath-00.html" ;
+    skos:editorialNote "If you are authoring schemas in LinkML YAML, the type is referenced with the lower case \"jsonpath\"." ;
+    skos:inScheme "https://w3id.org/linkml/types"^^xsd:anyURI ;
+    linkml:base "str" ;
+    linkml:definition_uri "https://w3id.org/linkml/Jsonpath"^^xsd:anyURI ;
+    linkml:description "A string encoding a JSON Path. The value of the string MUST conform to JSON Point syntax and SHOULD dereference to zero or more valid objects within the current instance document when encoded in tree form." ;
+    linkml:imported_from "linkml:types" ;
+    linkml:repr "str" ;
+    linkml:uri "http://www.w3.org/2001/XMLSchema#string"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/jsonpointer> a linkml:TypeDefinition ;
+    dcterms:conformsTo "https://datatracker.ietf.org/doc/html/rfc6901" ;
+    skos:editorialNote "If you are authoring schemas in LinkML YAML, the type is referenced with the lower case \"jsonpointer\"." ;
+    skos:inScheme "https://w3id.org/linkml/types"^^xsd:anyURI ;
+    linkml:base "str" ;
+    linkml:definition_uri "https://w3id.org/linkml/Jsonpointer"^^xsd:anyURI ;
+    linkml:description "A string encoding a JSON Pointer. The value of the string MUST conform to JSON Point syntax and SHOULD dereference to a valid object within the current instance document when encoded in tree form." ;
+    linkml:imported_from "linkml:types" ;
+    linkml:repr "str" ;
+    linkml:uri "http://www.w3.org/2001/XMLSchema#string"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/ncname> a linkml:TypeDefinition ;
+    skos:editorialNote "If you are authoring schemas in LinkML YAML, the type is referenced with the lower case \"ncname\"." ;
+    skos:inScheme "https://w3id.org/linkml/types"^^xsd:anyURI ;
+    linkml:base "NCName" ;
+    linkml:definition_uri "https://w3id.org/linkml/Ncname"^^xsd:anyURI ;
+    linkml:description "Prefix part of CURIE" ;
+    linkml:imported_from "linkml:types" ;
+    linkml:repr "str" ;
+    linkml:uri "http://www.w3.org/2001/XMLSchema#string"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/nodeidentifier> a linkml:TypeDefinition ;
+    skos:editorialNote "If you are authoring schemas in LinkML YAML, the type is referenced with the lower case \"nodeidentifier\"." ;
+    skos:inScheme "https://w3id.org/linkml/types"^^xsd:anyURI ;
+    linkml:base "NodeIdentifier" ;
+    linkml:definition_uri "https://w3id.org/linkml/Nodeidentifier"^^xsd:anyURI ;
+    linkml:description "A URI, CURIE or BNODE that represents a node in a model." ;
+    linkml:imported_from "linkml:types" ;
+    linkml:repr "str" ;
+    linkml:uri "http://www.w3.org/ns/shex#nonLiteral"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/objectidentifier> a linkml:TypeDefinition ;
+    skos:editorialNote "If you are authoring schemas in LinkML YAML, the type is referenced with the lower case \"objectidentifier\"." ;
+    skos:inScheme "https://w3id.org/linkml/types"^^xsd:anyURI ;
+    skos:note "Used for inheritance and type checking" ;
+    linkml:base "ElementIdentifier" ;
+    linkml:definition_uri "https://w3id.org/linkml/Objectidentifier"^^xsd:anyURI ;
+    linkml:description "A URI or CURIE that represents an object in the model." ;
+    linkml:imported_from "linkml:types" ;
+    linkml:repr "str" ;
+    linkml:uri "http://www.w3.org/ns/shex#iri"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/orcid> linkml:description "ORCID iD — persons." .
+
+<https://schema.iai.kit.edu/edo/terms/raid> linkml:description "RAiD — research activity identifier (projects, campaigns, work packages)." .
+
+<https://schema.iai.kit.edu/edo/terms/ror> linkml:description "ROR — organisations." .
+
+<https://schema.iai.kit.edu/edo/terms/sampling_interval_source> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/sampling_interval_source"^^xsd:anyURI ;
+    linkml:description "Where the interval came from while gap register" ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/string> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/sampling_interval_source"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/sparqlpath> a linkml:TypeDefinition ;
+    dcterms:conformsTo "https://www.w3.org/TR/sparql11-query/#propertypaths" ;
+    skos:editorialNote "If you are authoring schemas in LinkML YAML, the type is referenced with the lower case \"sparqlpath\"." ;
+    skos:inScheme "https://w3id.org/linkml/types"^^xsd:anyURI ;
+    linkml:base "str" ;
+    linkml:definition_uri "https://w3id.org/linkml/Sparqlpath"^^xsd:anyURI ;
+    linkml:description "A string encoding a SPARQL Property Path. The value of the string MUST conform to SPARQL syntax and SHOULD dereference to zero or more valid objects within the current instance document when encoded as RDF." ;
+    linkml:imported_from "linkml:types" ;
+    linkml:repr "str" ;
+    linkml:uri "http://www.w3.org/2001/XMLSchema#string"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/swhid> linkml:description "Software Heritage persistent identifier (software versions)." .
+
+<https://schema.iai.kit.edu/edo/terms/time> a linkml:TypeDefinition ;
+    skos:editorialNote "If you are authoring schemas in LinkML YAML, the type is referenced with the lower case \"time\".",
+        "URI is dateTime because OWL reasoners do not work with straight date or time" ;
+    skos:exactMatch "schema:Time"^^xsd:anyURI ;
+    skos:inScheme "https://w3id.org/linkml/types"^^xsd:anyURI ;
+    linkml:base "XSDTime" ;
+    linkml:definition_uri "https://w3id.org/linkml/Time"^^xsd:anyURI ;
+    linkml:description "A time object represents a (local) time of day, independent of any particular day" ;
+    linkml:imported_from "linkml:types" ;
+    linkml:repr "str" ;
+    linkml:uri "http://www.w3.org/2001/XMLSchema#time"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/uri> a linkml:TypeDefinition ;
+    dcterms:conformsTo "https://www.ietf.org/rfc/rfc3987.txt" ;
+    skos:closeMatch "schema:URL"^^xsd:anyURI ;
+    skos:editorialNote "If you are authoring schemas in LinkML YAML, the type is referenced with the lower case \"uri\"." ;
+    skos:inScheme "https://w3id.org/linkml/types"^^xsd:anyURI ;
+    skos:note "in RDF serializations a slot with range of uri is treated as a literal or type xsd:anyURI unless it is an identifier or a reference to an identifier, in which case it is translated directly to a node" ;
+    linkml:base "URI" ;
+    linkml:definition_uri "https://w3id.org/linkml/Uri"^^xsd:anyURI ;
+    linkml:description "a complete URI" ;
+    linkml:imported_from "linkml:types" ;
+    linkml:repr "str" ;
+    linkml:uri "http://www.w3.org/2001/XMLSchema#anyURI"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/CertificationEnum> skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/CertificationEnum"^^xsd:anyURI ;
+    linkml:description "maDMP certified-with CV." ;
+    linkml:permissible_values <https://schema.iai.kit.edu/edo/terms/coretrustseal>,
+        <https://schema.iai.kit.edu/edo/terms/din31644>,
+        <https://schema.iai.kit.edu/edo/terms/dini-zertifikat>,
+        <https://schema.iai.kit.edu/edo/terms/dsa>,
+        <https://schema.iai.kit.edu/edo/terms/iso16363>,
+        <https://schema.iai.kit.edu/edo/terms/iso16919>,
+        <https://schema.iai.kit.edu/edo/terms/trac>,
+        <https://schema.iai.kit.edu/edo/terms/wds> .
+
+<https://schema.iai.kit.edu/edo/terms/ContributorTypeEnum> skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/ContributorTypeEnum"^^xsd:anyURI ;
+    linkml:description "RDA maDMP contributor-type CV (DataCite contributor types) — CF1-006 decision 2026-11-19." ;
+    linkml:permissible_values <https://schema.iai.kit.edu/edo/terms/Contact%20Person>,
+        <https://schema.iai.kit.edu/edo/terms/Data%20Collector>,
+        <https://schema.iai.kit.edu/edo/terms/Data%20Curator>,
+        <https://schema.iai.kit.edu/edo/terms/Data%20Manager>,
+        <https://schema.iai.kit.edu/edo/terms/Distributor>,
+        <https://schema.iai.kit.edu/edo/terms/Editor>,
+        <https://schema.iai.kit.edu/edo/terms/Hosting%20Institution>,
+        <https://schema.iai.kit.edu/edo/terms/Other>,
+        <https://schema.iai.kit.edu/edo/terms/Producer>,
+        <https://schema.iai.kit.edu/edo/terms/Project%20Leader>,
+        <https://schema.iai.kit.edu/edo/terms/Project%20Manager>,
+        <https://schema.iai.kit.edu/edo/terms/Project%20Member>,
+        <https://schema.iai.kit.edu/edo/terms/Related%20Person>,
+        <https://schema.iai.kit.edu/edo/terms/Research%20Group>,
+        <https://schema.iai.kit.edu/edo/terms/Researcher>,
+        <https://schema.iai.kit.edu/edo/terms/Rights%20Holder>,
+        <https://schema.iai.kit.edu/edo/terms/Sponsor>,
+        <https://schema.iai.kit.edu/edo/terms/Supervisor>,
+        <https://schema.iai.kit.edu/edo/terms/Work%20Package%20Leader> .
+
+<https://schema.iai.kit.edu/edo/terms/DataAccessEnum> skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/DataAccessEnum"^^xsd:anyURI ;
+    linkml:description "maDMP data-access CV." ;
+    linkml:permissible_values <https://schema.iai.kit.edu/edo/terms/closed>,
+        <https://schema.iai.kit.edu/edo/terms/open>,
+        <https://schema.iai.kit.edu/edo/terms/shared> .
+
+<https://schema.iai.kit.edu/edo/terms/access_url> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://www.w3.org/ns/dcat#accessURL"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/access_url"^^xsd:anyURI ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Distribution> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Distribution> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/uriorcurie> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/access_url"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/accuracy> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/accuracy"^^xsd:anyURI ;
+    linkml:description "Free text in v0.2 (\"±0.3 K @ 25 °C\"); structured form decided with the CF2 transformations." ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/MeasuredProperty> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/MeasuredProperty> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/string> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/accuracy"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/affiliated_with> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://www.w3.org/ns/org#memberOf"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/affiliated_with"^^xsd:anyURI ;
+    linkml:description "Person→Organisation affiliation (PID-graph doc §4 affiliatedWith)." ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Person> ;
+    linkml:inlined true ;
+    linkml:inlined_as_list true ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Person> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/Organization> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/affiliated_with"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/agent> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://www.w3.org/ns/prov#agent"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/agent"^^xsd:anyURI ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Contribution> ;
+    linkml:inlined true ;
+    linkml:inlined_as_list true ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Contribution> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/Person> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/agent"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/aggregation_type> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/aggregation_type"^^xsd:anyURI ;
+    linkml:description "SMS CV aggregation-type URI (e.g. smscv:aggregationtypes/1/)." ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/MeasuredProperty> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/MeasuredProperty> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/uriorcurie> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/aggregation_type"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/certified_with> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/certified_with"^^xsd:anyURI ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Distribution> ;
+    linkml:multivalued true ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Distribution> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/CertificationEnum> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/certified_with"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/cites> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://purl.org/spar/cito/cites"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/cites"^^xsd:anyURI ;
+    linkml:description "URI of the cited dataset/software (PID-graph doc §3.1 dissemination edges)." ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Publication> ;
+    linkml:multivalued true ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Publication> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/uriorcurie> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/cites"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/column_datatype> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://www.w3.org/ns/csvw#datatype"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/column_datatype"^^xsd:anyURI ;
+    linkml:description """CSV/OEMetadata datatype code (e.g. bigint, timestamp, float), kept as a literal until OEMetadata types are normalised to URI datatypes.
+""" ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Column> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Column> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/string> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/column_datatype"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/column_description> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://purl.org/dc/terms/description"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/column_description"^^xsd:anyURI ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Column> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Column> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/string> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/column_description"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/column_name> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://www.w3.org/ns/csvw#name"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/column_name"^^xsd:anyURI ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Column> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Column> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/string> ;
+    linkml:required true ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/column_name"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/column_unit> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "https://schema.iai.kit.edu/edo/terms/unit"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/column_unit"^^xsd:anyURI ;
+    linkml:description """Same predicate as MeasuredProperty.unit but string-typed: OEMetadata v2 carries unit codes ("KW"), not URIs.
+""" ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Column> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Column> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/string> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/column_unit"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/compartment> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "https://sms-cv.helmholtz.cloud/sms/cv/api/v1/compartment"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/compartment"^^xsd:anyURI ;
+    linkml:description "SMS CV compartment URI (e.g. smscv:compartments/1/). Mapping reconciled in CF2-004 with the realisation in CF2-003 (trip.py, S14)." ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/MeasuredProperty> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/MeasuredProperty> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/uriorcurie> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/compartment"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/concept_pid> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/concept_pid"^^xsd:anyURI ;
+    linkml:description "Concept DOI grouping all versions of a software (PID-graph doc §5.2/§6.2)." ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Software> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Software> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/uriorcurie> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/concept_pid"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/conforms_to> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://purl.org/dc/terms/conformsTo"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/conforms_to"^^xsd:anyURI ;
+    linkml:description "Semantic annotation edge Dataset/Instrument→VocabularyTerm (PID-graph doc §4 annotatedWith)." ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Dataset> ;
+    linkml:inlined true ;
+    linkml:multivalued true ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Dataset> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/VocabularyTerm> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/conforms_to"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/currency> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/currency"^^xsd:anyURI ;
+    linkml:description "ISO 4217 currency code." ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Cost> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Cost> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/string> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/currency"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/data_access> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/data_access"^^xsd:anyURI ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Distribution> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Distribution> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/DataAccessEnum> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/data_access"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/dataset_type> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://purl.org/dc/terms/type"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/dataset_type"^^xsd:anyURI ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Dataset> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Dataset> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/string> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/dataset_type"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/dmp_id> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/dmp_id"^^xsd:anyURI ;
+    linkml:description "Deterministically minted `urn:uuid` (uuid5, seed `rdmo:project:<pk>`)." ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Project> ;
+    linkml:inlined true ;
+    linkml:inlined_as_list true ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Project> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/Identifier> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/dmp_id"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/exact_match> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://www.w3.org/2004/02/skos/core#exactMatch"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/exact_match"^^xsd:anyURI ;
+    linkml:description "Cross-walks to external ontologies (OEO, QUDT, IEC CIM)." ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/VocabularyTerm> ;
+    linkml:multivalued true ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/VocabularyTerm> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/uriorcurie> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/exact_match"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/format> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://www.w3.org/ns/dcat#format"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/format"^^xsd:anyURI ;
+    linkml:description "Reconciled in CF2-004: IANA media type as IRI (http://purl.org/NET/mediatypes/<type>), matching the realisation in CF2-003 (trip.py, P34). RDMO free text is translated into these IRIs by the transformation." ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Distribution> ;
+    linkml:multivalued true ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Distribution> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/uriorcurie> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/format"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/funder> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/funder"^^xsd:anyURI ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Funding> ;
+    linkml:inlined true ;
+    linkml:inlined_as_list true ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Funding> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/Funder> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/funder"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/funding_status> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/funding_status"^^xsd:anyURI ;
+    linkml:description "maDMP funding-status CV (planned / applied / granted / rejected)." ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Funding> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Funding> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/string> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/funding_status"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/grant_id> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/grant_id"^^xsd:anyURI ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Funding> ;
+    linkml:inlined true ;
+    linkml:inlined_as_list true ;
+    linkml:multivalued true ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Funding> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/Identifier> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/grant_id"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/has_column> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "https://schema.iai.kit.edu/edo/terms/hasColumn"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/has_column"^^xsd:anyURI ;
+    linkml:description "Data-file columns of a dataset, published by the data-file side (C rules, patterns.md)." ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Dataset> ;
+    linkml:inlined true ;
+    linkml:inlined_as_list true ;
+    linkml:multivalued true ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Dataset> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/Column> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/has_column"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/has_contact> a linkml:SlotDefinition ;
+    skos:altLabel "contact" ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/has_contact"^^xsd:anyURI ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Project> ;
+    linkml:inlined true ;
+    linkml:inlined_as_list true ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Project> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/Person> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/has_contact"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/has_contribution> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/has_contribution"^^xsd:anyURI ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Project> ;
+    linkml:inlined true ;
+    linkml:inlined_as_list true ;
+    linkml:multivalued true ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Project> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/Contribution> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/has_contribution"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/has_cost> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/has_cost"^^xsd:anyURI ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Project> ;
+    linkml:inlined true ;
+    linkml:inlined_as_list true ;
+    linkml:multivalued true ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Project> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/Cost> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/has_cost"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/has_dataset> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://www.w3.org/ns/dcat#dataset"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/has_dataset"^^xsd:anyURI ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Project> ;
+    linkml:inlined true ;
+    linkml:inlined_as_list true ;
+    linkml:multivalued true ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Project> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/Dataset> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/has_dataset"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/has_distribution> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://www.w3.org/ns/dcat#distribution"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/has_distribution"^^xsd:anyURI ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Dataset> ;
+    linkml:inlined true ;
+    linkml:inlined_as_list true ;
+    linkml:multivalued true ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Dataset> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/Distribution> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/has_distribution"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/has_funding> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "https://schema.iai.kit.edu/edo/terms/hasFunding"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/has_funding"^^xsd:anyURI ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Project> ;
+    linkml:inlined true ;
+    linkml:inlined_as_list true ;
+    linkml:multivalued true ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Project> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/Funding> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/has_funding"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/has_material_type> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "https://schema.iai.kit.edu/edo/terms/hasMaterialType"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/has_material_type"^^xsd:anyURI ;
+    linkml:description "Material/technology classification of the sample (PID-graph doc §3.1 hasMaterialType edge)." ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/PhysicalSample> ;
+    linkml:inlined true ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/PhysicalSample> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/VocabularyTerm> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/has_material_type"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/has_sampling_plan> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/has_sampling_plan"^^xsd:anyURI ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/MeasurementSeries> ;
+    linkml:inlined true ;
+    linkml:inlined_as_list true ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/MeasurementSeries> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/SamplingPlan> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/has_sampling_plan"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/hosted_by> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/hosted_by"^^xsd:anyURI ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Distribution> ;
+    linkml:inlined true ;
+    linkml:inlined_as_list true ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Distribution> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/Host> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/hosted_by"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/identifier_type> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://purl.org/dc/terms/type"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/identifier_type"^^xsd:anyURI ;
+    linkml:description "maDMP identifier-type CV extended with the PID-graph schemes (raid, swhid, igsn, orcid, ror)." ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Identifier> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Identifier> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/IdentifierTypeEnum> ;
+    linkml:required true ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/identifier_type"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/identifier_value> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://purl.org/dc/terms/identifier"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/identifier_value"^^xsd:anyURI ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Identifier> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Identifier> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/string> ;
+    linkml:required true ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/identifier_value"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/interval_begin> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://www.w3.org/2006/time#hasBeginning"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/interval_begin"^^xsd:anyURI ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Interval> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Interval> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/date> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/interval_begin"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/interval_end> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://www.w3.org/2006/time#hasEnd"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/interval_end"^^xsd:anyURI ;
+    linkml:description "Reconciled in CF2-004: time:hasEnd (not time:hasEnding), matching the realisation in CF2-003 (trip.py) and the SHACL IntervalShape." ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Interval> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Interval> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/date> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/interval_end"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/is_derived_from> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://www.w3.org/ns/prov#wasDerivedFrom"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/is_derived_from"^^xsd:anyURI ;
+    linkml:description "Computational provenance edge Dataset→Dataset (DataCite IsDerivedFrom; PID-graph doc §4)." ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Dataset> ;
+    linkml:inlined true ;
+    linkml:multivalued true ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Dataset> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/Dataset> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/is_derived_from"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/is_new_version_of> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://purl.org/dc/terms/isVersionOf"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/is_new_version_of"^^xsd:anyURI ;
+    linkml:description "Concept-vs-version PID separation (PID-graph doc §6.2) — URI of the previous version." ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Dataset> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Dataset> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/uriorcurie> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/is_new_version_of"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/keyword> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://www.w3.org/ns/dcat#keyword"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/keyword"^^xsd:anyURI ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Dataset> ;
+    linkml:multivalued true ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Dataset> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/string> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/keyword"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/language> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://purl.org/dc/terms/language"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/language"^^xsd:anyURI ;
+    linkml:description "BCP-47 / ISO 639-3 code." ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Project> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Project> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/string> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/language"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/license> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/license"^^xsd:anyURI ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Distribution> ;
+    linkml:inlined true ;
+    linkml:inlined_as_list true ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Distribution> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/License> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/license"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/license_uri> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://purl.org/dc/terms/license"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/license_uri"^^xsd:anyURI ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/License> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/License> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/uriorcurie> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/license_uri"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/manufacturer> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/manufacturer"^^xsd:anyURI ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Sensor> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Sensor> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/string> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/manufacturer"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/mbox> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://xmlns.com/foaf/0.1/mbox"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/mbox"^^xsd:anyURI ;
+    linkml:description "Email address of a person (mailto: URI recommended)." ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Person> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Person> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/uriorcurie> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/mbox"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/measured_quantity> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "https://sms-cv.helmholtz.cloud/sms/cv/api/v1/measuredQuantity"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/measured_quantity"^^xsd:anyURI ;
+    linkml:description "SMS CV measured-quantity URI (e.g. smscv:measuredquantities/4/). Mapping reconciled in CF2-004 with the realisation in CF2-003 (trip.py, S7)." ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/MeasuredProperty> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/MeasuredProperty> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/uriorcurie> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/measured_quantity"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/measured_quantity_name> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://purl.org/dc/terms/title"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/measured_quantity_name"^^xsd:anyURI ;
+    linkml:description "Mapping reconciled in CF2-004 with the realisation in CF2-003 (trip.py, S8)." ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/MeasuredProperty> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/MeasuredProperty> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/string> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/measured_quantity_name"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/measuring_range_max> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/measuring_range_max"^^xsd:anyURI ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/MeasuredProperty> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/MeasuredProperty> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/decimal> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/measuring_range_max"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/measuring_range_min> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/measuring_range_min"^^xsd:anyURI ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/MeasuredProperty> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/MeasuredProperty> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/decimal> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/measuring_range_min"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/model> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/model"^^xsd:anyURI ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Sensor> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Sensor> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/string> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/model"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/notation> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://www.w3.org/2004/02/skos/core#notation"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/notation"^^xsd:anyURI ;
+    linkml:description "Short code or symbol (e.g. unit symbol \"MWh\")." ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/VocabularyTerm> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/VocabularyTerm> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/string> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/notation"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/nullable> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/nullable"^^xsd:anyURI ;
+    linkml:description """edo:nullable — whether the column may carry null values (OEMetadata `schema.fields.nullable`); predicate minted in the EDO vocabulary (edo:nullable, fallback naming in the serialiser).
+""" ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Column> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Column> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/boolean> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/nullable"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/operated_by> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "https://schema.iai.kit.edu/edo/terms/operatedBy"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/operated_by"^^xsd:anyURI ;
+    linkml:description "Organisation operating the instrument (PID-graph doc §3.1 operatedBy edge)." ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Sensor> ;
+    linkml:inlined true ;
+    linkml:inlined_as_list true ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Sensor> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/Organization> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/operated_by"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/personal_data> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/personal_data"^^xsd:anyURI ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Dataset> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Dataset> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/boolean> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/personal_data"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/pid> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/pid"^^xsd:anyURI ;
+    linkml:description "Canonical persistent IRI of the term (primary key in the PID graph)." ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/VocabularyTerm> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/VocabularyTerm> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/uriorcurie> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/pid"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/pid_system> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/pid_system"^^xsd:anyURI ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Distribution> ;
+    linkml:multivalued true ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Distribution> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/IdentifierTypeEnum> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/pid_system"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/pref_label> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://www.w3.org/2004/02/skos/core#prefLabel"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/pref_label"^^xsd:anyURI ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/VocabularyTerm> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/VocabularyTerm> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/string> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/pref_label"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/preservation_statement> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/preservation_statement"^^xsd:anyURI ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Dataset> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Dataset> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/string> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/preservation_statement"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/programming_language> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "https://schema.org/programmingLanguage"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/programming_language"^^xsd:anyURI ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Software> ;
+    linkml:multivalued true ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Software> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/string> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/programming_language"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/quality_assurance> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/quality_assurance"^^xsd:anyURI ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Dataset> ;
+    linkml:multivalued true ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Dataset> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/string> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/quality_assurance"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/realized_as> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/realized_as"^^xsd:anyURI ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Dataset> ;
+    linkml:inlined true ;
+    linkml:inlined_as_list true ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Dataset> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/MeasurementSeries> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/realized_as"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/repository_url> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "https://schema.org/codeRepository"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/repository_url"^^xsd:anyURI ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Software> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Software> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/uriorcurie> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/repository_url"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/resolution> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/resolution"^^xsd:anyURI ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/MeasuredProperty> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/MeasuredProperty> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/decimal> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/resolution"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/role> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://purl.org/dc/terms/type"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/role"^^xsd:anyURI ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Contribution> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Contribution> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/ContributorTypeEnum> ;
+    linkml:required true ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/role"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/sampling_interval> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/sampling_interval"^^xsd:anyURI ;
+    linkml:description "ISO 8601 duration, e.g. \"PT15M\"." ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/SamplingPlan> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/SamplingPlan> ;
+    linkml:pattern "^(-)?P(?=.)(\\d+Y)?(\\d+M)?(\\d+W)?(\\d+D)?(T(?=.)(\\d+H)?(\\d+M)?(\\d+(\\.\\d+)?S)?)?$" ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/string> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/sampling_interval"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/scheme_pid> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://www.w3.org/2004/02/skos/core#inScheme"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/scheme_pid"^^xsd:anyURI ;
+    linkml:description "Base vocabulary PURL the term belongs to." ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/VocabularyTerm> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/VocabularyTerm> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/uriorcurie> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/scheme_pid"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/sensitive_data> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/sensitive_data"^^xsd:anyURI ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Dataset> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Dataset> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/boolean> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/sensitive_data"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/sensor_type> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://purl.org/dc/terms/type"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/sensor_type"^^xsd:anyURI ;
+    linkml:description "SMS CV equipment type URI (e.g. smscv:equipmenttypes/54/)." ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Sensor> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Sensor> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/uriorcurie> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/sensor_type"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/serial_number> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "https://schema.iai.kit.edu/edo/terms/serialNumber"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/serial_number"^^xsd:anyURI ;
+    linkml:description "Physical serial number of the instrument (PID-graph doc §5.3)." ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Sensor> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Sensor> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/string> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/serial_number"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/spatial_coverage> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://purl.org/dc/terms/spatial"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/spatial_coverage"^^xsd:anyURI ;
+    linkml:description "GeoJSON bounding box or NUTS region code (PID-graph doc §5.1 spatialCoverage)." ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Dataset> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Dataset> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/string> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/spatial_coverage"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/temporal_coverage> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://purl.org/dc/terms/temporal"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/temporal_coverage"^^xsd:anyURI ;
+    linkml:description "Dataset temporal coverage (PID-graph doc §5.1 temporalCoverage {start,end}); overlaps realized_as → MeasurementSeries.interval." ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Dataset> ;
+    linkml:inlined true ;
+    linkml:inlined_as_list true ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Dataset> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/Interval> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/temporal_coverage"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/unit> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/unit"^^xsd:anyURI ;
+    linkml:description "SMS CV unit URI (e.g. smscv:units/51/)." ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/MeasuredProperty> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/MeasuredProperty> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/uriorcurie> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/unit"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/value> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/value"^^xsd:anyURI ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Cost> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Cost> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/decimal> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/value"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/IdentifierTypeEnum> skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/IdentifierTypeEnum"^^xsd:anyURI ;
+    linkml:description "maDMP identifier-type CV, extended with the PID-graph PID schemes (PID-graph doc §2; DataCite 4.5+)." ;
+    linkml:permissible_values <https://schema.iai.kit.edu/edo/terms/ark>,
+        <https://schema.iai.kit.edu/edo/terms/doi>,
+        <https://schema.iai.kit.edu/edo/terms/fundref>,
+        <https://schema.iai.kit.edu/edo/terms/handle>,
+        <https://schema.iai.kit.edu/edo/terms/igsn>,
+        <https://schema.iai.kit.edu/edo/terms/orcid>,
+        <https://schema.iai.kit.edu/edo/terms/other>,
+        <https://schema.iai.kit.edu/edo/terms/purl>,
+        <https://schema.iai.kit.edu/edo/terms/raid>,
+        <https://schema.iai.kit.edu/edo/terms/ror>,
+        <https://schema.iai.kit.edu/edo/terms/swhid>,
+        <https://schema.iai.kit.edu/edo/terms/url>,
+        <https://schema.iai.kit.edu/edo/terms/urn> .
+
+<https://schema.iai.kit.edu/edo/terms/description> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://purl.org/dc/terms/description"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/description"^^xsd:anyURI ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Dataset>,
+        <https://schema.iai.kit.edu/edo/terms/Project> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Dataset> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/string> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/description"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/interval> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://www.w3.org/2006/time#hasInterval"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/interval"^^xsd:anyURI ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/MeasurementSeries>,
+        <https://schema.iai.kit.edu/edo/terms/Project> ;
+    linkml:inlined true ;
+    linkml:inlined_as_list true ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/MeasurementSeries> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/Interval> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/interval"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/issued> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://purl.org/dc/terms/issued"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/issued"^^xsd:anyURI ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Dataset>,
+        <https://schema.iai.kit.edu/edo/terms/Publication> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Publication> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/date> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/issued"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/license_start_date> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://www.w3.org/2006/time#hasBeginning"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/license_start_date"^^xsd:anyURI ;
+    linkml:description "Reconciled in CF2-004: license start date maps to time:hasBeginning, matching the realisation in CF2-003 (trip.py, P39/P42)." ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Distribution>,
+        <https://schema.iai.kit.edu/edo/terms/License> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/License> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/date> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/license_start_date"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/observes> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://www.w3.org/ns/sosa/observes"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/observes"^^xsd:anyURI ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Dataset>,
+        <https://schema.iai.kit.edu/edo/terms/Sensor> ;
+    linkml:inlined true ;
+    linkml:inlined_as_list true ;
+    linkml:multivalued true ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Sensor> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/MeasuredProperty> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/observes"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/sampling_media> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "https://sms-cv.helmholtz.cloud/sms/cv/api/v1/samplingMedia"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/sampling_media"^^xsd:anyURI ;
+    linkml:description "SMS CV sampling-media URI (e.g. smscv:samplingmedia/9/). Mapping reconciled in CF2-004 with the realisation in CF2-003 (trip.py, S13)." ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/MeasuredProperty>,
+        <https://schema.iai.kit.edu/edo/terms/SamplingPlan> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/SamplingPlan> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/uriorcurie> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/sampling_media"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/url> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "https://schema.iai.kit.edu/edo/terms/url"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/url"^^xsd:anyURI ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Host> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Host> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/uriorcurie> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/url"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/version> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://purl.org/dc/terms/hasVersion"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/version"^^xsd:anyURI ;
+    linkml:description "Semantic version or timestamp snapshot of the dataset/software (PID-graph doc §5.1/§5.2)." ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Dataset>,
+        <https://schema.iai.kit.edu/edo/terms/Software> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Software> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/string> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/version"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/was_generated_by> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://www.w3.org/ns/prov#wasGeneratedBy"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/was_generated_by"^^xsd:anyURI ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Dataset>,
+        <https://schema.iai.kit.edu/edo/terms/MeasurementSeries> ;
+    linkml:inlined true ;
+    linkml:inlined_as_list true ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/MeasurementSeries> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/Sensor> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/was_generated_by"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/Funder> a linkml:ClassDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "edo:Funder"^^xsd:anyURI ;
+    linkml:class_uri "https://schema.iai.kit.edu/edo/terms/Funder"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/Funder"^^xsd:anyURI ;
+    linkml:description "Funding organisation (e.g. Helmholtz Metadata Collaboration); fed by maDMP `dmp/funding/funder`. Specialisation of Organization with ROR/fundref identifier." ;
+    linkml:slot_usage [ ] ;
+    linkml:slots <https://schema.iai.kit.edu/edo/terms/identifier>,
+        <https://schema.iai.kit.edu/edo/terms/name> .
+
+<https://schema.iai.kit.edu/edo/terms/boolean> a linkml:TypeDefinition ;
+    skos:editorialNote "If you are authoring schemas in LinkML YAML, the type is referenced with the lower case \"boolean\"." ;
+    skos:exactMatch "schema:Boolean"^^xsd:anyURI ;
+    skos:inScheme "https://w3id.org/linkml/types"^^xsd:anyURI ;
+    linkml:base "Bool" ;
+    linkml:definition_uri "https://w3id.org/linkml/Boolean"^^xsd:anyURI ;
+    linkml:description "A binary (true or false) value" ;
+    linkml:imported_from "linkml:types" ;
+    linkml:repr "bool" ;
+    linkml:uri "http://www.w3.org/2001/XMLSchema#boolean"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/Host> a linkml:ClassDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "edo:Host"^^xsd:anyURI ;
+    linkml:class_uri "https://schema.iai.kit.edu/edo/terms/Host"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/Host"^^xsd:anyURI ;
+    linkml:description "Repository/storage hosting a distribution." ;
+    linkml:slot_usage [ ] ;
+    linkml:slots <https://schema.iai.kit.edu/edo/terms/title>,
+        <https://schema.iai.kit.edu/edo/terms/url> .
+
+<https://schema.iai.kit.edu/edo/terms/Organization> a linkml:ClassDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "foaf:Organization"^^xsd:anyURI,
+        "prov:Organization"^^xsd:anyURI ;
+    linkml:class_uri "http://xmlns.com/foaf/0.1/Organization"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/Organization"^^xsd:anyURI ;
+    linkml:description """Research centre, university, grid operator, funding agency — PID scheme ROR (PID-graph doc §2). Generalisation of Funder/Host; also the operator of instruments (operatedBy edge).
+""" ;
+    linkml:slot_usage [ ] ;
+    linkml:slots <https://schema.iai.kit.edu/edo/terms/identifier>,
+        <https://schema.iai.kit.edu/edo/terms/name> .
+
+<https://schema.iai.kit.edu/edo/terms/PhysicalSample> a linkml:ClassDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "edo:PhysicalSample"^^xsd:anyURI ;
+    linkml:class_uri "https://schema.iai.kit.edu/edo/terms/PhysicalSample"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/PhysicalSample"^^xsd:anyURI ;
+    linkml:description """Battery cell, electrode, catalyst batch, rock/reservoir core — IGSN ID (PID-graph doc §2). Reserved node type; no EDO source feeds it yet.
+""" ;
+    linkml:slot_usage [ ] ;
+    linkml:slots <https://schema.iai.kit.edu/edo/terms/has_material_type>,
+        <https://schema.iai.kit.edu/edo/terms/identifier> .
+
+<https://schema.iai.kit.edu/edo/terms/date> a linkml:TypeDefinition ;
+    skos:editorialNote "If you are authoring schemas in LinkML YAML, the type is referenced with the lower case \"date\".",
+        "URI is dateTime because OWL reasoners don't work with straight date or time" ;
+    skos:exactMatch "schema:Date"^^xsd:anyURI ;
+    skos:inScheme "https://w3id.org/linkml/types"^^xsd:anyURI ;
+    linkml:base "XSDDate" ;
+    linkml:definition_uri "https://w3id.org/linkml/Date"^^xsd:anyURI ;
+    linkml:description "a date (year, month and day) in an idealized calendar" ;
+    linkml:imported_from "linkml:types" ;
+    linkml:repr "str" ;
+    linkml:uri "http://www.w3.org/2001/XMLSchema#date"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/decimal> a linkml:TypeDefinition ;
+    skos:broadMatch "schema:Number"^^xsd:anyURI ;
+    skos:editorialNote "If you are authoring schemas in LinkML YAML, the type is referenced with the lower case \"decimal\"." ;
+    skos:inScheme "https://w3id.org/linkml/types"^^xsd:anyURI ;
+    linkml:base "Decimal" ;
+    linkml:definition_uri "https://w3id.org/linkml/Decimal"^^xsd:anyURI ;
+    linkml:description "A real number with arbitrary precision that conforms to the xsd:decimal specification" ;
+    linkml:imported_from "linkml:types" ;
+    linkml:uri "http://www.w3.org/2001/XMLSchema#decimal"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/name> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://xmlns.com/foaf/0.1/name"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/name"^^xsd:anyURI ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Funder>,
+        <https://schema.iai.kit.edu/edo/terms/Organization>,
+        <https://schema.iai.kit.edu/edo/terms/Person>,
+        <https://schema.iai.kit.edu/edo/terms/Software> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Software> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/string> ;
+    linkml:required true ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/name"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/Contribution> a linkml:ClassDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "edo:Contribution"^^xsd:anyURI,
+        "prov:Attribution"^^xsd:anyURI ;
+    linkml:class_uri "https://schema.iai.kit.edu/edo/terms/Contribution"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/Contribution"^^xsd:anyURI ;
+    linkml:description "Person + role (RDA maDMP contributor-type CV; free-text role_template translation happens in CF2-003)." ;
+    linkml:slot_usage [ ] ;
+    linkml:slots <https://schema.iai.kit.edu/edo/terms/agent>,
+        <https://schema.iai.kit.edu/edo/terms/role> .
+
+<https://schema.iai.kit.edu/edo/terms/License> a linkml:ClassDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "dcterms:LicenseDocument"^^xsd:anyURI ;
+    linkml:class_uri "http://purl.org/dc/terms/LicenseDocument"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/License"^^xsd:anyURI ;
+    linkml:description "License URI + start date (license_start_date from RDMO data_publication_date)." ;
+    linkml:slot_usage [ ] ;
+    linkml:slots <https://schema.iai.kit.edu/edo/terms/license_start_date>,
+        <https://schema.iai.kit.edu/edo/terms/license_uri> .
+
+<https://schema.iai.kit.edu/edo/terms/SamplingPlan> a linkml:ClassDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "edo:SamplingPlan"^^xsd:anyURI ;
+    linkml:class_uri "https://schema.iai.kit.edu/edo/terms/SamplingPlan"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/SamplingPlan"^^xsd:anyURI ;
+    linkml:description "How the series is sampled (EDO-specific)." ;
+    linkml:slot_usage [ ] ;
+    linkml:slots <https://schema.iai.kit.edu/edo/terms/sampling_interval>,
+        <https://schema.iai.kit.edu/edo/terms/sampling_media> .
+
+<https://schema.iai.kit.edu/edo/terms/Cost> a linkml:ClassDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "edo:Cost"^^xsd:anyURI ;
+    linkml:class_uri "https://schema.iai.kit.edu/edo/terms/Cost"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/Cost"^^xsd:anyURI ;
+    linkml:description "Cost entry; values come from RDMO `project/costs/**` (gap register" ;
+    linkml:slot_usage [ ] ;
+    linkml:slots <https://schema.iai.kit.edu/edo/terms/currency>,
+        <https://schema.iai.kit.edu/edo/terms/title>,
+        <https://schema.iai.kit.edu/edo/terms/value> .
+
+<https://schema.iai.kit.edu/edo/terms/Interval> a linkml:ClassDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "time:Interval"^^xsd:anyURI ;
+    linkml:class_uri "http://www.w3.org/2006/time#Interval"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/Interval"^^xsd:anyURI ;
+    linkml:description "Closed date interval (project timeframe, measurement-series timeframe)." ;
+    linkml:slot_usage [ ] ;
+    linkml:slots <https://schema.iai.kit.edu/edo/terms/interval_begin>,
+        <https://schema.iai.kit.edu/edo/terms/interval_end> .
+
+<https://schema.iai.kit.edu/edo/terms/Funding> a linkml:ClassDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "edo:Funding"^^xsd:anyURI ;
+    linkml:class_uri "https://schema.iai.kit.edu/edo/terms/Funding"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/Funding"^^xsd:anyURI ;
+    linkml:description "Funding relation of the project (funder + optional grant identifiers + status); fed by maDMP `dmp/funding`." ;
+    linkml:slot_usage [ ] ;
+    linkml:slots <https://schema.iai.kit.edu/edo/terms/funder>,
+        <https://schema.iai.kit.edu/edo/terms/funding_status>,
+        <https://schema.iai.kit.edu/edo/terms/grant_id> .
+
+<https://schema.iai.kit.edu/edo/terms/Identifier> a linkml:ClassDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "edo:Identifier"^^xsd:anyURI ;
+    linkml:class_uri "https://schema.iai.kit.edu/edo/terms/Identifier"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/Identifier"^^xsd:anyURI ;
+    linkml:description "Typed identifier (dmp_id, dataset_id, sensor PID)." ;
+    linkml:slot_usage [ ] ;
+    linkml:slots <https://schema.iai.kit.edu/edo/terms/identifier_type>,
+        <https://schema.iai.kit.edu/edo/terms/identifier_value> .
+
+<https://schema.iai.kit.edu/edo/terms/Publication> a linkml:ClassDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "dcterms:BibliographicResource"^^xsd:anyURI,
+        "edo:Publication"^^xsd:anyURI ;
+    linkml:class_uri "https://schema.iai.kit.edu/edo/terms/Publication"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/Publication"^^xsd:anyURI ;
+    linkml:description "Peer-reviewed article, technical report, deliverable — DOI (PID-graph doc §2)." ;
+    linkml:slot_usage [ ] ;
+    linkml:slots <https://schema.iai.kit.edu/edo/terms/cites>,
+        <https://schema.iai.kit.edu/edo/terms/identifier>,
+        <https://schema.iai.kit.edu/edo/terms/issued>,
+        <https://schema.iai.kit.edu/edo/terms/title> .
+
+<https://schema.iai.kit.edu/edo/terms/MeasurementSeries> a linkml:ClassDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "edo:MeasurementSeries"^^xsd:anyURI,
+        "sosa:Observation"^^xsd:anyURI ;
+    linkml:class_uri "https://schema.iai.kit.edu/edo/terms/MeasurementSeries"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/MeasurementSeries"^^xsd:anyURI ;
+    linkml:description "The concrete series realized as a dataset (EDO-specific). Sampling interval and timeframe currently have no machine-readable source (gap register" ;
+    linkml:slot_usage [ ] ;
+    linkml:slots <https://schema.iai.kit.edu/edo/terms/has_sampling_plan>,
+        <https://schema.iai.kit.edu/edo/terms/interval>,
+        <https://schema.iai.kit.edu/edo/terms/title>,
+        <https://schema.iai.kit.edu/edo/terms/was_generated_by> .
+
+<https://schema.iai.kit.edu/edo/terms/Person> a linkml:ClassDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "foaf:Person"^^xsd:anyURI ;
+    linkml:class_uri "http://xmlns.com/foaf/0.1/Person"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/Person"^^xsd:anyURI ;
+    linkml:description "A person; contact or contributor agent. PID scheme ORCID (see identifier)." ;
+    linkml:slot_usage [ ] ;
+    linkml:slots <https://schema.iai.kit.edu/edo/terms/affiliated_with>,
+        <https://schema.iai.kit.edu/edo/terms/identifier>,
+        <https://schema.iai.kit.edu/edo/terms/mbox>,
+        <https://schema.iai.kit.edu/edo/terms/name> .
+
+<https://schema.iai.kit.edu/edo/terms/identifier> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/identifier"^^xsd:anyURI ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Dataset>,
+        <https://schema.iai.kit.edu/edo/terms/Funder>,
+        <https://schema.iai.kit.edu/edo/terms/Organization>,
+        <https://schema.iai.kit.edu/edo/terms/Person>,
+        <https://schema.iai.kit.edu/edo/terms/PhysicalSample>,
+        <https://schema.iai.kit.edu/edo/terms/Publication>,
+        <https://schema.iai.kit.edu/edo/terms/Sensor>,
+        <https://schema.iai.kit.edu/edo/terms/Software> ;
+    linkml:inlined true ;
+    linkml:inlined_as_list true ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/PhysicalSample> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/Identifier> ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/identifier"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/title> a linkml:SlotDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "http://purl.org/dc/terms/title"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/title"^^xsd:anyURI ;
+    linkml:domain_of <https://schema.iai.kit.edu/edo/terms/Cost>,
+        <https://schema.iai.kit.edu/edo/terms/Dataset>,
+        <https://schema.iai.kit.edu/edo/terms/Distribution>,
+        <https://schema.iai.kit.edu/edo/terms/Host>,
+        <https://schema.iai.kit.edu/edo/terms/MeasurementSeries>,
+        <https://schema.iai.kit.edu/edo/terms/Project>,
+        <https://schema.iai.kit.edu/edo/terms/Publication>,
+        <https://schema.iai.kit.edu/edo/terms/Sensor> ;
+    linkml:owner <https://schema.iai.kit.edu/edo/terms/Publication> ;
+    linkml:range <https://schema.iai.kit.edu/edo/terms/string> ;
+    linkml:required true ;
+    linkml:slot_uri "https://schema.iai.kit.edu/edo/terms/title"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/Column> a linkml:ClassDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "csvw:Column"^^xsd:anyURI ;
+    linkml:class_uri "http://www.w3.org/ns/csvw#Column"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/Column"^^xsd:anyURI ;
+    linkml:description """Column of a data-file dataset, published by the data-file side at publish time (UPL-004 Stage 2, decision A: the publisher owns the column structure; first source: OEMetadata datapackage `schema.fields`). Linked via `has_column` (edo:hasColumn); the column attributes reuse the W3C CSV on the Web (CSVW) vocabulary.
+""" ;
+    linkml:slot_usage [ ] ;
+    linkml:slots <https://schema.iai.kit.edu/edo/terms/column_datatype>,
+        <https://schema.iai.kit.edu/edo/terms/column_description>,
+        <https://schema.iai.kit.edu/edo/terms/column_name>,
+        <https://schema.iai.kit.edu/edo/terms/column_unit>,
+        <https://schema.iai.kit.edu/edo/terms/nullable> .
+
+<https://schema.iai.kit.edu/edo/terms/Software> a linkml:ClassDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "edo:Software"^^xsd:anyURI,
+        "prov:SoftwareAgent"^^xsd:anyURI ;
+    linkml:class_uri "https://schema.iai.kit.edu/edo/terms/Software"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/Software"^^xsd:anyURI ;
+    linkml:description """Energy system model, orchestrator, solver, ETL pipeline — versioned release DOI or SWHID (PID-graph doc §5.2). Provenance target of dataset is_generated_by edges.
+""" ;
+    linkml:slot_usage [ ] ;
+    linkml:slots <https://schema.iai.kit.edu/edo/terms/concept_pid>,
+        <https://schema.iai.kit.edu/edo/terms/identifier>,
+        <https://schema.iai.kit.edu/edo/terms/name>,
+        <https://schema.iai.kit.edu/edo/terms/programming_language>,
+        <https://schema.iai.kit.edu/edo/terms/repository_url>,
+        <https://schema.iai.kit.edu/edo/terms/version> .
+
+<https://schema.iai.kit.edu/edo/terms/VocabularyTerm> a linkml:ClassDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "skos:Concept"^^xsd:anyURI ;
+    linkml:class_uri "http://www.w3.org/2004/02/skos/core#Concept"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/VocabularyTerm"^^xsd:anyURI ;
+    linkml:description """Controlled term, unit, energy carrier, technology classification — persistent IRI (HMC PIDA PURL / w3id, PID-graph doc §5.4). Targets of the annotated_with / conforms_to edges.
+""" ;
+    linkml:slot_usage [ ] ;
+    linkml:slots <https://schema.iai.kit.edu/edo/terms/exact_match>,
+        <https://schema.iai.kit.edu/edo/terms/notation>,
+        <https://schema.iai.kit.edu/edo/terms/pid>,
+        <https://schema.iai.kit.edu/edo/terms/pref_label>,
+        <https://schema.iai.kit.edu/edo/terms/scheme_pid> .
+
+<https://schema.iai.kit.edu/edo/terms/Sensor> a linkml:ClassDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "sosa:Sensor"^^xsd:anyURI ;
+    linkml:class_uri "http://www.w3.org/ns/sosa/Sensor"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/Sensor"^^xsd:anyURI ;
+    linkml:description "Instrument, fed by the SMS device record. PID scheme PIDINST (DataCite DOI / ePIC, PID-graph doc §5.3)." ;
+    linkml:slot_usage [ ] ;
+    linkml:slots <https://schema.iai.kit.edu/edo/terms/identifier>,
+        <https://schema.iai.kit.edu/edo/terms/manufacturer>,
+        <https://schema.iai.kit.edu/edo/terms/model>,
+        <https://schema.iai.kit.edu/edo/terms/observes>,
+        <https://schema.iai.kit.edu/edo/terms/operated_by>,
+        <https://schema.iai.kit.edu/edo/terms/sensor_type>,
+        <https://schema.iai.kit.edu/edo/terms/serial_number>,
+        <https://schema.iai.kit.edu/edo/terms/title> .
+
+<https://schema.iai.kit.edu/edo/terms/Distribution> a linkml:ClassDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "dcat:Distribution"^^xsd:anyURI ;
+    linkml:class_uri "http://www.w3.org/ns/dcat#Distribution"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/Distribution"^^xsd:anyURI ;
+    linkml:description "Storage during / preservation after the project (two per dataset)." ;
+    linkml:slot_usage [ ] ;
+    linkml:slots <https://schema.iai.kit.edu/edo/terms/access_url>,
+        <https://schema.iai.kit.edu/edo/terms/certified_with>,
+        <https://schema.iai.kit.edu/edo/terms/data_access>,
+        <https://schema.iai.kit.edu/edo/terms/format>,
+        <https://schema.iai.kit.edu/edo/terms/hosted_by>,
+        <https://schema.iai.kit.edu/edo/terms/license>,
+        <https://schema.iai.kit.edu/edo/terms/license_start_date>,
+        <https://schema.iai.kit.edu/edo/terms/pid_system>,
+        <https://schema.iai.kit.edu/edo/terms/title> .
+
+<https://schema.iai.kit.edu/edo/terms/Project> a linkml:ClassDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "edo:Project"^^xsd:anyURI,
+        "prov:Entity"^^xsd:anyURI ;
+    linkml:class_uri "https://schema.iai.kit.edu/edo/terms/Project"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/Project"^^xsd:anyURI ;
+    linkml:description "EDO project level, fed by maDMP `dmp` + `dmp/project`." ;
+    linkml:slot_usage [ ] ;
+    linkml:slots <https://schema.iai.kit.edu/edo/terms/description>,
+        <https://schema.iai.kit.edu/edo/terms/dmp_id>,
+        <https://schema.iai.kit.edu/edo/terms/has_contact>,
+        <https://schema.iai.kit.edu/edo/terms/has_contribution>,
+        <https://schema.iai.kit.edu/edo/terms/has_cost>,
+        <https://schema.iai.kit.edu/edo/terms/has_dataset>,
+        <https://schema.iai.kit.edu/edo/terms/has_funding>,
+        <https://schema.iai.kit.edu/edo/terms/interval>,
+        <https://schema.iai.kit.edu/edo/terms/language>,
+        <https://schema.iai.kit.edu/edo/terms/title> .
+
+<https://schema.iai.kit.edu/edo/terms/uriorcurie> a linkml:TypeDefinition ;
+    skos:editorialNote "If you are authoring schemas in LinkML YAML, the type is referenced with the lower case \"uriorcurie\"." ;
+    skos:inScheme "https://w3id.org/linkml/types"^^xsd:anyURI ;
+    linkml:base "URIorCURIE" ;
+    linkml:definition_uri "https://w3id.org/linkml/Uriorcurie"^^xsd:anyURI ;
+    linkml:description "a URI or a CURIE" ;
+    linkml:imported_from "linkml:types" ;
+    linkml:repr "str" ;
+    linkml:uri "http://www.w3.org/2001/XMLSchema#anyURI"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/MeasuredProperty> a linkml:ClassDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "sosa:ObservableProperty"^^xsd:anyURI ;
+    linkml:class_uri "http://www.w3.org/ns/sosa/ObservableProperty"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/MeasuredProperty"^^xsd:anyURI ;
+    linkml:description "Measured quantity of a sensor, fed by the SMS device property. CV URIs are reused verbatim from the SMS CV." ;
+    linkml:slot_usage [ ] ;
+    linkml:slots <https://schema.iai.kit.edu/edo/terms/accuracy>,
+        <https://schema.iai.kit.edu/edo/terms/aggregation_type>,
+        <https://schema.iai.kit.edu/edo/terms/compartment>,
+        <https://schema.iai.kit.edu/edo/terms/measured_quantity>,
+        <https://schema.iai.kit.edu/edo/terms/measured_quantity_name>,
+        <https://schema.iai.kit.edu/edo/terms/measuring_range_max>,
+        <https://schema.iai.kit.edu/edo/terms/measuring_range_min>,
+        <https://schema.iai.kit.edu/edo/terms/resolution>,
+        <https://schema.iai.kit.edu/edo/terms/sampling_media>,
+        <https://schema.iai.kit.edu/edo/terms/unit> .
+
+<https://schema.iai.kit.edu/edo/terms/string> a linkml:TypeDefinition ;
+    skos:editorialNote "In RDF serializations, a slot with range of string is treated as a literal or type xsd:string. If you are authoring schemas in LinkML YAML, the type is referenced with the lower case \"string\"." ;
+    skos:exactMatch "schema:Text"^^xsd:anyURI ;
+    skos:inScheme "https://w3id.org/linkml/types"^^xsd:anyURI ;
+    linkml:base "str" ;
+    linkml:definition_uri "https://w3id.org/linkml/String"^^xsd:anyURI ;
+    linkml:description "A character string" ;
+    linkml:imported_from "linkml:types" ;
+    linkml:uri "http://www.w3.org/2001/XMLSchema#string"^^xsd:anyURI .
+
+<https://schema.iai.kit.edu/edo/terms/Dataset> a linkml:ClassDefinition ;
+    skos:inScheme "https://w3id.org/edo/schemas/internal-format"^^xsd:anyURI ;
+    skos:mappingRelation "dcat:Dataset"^^xsd:anyURI ;
+    linkml:class_uri "http://www.w3.org/ns/dcat#Dataset"^^xsd:anyURI ;
+    linkml:definition_uri "https://schema.iai.kit.edu/edo/terms/Dataset"^^xsd:anyURI ;
+    linkml:description "EDO dataset level, fed by maDMP `dmp/dataset`. PID scheme DOI (DataCite) / Handle (PID-graph doc §5.1)." ;
+    linkml:slot_usage [ ] ;
+    linkml:slots <https://schema.iai.kit.edu/edo/terms/conforms_to>,
+        <https://schema.iai.kit.edu/edo/terms/dataset_type>,
+        <https://schema.iai.kit.edu/edo/terms/description>,
+        <https://schema.iai.kit.edu/edo/terms/has_column>,
+        <https://schema.iai.kit.edu/edo/terms/has_distribution>,
+        <https://schema.iai.kit.edu/edo/terms/identifier>,
+        <https://schema.iai.kit.edu/edo/terms/is_derived_from>,
+        <https://schema.iai.kit.edu/edo/terms/is_new_version_of>,
+        <https://schema.iai.kit.edu/edo/terms/issued>,
+        <https://schema.iai.kit.edu/edo/terms/keyword>,
+        <https://schema.iai.kit.edu/edo/terms/observes>,
+        <https://schema.iai.kit.edu/edo/terms/personal_data>,
+        <https://schema.iai.kit.edu/edo/terms/preservation_statement>,
+        <https://schema.iai.kit.edu/edo/terms/quality_assurance>,
+        <https://schema.iai.kit.edu/edo/terms/realized_as>,
+        <https://schema.iai.kit.edu/edo/terms/sensitive_data>,
+        <https://schema.iai.kit.edu/edo/terms/spatial_coverage>,
+        <https://schema.iai.kit.edu/edo/terms/temporal_coverage>,
+        <https://schema.iai.kit.edu/edo/terms/title>,
+        <https://schema.iai.kit.edu/edo/terms/version>,
+        <https://schema.iai.kit.edu/edo/terms/was_generated_by> .
+

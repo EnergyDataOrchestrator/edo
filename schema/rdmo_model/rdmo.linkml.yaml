@@ -1,8 +1,8 @@
 id: https://w3id.org/edo/domains/rdmo
 name: rdmo-schema
-description: The standard RDMO domain (pivot layer) — generated from an RDMO attributes
-  XML export by rdmo-questionary (rdmo_attributes_to_linkml). Every RDMO attribute
-  with children is a class; every leaf attribute is a generic top-level slot referenced
+description: The standard RDMO domain (pivot model) — generated from an RDMO attributes
+  XML export by rdmo-steward (rdmo_attributes_to_linkml). Every RDMO attribute with
+  children is a class; every leaf attribute is a generic top-level slot referenced
   by all classes sharing its key.
 prefixes:
   linkml: https://w3id.org/linkml/
