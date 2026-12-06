@@ -27,11 +27,13 @@ knowledge this socket brings onto the bus.
 
 ## Status
 
-Scaffold. Identity is declared (`socket_wiring.py`); **topic wiring is
-pending** the PID conversation design with the steward (bus is restored;
-`edo.pid.request.v1` / `edo.pid.v1` are proposals). SMS/B2INST instances need
-credentials — the steward provides them when this socket is built out
-(usability plan §5, decision 5).
+Reaction wired: the socket ingests the PID request (`edo.pid.request.v1`) and
+emits resolved knowledge on `edo.pid.v1`, driven by the engine in core
+(`regimo_core.consume.run_consuming_loop`). The **resolver is pending**: the
+declarative PIDINST mapping table (FEAT-015 paradigm). SMS/B2INST instances
+need credentials — the steward provides them when this resolver is built
+(usability plan §5, decision 5). Until it lands, a request surfaces a loud
+`NotImplementedError` instead of an answer.
 
 ## Tests
 

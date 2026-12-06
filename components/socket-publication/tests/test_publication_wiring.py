@@ -1,21 +1,132 @@
-"""Identity declaration tests for socket-publication."""
+"""Wiring + reaction tests for socket-publication.
+
+The reaction is driven by the engine in core
+(:func:`regimo_core.consume.run_consuming_loop`) — these tests prove the
+wiring feeds it: request in on ``edo.pid.request.v1``, resolver runs,
+statements out on ``edo.pid.v1``.
+"""
 
 from __future__ import annotations
 
 import json
 
+import pytest
+
+from regimo_core.consume import run_consuming_loop
+from regimo_core.registry import communication_model
+from regimo_core.socket import Socket
+
 from socket_publication import declaration, publication_socket
+from socket_publication.socket_wiring import (
+    PID_REQUEST_TOPIC,
+    PID_STATEMENTS_TOPIC,
+)
+
+
+class FakeBusClient:
+    """Records publications (the transport half, duck-typed)."""
+
+    def __init__(self) -> None:
+        self.published: list[tuple] = []
+
+    def publish(self, topic, payload, header, flush=True) -> None:
+        self.published.append((topic, payload, header))
+
+
+def _example_request() -> dict:
+    return {
+        "project_id": "14",
+        "pid_kind": "doi",
+        "known": {"doi": "10.5445/IR/1000162908"},
+    }
+
+
+def _example_resolver(payload: dict) -> dict:
+    # Stand-in for the declarative DataCite mapping table (pending).
+    return {"statements": [{"subject": "doi:" + payload["known"]["doi"],
+                            "predicate": "is publication of",
+                            "object": "kit"}]}
 
 
 def test_identity_is_declared() -> None:
     socket = publication_socket()
     assert socket.socket_id == "socket-publication"
-    assert socket.state == "declared"  # topics pending the PID conversation design
+    assert socket.state == "declared"
 
 
 def test_declaration_is_json_serialisable() -> None:
     snapshot = declaration()
     assert json.loads(json.dumps(snapshot)) == snapshot
     assert snapshot["socket_id"] == "socket-publication"
-    assert snapshot["ingest"] == [] and snapshot["emit"] == []
     assert "DataCite" in publication_socket()._spec.description
+
+
+def test_topics_come_from_the_notification_registry() -> None:
+    """Both maps name the registry-declared topics (SSOT), and registering
+    against the communication model records subscription + publication."""
+    model = communication_model()
+    socket = publication_socket().register(model)
+    assert {m.topic for m in socket.ingest_maps()} == {PID_REQUEST_TOPIC}
+    assert {m.topic for m in socket.emit_maps()} == {PID_STATEMENTS_TOPIC}
+    assert socket.socket_id in model.subscribers(PID_REQUEST_TOPIC)
+    assert {p.topic for p in model.publications(socket.socket_id)} == {
+        PID_STATEMENTS_TOPIC}
+
+
+def test_reaction_resolves_and_publishes() -> None:
+    client = FakeBusClient()
+    socket = publication_socket(bus_client=client,
+                                resolver=_example_resolver)
+    socket.register(communication_model())
+    statements = socket.handle(PID_REQUEST_TOPIC, _example_request())
+    assert statements["statements"]
+    assert len(client.published) == 1
+    topic, payload, header = client.published[0]
+    assert topic == PID_STATEMENTS_TOPIC
+    assert header.schema_id == "regimo"
+    assert "socket-publication" in header.lineage
+
+
+def test_reaction_without_bus_client_is_a_dry_run() -> None:
+    socket = publication_socket(resolver=_example_resolver)
+    socket.register(communication_model())
+    statements = socket.handle(PID_REQUEST_TOPIC, _example_request())
+    assert statements["statements"]
+
+
+def test_reaction_without_resolver_is_loud() -> None:
+    socket = publication_socket()
+    socket.register(communication_model())
+    with pytest.raises(NotImplementedError, match="no resolver"):
+        socket.handle(PID_REQUEST_TOPIC, _example_request())
+
+
+def test_consuming_loop_triggers_the_reaction() -> None:
+    """The engine in core drives the socket: one request event dispatched by
+    ``run_consuming_loop`` triggers the resolver reaction end to end."""
+    client = FakeBusClient()
+    socket = publication_socket(bus_client=client, resolver=_example_resolver)
+    socket.register(communication_model())
+
+    class PollingClient:
+        def __init__(self) -> None:
+            self.events = [{"topic": PID_REQUEST_TOPIC,
+                            "payload": _example_request()}]
+
+        def subscribe(self, topics, **kwargs) -> None:
+            pass
+
+        def poll(self):
+            return self.events.pop(0) if self.events else None
+
+    handled = run_consuming_loop(socket, PollingClient(), max_events=1)
+    assert handled == 1
+    assert len(client.published) == 1
+    assert client.published[0][0] == PID_STATEMENTS_TOPIC
+
+
+def test_unknown_topic_is_loud() -> None:
+    socket = publication_socket(resolver=_example_resolver)
+    socket.register(communication_model())
+    with pytest.raises(Exception):
+        socket.handle("edo.unknown.v1", {})

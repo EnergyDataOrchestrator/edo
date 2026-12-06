@@ -26,11 +26,11 @@ organization knowledge this socket brings onto the bus.
 
 ## Status
 
-Scaffold. Identity is declared (`socket_wiring.py`); **topic wiring is
-pending** the PID conversation design with the steward (bus is restored;
-`edo.pid.request.v1` / `edo.pid.v1` are proposals). Next steps: confirm the
-topics, declare the ingest/emit maps, implement the ORCID/ROR resolvers as
-declarative mapping tables (per the FEAT-015 paradigm — no bespoke logic).
+Reaction wired: the socket ingests the PID request (`edo.pid.request.v1`) and
+emits resolved knowledge on `edo.pid.v1`, driven by the engine in core
+(`regimo_core.consume.run_consuming_loop`). The **resolvers are pending**: the
+declarative ORCID/ROR mapping tables (FEAT-015 paradigm). Until they land, a
+request surfaces a loud `NotImplementedError` instead of an answer.
 
 ## Tests
 
