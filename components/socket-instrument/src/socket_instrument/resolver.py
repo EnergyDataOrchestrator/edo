@@ -51,16 +51,21 @@ class ServiceMapping:
     """One knowledge source: URL prefix + declarative field paths.
 
     ``fields`` maps a regimo Sensor slot to source paths tried in order
-    (``/``-joined into the source JSON; the first non-empty value wins).
-    ``identifier_field`` names the source path that must repeat the requested
-    handle — the resolver verifies it (an enrichment must never attach
-    knowledge of a *different* instrument).
+    (``/``-joined into the source JSON; the first non-empty value wins;
+    numeric segments index into JSON arrays). ``identifier_field`` names the
+    source path that must repeat the requested handle — the resolver verifies
+    it (an enrichment must never attach knowledge of a *different*
+    instrument). When ``api_prefix`` is set, the resolved URL's prefix
+    (``url_prefix``) is replaced by it before fetching — for sources whose
+    handle resolves to the human page but whose record lives under an API
+    path (B2INST: ``/records/<id>`` → ``/api/records/<id>``).
     """
 
     name: str
     url_prefix: str
     fields: Dict[str, List[str]]
     identifier_path: str = ""
+    api_prefix: str = ""
 
 
 #: The declarative PIDINST knowledge sources (extend per slice, loud gap).
@@ -78,6 +83,17 @@ SERVICE_MAPPINGS = (
             "description": ["data/attributes/description"],
         },
         identifier_path="data/attributes/persistent_identifier",
+    ),
+    ServiceMapping(
+        name="b2inst",
+        url_prefix="https://b2inst.gwdg.de/records/",
+        api_prefix="https://b2inst.gwdg.de/api/records/",
+        fields={
+            "title": ["metadata/Name"],
+            "manufacturer": ["metadata/Manufacturer/0/manufacturerName"],
+            "sensor_type": ["metadata/InstrumentType/0/instrumentTypeName"],
+        },
+        identifier_path="metadata/Identifier/identifierValue",
     ),
 )
 
@@ -154,6 +170,8 @@ class PIDINSTResolver:
             f"fabricate")
 
     def _get_json(self, mapping: ServiceMapping, url: str) -> Any:
+        if mapping.api_prefix:
+            url = mapping.api_prefix + url[len(mapping.url_prefix):]
         response = self._transport.get(url)
         return self._json(response, f"{mapping.name} record {url}")
 
@@ -183,6 +201,9 @@ class PIDINSTResolver:
             for part in path.split("/"):
                 if isinstance(node, dict) and part in node:
                     node = node[part]
+                elif isinstance(node, list) and part.isdigit() \
+                        and int(part) < len(node):
+                    node = node[int(part)]
                 else:
                     ok = False
                     break

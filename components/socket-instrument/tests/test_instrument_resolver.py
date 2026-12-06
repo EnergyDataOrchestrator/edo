@@ -40,6 +40,8 @@ class FakeTransport:
 
 HANDLE = "21.11157/9b6cdfb9-a4fb-4269-af04-1ef94588f5a8"
 SMS_URL = "https://sms.atmohub.kit.edu/backend/api/v1/devices/67/"
+B2INST_URL = "https://b2inst.gwdg.de/records/9b6cdfb9a4fb4269af041ef94588f5a8"
+B2INST_API = "https://b2inst.gwdg.de/api/records/9b6cdfb9a4fb4269af041ef94588f5a8"
 SMS_DEVICE = {
     "data": {"attributes": {
         "short_name": "KIT-CN-IAI-Bau445-Weather-Station-Weatherstation",
@@ -77,6 +79,45 @@ def test_resolver_maps_the_kit_sms_device_onto_the_regimo_sensor():
     assert content["identifier"] == {"identifier_value": HANDLE,
                                      "identifier_type": "handle"}
     # empty source fields are omitted, never invented
+    assert "serial_number" not in content
+    assert "description" not in content
+
+
+B2INST_RECORD = {
+    "id": "yc77c-d6x23",
+    "metadata": {
+        "Name": "KIT-CN-IAI-Bau445-Weather-Station-Weatherstation - "
+                "FuehlerSysteme eNET International GmbH  - FS6002",
+        "Identifier": {"identifierType": "Handle",
+                       "identifierValue": HANDLE},
+        "InstrumentType": [
+            {"instrumentTypeName": "Weatherstation"}],
+        "Manufacturer": [
+            {"manufacturerName":
+             "FuehlerSysteme eNET International GmbH"}],
+        "LandingPage": "https://sms.atmohub.kit.edu/devices/67",
+    },
+}
+
+
+def test_resolver_maps_the_b2inst_record_onto_the_regimo_sensor():
+    transport = _transport(**{
+        HANDLE_API: {"values": [{"type": "URL",
+                                 "data": {"value": B2INST_URL}}]},
+        B2INST_API: B2INST_RECORD,
+    })
+    statements = PIDINSTResolver(transport=transport).resolve(HANDLE)
+    content = statements[0].content
+    assert content["title"] == B2INST_RECORD["metadata"]["Name"]
+    assert content["manufacturer"] == \
+        "FuehlerSysteme eNET International GmbH"
+    assert content["sensor_type"] == "Weatherstation"
+    assert content["identifier"] == {"identifier_value": HANDLE,
+                                     "identifier_type": "handle"}
+    # the resolved human page was rewritten to the JSON API before fetching
+    assert B2INST_API in transport.calls
+    # nothing is invented for fields the source does not carry
+    assert "model" not in content
     assert "serial_number" not in content
     assert "description" not in content
 
@@ -129,3 +170,12 @@ def test_the_declarative_mapping_table_covers_the_kit_sms_service():
     kit_sms = next(m for m in SERVICE_MAPPINGS if m.name == "kit-sms")
     assert kit_sms.url_prefix.startswith("https://sms.atmohub.kit.edu/")
     assert kit_sms.identifier_path.endswith("persistent_identifier")
+
+
+def test_the_declarative_mapping_table_covers_b2inst():
+    names = [m.name for m in SERVICE_MAPPINGS]
+    assert "b2inst" in names
+    b2inst = next(m for m in SERVICE_MAPPINGS if m.name == "b2inst")
+    assert b2inst.url_prefix == "https://b2inst.gwdg.de/records/"
+    assert b2inst.api_prefix == "https://b2inst.gwdg.de/api/records/"
+    assert b2inst.identifier_path.endswith("Identifier/identifierValue")
