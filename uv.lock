@@ -19,7 +19,7 @@ members = [
     "edo-infra",
     "fuseki-proto-tool",
     "rdmo-madmp-exporter",
-    "rdmo-questionary",
+    "rdmo-steward",
     "regimo-core",
     "rel-status",
 ]
@@ -798,7 +798,7 @@ dependencies = [
     { name = "linkml-map" },
     { name = "openai" },
     { name = "quantulum3", extra = ["classifier"] },
-    { name = "rdmo-questionary" },
+    { name = "rdmo-steward" },
     { name = "regimo-core" },
     { name = "rel-status" },
     { name = "schema-automator" },
@@ -819,7 +819,7 @@ requires-dist = [
     { name = "linkml-map", specifier = ">=0.5.2" },
     { name = "openai", specifier = ">=3.46.0" },
     { name = "quantulum3", extras = ["classifier"], specifier = ">=0.10.0" },
-    { name = "rdmo-questionary", editable = "components/socket-rdmo/rdmo-questionary" },
+    { name = "rdmo-steward", editable = "components/socket-rdmo/rdmo-steward" },
     { name = "regimo-core", editable = "core" },
     { name = "rel-status", editable = "components/utils" },
     { name = "schema-automator", specifier = ">=0.5.5" },
@@ -3081,9 +3081,9 @@ requires-dist = [
 provides-extras = ["test"]
 
 [[package]]
-name = "rdmo-questionary"
+name = "rdmo-steward"
 version = "0.1.0"
-source = { editable = "components/socket-rdmo/rdmo-questionary" }
+source = { editable = "components/socket-rdmo/rdmo-steward" }
 dependencies = [
     { name = "pyyaml" },
     { name = "rdmo-madmp-exporter" },

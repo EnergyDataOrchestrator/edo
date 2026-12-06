@@ -36,6 +36,6 @@ All of them run the same idempotent logic (`seed_project.py`): locate by
 | Entry point | Invocation |
 | --- | --- |
 | runner script (instance env) | `infrastructure/Servers/rdmo-app/env/bin/python testing/rdmo/seed_project.py` |
-| questionary CLI | `rdmo-questionary-tui seed-project [--xml --title --owner]` |
-| questionary TUI | press `s` in `rdmo-questionary-tui tui` |
+| questionary CLI | `rdmo-steward seed-project [--xml --title --owner]` |
+| questionary TUI | press `s` in `rdmo-steward tui` |
 | madmp-exporter live tests | auto-instantiate via `seed_project.ensure_project` when the seed is absent |
