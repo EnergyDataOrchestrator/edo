@@ -7,7 +7,9 @@ The **reaction** (the reactive half, driven generically by
 :func:`regimo_core.consume.run_consuming_loop` — the engine in core that
 triggers actions as reactions, no bespoke driver here):
 
-    request on ``edo.pid.request.v1``            (instrument knowns)
+    request on ``edo.pid.request.v1``            (a serialized pid-request
+                                                  Notification; parsed via
+                                                  ``PIDRequest.from_payload``)
       → ``PIDINSTResolver.resolve(handle)``      (handle.net → SMS/B2INST,
                                                   declarative mapping table)
       → statements on ``edo.pid.v1``             (schema ``regimo``)
@@ -37,6 +39,7 @@ from regimo_core.notifications import (
     Statement,
     notification_registry,
 )
+from regimo_core.pid import PIDRequest
 from regimo_core.registry import SocketSpec
 from regimo_core.socket import Socket
 
@@ -82,13 +85,14 @@ def instrument_socket(bus_client: Any = None,
             raise NotImplementedError(
                 "socket-instrument has no resolver; wire one with "
                 "instrument_socket(resolver=PIDINSTResolver(...))")
-        request = payload.get("request") or {}
-        sought = str(request.get("sought") or "")
-        if sought != SOUGHT_SCHEME:
+        # the request contract is a serialized pid-request Notification; the
+        # plain legacy form is tolerated via the same parser (core-side SSOT).
+        request = PIDRequest.from_payload(payload)
+        if request.sought != SOUGHT_SCHEME:
             raise ValueError(
                 f"socket-instrument serves {SOUGHT_SCHEME!r} requests, "
-                f"not {sought!r} — refuse loudly, never half-serve")
-        statements = resolver(payload)
+                f"not {request.sought!r} — refuse loudly, never half-serve")
+        statements = resolver(request.payload())
         notification = Notification.emit(
             kind="pid",
             statements=statements,

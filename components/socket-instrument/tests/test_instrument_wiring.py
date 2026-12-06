@@ -6,7 +6,8 @@ import json
 
 import pytest
 
-from regimo_core.notifications import Notification
+from regimo_core.notifications import Notification, Statement
+from regimo_core.pid import instrument_iri
 from regimo_core.registry import communication_model
 
 from socket_instrument import declaration, instrument_socket
@@ -26,6 +27,19 @@ class FakeBusClient:
 
 
 def _example_request(handle: str = "21.11157/abc-123") -> dict:
+    """The declared request contract: a serialized pid-request Notification."""
+    notification = Notification.emit(
+        kind="pid-request",
+        statements=[Statement(
+            iri=instrument_iri(handle),
+            content={"sought": SOUGHT_SCHEME, "handle": handle,
+                     "attribute_uri": f"…/instrument/{SOUGHT_SCHEME}"})],
+        project_id="16")
+    return notification.to_dict()
+
+
+def _legacy_request(handle: str = "21.11157/abc-123") -> dict:
+    """The legacy plain form (transition-tolerated, nothing emits it)."""
     return {"request": {"sought": SOUGHT_SCHEME, "handle": handle},
             "known": {"attribute_uri": f"…/instrument/{SOUGHT_SCHEME}"},
             "project_id": "16"}
@@ -85,13 +99,25 @@ def test_reaction_dry_run_resolves_without_publishing() -> None:
     assert Notification.from_dict(result).statements
 
 
+def test_reaction_accepts_the_legacy_plain_request_form() -> None:
+    client = FakeBusClient()
+    socket = instrument_socket(bus_client=client, resolver=_example_resolver)
+    socket.register(communication_model())
+    result = socket.handle(PID_REQUEST_TOPIC, _legacy_request())
+    assert Notification.from_dict(result).statements
+
+
 def test_reaction_is_loud_on_a_foreign_sought_scheme() -> None:
     socket = instrument_socket(resolver=_example_resolver)
     socket.register(communication_model())
-    request = _example_request()
-    request["request"]["sought"] = "orcid"
+    notification = Notification.emit(
+        kind="pid-request",
+        statements=[Statement(iri=instrument_iri("21.11157/abc-123"),
+                              content={"sought": "orcid",
+                                       "handle": "21.11157/abc-123"})],
+        project_id="16")
     with pytest.raises(ValueError, match="orcid"):
-        socket.handle(PID_REQUEST_TOPIC, request)
+        socket.handle(PID_REQUEST_TOPIC, notification.to_dict())
 
 
 def test_reaction_is_loud_on_a_request_without_a_handle() -> None:
@@ -100,6 +126,13 @@ def test_reaction_is_loud_on_a_request_without_a_handle() -> None:
     with pytest.raises(Exception):
         socket.handle(PID_REQUEST_TOPIC, {"request": {"sought": "pidinst"},
                                           "project_id": "16"})
+    notification = Notification.emit(
+        kind="pid-request",
+        statements=[Statement(iri="https://example.org/thing",
+                              content={"sought": "pidinst"})],
+        project_id="16")
+    with pytest.raises(Exception):
+        socket.handle(PID_REQUEST_TOPIC, notification.to_dict())
 
 
 def test_reaction_without_resolver_is_loud() -> None:
