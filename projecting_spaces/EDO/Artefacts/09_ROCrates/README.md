@@ -13,6 +13,11 @@ YYYYMMDD-HHMMSS-<source-stem>__to__<target-stem>/
 
 Example: `20261207-101500-answers__to__madmp/`
 
+Also home of the **historical provenance crate** promoted from
+`schema/ontology/Docs/provenance/` (2026-12-06): `05_P05_S05_internal-format-json-schema-crate/`
+(+ `.zip`) — the JSON-Schema→LinkML pipeline snapshot behind the regimo
+schema (git-blob-pinned reference copies; do not edit).
+
 ## Crate contents (minimal RO-Crate profile)
 
 | Path in crate | Entity | Notes |
