@@ -172,6 +172,11 @@ AbstractUI: BrowseCatalog
     └── ContactLink
 ```
 
+**Model Bindings (EDO landscape):**
+- Reads: published records from the **regimo interlingua** (`schema/target_models/regimo`, rendered as `regimo.ttl`) via the graph store.
+- Filter facets (domain, license, access type) are derived from regimo classes and slots — never from a platform-specific schema.
+- Every displayed dataset is the end point of one transformation chain: source questionary → RDMO pivot → maDMP → regimo.
+
 **Role Constraints:**
 - `guest_viewer`: Full access to BrowseCatalog
 - All authenticated roles: Additional personalized features (saved searches, alerts)
@@ -256,6 +261,11 @@ AbstractUI: ViewDatasetDetail
         ├── SocialShareButtons
         └── EmbedCodeGenerator
 ```
+
+**Model Bindings (EDO landscape):**
+- Reads: a single regimo record; the metadata table is rendered from regimo slots.
+- Provenance tab: the transformation chain that produced the record (source model → `schema/rdmo_model` pivot → maDMP → regimo) plus the event stream from `regimo_core` sync (skolemization included).
+- Files tab: checksums and access conditions come from the repository layer referenced by regimo, not modeled here.
 
 **Role Constraints:**
 - `guest_viewer`: Read-only access; DownloadFiles only if open access
@@ -383,6 +393,12 @@ AbstractUI: CreateMetadataWizard
     └── CancelButton [with unsaved warning]
 ```
 
+**Model Bindings (EDO landscape):**
+- Step1 template gallery: **source models** under `schema/source_models` — the pigeon canonical questionary and its variant families (dc-core, kit-open, zenodo, oep).
+- Steps2–4: questionary rendering is delegated to `components/socket-rdmo/rdmo-questionary`; answers are RDMO attribute values (pivot model `schema/rdmo_model`).
+- ImportFrommaDMP: lifts a normalized maDMP record (`schema/target_models/madmp`) back into answers.
+- Steps5–6: mapping configuration selects a declarative **linkml-map** transformation (`schema/transformations/<source>__to__<target>/`); PreviewMappingButton renders that map — no bespoke transformation code.
+
 **Role Constraints:**
 - `research_fellow`: Full wizard access for own datasets
 - `data_steward`: Full wizard access + ability to create on behalf of researchers
@@ -466,6 +482,11 @@ AbstractUI: EditMetadata
     └── ExportOptions [download RO-Crate package]
 ```
 
+**Model Bindings (EDO landscape):**
+- Edits: RDMO attribute answers (pivot `schema/rdmo_model`) and the resulting maDMP record (`schema/target_models/madmp`).
+- Validation: LinkML validation against the maDMP master model; errors are shown per section.
+- BottomPanel preview: a dry-run projection of the record into the regimo interlingua via the selected linkml-map transformation.
+
 **Role Constraints:**
 - `research_fellow`: Edit own datasets only
 - `data_steward`: Edit all datasets (review/correction mode)
@@ -528,6 +549,14 @@ AbstractUI: ReviewDashboard
     └── ExportSelectionButton
 ```
 
+**Model Bindings (EDO landscape):**
+- Reads: submitted maDMP records (`schema/target_models/madmp`); queue is the set of records awaiting steward review.
+- CompletenessScore: coverage of required maDMP slots (LinkML `required: true`), computed by validation.
+- DomainFilter: source-model families (pigeon variants) carried through the RDMO pivot as provenance metadata.
+
+**Role Constraints:**
+- `data_steward`: Full queue access
+
 ---
 
 ## Abstract Model Tree 6: Review Detail View (FAIR Phase: PRESERVE)
@@ -587,6 +616,14 @@ AbstractUI: ReviewDetail
         └── Decision events
 ```
 
+**Model Bindings (EDO landscape):**
+- ValidationReport: LinkML validation against the maDMP model plus linkml-map diagnostics for the maDMP → regimo transformation.
+- Approve & Publish: triggers the declarative maDMP → regimo transformation and writes the resulting record to the graph store (with sync events from `regimo_core`).
+- TimelinePanel: events emitted along the transformation chain, not an ad-hoc audit log.
+
+**Role Constraints:**
+- `data_steward`: Full review authority
+
 ---
 
 ## Abstract Model Tree 7: Platform Configuration (FAIR Phase: SHARE)
@@ -637,6 +674,11 @@ AbstractUI: PlatformConfiguration
     ├── AvailablePlugins [catalog browser] → PluginCatalogModal
     └── InstallPluginButton
 ```
+
+**Model Bindings (EDO landscape):**
+- SchemaMapping: source and target schemas are LinkML models; the mapping editor edits `map.linkml-map.yaml` under `schema/transformations/<source>__to__<target>/`.
+- TestPublicationButton: a dry-run of the selected linkml-map transformation followed by the target adapter — no hidden transformation logic.
+- Invariant: no transformation knowledge may live outside LinkML/linkml-map files (see `schema/ontology/README.md` and `[[Context Map]]`).
 
 **Role Constraints:**
 - `admin`: Full access including plugin installation
@@ -722,6 +764,14 @@ AbstractUI: SystemAdministration
     ├── RestorePointSelector
     └── RunBackupNowButton
 ```
+
+**Model Bindings (EDO landscape):**
+- InformationSources: connectors for source models — pigeon variant questionaries and RDMO instance sync (`components/socket-rdmo/rdmo-questionary` / rdmo-steward).
+- KnowledgeGraph: the regimo interlingua plus the graph store; monitoring covers `regimo_core` sync, skolemization and event emission.
+- BackupAndRecovery: covers the graph store and the transformation definitions under `schema/transformations/` (they are the replayable source of truth for regeneration).
+
+**Role Constraints:**
+- `admin`: Full access
 
 ---
 
