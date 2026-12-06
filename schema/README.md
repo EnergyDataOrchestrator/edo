@@ -31,6 +31,46 @@ folders reflect the role the artefact plays for the steward's workflow, and
 the chain transformations in `schema/transformations/` connect them
 regardless.
 
+## Ubiquitous language — code-side mirror
+
+> Source of truth: `projecting_spaces/EDO/Artefacts/02_Models/Context Map.md` §4.
+> This mirror exists so code-side docs, identifiers and docstrings use the same
+> terms; keep it in sync whenever the glossary changes. All terms below are
+> **accepted** (2026-12-04 strategy session; 2026-12-06 language session).
+
+| Term | Meaning (one line) |
+|---|---|
+| **Model** | A LinkML description of one *attribute space*; its role (`source`/`pivot`/`target`) is positional in the chain, not intrinsic. |
+| **Socket** | An ontology-aware, bidirectional adapter wiring an external knowledge source/sink to EDO via declarative maps — the anti-corruption layer. |
+| **regimo** | Resource Energy Graph Interlinked Metadata Ontology — the PID-graph interlingua for energy research artefacts (`schema/target_models/regimo/`). |
+| **Interlingua** | regimo in its *role* as the shared middle language every socket translates through. |
+| **Catalog** | A Questionary in the terms of RDMO — the structured question/questionset definition of the Questionary Capture context. |
+| **Questionary Wizard** | The socket-ux screen for Questionary Capture: select a pigeon variant, answer (or display answers stored in RDMO), choose the publication socket and its emit map. |
+| **Statement** | Knowledge expressed in the regimo ontology; the unit of meaning a Notification carries and a Record persists. |
+| **Event** | The trigger of a Notification — an occurrence such as a user hitting "Publish" or knowledge on a DOI being found; the core emits the Notification on the bus. |
+| **Notification** | A transportable collection of statements (DMP, …) in regimo terms, moved over the bus to trigger actions on subscribed components. |
+| **DMP** | A collection of statements defining the plan for an assay, a measurement, or any activity having as result a publishable knowledge — one notification among several. |
+| **Record** | A Statement that is persisted (graph store: JSON-LD + graph index); consumed Notifications become Records **immediately** — a Verdict gates release, not persistence. |
+| **Verdict** | A data steward's decision on a Notification — approve (emit to regimo) or request revisions; recorded as a bus event. |
+| **Facade** | The read-only socket-ux projection over published Records — the browse + detail screens (not the GoF Facade pattern). |
+| **Communication Model** | The registry of publishers and subscribers on the bus — who talks to whom about what. |
+| **Pub/sub registry** | The Communication Model as code: `core/src/regimo_core/registry.py` (sockets, topics with `schema_id`, publications, subscriptions). |
+| **Schema registry** | The Confluent transport plumbing for payload (de)serialisation — *not* the Communication Model. |
+| **Ingest map / Emit map** | A socket's inbound (foreign model → regimo) / outbound (regimo → foreign, or event → RPC) declarative linkml-map. |
+| **Transformation** | One linkml-map `TransformationSpecification` under `schema/transformations/<source>__to__<target>/` — the unit of mapping logic. |
+| **Parity** | The verification invariant: mapped output ≡ expected output (verify harnesses, round-trip crates). |
+| **Dry-run** | Executing a linkml-map transformation against sample data without writing to the graph store; the preview primitive of every mapping UI. |
+| **Enrichment** | Adding/normalising regimo semantics onto a foreign model at a socket's ingest map. |
+| **Socket framework** | The generic socket runtime in the shared kernel: `core/src/regimo_core/socket.py` (identity, lifecycle, reactive dispatch, header derivation). |
+
+The flow these terms describe:
+
+```
+Event → core emits Notification (Statements) → bus → subscribers consume
+      → Statements become Records immediately → Facade displays them
+      → steward Verdict gates release; mappings stay declarative Transformations
+```
+
 ## Layout
 
 ```
