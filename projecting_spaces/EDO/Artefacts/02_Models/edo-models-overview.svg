@@ -12,7 +12,7 @@
   <!-- ======================= title ======================= -->
   <text x="704" y="32" text-anchor="middle" font-size="21" font-weight="bold" fill="#202124">MODELS OF THE ENERGY DATA ORCHESTRATOR (EDO)</text>
   <text x="704" y="52" text-anchor="middle" font-size="12" font-style="italic" fill="#5F6368">model landscape for Model-Driven User Interface Development (MDUID) — projecting_spaces/EDO/Artefacts/02_Models</text>
-  <text x="704" y="66" text-anchor="middle" font-size="10" fill="#80868B">vault: Context Map.md &#183; DDD.md &#183; mduid/abstract_model_trees.md &#183; workshop_material/ &#183; edo-models-overview.svg</text>
+  <text x="704" y="66" text-anchor="middle" font-size="10" fill="#80868B">vault: Context Map.md &#183; DDD.md &#183; Abstract Model Trees.md &#183; workshop_material/ &#183; edo-models-overview.svg</text>
 
   <!-- ======================= row 1 ======================= -->
 
@@ -121,7 +121,7 @@
   <!-- F: UI models / MDUID -->
   <rect x="375" y="290" width="330" height="270" rx="8" fill="#FCE8E6" stroke="#D93025" stroke-width="1.6"/>
   <text x="540" y="310" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#A50E0E">UI MODELS — MDUID</text>
-  <text x="540" y="323" text-anchor="middle" font-size="9.5" font-style="italic" fill="#D93025">(02_Models/mduid/)</text>
+  <text x="540" y="323" text-anchor="middle" font-size="9.5" font-style="italic" fill="#D93025">(Abstract Model Trees.md)</text>
   <g font-size="10.5" fill="#202124">
     <rect x="390" y="332" width="300" height="40" rx="4" fill="#FFFFFF" stroke="#9AA0A6"/>
     <text x="540" y="348" text-anchor="middle" font-weight="bold">Task models</text>
@@ -153,7 +153,7 @@
   <!-- ======================= bottom band ======================= -->
 
   <rect x="20" y="580" width="1368" height="168" rx="8" fill="#FDF2E3" stroke="#E8710A" stroke-width="1.6"/>
-  <text x="704" y="602" text-anchor="middle" font-size="13" font-weight="bold" fill="#A0430A">MDUID ABSTRACTION CHAIN — CAMELEON REFERENCE FRAMEWORK (mduid/abstract_model_trees.md)</text>
+  <text x="704" y="602" text-anchor="middle" font-size="13" font-weight="bold" fill="#A0430A">MDUID ABSTRACTION CHAIN — CAMELEON REFERENCE FRAMEWORK (Abstract Model Trees.md)</text>
   <g font-size="10.5" fill="#202124">
     <rect x="40" y="615" width="290" height="76" rx="6" fill="#FFFFFF" stroke="#9AA0A6"/>
     <text x="185" y="637" text-anchor="middle" font-weight="bold">TASK MODELS</text>
@@ -198,7 +198,7 @@
     <text x="1071" y="163" text-anchor="middle">events / RPC</text>
     <text x="903" y="284">projections</text>
     <text x="361" y="412" text-anchor="middle">slots &#8594; forms</text>
-    <text x="894" y="512" text-anchor="middle">AUI models documented in mduid/</text>
+    <text x="894" y="512" text-anchor="middle">AUI models documented in the vault</text>
     <text x="548" y="574">abstract models</text>
   </g>
 
