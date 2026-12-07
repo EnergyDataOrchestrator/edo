@@ -17,6 +17,10 @@ vue-frontend ──HTTP──> socket-ux ──SPARQL──> Fuseki /projects (i
 |---|---|
 | `GET /healthz` | Liveness + internal-DB reachability |
 | `GET /api/v1/projects` | Projects and their key values (title, description, datasets, contact) for the drawer list |
+| `GET /api/v1/facade/records` | Browse the published Records (AMT1): search, pagination, title sort — honest empty results |
+| `GET /api/v1/facade/records/{rid}` | Record detail (AMT2): summary + per-node Statement groups + best-effort bus provenance |
+| `GET /api/v1/questionary/variants` | Pigeon Catalog variants from `schema/source_models/pigeon/variants` (AMT3 Step 1) — **fellow+** |
+| `GET /api/v1/transformations` | linkml-map Transformation specifications from `schema/transformations` (AMT3 Step 6) — **fellow+** |
 | `GET /api/v1/projects/{pid}/values` | Full internal-format document (compact JSON-LD) of one project |
 | `GET /api/v1/projects/{pid}/crate` | RO-Crate metadata JSON for one project, ready for NovaCrate |
 | `GET /api/v1/events` | SSE stream of databus project events (live refresh of the drawer) |
@@ -39,7 +43,10 @@ sets `steward`). Requests exercising a capability above that role answer
 enforcement behind the UI's capability matrix
 (`vue-frontend/src/lib/capabilities.ts`, mirrored in `auth.py` `MIN_ROLE`).
 
-- Reads (`projects`, `values`, `crate`, `events`, `whoami`): all roles.
+- Reads (`projects`, `values`, `crate`, `events`, `whoami`, `facade/records*`): all roles.
+- Facade browse/detail (`/api/v1/facade/records*`): `browseFacade` → **guest+**.
+- Questionary Wizard listings (`/api/v1/questionary/variants`,
+  `/api/v1/transformations`): `captureQuestionary` → **fellow+**.
 - Bus diagnostics (`/api/v1/bus/*` GET + SSE): `viewDiagnostics` → **steward+**.
 - Bus publish (`POST /api/v1/bus/topics/{topic}/messages`):
   `manageSystem` → **admin**.
