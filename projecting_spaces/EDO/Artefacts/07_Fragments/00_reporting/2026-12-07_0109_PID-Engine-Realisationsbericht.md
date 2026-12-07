@@ -192,13 +192,122 @@ Instanz-Konfiguration ist gitignored; sie lebt nur lokal (RDMO läuft als
 | `components/socket-instrument/README.md` um Engine-/Container-Absatz ergänzen | ⬜ offen (nach Nutzerentscheid) |
 | Trigger-Dedup über Container-Neustarts hinweg persistieren (z. B. Offsets im Record-Store) | ⬜ bewusst zurückgestellt — ein Duplikat pro Neustart ist idempotent |
 
-## 7. Schlussbewertung
+## 7. Nachtrag (2026-12-07, ca. 01:30): Projektduplikation als Bus-Demonstration
+
+Um die Nachrichtenführung auf dem Broker **sichtbar** zu machen, wurde Projekt 16 dupliziert und
+die dadurch ausgelöste Kette im laufenden Verbund beobachtet. (Die Sichtbarkeit
+selbst ist seit dieser Runde durch den `bus-view`-Service gegeben: kafbat UI
+unter http://localhost:8095 — Topics, Einzelnachrichten, Consumer-Lag.)
+
+### 7a. Projekt duplizieren (Kochrezept)
+
+Ein eingebautes „Duplicate“ gibt es in RDMO nicht; der Weg läuft über den
+XML-Export und den headless-Import des Stewards:
+
+1. **Export** des Projekts über den RDMO-Export-Plugin-Mechanismus (im
+   Instanz-Env, `infrastructure/Servers/rdmo-app/env/bin/python`):
+
+   ```python
+   from django.test import RequestFactory
+   from rdmo.projects.exports import RDMOXMLExport
+   from rdmo.projects.models import Project
+
+   p = Project.objects.get(pk=16)
+   req = RequestFactory().get('/projects/16/export/xml/')
+   exp = RDMOXMLExport(key='xml', label='RDMO XML',
+                       class_name='rdmo.projects.exports.RDMOXMLExport')
+   exp.request = req
+   exp.project = p
+   open('/tmp/project16-export.xml', 'wb').write(exp.render().content)
+   ```
+
+   (Die Web-Route `/projects/16/export/xml/` ist an die Session-Auth
+   gebunden und antwortet dem Token-Client mit einem Redirect — der
+   Plugin-Aufruf im Instanz-Env umgeht das.)
+
+2. **Titel im XML ändern** (der Import lokalisiert nichts, aber der
+   Seed-Runner und spätere Suchen brauchen einen eindeutigen Titel):
+   `<title>Pigeon seed copy — bus demo (copy of project 16)</title>`.
+
+3. **Import** mit dem Seed-Runner des Stewards (idempotent, lokalisiert per
+   Titel):
+
+   ```sh
+   infrastructure/Servers/rdmo-app/env/bin/python \
+       testing/rdmo/seed_project.py \
+       --xml /tmp/project16-copy.xml \
+       --title "Pigeon seed copy — bus demo (copy of project 16)" --owner admin
+   # → IMPORTED project 94 (90 Werte, Katalog pigeon)
+   ```
+
+### 7b. Die Kette, die der Duplikat auslöst
+
+Mermaid-Sequenz (live verifiziert, Container-Logs + Broker-Offsets):
+
+```mermaid
+sequenceDiagram
+    participant T as regimo-core-trigger (24 s)
+    participant B as Kafka-Bus
+    participant S as socket-instrument
+    participant R as regimo-core-recorder
+    participant F as Fuseki
+    T->>B: edo.pid.request.v1 — pidinst 21.11157/9b6c… (Projekt 94)
+    B->>S: Anfrage konsumiert (Lag 0)
+    S->>S: handle.net 200 → B2INST 200
+    S->>B: edo.pid.v1 — Instrumentenwissen
+    B->>R: Reaktion konsumiert (Lag 0)
+    R->>F: recorded 1 statement(s) je Notification
+```
+
+Log-Beweise:
+
+* Trigger: `emitted edo.pid.request.v1: pidinst 21.11157/9b6cdfb9-…
+  (project 94, notification 2efa0758c202447ca4a96ce35e212b71)`
+* Socket: handle.net **200** → B2INST **200**; Demo-Handle `inst-001`
+  (Projekt 6) erneut laut verweigert (404, on_error — der Verbund läuft
+  weiter)
+* Recorder: `recorded 1 statement(s) of notification 3d2ecb2e…` /
+  `4bd607ab…`
+* Broker-Endzustand: `edo.pid.request.v1` Offsets 6/5/6, `edo.pid.v1`
+  4/4/2, beide Consumer-Gruppen **Lag 0**
+* Fuseki-Endzustand: die Instrument-IRI trägt `title`, `dcterms:type`
+  (SMS-CV equipmenttype 108), `manufacturer` und **drei** inline
+  `Identifier`-Blank-Nodes — einer je Aufzeichnungsrunde (manuell, erste
+  Container-Runde, diese Demo-Runde). Die idempotente Wieder-Aufzeichnung
+  stapelt die inline-Identifikatoren; ein Dedup-Pass ist als offener Posten
+  notiert.
+
+### 7c. Dabei gefundener und behobener Fehler: der Trigger sah neue Projekte nie
+
+Die Duplikation deckte einen echten Standing-Engine-Fehler auf:
+`regimo-core pid-request` berechnete die Projektliste **einmal beim Start**
+(`targets = project_ids or [p.id for p in client.list_projects()]`) — Projekte,
+die nach dem Trigger-Start angelegt wurden, blieben für immer unsichtbar.
+
+**Fix** (core `1dbd58d`, Umbrella-Bump `3acf389`, Trigger-Image neu gebaut):
+die Projektliste wird in jedem Poll-Zyklus neu geholt, außer es wurden
+explizite Projekt-IDs übergeben.
+
+**Betriebshinweis (erneut bestätigt):** der Trigger-Container braucht
+`RDMO_API_TOKEN` auf der `docker compose up`-Kommandozeile — nach dem
+Neubau lief er ohne den per Kommandozeile übergebenen Token in eine
+401-Crash-Loop, bis er mit `RDMO_API_TOKEN=… docker compose up -d
+regimo-core-trigger` neu gestartet wurde. Der Root-`.env`-Posten (Abschnitt 6)
+bleibt die saubere Lösung.
+
+## 8. Schlussbewertung
 
 Die Ereignisarchitektur ist von der **Demo** zur **Maschine** geworden: der
 PID-Dialog läuft unbemannt, in Containern, mit lautem Fehlerverhalten und
 idempotenter Wiederholung, und das erworbene Gerätewissen liegt als
 regimo-Record semantisch angereichert in Fuseki. Damit ist der im
-Machbarkeitsbericht unter „Was die Studie NICHT vorsah" skizzierte Punkt
-„Knowledge on a DOI/PID found → Core emittiert → Sockets konsumieren" für die
+Machbarkeitsbericht unter „Was die Studie NICHT vorsah“ skizzierte Punkt
+„Knowledge on a DOI/PID found → Core emittiert → Sockets konsumieren“ für die
 PIDINST-Familie **im Betrieb nachgewiesen**. Der gleiche Bauplan (Trigger-Container,
 Socket-Container, Recorder-Rolle) ist die Vorlage für DOI, ORCID und ROR.
+
+Der Nachtrag (Abschnitt 7) liefert die demonstration Evidenz in umgekehrter
+Richtung: nicht der Socket beweist die Maschine, sondern ein **neues Projekt**
+tut es — der Verbund hat es selbstständig entdeckt, befragt und aufgezeichnet.
+Damit ist zugleich das Duplizierungs-Kochrezept (Export → Re-Title →
+Seed-Import) als Steward-Werkzeug dokumentiert.
