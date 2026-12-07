@@ -99,6 +99,20 @@ services:
       - "3000:3000"
     restart: unless-stopped
 
+  # bus-view — kafbat UI over the bus: browse topics (edo.pid.request.v1,
+  # edo.pid.v1, …), inspect single messages, watch consumer-group lag and the
+  # schema registry in the browser (http://localhost:8095).
+  bus-view:
+    image: ghcr.io/kafbat/kafka-ui:latest
+    restart: unless-stopped
+    depends_on:
+      - kafka
+    ports:
+      - "8095:8080"
+    environment:
+      KAFKA_CLUSTERS_0_NAME: "regimo"
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: "kafka:29092"
+
   # --- PID CONVERSATION (the engine, one container per socket) -----------------
   # regimo-core trigger — polls the RDMO project values every 24 s and emits a
   # pid-request notification for every PID-bearing answer not yet requested.
