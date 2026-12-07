@@ -14,9 +14,14 @@ COPY infrastructure/fuseki-proto/tool/ /app/infrastructure/fuseki-proto/tool/
 COPY components/socket-instrument/ /app/components/socket-instrument/
 
 RUN pip install --no-cache-dir \
-        /app/infrastructure/fuseki-proto/tool[agnostic] \
+        "/app/infrastructure/fuseki-proto/tool[agnostic]" \
         /app/core && \
-    pip install --no-cache-dir --no-deps /app/components/socket-instrument
+    pip install --no-cache-dir /app/components/socket-instrument
+
+# The workspace fuseki_proto source tree shadows whatever pip resolved for
+# the fuseki-proto-tool requirement: only the source layout carries the
+# schema-relative path logic (ROOT_DIR = /app).
+ENV PYTHONPATH=/app/infrastructure/fuseki-proto/tool/src
 
 # The reaction loop (the socket's only standing role):
 #   socket-instrument consume
