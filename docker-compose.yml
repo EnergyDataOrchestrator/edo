@@ -69,6 +69,10 @@ services:
     volumes:
       # Mount the ontology so the socket is 'ontology-aware' at runtime
       - ./schema/ontology:/app/ontology:ro
+      # Declarative schema tree for the Questionary Wizard endpoints:
+      # Catalog variants (source_models/pigeon/variants) and Transformation
+      # specifications (transformations/) are read straight from the repo.
+      - ./schema:/app/schema:ro
       # OCC revision-token state (UPL-001): survives container restarts so
       # pre-restart If-Match tokens keep resolving (restart-safety AC).
       - socket-ux-occ:/app/occ-state
@@ -85,6 +89,8 @@ services:
       # publish); production profiles set guest (UPL-002 sub-decision).
       EDO_ROLE: "admin"
       SOCKET_UX_OCC_STATE_FILE: "/app/occ-state/revision-tokens.json"
+      # Root of the declarative schema tree (see the ./schema mount above).
+      EDO_SCHEMA_DIR: "/app/schema"
 
   # novacrate — self-hosted NovaCrate editor for iframe embedding (CF3).
   # Iframe mode is disabled on the official instance, so we build from source

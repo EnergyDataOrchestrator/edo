@@ -36,10 +36,13 @@ def test_role_meets_orders_the_lifecycle():
 
 
 def test_capabilities_for_mirrors_the_matrix():
-    assert auth.capabilities_for("guest") == []
+    assert auth.capabilities_for("guest") == ["browseFacade"]
     assert "authorCcaDraft" in auth.capabilities_for("fellow")
+    assert "browseFacade" in auth.capabilities_for("fellow")
+    assert "captureQuestionary" in auth.capabilities_for("fellow")
     assert "depositPublish" not in auth.capabilities_for("fellow")
     assert "depositPublish" in auth.capabilities_for("steward")
+    assert "reviewRecords" in auth.capabilities_for("steward")
     assert "manageSystem" in auth.capabilities_for("admin")
     assert "manageSystem" not in auth.capabilities_for("steward")
 

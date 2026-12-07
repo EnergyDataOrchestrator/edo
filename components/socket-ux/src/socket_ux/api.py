@@ -4,6 +4,10 @@ The API the vue-frontend talks to:
 
 * ``GET /healthz``                     — liveness (+ internal-DB reachability)
 * ``GET /api/v1/projects``             — projects and their key values (Fuseki)
+* ``GET /api/v1/facade/records``       — browse the published Records (AMT1)
+* ``GET /api/v1/facade/records/{rid}`` — Record detail: Statements + provenance (AMT2)
+* ``GET /api/v1/questionary/variants`` — pigeon Catalog variants (AMT3 Step 1, fellow+)
+* ``GET /api/v1/transformations``      — Transformation specifications (AMT3 Step 6, fellow+)
 * ``GET /api/v1/projects/{pid}/values`` — full internal-format document
 * ``GET /api/v1/projects/{pid}/crate``  — RO-Crate metadata for NovaCrate
   (both answer with an ``ETag``/``X-Revision-Token`` revision token, UPL-001)
@@ -27,6 +31,7 @@ import asyncio
 import json
 import logging
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from fastapi import FastAPI, HTTPException, Query, Request
@@ -214,6 +219,128 @@ def projects() -> dict[str, Any]:
     except fuseki.FusekiError as exc:
         raise HTTPException(status_code=502, detail=str(exc)) from exc
     return {"projects": found}
+
+
+# -- Facade (AMT1 BrowseFacade / AMT2 ViewRecordDetail) -----------------------
+# The Facade is the read-only projection over the published Records. A Record
+# is a Statement that is persisted; every ``edo:Project`` in the internal
+# graph is one. Browsing is open to every role (``browseFacade``: guest).
+
+
+@app.get("/api/v1/facade/records")
+def facade_records(
+    q: str = "",
+    limit: int = Query(default=20, ge=1, le=100),
+    offset: int = Query(default=0, ge=0),
+    sort: str = Query(default="title", pattern="^-?title$"),
+) -> dict[str, Any]:
+    """Browse the published Records (AMT1) — search, paginate, sort by title.
+
+    Returns ``{"records": [...], "total", "limit", "offset"}``. Only fields
+    the internal graph holds are reported; an empty match is an honest empty
+    list (no fabricated facets, CF1-013).
+    """
+    import httpx
+
+    from . import facade as facade_mod
+
+    settings = get_settings()
+    try:
+        with httpx.Client(timeout=15.0) as client:
+            return facade_mod.list_records(settings, client, q=q, limit=limit,
+                                           offset=offset, sort=sort)
+    except facade_mod.FacadeError as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+
+
+@app.get("/api/v1/facade/records/{record_id:path}")
+def facade_record_detail(record_id: str) -> dict[str, Any]:
+    """Record detail (AMT2): summary + Statements + best-effort bus provenance.
+
+    ``record_id`` is the URL-encoded Record IRI. The Statements are the
+    per-node ``predicate → object`` groups of the Record's internal-format
+    graph (``Metadata`` tab); the provenance lists the bus messages that
+    carried this Record's IRI recently (ring-buffer window — best effort, an
+    empty list is honest, not an error).
+    """
+    import urllib.parse
+
+    import httpx
+
+    from . import facade as facade_mod
+
+    settings = get_settings()
+    record_iri = urllib.parse.unquote(record_id)
+    try:
+        with httpx.Client(timeout=30.0) as client:
+            detail = facade_mod.record_detail(settings, client, record_iri)
+    except KeyError:
+        raise HTTPException(status_code=404, detail={
+            "code": "record_not_found", "record": record_iri,
+        }) from None
+    except (facade_mod.FacadeError, fuseki.FusekiError) as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+
+    detail["provenance"] = _record_provenance(record_iri)
+    return detail
+
+
+def _record_provenance(record_iri: str, limit: int = 20) -> list[dict[str, Any]]:
+    """Bus messages recently carrying the Record IRI (ring-buffer window).
+
+    Best effort by design: the buffers only hold the last ``BUS_BUFFER_SIZE``
+    messages per topic, and the module is best-effort even offline.
+    """
+    hits: list[dict[str, Any]] = []
+    for topic in sorted(_databus.counts()):
+        for message in _databus.recent(topic, limit=100):
+            text = json.dumps(message.payload, default=str) if not isinstance(
+                message.payload, str) else message.payload
+            if record_iri in text or record_iri in json.dumps(message.header, default=str):
+                hits.append({
+                    "topic": message.topic,
+                    "header": message.header,
+                    "timestamp": message.timestamp,
+                })
+                if len(hits) >= limit:
+                    return hits
+    return hits
+
+
+# -- Questionary Wizard (AMT3) — Step 1 SelectVariant + Step 6 Emission -------
+# Steps 2–5 (answering a Catalog in the running RDMO instance) stay in the
+# rdmo-steward context; the wizard shows the delegation honestly instead of
+# faking RDMO capture screens.
+
+
+@app.get("/api/v1/questionary/variants")
+def questionary_variants() -> dict[str, Any]:
+    """The pigeon Catalog variants (AMT3 Step 1), read from the schema tree.
+
+    One entry per variant under ``schema/source_models/pigeon/variants/``:
+    key, English Catalog title, section/question counts. Requires the
+    ``captureQuestionary`` capability (fellow+).
+    """
+    from . import questionary as questionary_mod
+
+    auth.require_capability("captureQuestionary", get_settings())
+    variants = questionary_mod.list_variants(Path(get_settings().schema_dir))
+    return {"variants": variants}
+
+
+@app.get("/api/v1/transformations")
+def transformations() -> dict[str, Any]:
+    """The registered Transformations (AMT3 Step 6), read from the schema tree.
+
+    Every ``schema/transformations/<source>__to__<target>/`` directory with its
+    linkml-map specification: id, title, source/target schema, class-mapping
+    count. Read-only — the wizard's Socket + Emit-map selector.
+    """
+    from . import transformations as transformations_mod
+
+    auth.require_capability("captureQuestionary", get_settings())
+    specs = transformations_mod.list_transformations(Path(get_settings().schema_dir))
+    return {"transformations": specs}
 
 
 def _etag_response(content: Any, token: str, extra: dict[str, str] | None = None) -> JSONResponse:

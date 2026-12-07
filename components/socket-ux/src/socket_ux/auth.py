@@ -29,6 +29,9 @@ ROLE_RANK: dict[str, int] = {"guest": 0, "fellow": 1, "steward": 2, "admin": 3}
 # UPL-002). Capabilities without a socket-ux endpoint yet are kept here so new
 # endpoints reuse the same map instead of inventing their own rules.
 MIN_ROLE: dict[str, Role] = {
+    "browseFacade": "guest",
+    "captureQuestionary": "fellow",  # AMT3: catalog variant + Transformation selection
+    "reviewRecords": "steward",      # AMT5/6 review screens — no endpoint yet (Phase C)
     "triggerAdpSync": "steward",
     "authorCcaDraft": "fellow",
     "confirmCcaMapping": "steward",
