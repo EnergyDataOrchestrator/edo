@@ -1,0 +1,12 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ns1: <https://w3id.org/edo/terms/> .
+
+<urn:uuid:073a06c1-ad06-5f4e-b3b1-4ff61c39d304> a ns1:Project ;
+    dcterms:language "eng" ;
+    dcterms:title "maDMP for A comprehensive dataset for the accelerated development and benchmarking of solar forecasting methods [oep]" ;
+    ns1:dmpId <urn:uuid:073a06c1-ad06-5f4e-b3b1-4ff61c39d304#b-14b1e7d1513002be> .
+
+<urn:uuid:073a06c1-ad06-5f4e-b3b1-4ff61c39d304#b-14b1e7d1513002be> a ns1:Identifier ;
+    dcterms:identifier "urn:uuid:073a06c1-ad06-5f4e-b3b1-4ff61c39d304" ;
+    dcterms:type "urn" .
+

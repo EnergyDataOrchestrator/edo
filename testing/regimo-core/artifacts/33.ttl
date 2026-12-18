@@ -1,0 +1,12 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ns1: <https://w3id.org/edo/terms/> .
+
+<urn:uuid:e88c3cfb-dd09-5c3b-8474-da195b0095e0> a ns1:Project ;
+    dcterms:language "eng" ;
+    dcterms:title "maDMP for Monash Time Series Forecasting Archive [oep]" ;
+    ns1:dmpId <urn:uuid:e88c3cfb-dd09-5c3b-8474-da195b0095e0#b-4bec3a251c13bfe4> .
+
+<urn:uuid:e88c3cfb-dd09-5c3b-8474-da195b0095e0#b-4bec3a251c13bfe4> a ns1:Identifier ;
+    dcterms:identifier "urn:uuid:e88c3cfb-dd09-5c3b-8474-da195b0095e0" ;
+    dcterms:type "urn" .
+

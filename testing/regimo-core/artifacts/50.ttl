@@ -1,0 +1,12 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ns1: <https://w3id.org/edo/terms/> .
+
+<urn:uuid:918739d6-acf2-5a70-9d67-daa78f42d85c> a ns1:Project ;
+    dcterms:language "eng" ;
+    dcterms:title "maDMP for Multiyear microgrid data from a research building in Tsukuba, Japan [zenodo]" ;
+    ns1:dmpId <urn:uuid:918739d6-acf2-5a70-9d67-daa78f42d85c#b-0fd83878702dd82a> .
+
+<urn:uuid:918739d6-acf2-5a70-9d67-daa78f42d85c#b-0fd83878702dd82a> a ns1:Identifier ;
+    dcterms:identifier "urn:uuid:918739d6-acf2-5a70-9d67-daa78f42d85c" ;
+    dcterms:type "urn" .
+

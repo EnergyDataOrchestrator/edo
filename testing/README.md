@@ -39,6 +39,9 @@ testing/
   sms/                                     # SMS API records (CF1-010 device 67 + properties 157–161)
     device-67.json                         # full device record
     device-67-property-*.json              # wind speed/direction, air temp., rel. humidity, atm. pressure
+  regimo-core/                             # reference output of a local regimo-core sync run (snapshot 2026-12-06)
+    state.json                             # sync state: per-project titles, digests, artifact names (83 projects)
+    artifacts/<id>.ttl                     # skolemized regimo Turtle artifact per RDMO project (e.g. 6.ttl)
 ```
 
 ## Conventions

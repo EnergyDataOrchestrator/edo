@@ -1,0 +1,12 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ns1: <https://w3id.org/edo/terms/> .
+
+<urn:uuid:884acbfd-f14a-5188-886e-5b0d33b142a1> a ns1:Project ;
+    dcterms:language "eng" ;
+    dcterms:title "maDMP for Data underlying the publication: Sizing batteries for power flow management in distribution grids" ;
+    ns1:dmpId <urn:uuid:884acbfd-f14a-5188-886e-5b0d33b142a1#b-9f6b598eed4c6c17> .
+
+<urn:uuid:884acbfd-f14a-5188-886e-5b0d33b142a1#b-9f6b598eed4c6c17> a ns1:Identifier ;
+    dcterms:identifier "urn:uuid:884acbfd-f14a-5188-886e-5b0d33b142a1" ;
+    dcterms:type "urn" .
+

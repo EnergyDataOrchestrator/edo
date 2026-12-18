@@ -1,0 +1,12 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ns1: <https://w3id.org/edo/terms/> .
+
+<urn:uuid:3a6ac40f-5bca-5e81-aabe-0a59782e9662> a ns1:Project ;
+    dcterms:language "eng" ;
+    dcterms:title "maDMP for Publicly Available Datasets for Predictive Maintenance in the Energy Sector: A Review [dublin-core]" ;
+    ns1:dmpId <urn:uuid:3a6ac40f-5bca-5e81-aabe-0a59782e9662#b-ab6bfc80a4eac99c> .
+
+<urn:uuid:3a6ac40f-5bca-5e81-aabe-0a59782e9662#b-ab6bfc80a4eac99c> a ns1:Identifier ;
+    dcterms:identifier "urn:uuid:3a6ac40f-5bca-5e81-aabe-0a59782e9662" ;
+    dcterms:type "urn" .
+
