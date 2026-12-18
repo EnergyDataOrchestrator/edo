@@ -124,7 +124,10 @@
           },
           {
             "title": "Preservation after the project",
-            "data_access": "open"
+            "data_access": "open",
+            "host": {
+              "title": "OpenEnergy Platform"
+            }
           }
         ],
         "personal_data": "unknown",
@@ -142,6 +145,14 @@
           "name": "Helmholtz Metadata Collaboration"
         },
         "funding_status": "granted"
+      }
+    ],
+    "project": [
+      {
+        "title": "Active power generation through a photovoltaic installation in February 2023",
+        "description": "Measured active power produced",
+        "start": "2017-01-01",
+        "end": "2017-07-31"
       }
     ]
   }
