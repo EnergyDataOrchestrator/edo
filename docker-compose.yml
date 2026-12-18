@@ -67,7 +67,8 @@ services:
     ports:
       - "8090:8090"
     volumes:
-      # Mount the ontology so the socket is 'ontology-aware' at runtime
+      # Mount the ontology submodule (socket ontologies + historical metadata);
+      # regimo.ttl is read from the ./schema mount below.
       - ./schema/ontology:/app/ontology:ro
       # Declarative schema tree for the Questionary Wizard endpoints:
       # Catalog variants (source_models/pigeon/variants) and Transformation
@@ -80,7 +81,7 @@ services:
       - "host.docker.internal:host-gateway"
     environment:
       KAFKA_BOOTSTRAP_SERVERS: "kafka:29092"
-      ONTOLOGY_PATH: "/app/ontology/regimo.ttl"
+      ONTOLOGY_PATH: "/app/schema/target_models/regimo/regimo.ttl"
       FUSEKI_URL: "http://host.docker.internal:3031"
       FUSEKI_DATASET: "projects"
       FUSEKI_USER: "admin"
@@ -185,11 +186,11 @@ services:
   #     - kafka
   #     - schema-registry
   #   volumes:
-  #     - ./schema/ontology:/app/ontology:ro
+  #     - ./schema:/app/schema:ro
   #   environment:
   #     KAFKA_BOOTSTRAP_SERVERS: "kafka:29092"
   #     RDMO_API_TOKEN: ${RDMO_API_TOKEN}
-  #     ONTOLOGY_PATH: "/app/ontology/regimo.ttl"
+  #     ONTOLOGY_PATH: "/app/schema/target_models/regimo/regimo.ttl"
 
   # socket-pv-data — build context ./components/socket-sms does not exist:
   #
