@@ -160,7 +160,15 @@ identifier uniqueness and schema alignment with existing triple stores.
 
 The full RDA maDMP Common Standard 1.2 class model as reified by the
 pipeline above (containers as classes, enumerations — language, currency,
-country, access, certification, funding status — as value classes):
+country, access, certification, funding status — as value classes).
+
+Rendered images (regenerate from `figures/madmp-model-1.2.puml` with
+`java -jar plantuml.jar -tsvg/-tpng <file>`):
+
+- `figures/madmp-model-1.2.svg` — vector, for viewing and web embedding
+- `figures/madmp-model-1.2.png` — 2331 × 1428 px, for LaTeX/Word inclusion
+
+![RDA maDMP Common Standard 1.2 class model](figures/madmp-model-1.2.svg)
 
 ```plantuml
 @startuml
