@@ -28,8 +28,7 @@ BROKER = "localhost:9092"
 TOPIC = "edo.dmp.v1"
 # First payload: the maDMP rendered/verified in CF1-004.
 PAYLOAD_PATH = Path(
-    "projecting_spaces/EDO/Artefacts/07_Fragments/scripts/dmp/measurement_02/"
-    "Measurement_02.render.json"
+    "testing/madmp/measurement_02/Measurement_02-13.json"
 )
 PROJECT_ID = "4"
 

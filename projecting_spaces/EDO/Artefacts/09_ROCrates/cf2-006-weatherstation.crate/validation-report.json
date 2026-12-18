@@ -1,7 +1,7 @@
 {
   "generator": "fuseki-proto crate generate (CF2-006)",
   "package": "cf2-006-weatherstation.crate",
-  "input": "/Users/ot2661/Documents/01_dev/edo/projecting_spaces/EDO/Artefacts/07_Fragments/scripts/internal-format/linked-instance.example.json",
+  "input": "projecting_spaces/EDO/Artefacts/04_Instantiations/linked-instance.example.json",
   "generated_at": "2026-11-19T20:25:16",
   "ro_crate_profile": "https://w3id.org/ro/crate/1.1",
   "checks": [

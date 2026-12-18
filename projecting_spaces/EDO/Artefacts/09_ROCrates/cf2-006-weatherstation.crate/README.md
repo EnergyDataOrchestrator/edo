@@ -10,7 +10,7 @@ This directory is an RO-Crate 1.1 package generated from the EDO internal format
 
 ## How it was produced
 
-Run `fuseki-proto crate generate` (see `../fuseki-proto/tool/src/fuseki_proto/ro_crate.py`), which uses the `rocrate` (ro-crate-py) library on the linked internal-format instance `../internal-format/linked-instance.example.json`.
+Run `fuseki-proto crate generate` (see `infrastructure/fuseki-proto/tool/src/fuseki_proto/ro_crate.py`), which uses the `rocrate` (ro-crate-py) library on the linked internal-format instance `projecting_spaces/EDO/Artefacts/04_Instantiations/linked-instance.example.json`.
 
 ## Validate
 

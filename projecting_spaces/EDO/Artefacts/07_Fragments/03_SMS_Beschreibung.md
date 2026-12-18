@@ -27,10 +27,10 @@ Der im Szenario verwendete Sensor wird mithilfe von SMS (Sensor Metadata Standar
 ## Deliverables
 
 - Formale Sensorbeschreibung im SMS-Format
-	- `scripts/sms/device-67.json` (vollständiger SMS-API-Datensatz, JSON:API)
-	- `scripts/sms/device-67-property-159-air-temperature.json` (Messgröße Lufttemperatur)
+	- `testing/sms/device-67.json` (vollständiger SMS-API-Datensatz, JSON:API)
+	- `testing/sms/device-67-property-159-air-temperature.json` (Messgröße Lufttemperatur)
 - Dokumentation der Sensorparameter
-	- `scripts/sms/03_P03_S03_sms-sensor-description.md`
+	- `schema/source_models/sms/README.md` (Abschnitt *Scenario sensor — weather station FuehlerSysteme FS6002*)
 	- Messgröße Lufttemperatur: Einheit °C (CV: measuredquantities/4, units/51),
 	  Messbereich gemäß Datenblatt −40 … +80 °C, Genauigkeit ±0.3 K @ 25 °C
 	  (±1.0 K über den Gesamtbereich), Auflösung 0.1 K (Quelle: Bedienungsanleitung
@@ -40,7 +40,7 @@ Der im Szenario verwendete Sensor wird mithilfe von SMS (Sensor Metadata Standar
 
 - Der Sensor ist im SMS (KIT AtmoHub) bereits als Device 67 registriert —
   die „formale SMS-Beschreibung“ existiert dort maschinenlesbar und wurde
-  zusätzlich als JSON-Auszug in `scripts/sms/` konserviert.
+  zusätzlich als JSON-Auszug in `testing/sms/` konserviert.
 - Das Datenblatt (Attachment 395 im SMS) liefert die technische Autorität für
   Messbereich, Genauigkeit und Auflösung; im SMS sind Accuracy/Resolution
   derzeit nicht befüllt (`null`).

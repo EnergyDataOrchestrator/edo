@@ -33,7 +33,7 @@ Follow-up to [[UPL-003-CCA-workbench]] (dataset-level seed view + NovaCrate high
 - Cell level is **not** part of Stage 1: no cell values exist in the graph.
 
 **Stage 2 — real data-file columns (contract decision, see below).**
-- Decide the owner of the column structure, extend the internal-format LinkML schema (`projecting_spaces/EDO/Artefacts/07_Fragments/scripts/linkml/05_P05_S05_internal-format-schema.yaml`) accordingly, and sync it through regimo-core into the graph.
+- Decide the owner of the column structure, extend the regimo LinkML schema (`schema/target_models/regimo/regimo-schema.yaml`) accordingly, and sync it through regimo-core into the graph.
 - Cells (distinct categorical values → CV terms) follow the same ingestion decision.
 
 **Stage 3 — recommendation + review workflow (backend work).**
@@ -82,7 +82,7 @@ Follow-up to [[UPL-003-CCA-workbench]] (dataset-level seed view + NovaCrate high
 ## Technical Context & Resources
 - **Frontend anchors:** `views/ProjectCcaView.vue` (two-pane today → three-pane workbench), `lib/crateHighlight.ts` + `TheEditor.vue` (`highlightEntity`, reused unchanged), `lib/capabilities.ts` + `lib/occ.ts` (Stage 3 gating + storage).
 - **socket-ux anchors:** `crate.py` (ObservableProperty entities already present), future `ontology.py` search endpoint (Stage 3), annotation storage resource + revision tokens (Stage 3).
-- **Schema:** `projecting_spaces/EDO/Artefacts/07_Fragments/scripts/linkml/05_P05_S05_internal-format-schema.yaml` (Stage 2 extension); trafo rules `schema/transformations/` (new SMS/DMP rules if needed).
+- **Schema:** `schema/target_models/regimo/regimo-schema.yaml` (Stage 2 extension); trafo rules `schema/transformations/` (new SMS/DMP rules if needed).
 - **Related:** [[UPL-003-CCA-workbench]] (seed view + highlight mechanism), [[UPL-001-optimistic-concurrency]] (OCC — annotation writes), [[UPL-002-RBAC]] (fellow/steward review capabilities), [[CF2-008-semantic-search]] (CCA surfaces), [[CF2-005-DMP-SMS-linkage]] (DMP-SMS link, source of the seeds), `frontend/vue-frontend/docs/uplift/PLAN.md` Phase 3 + §4 #2, spec §CCA.
 
 ## Activity Log / Notes
@@ -214,7 +214,8 @@ Follow-up to [[UPL-003-CCA-workbench]] (dataset-level seed view + NovaCrate high
   `pnpm type-check`, 41 Vitest-Tests, Lint grün.
 - *2026-11-23:* **Stage 2, Entscheidung A implementiert — der Data-File-Publisher
   besitzt die Spaltenstruktur.** Neuer Transformationskatalog **C1–C6**
-  (`columns-to-internal.linkml-map.yaml`, Schema `05_P05_S05_columns-schema.yaml`):
+  (`columns-to-internal.linkml-map.yaml`, Schema
+  `schema/source_models/pigeon/variants/oep/schema/oep-columns-schema.yaml`):
   OEMetadata-`schema.fields` werden als W3C-CSVW-`csvw:Column`-Knoten
   (`csvw:name`, `csvw:datatype`, `edo:unit` als String, `dcterms:description`,
   `edo:nullable`) per `edo:hasColumn` an das maDMP-Dataset gehängt. **C6

@@ -26,7 +26,7 @@ Es wird ein internes Datenformat definiert, das als Zwischenschicht zwischen den
 ## Deliverables
 
 - Spezifikation des internen Formats
-	- `scripts/internal-format/04_P04_S04_internal-format-spec.md` (Draft v0.1:
+	- `schema/target_models/regimo/internal-format-spec.md` (Draft v0.1:
 	  Anforderungen, Entitätsmodell, Vokabular mit Klassen/Properties/CVs,
 	  Beispiel-Instanz, RDF-star-Ausblick, offene Punkte)
 - Beispiel-Instanzen
@@ -35,7 +35,7 @@ Es wird ein internes Datenformat definiert, das als Zwischenschicht zwischen den
 ## Notizen
 
 - Draft v0.1 der Spezifikation liegt in
-  `scripts/internal-format/04_P04_S04_internal-format-spec.md`; Anforderungs-
+  `schema/target_models/regimo/internal-format-spec.md`; Anforderungs-
   basis sind das maDMP-Export-Mapping (DMP-Seite), die SMS-Datensätze
   (device 67 + properties, CF1-005) und die Ziele RO-Crate/JSON-LD/RDF-star.
 - Vokabular-Prinzip: existierende URIs wiederverwenden (dcterms, dcat, foaf,

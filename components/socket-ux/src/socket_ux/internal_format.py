@@ -5,8 +5,8 @@ document (``dcterms:title``-style keys, nested nodes) that the LinkML schema
 and ``fuseki-proto``'s ``ro_crate.py`` operate on.
 
 The context is the one from the internal-format linked-instance example
-(``scripts/internal-format/linked-instance.example.json``), extended by the
-``time`` prefix used by the spec.
+(``projecting_spaces/EDO/Artefacts/04_Instantiations/linked-instance.example.json``),
+extended by the ``time`` prefix used by the spec.
 """
 
 from __future__ import annotations
@@ -16,7 +16,7 @@ from typing import Any, cast
 from pyld import jsonld
 
 # Context of the internal-format compact JSON-LD (source of truth:
-# projecting_spaces/EDO/Artefacts/07_Fragments/scripts/internal-format/
+# projecting_spaces/EDO/Artefacts/04_Instantiations/
 # linked-instance.example.json; 'time' added for socket-ux compaction).
 INTERNAL_CONTEXT: dict[str, Any] = {
     "edo": "https://w3id.org/edo/terms/",
