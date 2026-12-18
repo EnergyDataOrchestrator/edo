@@ -10,7 +10,7 @@ description: >
 
   PID-graph alignment (2026-12-04): the node types, PID schemes and edge
   semantics follow the PID Graph Schema & Metadata Architecture for Energy
-  Research Artefacts (`core/docs/energy_research_pid_graph_schema_metadata_design.md`)
+  Research Artefacts (`core/docs/regimo/energy_research_pid_graph_schema_metadata_design.md`)
   — DataCite 4.5+, W3C PROV-O, DCAT-AP. Additive extensions: Software,
   Publication, Organization, VocabularyTerm, PhysicalSample node types;
   PID schemes (RAiD, SWHID, IGSN, ORCID, ROR); provenance/version edges
