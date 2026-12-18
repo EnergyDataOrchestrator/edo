@@ -34,12 +34,13 @@ Notes on the two value-driven patterns:
 
 This section is the CF2-003 deliverable (fragment `[[06_Transformationen]]`):
 it tags **every** transformation from the EDO sources into the internal format
-(the pivot, spec `scripts/internal-format/04_P04_S04_internal-format-spec.md`
+(the pivot, spec `schema/target_models/regimo/internal-format-spec.md`
 v0.2; CF1-006) with a pattern identifier from the catalogue above. This is a
 *different layer* than the existing RDMO→maDMP plugin mapping
-(`scripts/dmp/03_P03_S03_madmp-export.mapping.yaml`, CF1-004): here the source is
-the **maDMP document** (DMP) already produced by that plugin, plus the **SMS
-device/property JSON** (`scripts/sms/`). The targets are the internal-format
+(`components/socket-rdmo/madmp-exporter/src/rdmo_madmp_exporter/transfo_spec/madmp-export.mapping.yaml`,
+CF1-004): here the source is the **maDMP document** (DMP) already produced by
+that plugin, plus the **SMS device/property JSON** (`testing/sms/`). The
+targets are the internal-format
 classes.
 
 Each table row answers the four questions of CF2-003 / fragment 06 in the two
@@ -141,7 +142,7 @@ right-most columns:
 > free-text fragment in `description` survives (P30, gap #18). The link is
 > **provisioned on the EDO level / manually** per the CF2-005 decision (reference
 > `Dataset prov:wasGeneratedBy Sensor`, join key = sensor PID; see
-> `../internal-format/linkage-strategy.md` + `linked-instance.example.json`).
+> `schema/target_models/regimo/linkage-strategy.md` + `projecting_spaces/EDO/Artefacts/04_Instantiations/linked-instance.example.json`).
 
 ### Distribution class
 
@@ -225,8 +226,8 @@ participates in the change digest (a manifest change re-transforms). Rule C6
 (matching) is tool-side, like the SMS envelope unwrapping.
 
 Map file: `columns-to-internal.linkml-map.yaml` (schema
-`05_P05_S05_columns-schema.yaml` → target class `Column`, class_uri
-`csvw:Column`).
+`schema/source_models/pigeon/variants/oep/schema/oep-columns-schema.yaml` →
+target class `Column`, class_uri `csvw:Column`).
 
 | # | Source (manifest) | Target (internal) | Pattern (Category) | 1:1? | Missing → |
 |---|---|---|---|---|---|
@@ -248,7 +249,8 @@ Map file: `columns-to-internal.linkml-map.yaml` (schema
 
 These target classes have **no machine-readable source** today (gap register
 #16 sampling interval, #17 measurement-series timeframe, #18 dataset↔sensor
-link — `scripts/dmp/05_P05_S05_madmp-catalog-gaps.md`). Until CF2-001/CF2-002
+link — `components/socket-rdmo/madmp-exporter/docs/catalog-gaps.md`). Until
+CF2-001/CF2-002
 add the needed catalog questions (or an ELN feeds it), the values are provisioned
 on the EDO level:
 
@@ -267,7 +269,7 @@ on the EDO level:
 > today (gap #18) and would move from a manual link to a concrete pattern once a
 > catalog/ELN source exists. Linkage **decision** made in CF2-005: reference
 > (`Dataset prov:wasGeneratedBy Sensor`), join key = sensor PID; see
-> `../internal-format/linkage-strategy.md` + `linked-instance.example.json`.
+> `schema/target_models/regimo/linkage-strategy.md` + `projecting_spaces/EDO/Artefacts/04_Instantiations/linked-instance.example.json`).
 
 ## Notes
 

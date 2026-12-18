@@ -3,7 +3,7 @@ name: edo-internal-format-schema
 title: EDO Internal Format Schema
 description: >
   The regimo interlingua (formerly "EDO intermediate format", card CF1-006,
-  spec `projecting_spaces/EDO/Artefacts/07_Fragments/internal-format-spec.md` v0.2): the pivot between the sources
+  spec `schema/target_models/regimo/internal-format-spec.md` v0.2): the pivot between the sources
   (DMP via RDMO, SMS) and the targets (RO-Crate / JSON-LD / RDF-star graph,
   OEP). JSON-LD-compatible; class and slot `mappings` fix the vocabulary
   IRIs (decision deferred from CF1-006 §6).

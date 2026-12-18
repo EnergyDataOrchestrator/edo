@@ -10,7 +10,12 @@ the final target model of the chain
 | file | what it is | provenance |
 |------|------------|------------|
 | `regimo-schema.yaml` | the regimo LinkML schema — **canonical**, hand-authored | hand-edited; the single source of truth for the interlingua |
-| `regimo-schema.md` | human-readable description of the schema | hand-authored companion doc |
+| `regimo-schema.md` | human-readable description of the schema (embedded mermaid class diagram) | hand-authored companion doc |
+| `regimo-schema.mmd` | the mermaid source extracted from `regimo-schema.md` (single diagram source) | extracted from `regimo-schema.md` |
+| `regimo-schema.png` | rendered diagram, 2569 × 1477 px (regenerate: `curl -H "Content-Type: text/plain" --data-binary @regimo-schema.mmd https://kroki.io/mermaid/png > regimo-schema.png`, or via mermaid-cli) | generated from `regimo-schema.mmd` |
+| `regimo-erd.mmd` | Mermaid ER diagram generated from `regimo-schema.yaml` | generated; see `schema/linkml-diagrams.md` |
+| `internal-format-spec.md` | internal-format specification v0.2 (CF1-006) | hand-authored schema spec |
+| `linkage-strategy.md` | DMP–SMS linkage strategy (CF2-005) | hand-authored decision doc |
 | `regimo-schema.json` | JSON Schema serialisation | generated from `regimo-schema.yaml` (linkml JSON Schema generator) |
 | `regimo.ttl` | RDF/Turtle serialisation of the schema | **generated** by `Translation-Bindings/generate_regimo_ttl.py` — see below |
 | `Translation-Bindings/generate_regimo_ttl.py` | generator script (LinkML RDF generator + Turtle self-check) | hand-authored |

@@ -1,5 +1,7 @@
 # regimo schema
 
+![regimo schema class diagram](regimo-schema.png)
+
 ```mermaid
 flowchart LR
     %% Core / Top-Level & Provenance Classes

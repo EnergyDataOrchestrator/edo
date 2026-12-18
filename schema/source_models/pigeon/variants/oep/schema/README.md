@@ -6,6 +6,11 @@ an OEP-suitable, machine-readable dataset description.
 
 ## Contents
 
+- **`oep-columns-schema.yaml`** — the per-project **columns manifest**
+  schema (UPL-004 Stage 2): OEMetadata `resources[].schema.fields` subset
+  (`name`, `type` → `datatype`, `unit`, `description`, `nullable`), written
+  by the data-file publisher and transformed into the regimo internal format
+  (`Column`).
 - **`schema.json`** — the **OEMetadata JSON Schema** (JSON Schema draft
   2020-12), dropped here by the user on 2026-11-30. Its `$id` points to
   `https://raw.githubusercontent.com/OpenEnergyPlatform/oemetadata/production/oemetadata/latest/schema.json`

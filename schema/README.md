@@ -76,8 +76,11 @@ Event → core emits Notification (Statements) → bus → subscribers consume
 ```
 schema/
   README.md                 # this taxonomy
-  source_models/            # role: source — one folder per source questionary
+  linkml-diagrams.md        # Mermaid ER diagrams for the maDMP, SMS and regimo LinkML schemas
+  linkml-modelling-decisions.md # LinkML modelling decisions (CF1-007)
+  source_models/            # role: source — one folder per source model
     pigeon/                 #   the canonical questionary (schema + variants + groundwork)
+    sms/                    #   SMS device/property source model (schema, ERD)
   rdmo_model/               # role: pivot — the standard RDMO domain (attributes.xml → rdmo.linkml.yaml)
   target_models/            # role: target — one folder per downstream standard
     madmp/                  #   RDA maDMP 1.2 (full model, EDO subset, JSON structures, pre-processing)

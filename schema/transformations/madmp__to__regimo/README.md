@@ -6,8 +6,7 @@
 > source layer is the machine-actionable DMP, one link in the chain
 > pigeon → RDMO → maDMP → regimo; see `schema/README.md`). Spec id
 > `https://w3id.org/edo/trafos/dmp-to-regimo`, formerly `dmp-to-internal`.
-> The target schema is `regimo-schema.yaml` in `schema/target_models/regimo/` (formerly
-> `05_P05_S05_internal-format-schema.yaml`).
+> The target schema is `regimo-schema.yaml` in `schema/target_models/regimo/`.
 
 **Specification:** [`map.linkml-map.yaml`](map.linkml-map.yaml) — the single
 container of the transformation logic (linkml-map TransformationSpecification,

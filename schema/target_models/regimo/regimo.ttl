@@ -61,7 +61,7 @@
         <https://schema.iai.kit.edu/edo/terms/VocabularyTerm> ;
     linkml:default_prefix "edo" ;
     linkml:default_range <https://schema.iai.kit.edu/edo/terms/string> ;
-    linkml:description """The regimo interlingua (formerly "EDO intermediate format", card CF1-006, spec `projecting_spaces/EDO/Artefacts/07_Fragments/internal-format-spec.md` v0.2): the pivot between the sources (DMP via RDMO, SMS) and the targets (RO-Crate / JSON-LD / RDF-star graph, OEP). JSON-LD-compatible; class and slot `mappings` fix the vocabulary IRIs (decision deferred from CF1-006 §6).
+    linkml:description """The regimo interlingua (formerly "EDO intermediate format", card CF1-006, spec `schema/target_models/regimo/internal-format-spec.md` v0.2): the pivot between the sources (DMP via RDMO, SMS) and the targets (RO-Crate / JSON-LD / RDF-star graph, OEP). JSON-LD-compatible; class and slot `mappings` fix the vocabulary IRIs (decision deferred from CF1-006 §6).
 PID-graph alignment (2026-12-04): the node types, PID schemes and edge semantics follow the PID Graph Schema & Metadata Architecture for Energy Research Artefacts (`core/docs/regimo/energy_research_pid_graph_schema_metadata_design.md`) — DataCite 4.5+, W3C PROV-O, DCAT-AP. Additive extensions: Software, Publication, Organization, VocabularyTerm, PhysicalSample node types; PID schemes (RAiD, SWHID, IGSN, ORCID, ROR); provenance/version edges (is_derived_from, is_new_version_of, conforms_to, affiliated_with, operated_by). Source-driven classes/slots keep their CF2-00x names.
 """ ;
     linkml:enums <https://schema.iai.kit.edu/edo/terms/CertificationEnum>,

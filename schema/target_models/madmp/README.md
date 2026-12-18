@@ -11,6 +11,7 @@ transformation.
 |------|------------|------------|
 | `maDMP-model-1.2.yaml` | full RDA maDMP 1.2 reference model (LinkML) | generated from `maDMP-schema-1.2.json` via `maDMP-pre-process.py` + schema-automator (pipeline below) |
 | `madmp-edo.yaml` | **EDO maDMP subset — canonical copy**, single source of truth for the round trip | derived/hand-trimmed from `maDMP-model-1.2.yaml` (see `projecting_spaces/EDO/Artefacts/03_Methods/maDMP-LinkML-Pipeline.md`) |
+| `madmp-erd.mmd` | Mermaid ER diagram generated from `madmp-edo.yaml` | generated; see `schema/linkml-diagrams.md` |
 | `pigeon-to-madmp-mapping.yaml` | legacy *design* mapping (slot-level `map_to` paths) that guided `transformations/pigeon__to__madmp/` | hand-authored design document; kept as provenance for the declarative map |
 | `project_ontology.md` / `project_ontology.owl` | maDMP ER diagram (Mermaid) and OWL serialisation of the research-project ontology | hand-authored |
 | `maDMP-schema-1.2.json` | authoritative RDA maDMP 1.2 JSON Schema source | upstream RDA |

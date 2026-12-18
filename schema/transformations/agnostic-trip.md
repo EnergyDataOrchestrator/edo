@@ -63,9 +63,9 @@ Status:
 
 | Source | File | Key content |
 |---|---|---|
-| DMP (maDMP export via RDMO) | `../dmp/measurement_02/Measurement_02-13.json` | `dmp_id` `urn:uuid:d9e575a1-7ae1-588a-be39-b44574958fa0` (type `urn`), project "Measurement_02" 2027-01-01…2027-07-31, 2 contributors ("A. Koubaa"), dataset `bnetza_vorhabenpunkte_bbplg_2` with 2 distributions, 3 quality-assurance items, personal+ sensitive data, no contact, no costs, no language |
-| SMS device | `../sms/device-67.json` | "KIT-CN-IAI-Bau445-Weather-Station-Weatherstation", model FS6002, FuehlerSysteme eNET International GmbH, equipment type `smscv:equipmenttypes/54/`, PID `21.11157/9b6cdfb9-a4fb-4269-af04-1ef94588f5a8` |
-| SMS device property | `../sms/device-67-property-159-air-temperature.json` | "Air temperature" (`smscv:measuredquantities/4/`), unit `…/units/51/` (°C), SMS range −80…60, accuracy/resolution `null`, sampling media Air, compartment Atmosphere, aggregation Average |
+| DMP (maDMP export via RDMO) | `testing/madmp/measurement_02/Measurement_02-13.json` | `dmp_id` `urn:uuid:d9e575a1-7ae1-588a-be39-b44574958fa0` (type `urn`), project "Measurement_02" 2027-01-01…2027-07-31, 2 contributors ("A. Koubaa"), dataset `bnetza_vorhabenpunkte_bbplg_2` with 2 distributions, 3 quality-assurance items, personal+ sensitive data, no contact, no costs, no language |
+| SMS device | `testing/sms/device-67.json` | "KIT-CN-IAI-Bau445-Weather-Station-Weatherstation", model FS6002, FuehlerSysteme eNET International GmbH, equipment type `smscv:equipmenttypes/54/`, PID `21.11157/9b6cdfb9-a4fb-4269-af04-1ef94588f5a8` |
+| SMS device property | `testing/sms/device-67-property-159-air-temperature.json` | "Air temperature" (`smscv:measuredquantities/4/`), unit `…/units/51/` (°C), SMS range −80…60, accuracy/resolution `null`, sampling media Air, compartment Atmosphere, aggregation Average |
 
 > Only device property 159 is available as a machine-readable file; the device
 > references properties 157–161 (see finding F7).
@@ -204,13 +204,13 @@ Result of run `20261119-173927`:
 | F4 | Namespace inconsistency: `data/sample-project.ttl` uses `sosa:` = `http://www.w3.org/ns/sosa#`, spec §3.1 and the shapes use `…/sosa/`. `trip.py` follows spec/shapes. | Resolved 2026-11-19: `sample-project.ttl` `sosa:` → `http://www.w3.org/ns/sosa/` (matches spec §3.1, shapes, trip.py). |
 | F5 | `dcat:format` encoding: spec §4 shows plain strings ("text/csv"), `sample-project.ttl` and `trip.py` emit `http://purl.org/NET/mediatypes/…` IRIs. | Resolved 2026-11-19: spec §4 Example + §3.3 document the Media-Type-IRI representation (`http://purl.org/NET/mediatypes/<type>`); catalogue P34 harmonised. |
 | F6 | maDMP JSON types `pid_system` as a plain string ("doi"), not a list — `trip.py` normalises both. Also `project/title` ("Measurement_02") vs `dmp/title` ("maDMP for Measurement_02") differ in this export. | Handled in code |
-| F7 | Only device property 159 is available as a file; device 67 references properties 157–161. Export the remaining property files to cover the full sensor. | Resolved 2026-11-19 (CF1-010): all five `device-67-property-{157..161}-*.json` exported (wind speed/direction, air temperature, rel. humidity, atm. pressure) under `scripts/sms/`; coverage of `device-67.json` ids verified. |
+| F7 | Only device property 159 is available as a file; device 67 references properties 157–161. Export the remaining property files to cover the full sensor. | Resolved 2026-11-19 (CF1-010): all five `device-67-property-{157..161}-*.json` exported (wind speed/direction, air temperature, rel. humidity, atm. pressure) under `testing/sms/`; coverage of `device-67.json` ids verified. |
 
 ## 7. Related artefacts
 
 * Card: `../../05_Cards/CF2-003.md` (activity log documents the runs)
 * Catalogue: `patterns.md` in this directory
-* Internal-format spec: `../../../projecting_spaces/EDO/Artefacts/07_Fragments/internal-format-spec.md`
+* Internal-format spec: `schema/target_models/regimo/internal-format-spec.md`
 * Fuseki prototype: `../fuseki-proto/` (+ `tool/README.md` for the CLI,
   incl. the `trip` command)
 * Run artifacts: `../fuseki-proto/data/trip/<timestamp>/`
@@ -407,7 +407,7 @@ not fail the run (same policy as CF2-003).
 | F9 | `str()` in a restricted `expr` distributes over lists (linkml-map `_distributing`), so substring tests over list-valued slots must join first — the maps use `(' '.join(format or [])).lower()` / `(' / '.join(role or [''])).lower()` instead of `str(format)`. | Compiled into the maps |
 | F10 | P34 as a substring test over the joined labels refines trip.py's regex word boundaries (`\bcsv\b`) — equivalent on this data, to be kept in mind for free-text formats like "scsv". Same for P8. | Documented in the maps |
 | F11 | The internal-format schema edits (§9) make the generated JSON Schema stale; regenerate before the next JSON-Schema consumer. | Closed 2026-11-19: regenerated with linkml 1.11.1; provenance in the RO-Crate `../../../projecting_spaces/EDO/Artefacts/09_ROCrates/05_P05_S05_internal-format-json-schema-crate/`. |
-| F12 | P30 (dataset↔sensor link, gap #18) and S6/P18 subject minting stay outside the maps — a future spec revision with machine-readable links should move them into the map (target schema slots) as well. | **P30 linkage decision made (CF2-005, 2026-11-19):** link lives in the internal format as reference (`Dataset prov:wasGeneratedBy Sensor`, `Sensor sosa:observes MeasuredProperty`), join key = sensor PID; strategy + exemplified instance in `../../../projecting_spaces/EDO/Artefacts/07_Fragments/linkage-strategy.md` / `../../../projecting_spaces/EDO/Artefacts/04_Instantiations/linked-instance.example.json`. Becomes map-able once the DMP carries the PID machine-readably (CF2-001/002). **S6/P18 subject minting:** still Open (spec). |
+| F12 | P30 (dataset↔sensor link, gap #18) and S6/P18 subject minting stay outside the maps — a future spec revision with machine-readable links should move them into the map (target schema slots) as well. | **P30 linkage decision made (CF2-005, 2026-11-19):** link lives in the internal format as reference (`Dataset prov:wasGeneratedBy Sensor`, `Sensor sosa:observes MeasuredProperty`), join key = sensor PID; strategy + exemplified instance in `schema/target_models/regimo/linkage-strategy.md` / `projecting_spaces/EDO/Artefacts/04_Instantiations/linked-instance.example.json`. Becomes map-able once the DMP carries the PID machine-readably (CF2-001/002). **S6/P18 subject minting:** still Open (spec). |
 
 ## 14. Related artefacts (CF2-004)
 
