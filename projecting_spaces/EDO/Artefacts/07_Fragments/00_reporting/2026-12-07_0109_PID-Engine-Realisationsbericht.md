@@ -184,13 +184,13 @@ Instanz-Konfiguration ist gitignored; sie lebt nur lokal (RDMO läuft als
 
 | Posten | Status |
 |---|---|
-| Container-Recorder bestätigt („recorded") | ✅ erledigt (Fuseki-Beweis + Lag 0) |
-| Kataloge auf der RDMO-Instanz aktualisiert | ✅ erledigt (Abschnitt 3) |
-| Weitere Sockets: `socket-publication` (DOI), `socket-publisher` (ORCID), `socket-founder` (ROR), jeweils mit eigener Ontologie unter `schema/ontology` | ⬜ offen — gleiche Container-Vorlage wie `socket-instrument` |
-| Anreicherung zurück in RDMO schreiben (die aus B2INST gezogenen Antworten als Values in Projekt 16) | ⬜ offen — heute lebt das Wissen regimo-seitig in Fuseki; die RDMO-Fragen sind askable, aber noch unbeanwortet |
-| Root-`.env` für compose (RDMO_API_TOKEN, FUSEKI-Zugangsdaten) | ⬜ offen |
-| `components/socket-instrument/README.md` um Engine-/Container-Absatz ergänzen | ⬜ offen (nach Nutzerentscheid) |
-| Trigger-Dedup über Container-Neustarts hinweg persistieren (z. B. Offsets im Record-Store) | ⬜ bewusst zurückgestellt — ein Duplikat pro Neustart ist idempotent |
+| Container-Recorder bestätigt („recorded") | ✓ erledigt (Fuseki-Beweis + Lag 0) |
+| Kataloge auf der RDMO-Instanz aktualisiert | ✓ erledigt (Abschnitt 3) |
+| Weitere Sockets: `socket-publication` (DOI), `socket-publisher` (ORCID), `socket-founder` (ROR), jeweils mit eigener Ontologie unter `schema/ontology` | ☐ offen — gleiche Container-Vorlage wie `socket-instrument` |
+| Anreicherung zurück in RDMO schreiben (die aus B2INST gezogenen Antworten als Values in Projekt 16) | ☐ offen — heute lebt das Wissen regimo-seitig in Fuseki; die RDMO-Fragen sind askable, aber noch unbeanwortet |
+| Root-`.env` für compose (RDMO_API_TOKEN, FUSEKI-Zugangsdaten) | ☐ offen |
+| `components/socket-instrument/README.md` um Engine-/Container-Absatz ergänzen | ☐ offen (nach Nutzerentscheid) |
+| Trigger-Dedup über Container-Neustarts hinweg persistieren (z. B. Offsets im Record-Store) | ☐ bewusst zurückgestellt — ein Duplikat pro Neustart ist idempotent |
 
 ## 7. Nachtrag (2026-12-07, ca. 01:30): Projektduplikation als Bus-Demonstration
 

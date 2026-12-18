@@ -39,9 +39,9 @@ Wesentliche Abweichungen vom Plan (alle dokumentiert und begründet):
 
 ## Schritt-für-Schrift-Abgleich
 
-### Schritt 1 — Definition low level Beispiel ✅ (abgeschlossen, Fragment zutreffend)
+### Schritt 1 — Definition low level Beispiel ✓ (abgeschlossen, Fragment zutreffend)
 
-Fragment: `01_Definition_low_level_Beispiel.md` (Status ✅)
+Fragment: `01_Definition_low_level_Beispiel.md` (Status ✓)
 
 | Studien-Soll | Ist-Zustand |
 |---|---|
@@ -60,10 +60,10 @@ produktionsnahe Dev-Instanz unter `localhost:8000` (83 Projekte).
 
 ---
 
-### Schritt 2 — DMP-Erstellung mit RDMO ✅ (vollständig, über Plan erfüllt)
+### Schritt 2 — DMP-Erstellung mit RDMO ✓ (vollständig, über Plan erfüllt)
 
-Fragment: `02_DMP_Erstellung.md` (Status dort veraltet: „⏳ Ausstehend", obwohl
-Aufgabenliste ✅ und Deliverables vorhanden)
+Fragment: `02_DMP_Erstellung.md` (Status dort veraltet: „○ Ausstehend", obwohl
+Aufgabenliste ✓ und Deliverables vorhanden)
 
 Realisiert und weit über das Studienszenario hinaus:
 
@@ -95,9 +95,9 @@ Transformation `rdmo__to__madmp` (Map statt/neben Exporter).
 
 ---
 
-### Schritt 3 — SMS-Sensorbeschreibung ✅ (abgeschlossen; Datenbestand verlagert)
+### Schritt 3 — SMS-Sensorbeschreibung ✓ (abgeschlossen; Datenbestand verlagert)
 
-Fragment: `03_SMS_Beschreibung.md` (Status ✅)
+Fragment: `03_SMS_Beschreibung.md` (Status ✓)
 
 - Sensor **Device 67** (KIT AtmoHub SMS) mit fünf Messgrößen
   (Lufttemperatur, Windgeschwindigkeit, Windrichtung, relative Feuchte,
@@ -120,9 +120,9 @@ eigene Quelle (linkml-map) ist ein offener Posten.
 
 ---
 
-### Schritt 4 — Internes Format ✅ (abgeschlossen und productiviert)
+### Schritt 4 — Internes Format ✓ (abgeschlossen und productiviert)
 
-Fragment: `04_Internes_Format_Beschreibung.md` (Status ✅)
+Fragment: `04_Internes_Format_Beschreibung.md` (Status ✓)
 
 - Spezifikation: `07_Fragments/internal-format-spec.md` (v0.2, Reviewer-
   Entscheidungen eingearbeitet: RDA-maDMP-Contributor-CV, IANA-Media-Types,
@@ -143,9 +143,9 @@ Fragment: `04_Internes_Format_Beschreibung.md` (Status ✅)
 
 ---
 
-### Schritt 5 — LinkML-Beschreibungen ✅ (abgeschlossen; Schemata gewandert)
+### Schritt 5 — LinkML-Beschreibungen ✓ (abgeschlossen; Schemata gewandert)
 
-Fragment: `05_LinkML_Beschreibung.md` (Status ✅)
+Fragment: `05_LinkML_Beschreibung.md` (Status ✓)
 
 | Studien-Deliverable | Heutiger Ort / Stand |
 |---|---|
@@ -159,9 +159,9 @@ still) ist in den Schema-READMEs als Arbeitsnotiz erhalten geblieben.
 
 ---
 
-### Schritt 6 — Transformationen ✅ (abgeschlossen — Fragment-Status „Ausstehend" ist veraltet)
+### Schritt 6 — Transformationen ✓ (abgeschlossen — Fragment-Status „Ausstehend" ist veraltet)
 
-Fragment: `06_Transformationen.md` (Status ⏳ — die Arbeit ist längst gemacht,
+Fragment: `06_Transformationen.md` (Status ○ — die Arbeit ist längst gemacht,
 das Fragment wurde nie nachgeführt)
 
 - Transformationsregeln DMP→intern: **regelwerk P1–P47** in
@@ -180,9 +180,9 @@ das Fragment wurde nie nachgeführt)
 
 ---
 
-### Schritt 7 — LinkML Map ✅ (abgeschlossen — Fragment-Status veraltet)
+### Schritt 7 — LinkML Map ✓ (abgeschlossen — Fragment-Status veraltet)
 
-Fragment: `07_LinkML_Map.md` (Status ⏳ — veraltet)
+Fragment: `07_LinkML_Map.md` (Status ○ — veraltet)
 
 - **Map realisiert und im Betrieb**: `schema/transformations/madmp__to__regimo/map.linkml-map.yaml`
   (Klassenableitungen Project, Identifier, Cost, Person, Contribution, Dataset,
@@ -207,9 +207,9 @@ Fragment: `07_LinkML_Map.md` (Status ⏳ — veraltet)
 
 ---
 
-### Schritt 8 — Verknüpfung DMP + SMS ✅ (abgeschlossen — Fragment-Status veraltet)
+### Schritt 8 — Verknüpfung DMP + SMS ✓ (abgeschlossen — Fragment-Status veraltet)
 
-Fragment: `08_Verknuempfung_DMP_SMS.md` (Status ⏳ — veraltet)
+Fragment: `08_Verknuempfung_DMP_SMS.md` (Status ○ — veraltet)
 
 Beantwortung der Studienfragen mit Ist-Stand:
 
@@ -229,9 +229,9 @@ Beantwortung der Studienfragen mit Ist-Stand:
 
 ---
 
-### Schritt 9 — RO-Crate-Generierung ✅ (abgeschlossen, zwei Realisierungen)
+### Schritt 9 — RO-Crate-Generierung ✓ (abgeschlossen, zwei Realisierungen)
 
-Fragment: `09_Generierung_RO_Crate.md` (Status ⏳ — veraltet)
+Fragment: `09_Generierung_RO_Crate.md` (Status ○ — veraltet)
 
 - **Batch-Generator (CF2-006):** `fuseki_proto/ro_crate.py`
   (`fuseki-proto crate generate`), auf Basis von `ro-crate-py` (pinned 0.16.0),
@@ -251,9 +251,9 @@ Fragment: `09_Generierung_RO_Crate.md` (Status ⏳ — veraltet)
 
 ---
 
-### Schritt 10 — NovaCrate ⚠️ überwiegend realisiert (Roundtrip offen)
+### Schritt 10 — NovaCrate ▲ überwiegend realisiert (Roundtrip offen)
 
-Fragment: `10_NovaCrate.md` (Status ⏳ — veraltet)
+Fragment: `10_NovaCrate.md` (Status ○ — veraltet)
 
 | Studienfrage | Ist-Stand |
 |---|---|
@@ -268,9 +268,9 @@ größte offene Einzelstück der Studie.
 
 ---
 
-### Schritt 11 — Veröffentlichung OEP ❌ (nicht realisiert; Vorbereitung vorhanden)
+### Schritt 11 — Veröffentlichung OEP ✗ (nicht realisiert; Vorbereitung vorhanden)
 
-Fragment: `11_Veroeffentlichung_OEP.md` (Status ⏳ — zutreffend, nichts vollzogen)
+Fragment: `11_Veroeffentlichung_OEP.md` (Status ○ — zutreffend, nichts vollzogen)
 
 - **OEP-Anforderungen:** indirekt vorbereitet — die pigeon-Variante **oep**
   (`schema/source_models/pigeon/variants/oep/`: attributes/options/sections XML,
@@ -292,9 +292,9 @@ PID-Sockets.
 
 ---
 
-### Schritt 12 — High-Level-Wiederholung ⚠️ teilweise (informell erfüllt)
+### Schritt 12 — High-Level-Wiederholung ▲ teilweise (informell erfüllt)
 
-Fragment: `12_High_Level_Wiederholung.md` (Status ⏳)
+Fragment: `12_High_Level_Wiederholung.md` (Status ○)
 
 - **Nicht** als geplanter Wiederholungslauf mit Projektantrag-Szenario durchgeführt.
 - **Informell aber weit erfüllt:** die laufende Pipeline hat Ende 2026 **82
