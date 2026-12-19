@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:dc="http://purl.org/dc/elements/1.1/" created="2026-12-06T23:42:36.518595+01:00" required="2.1.0" version="2.5.2">
+	<title>Field Measurement Dataset of a PV–Wind–Battery DC Microgrid with a Concentrated Solar Thermoelectric Branch, UNT Discovery Park, Texas [oep]</title>
+	<description>Minimal dataset supporting the manuscript “Field Evaluation of a Photovoltaic–Wind Turbine–Battery DC Microgrid with a Concentrated Solar Thermoelectric Branch” (submitted to Energies, MDPI). Field measurements from the University of North Texas Discovery Park renewable power and environmental monitoring site (Denton, Texas, USA): a PV–wind turbine–battery DC microgrid (24 V DC bus) with a concentrated solar thermoelectric (CSP-TEG) branch. Includes hourly PV, wind and load energy for the 12 Aug – 13 Sep 2026 campaign, night-time wind coverage, LPSP storage sweep results, CSP-TEG trial records, focal-spot and absorber-plate temperature surveys, and site weather (14–25 Jun 2026). Provided as an Excel workbook (with formulas reproducing the reported results) and one CSV per sheet. See README.txt for file descriptions, units and conventions. Full-resolution raw logger records are available from the corresponding author on request.</description>
+	<catalog dc:uri="https://kit.edu/terms/questions/catalog/pigeon"/>
+	<values>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/distribution/access_url"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>https://zenodo.org/doi/10.5281/zenodo.23666287</text>
+			<option/>
+			<file/>
+			<value_type>url</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:36.514060+01:00</created>
+			<updated>2026-12-06T23:42:36.514061+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/distribution/title"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>Minimal dataset supporting the manuscript “Field Evaluation of a Photovoltaic–Wind Turbine–Battery DC Microgrid with a Concentrated Solar Thermoelectric Branch” (submitted to Energies, MDPI). Field measurements from the University of North Texas Discovery Park renewable power and environmental monitoring site (Denton, Texas, USA): a PV–wind turbine–battery DC microgrid (24 V DC bus) with a concentrated solar thermoelectric (CSP-TEG) branch. Includes hourly PV, wind and load energy for the 12 Aug – 13 Sep 2026 campaign, night-time wind coverage, LPSP storage sweep results, CSP-TEG trial records, focal-spot and absorber-plate temperature surveys, and site weather (14–25 Jun 2026). Provided as an Excel workbook (with formulas reproducing the reported results) and one CSV per sheet. See README.txt for file descriptions, units and conventions. Full-resolution raw logger records are available from the corresponding author on request. (Dataset, published via Zenodo, 2026).</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:36.514133+01:00</created>
+			<updated>2026-12-06T23:42:36.514133+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/dataset_licenses/name"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>Creative Commons Attribution 4.0 International</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:36.514202+01:00</created>
+			<updated>2026-12-06T23:42:36.514202+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/description"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>Minimal dataset supporting the manuscript “Field Evaluation of a Photovoltaic–Wind Turbine–Battery DC Microgrid with a Concentrated Solar Thermoelectric Branch” (submitted to Energies, MDPI). Field measurements from the University of North Texas Discovery Park renewable power and environmental monitoring site (Denton, Texas, USA): a PV–wind turbine–battery DC microgrid (24 V DC bus) with a concentrated solar thermoelectric (CSP-TEG) branch. Includes hourly PV, wind and load energy for the 12 Aug – 13 Sep 2026 campaign, night-time wind coverage, LPSP storage sweep results, CSP-TEG trial records, focal-spot and absorber-plate temperature surveys, and site weather (14–25 Jun 2026). Provided as an Excel workbook (with formulas reproducing the reported results) and one CSV per sheet. See README.txt for file descriptions, units and conventions. Full-resolution raw logger records are available from the corresponding author on request.</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:36.513027+01:00</created>
+			<updated>2026-12-06T23:42:36.513028+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/languages"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>en</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:36.513990+01:00</created>
+			<updated>2026-12-06T23:42:36.513990+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/project_context/publisher"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>Zenodo</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:36.513926+01:00</created>
+			<updated>2026-12-06T23:42:36.513926+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/resources/publication_date"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>2026</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:36.513860+01:00</created>
+			<updated>2026-12-06T23:42:36.513861+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/topics"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>hybrid microgrid</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:36.513217+01:00</created>
+			<updated>2026-12-06T23:42:36.513217+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/topics"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>1</collection_index>
+			<text>photovoltaic</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:36.513306+01:00</created>
+			<updated>2026-12-06T23:42:36.513306+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/topics"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>2</collection_index>
+			<text>wind turbine</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:36.513382+01:00</created>
+			<updated>2026-12-06T23:42:36.513382+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/topics"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>3</collection_index>
+			<text>battery storage</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:36.513452+01:00</created>
+			<updated>2026-12-06T23:42:36.513453+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/topics"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>4</collection_index>
+			<text>DC microgrid</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:36.513521+01:00</created>
+			<updated>2026-12-06T23:42:36.513522+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/topics"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>5</collection_index>
+			<text>concentrated solar power</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:36.513590+01:00</created>
+			<updated>2026-12-06T23:42:36.513590+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/topics"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>6</collection_index>
+			<text>thermoelectric generator</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:36.513664+01:00</created>
+			<updated>2026-12-06T23:42:36.513664+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/topics"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>7</collection_index>
+			<text>reliability</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:36.513729+01:00</created>
+			<updated>2026-12-06T23:42:36.513729+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/topics"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>8</collection_index>
+			<text>field measurements</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:36.513792+01:00</created>
+			<updated>2026-12-06T23:42:36.513793+01:00</updated>
+		</value>
+	</values>
+	<created>2026-12-06T23:42:36.512378+01:00</created>
+	<updated>2026-12-06T23:42:36.512524+01:00</updated>
+</project>

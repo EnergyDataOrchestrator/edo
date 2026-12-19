@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:dc="http://purl.org/dc/elements/1.1/" created="2026-12-06T23:45:49.661341+01:00" required="2.1.0" version="2.5.2">
+	<title>Multiyear microgrid data from a research building in Tsukuba, Japan</title>
+	<description>Abstract  Microgrids comprising renewable energy technologies are often modelled and optimised from a theoretical point of view. Verification of theoretical systems with data of actually implemented systems in the field rarely occurs in an open manner, especially on the intermediate scale of research buildings. To enable modelling of the actual microgrid performance of a research environment, we present a multiyear dataset of a microgrid with solar arrays and a battery. The main energy datasets comprise data per second supplemented by hourly solar irradiation data. These may be combined with data concerning the hourly electricity prices from the main grid and the low-electricity-price periods of national holidays. The level of detail of the data per second in combination with the hourly data in these datasets allows for a comparison to the efficiency and weather-parameter correlation of other renewable energy technologies, as well as forecasting future energy generation and consumption.</description>
+	<catalog dc:uri="https://kit.edu/terms/questions/catalog/pigeon_kit"/>
+	<values>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/additional_rights"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>https://creativecommons.org/licenses/by/4.0</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:49.657190+01:00</created>
+			<updated>2026-12-06T23:45:49.657191+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/creator/name"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>Karina Vink</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:49.656759+01:00</created>
+			<updated>2026-12-06T23:45:49.656759+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/description/text"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>Abstract  Microgrids comprising renewable energy technologies are often modelled and optimised from a theoretical point of view. Verification of theoretical systems with data of actually implemented systems in the field rarely occurs in an open manner, especially on the intermediate scale of research buildings. To enable modelling of the actual microgrid performance of a research environment, we present a multiyear dataset of a microgrid with solar arrays and a battery. The main energy datasets comprise data per second supplemented by hourly solar irradiation data. These may be combined with data concerning the hourly electricity prices from the main grid and the low-electricity-price periods of national holidays. The level of detail of the data per second in combination with the hourly data in these datasets allows for a comparison to the efficiency and weather-parameter correlation of other renewable energy technologies, as well as forecasting future energy generation and consumption.</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:49.656943+01:00</created>
+			<updated>2026-12-06T23:45:49.656943+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/funding_reference/funder_identifier"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>https://helmholtz-metadaten.de/about-hmc</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:49.657323+01:00</created>
+			<updated>2026-12-06T23:45:49.657323+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/funding_reference/funder_name"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>Helmholtz Metadata Collaboration</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:49.657257+01:00</created>
+			<updated>2026-12-06T23:45:49.657258+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/identifier"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>https://doi.org/10.1038/sdata.2019.20</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:49.657485+01:00</created>
+			<updated>2026-12-06T23:45:49.657485+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/publication_year"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>2019</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:49.657045+01:00</created>
+			<updated>2026-12-06T23:45:49.657046+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/publisher"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>Springer Science and Business Media LLC</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:49.657122+01:00</created>
+			<updated>2026-12-06T23:45:49.657122+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/title"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>Abstract  Microgrids comprising renewable energy technologies are often modelled and optimised from a theoretical point of view. Verification of theoretical systems with data of actually implemented systems in the field rarely occurs in an open manner, especially on the intermediate scale of research buildings. To enable modelling of the actual microgrid performance of a research environment, we present a multiyear dataset of a microgrid with solar arrays and a battery. The main energy datasets comprise data per second supplemented by hourly solar irradiation data. These may be combined with data concerning the hourly electricity prices from the main grid and the low-electricity-price periods of national holidays. The level of detail of the data per second in combination with the hourly data in these datasets allows for a comparison to the efficiency and weather-parameter correlation of other renewable energy technologies, as well as forecasting future energy generation and consumption. (Text, published via Springer Science and Business Media LLC, 2019).</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:49.657418+01:00</created>
+			<updated>2026-12-06T23:45:49.657419+01:00</updated>
+		</value>
+	</values>
+	<created>2026-12-06T23:45:49.656134+01:00</created>
+	<updated>2026-12-06T23:45:49.656285+01:00</updated>
+</project>

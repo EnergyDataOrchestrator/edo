@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:dc="http://purl.org/dc/elements/1.1/" created="2026-12-06T23:45:52.435475+01:00" required="2.1.0" version="2.5.2">
+	<title>Data underlying the publication: Sizing batteries for power flow management in distribution grids</title>
+	<description>Includes the following datasets:The IEEE Test Grid Excel file which is read into the Python model to generate the test grid (.xlsx file).Load Patterns used for consumer connections in the Python model, with variable simultaneity (simultaneity % is indicated after the '_' in the file name) (.csv files).A generation pattern file used in the Python model. The file is currently filled with 0's, but can be adapted to test decentral generation effects (.csv file).The final results and data analysis (.xlsm file).&lt;br&gt;Also included is the .py file with the code used to simulate power flows in the grid.&lt;br&gt;This work is supported by Hanze University of Applied Sciences.</description>
+	<catalog dc:uri="https://kit.edu/terms/questions/catalog/pigeon_kit"/>
+	<values>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/additional_rights"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>Creative Commons Attribution 4.0 International</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:52.430323+01:00</created>
+			<updated>2026-12-06T23:45:52.430323+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/creator/name"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>Christian  van Someren</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:52.429200+01:00</created>
+			<updated>2026-12-06T23:45:52.429201+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/description/text"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>Includes the following datasets:The IEEE Test Grid Excel file which is read into the Python model to generate the test grid (.xlsx file).Load Patterns used for consumer connections in the Python model, with variable simultaneity (simultaneity % is indicated after the '_' in the file name) (.csv files).A generation pattern file used in the Python model. The file is currently filled with 0's, but can be adapted to test decentral generation effects (.csv file).The final results and data analysis (.xlsm file).&lt;br&gt;Also included is the .py file with the code used to simulate power flows in the grid.&lt;br&gt;This work is supported by Hanze University of Applied Sciences.</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:52.429431+01:00</created>
+			<updated>2026-12-06T23:45:52.429431+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/funding_reference/funder_identifier"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>https://helmholtz-metadaten.de/about-hmc</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:52.430474+01:00</created>
+			<updated>2026-12-06T23:45:52.430475+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/funding_reference/funder_name"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>Hanze University of Applied Sciences</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:52.430396+01:00</created>
+			<updated>2026-12-06T23:45:52.430396+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/identifier"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>https://doi.org/10.4121/4a9dac6d-dd4e-4dc2-a5ba-72e35d86ac93.v2</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:52.430619+01:00</created>
+			<updated>2026-12-06T23:45:52.430620+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/keyword"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>Energy Storage, Distribution and Supply</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:52.429548+01:00</created>
+			<updated>2026-12-06T23:45:52.429549+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/keyword"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>1</collection_index>
+			<text>Energy</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:52.429638+01:00</created>
+			<updated>2026-12-06T23:45:52.429638+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/keyword"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>2</collection_index>
+			<text>Battery Energy Storage</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:52.429719+01:00</created>
+			<updated>2026-12-06T23:45:52.429720+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/keyword"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>3</collection_index>
+			<text>Distribution Systems</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:52.429801+01:00</created>
+			<updated>2026-12-06T23:45:52.429801+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/keyword"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>4</collection_index>
+			<text>Modelling</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:52.429876+01:00</created>
+			<updated>2026-12-06T23:45:52.429876+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/keyword"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>5</collection_index>
+			<text>Energy Resilience</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:52.429948+01:00</created>
+			<updated>2026-12-06T23:45:52.429949+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/keyword"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>6</collection_index>
+			<text>Power Flow Management</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:52.430026+01:00</created>
+			<updated>2026-12-06T23:45:52.430026+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/keyword"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>7</collection_index>
+			<text>Power Flow Simultaneity</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:52.430100+01:00</created>
+			<updated>2026-12-06T23:45:52.430101+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/publication_year"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>2023</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:52.430174+01:00</created>
+			<updated>2026-12-06T23:45:52.430174+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/publisher"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>4TU.ResearchData</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:52.430245+01:00</created>
+			<updated>2026-12-06T23:45:52.430246+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/radar/title"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>Includes the following datasets:The IEEE Test Grid Excel file which is read into the Python model to generate the test grid (.xlsx file).Load Patterns used for consumer connections in the Python model, with variable simultaneity (simultaneity % is indicated after the '_' in the file name) (.csv files).A generation pattern file used in the Python model. The file is currently filled with 0's, but can be adapted to test decentral generation effects (.csv file).The final results and data analysis (.xlsm file).&lt;br&gt;Also included is the .py file with the code used to simulate power flows in the grid.&lt;br&gt;This work is supported by Hanze University of Applied Sciences. (Dataset, published via 4TU.ResearchData, 2023).</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:45:52.430546+01:00</created>
+			<updated>2026-12-06T23:45:52.430547+01:00</updated>
+		</value>
+	</values>
+	<created>2026-12-06T23:45:52.428501+01:00</created>
+	<updated>2026-12-06T23:45:52.428643+01:00</updated>
+</project>

@@ -1,0 +1,13 @@
+{
+  "orcid-identifier": {"path": "0000-0002-1825-0097"},
+  "person": {
+    "name": {
+      "given-names": {"value": "Josiah"},
+      "family-name": {"value": "Carberry"},
+      "credit-name": {"value": "J. Carberry"}
+    }
+  },
+  "activities-summary": {
+    "employments": {"affiliation-group": []}
+  }
+}

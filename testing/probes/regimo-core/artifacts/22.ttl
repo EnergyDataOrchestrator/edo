@@ -1,0 +1,12 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ns1: <https://w3id.org/edo/terms/> .
+
+<urn:uuid:b5471181-dbe5-5e97-ab26-5e856dfe019c> a ns1:Project ;
+    dcterms:language "eng" ;
+    dcterms:title "maDMP for Open-source quality control routine and multi-year power generation data of 175 PV systems [dublin-core]" ;
+    ns1:dmpId <urn:uuid:b5471181-dbe5-5e97-ab26-5e856dfe019c#b-8a4c64417ab99097> .
+
+<urn:uuid:b5471181-dbe5-5e97-ab26-5e856dfe019c#b-8a4c64417ab99097> a ns1:Identifier ;
+    dcterms:identifier "urn:uuid:b5471181-dbe5-5e97-ab26-5e856dfe019c" ;
+    dcterms:type "urn" .
+

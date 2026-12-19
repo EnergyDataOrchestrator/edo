@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:dc="http://purl.org/dc/elements/1.1/" created="2026-12-06T23:42:23.305454+01:00" required="2.1.0" version="2.5.2">
+	<title>Dataset of distribution transformers for predictive maintenance [dublin-core]</title>
+	<description/>
+	<catalog dc:uri="https://kit.edu/terms/questions/catalog/pigeon_dc"/>
+	<values>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/distribution/access_url"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>https://doi.org/10.1016/j.dib.2021.107454</text>
+			<option/>
+			<file/>
+			<value_type>url</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:23.301896+01:00</created>
+			<updated>2026-12-06T23:42:23.301897+01:00</updated>
+		</value>
+	</values>
+	<created>2026-12-06T23:42:23.301319+01:00</created>
+	<updated>2026-12-06T23:42:23.301456+01:00</updated>
+</project>

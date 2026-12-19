@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:dc="http://purl.org/dc/elements/1.1/" created="2026-12-06T23:42:40.526117+01:00" required="2.1.0" version="2.5.2">
+	<title>Data underlying the publication: Sizing batteries for power flow management in distribution grids [dublin-core]</title>
+	<description>Includes the following datasets:The IEEE Test Grid Excel file which is read into the Python model to generate the test grid (.xlsx file).Load Patterns used for consumer connections in the Python model, with variable simultaneity (simultaneity % is indicated after the '_' in the file name) (.csv files).A generation pattern file used in the Python model. The file is currently filled with 0's, but can be adapted to test decentral generation effects (.csv file).The final results and data analysis (.xlsm file).&lt;br&gt;Also included is the .py file with the code used to simulate power flows in the grid.&lt;br&gt;This work is supported by Hanze University of Applied Sciences.</description>
+	<catalog dc:uri="https://kit.edu/terms/questions/catalog/pigeon_dc"/>
+	<values>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/distribution/access_url"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>https://data.4tu.nl/datasets/4a9dac6d-dd4e-4dc2-a5ba-72e35d86ac93/2</text>
+			<option/>
+			<file/>
+			<value_type>url</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:40.522438+01:00</created>
+			<updated>2026-12-06T23:42:40.522438+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/distribution/title"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>Includes the following datasets:The IEEE Test Grid Excel file which is read into the Python model to generate the test grid (.xlsx file).Load Patterns used for consumer connections in the Python model, with variable simultaneity (simultaneity % is indicated after the '_' in the file name) (.csv files).A generation pattern file used in the Python model. The file is currently filled with 0's, but can be adapted to test decentral generation effects (.csv file).The final results and data analysis (.xlsm file).&lt;br&gt;Also included is the .py file with the code used to simulate power flows in the grid.&lt;br&gt;This work is supported by Hanze University of Applied Sciences. (Dataset, published via 4TU.ResearchData, 2023).</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:40.522616+01:00</created>
+			<updated>2026-12-06T23:42:40.522617+01:00</updated>
+		</value>
+	</values>
+	<created>2026-12-06T23:42:40.521831+01:00</created>
+	<updated>2026-12-06T23:42:40.521982+01:00</updated>
+</project>
