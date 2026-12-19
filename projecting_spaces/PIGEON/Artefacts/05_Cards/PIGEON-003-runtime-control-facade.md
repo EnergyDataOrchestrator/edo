@@ -3,7 +3,7 @@ id: "PIGEON-003 — Runtime Control facade: stack lifecycle behind a RuntimePort
 type: task
 priority: medium
 assignee: "@me"
-status: backlog
+status: done
 epic: "Pigeon steward interface ([[Pigeon Context Map]] §7, Phase 2; facade first)"
 created: 2026-12-19
 tags:
@@ -49,6 +49,9 @@ tags:
 - **Decision (2026-12-19):** Pigeon is out-of-band and runs independently of any EDO part ([[Pigeon Context Map]] §9 decision 4).
 - **Decision (2026-12-19):** REST baseline rules from §9 decision 13 apply to the phase 2 endpoints.
 - Sequencing: start with status/list and the small slice needed by [[PIGEON-007-steward-workflow-first-slice]]; expand as REF-004/REF-006 deliver structured APIs.
+
+## Outcome (2026-12-19)
+- Delivered in `infrastructure/pigeon` at commit `71a4f6f`: `RuntimePort` and typed `RuntimeException` hierarchy; use cases `ListRuntimeComponentsUseCase`, `StartRuntimeComponentUseCase`, `StopRuntimeComponentUseCase`, `RestartRuntimeComponentUseCase`; adapter `PythonBridgeRuntimeAdapter` + `DefaultProcessRunner`/`ProcessRunner`/`ProcessResult`/`ProcessTimeoutException` backed by `resources/runtime/edo_infra_bridge.py` (JSON bridge, no display-string scraping); `RuntimeApiController` (`GET /api/v1/runtime/components`, start/stop/restart). Tests: `RuntimeControlUseCasesTest`, `PythonBridgeRuntimeAdapterTest`, `RuntimeApiIntegrationTest`.
 
 ## Traceability
 - [[Pigeon Context Map]] §2 (context 2 Runtime Control), §6, §7 Phase 2, §9 decisions 4, 5, 13 · [[Pigeon DDD]] §1.4, §3 · [[Steward-Workflow-and-Pigeon]] §2–§3.

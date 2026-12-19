@@ -3,7 +3,7 @@ id: "PIGEON-004 — EDO status & socket observability: read-only, out-of-band mo
 type: task
 priority: medium
 assignee: "@me"
-status: backlog
+status: done
 epic: "Pigeon steward interface ([[Pigeon Context Map]] §7, Phase 2)"
 created: 2026-12-19
 tags:
@@ -45,6 +45,9 @@ tags:
 - **Decision (2026-12-19):** out-of-band operator — reads registries/sync state/evidence, invokes authoritative tooling, joins no bus, runs independently of any EDO part ([[Pigeon Context Map]] §9 decision 4).
 - **Decision (2026-12-19):** Pigeon draws on EDO's communication model vocabulary (Socket, Registration, Verdict, Dry-run, Notification) without duplicating the model ([[Pigeon Context Map]] §4, [[Pigeon DDD]] §2).
 - Never recompute transformation/verification semantics in Pigeon; display verdicts as evidence and link their source.
+
+## Outcome (2026-12-19)
+- Delivered in `infrastructure/pigeon` at commit `71a4f6f`: read-only ports `StatusObservationPort` and `SocketUxProbePort`; use cases `GetEdoStatusUseCase`, `ListSocketsUseCase`, `StatusReads`; adapters `FileStatusObservationAdapter` (file/registry snapshot) and `HttpSocketUxProbeAdapter`; `StatusApiController` (`GET /api/v1/status`); domain snapshots (`EdoStatusSnapshot`, `SocketsSnapshot`, `RegistrySnapshot`, `SyncStateSnapshot`, `SocketSpecification`, `SocketStatus`, `SocketUxStatus`, `EvidenceEntry/Snapshot`, `TopicDefinition/Reference/Route`, `SyncedProject`, `VariantPreview`, `VariantsSnapshot`); fixtures under `src/test/resources/status/`. No Kafka/bus membership in Pigeon. Tests: `StatusUseCasesTest`, `FileStatusObservationAdapterTest`, `HttpSocketUxProbeAdapterTest`, `StatusApiIntegrationTest`, `StatusApiDegradedIntegrationTest`, `EdoStatusViewTest`.
 
 ## Traceability
 - [[Pigeon Context Map]] §2 (contexts 2, 3), §4 (glossary), §6, §7 Phase 2, §9 decision 4 · [[Pigeon DDD]] §1.4, §3 · [[Steward-Workflow-and-Pigeon]] §3.

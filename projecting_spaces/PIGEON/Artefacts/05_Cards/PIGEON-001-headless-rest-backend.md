@@ -3,7 +3,7 @@ id: "PIGEON-001 — Headless REST backend: wire PigeonServerApplication as the c
 type: task
 priority: high
 assignee: "@me"
-status: backlog
+status: done
 epic: "Pigeon steward interface ([[Pigeon Context Map]] §7, Phase 1)"
 created: 2026-12-19
 tags:
@@ -58,6 +58,9 @@ tags:
 - Design details closed by [[Pigeon Context Map]] §9 decision 13 (surface, auth, CORS, port, launcher).
 - Coordinate with [[PIGEON-002-config-credentials-hygiene]] for RDMO/OEP/NovaCrate configuration and legacy retirement.
 - Never copy the hardcoded RDMO token from `application.properties` into documentation, tests or commits.
+
+## Outcome (2026-12-19)
+- Delivered in `infrastructure/pigeon` at commit `71a4f6f` (`feat(pigeon): implement Phase 1-2 cards PIGEON-001..005`, 286 offline tests green): Maven profile `headless` launching `edu.kit.iai.infrastructure.PigeonServerApplication`; `spring.main.web-application-type` pinned per launch (desktop stays `NONE`); `pigeon.api.{host,port,token,cors-origins}` with defaults `127.0.0.1` / `8091`; REST controllers under `presentation/rest/` (`HealthController`, `ProjectApiController`, `RuntimeApiController`, `StatusApiController`, `ExporterApiController`, `VariantApiController`) plus `ApiAuthFilter`, `ApiExceptionHandler`, `ApiProblems`, `ApiWebConfiguration`; `docs/openapi.yaml`. Tests include `HeadlessServerHttpTest`, `RestApiIntegrationTest`, `RestApiLoopbackWithoutTokenTest`, `WebApplicationTypeTest`.
 
 ## Traceability
 - [[Pigeon Context Map]] §2 row 7, §6 row 7, §7 Phase 1, §9 decisions 4 & 9 · [[Pigeon DDD]] §1.2 (composition root), §1.4 (headless gap), §2 (advantage 2) · `projecting_spaces/PIGEON/README.md` decisions 2 & 7.

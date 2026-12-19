@@ -52,7 +52,8 @@ graph TD
 - **Low-level journey:** steps 01–11, one measurement series (the Weatherstation example).
 - **High-level journey:** step 12 repeats 01–11 for a project application (high-level DMP).
 - **Journey** = one traversal for one concrete project. Two journeys of the same workflow run side by side.
-- **Journey record (decided 2026-12-19):** a Journey is recorded as vault notes under `projecting_spaces/EDO/Artefacts/07_Fragments/00_reporting/` (see its README); Pigeon stays out-of-band and works without socket-ux or any other EDO part.
+- **Journey record (decided 2026-12-19):** a Journey is recorded as vault notes under `projecting_spaces/EDO/Artefacts/07_Fragments/00_reporting/` (see its README); the exact writer specification is [[Journey-Note-Shape]]. Pigeon stays out-of-band and works without socket-ux or any other EDO part.
+- **Acceptance runbooks:** Robot Framework is an optional runbook/acceptance layer, never the workflow state machine; first server-independent tranches R1–R3 (fragments 02 offline, 04/05, 06/07 legacy + 09) are in [[Robot-Runbooks-and-Pigeon]].
 
 ---
 
@@ -87,7 +88,7 @@ A step is not "done" by showing a button. For each step, Pigeon's capability mus
 2. **Show the artefacts and evidence at known paths.** Every step names its deliverables and where they live — vault note path, schema path, transformation key, generated crate path, verify verdict. The view links to them.
 3. **Do the action through a port, or invoke the authoritative CLI.** Pigeon never duplicates domain logic. **Facade first** (decided 2026-12-19): either a capability context exposes a port/use case, or the step invokes `edo-infra` / `fuseki-proto` / `rdmo-steward` as the authority and presents its result. CLI-to-library conversions are tracked in [[REF-004-edo-infra-as-library]], [[REF-005-rdmo-steward-as-library]], [[REF-006-fuseki-proto-as-library]]; exporter install/remove authority is `rdmo-steward exporters`.
 4. **Record evidence.** A step's outcome is traceable: a verify verdict, a round-trip crate, a parity result, a generated report. Evidence is what a gate checks later.
-5. **Support both journey levels.** A `Journey` is parameterised by level (low-level measurement series vs high-level project application); the same step catalogue runs twice with distinct artefacts. Step 12 instantiates the second journey. A Journey is recorded as vault notes under `projecting_spaces/EDO/Artefacts/07_Fragments/00_reporting/` (decided 2026-12-19).
+5. **Support both journey levels.** A `Journey` is parameterised by level (low-level measurement series vs high-level project application); the same step catalogue runs twice with distinct artefacts. Step 12 instantiates the second journey. A Journey is recorded as vault notes under `projecting_spaces/EDO/Artefacts/07_Fragments/00_reporting/` (decided 2026-12-19; writer spec [[Journey-Note-Shape]]).
 6. **Stay out-of-band and independent.** Pigeon is an out-of-band operator: no bus membership, reads registries/sync state/verdict evidence, invokes authoritative tooling. It runs without socket-ux or any other EDO part; socket-ux is the UX bridge and its Questionary Wizard is embedded in Pigeon as an embedded UI when socket-ux is present (decided 2026-12-19).
 
 ### Non-goals
@@ -111,7 +112,7 @@ Start with an end-to-end path the code can already reach, so the Steward Workflo
 5. Then add **06/07** as dry-run/verify views (logic exists in `rdmo-steward`), **08** linkage, **03** SMS, and **04/05** model views.
 6. Finally instantiate **step 12** as a second journey once the low-level journey runs end to end.
 
-Cross-cutting from the first day: step state derived from artefacts/evidence, the "show state + reason" panel (every later step reuses it), and recording the Journey as vault notes under `projecting_spaces/EDO/Artefacts/07_Fragments/00_reporting/` (decided 2026-12-19).
+Cross-cutting from the first day: step state derived from artefacts/evidence, the "show state + reason" panel (every later step reuses it), and recording the Journey as vault notes under `projecting_spaces/EDO/Artefacts/07_Fragments/00_reporting/` (decided 2026-12-19; writer spec [[Journey-Note-Shape]]). For step evidence, the server-independent Robot runbook tranches in [[Robot-Runbooks-and-Pigeon]] can be used without the stack running.
 
 ---
 

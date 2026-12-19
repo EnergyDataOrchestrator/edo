@@ -3,7 +3,7 @@ id: "PIGEON-005 — Exporter & Questionary Admin facade: single authority via rd
 type: task
 priority: medium
 assignee: "@me"
-status: backlog
+status: done
 epic: "Pigeon steward interface ([[Pigeon Context Map]] §7, Phase 2; facade first)"
 created: 2026-12-19
 tags:
@@ -53,6 +53,9 @@ tags:
 - **Decision (2026-12-19):** facade first; CLI→library conversions tracked in [[REF-004-edo-infra-as-library]], [[REF-005-rdmo-steward-as-library]] ([[Pigeon Context Map]] §7 Phase 2, §9 decision 5).
 - **Decision (2026-12-19):** Questionary Wizard lives on socket-ux; Pigeon embeds it only when socket-ux is present ([[Pigeon Context Map]] §9 decisions 7 & 10).
 - **Decision (2026-12-19):** Pigeon is out-of-band and independent of any EDO part ([[Pigeon Context Map]] §9 decision 4).
+
+## Outcome (2026-12-19)
+- Delivered in `infrastructure/pigeon` at commit `71a4f6f`: `ExporterAdminPort` + typed `ExporterAdminException` hierarchy; use cases `ListExportersUseCase`, `InstallExporterUseCase`, `RemoveExporterUseCase`, `VerifyExporterUseCase`, `ListVariantsUseCase`, `PreviewVariantUseCase`, `SeedProjectUseCase`, `DropInUseCase`; adapter `PythonBridgeExporterAdminAdapter` backed by `resources/exporters/rdmo_steward_bridge.py`; `ExporterApiController` (`GET /api/v1/exporters`, `POST /api/v1/exporters/{id}/install|remove`) and `VariantApiController` (`GET /api/v1/variants`, `GET /api/v1/variants/{id}/preview`); desktop `ExporterAdminPanelModel`, `ExporterAdminView`, `ExporterAdminDialog`, `LucideIconLoader` with `resources/icons/lucide/` and its `README.md`; Questionary Wizard UX left on socket-ux (not implemented here). Tests: `ExporterAdminUseCasesTest`, `PythonBridgeExporterAdminAdapterTest`, `ExporterApiIntegrationTest`, `VariantApiIntegrationTest`, `ExporterAdminPanelModelTest`, `ExporterAdminViewTest`, `LucideIconLoaderTest`.
 
 ## Traceability
 - [[Pigeon Context Map]] §2 (context 3 Exporter & Questionary Admin, context 4 Project Capture), §5 (step 02), §6, §7 Phase 2, §9 decisions 3, 4, 5, 7, 10 · [[Pigeon DDD]] §1.4, §3 · [[Steward-Workflow-and-Pigeon]] §2–§3.

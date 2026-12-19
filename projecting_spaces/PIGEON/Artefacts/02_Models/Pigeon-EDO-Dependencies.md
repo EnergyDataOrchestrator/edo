@@ -220,14 +220,16 @@ The user asked whether a workflow sequencer (Robot Framework) should be used. Re
   steward-readable runbook per step/journey (Process/RequestsLibrary/custom keywords),
   producing reports as evidence. Use it when human-readable runbooks and CI acceptance
   matter; plain Python/pytest covers library-level sequencing. Pin the version and keep
-  keywords thin.
+  keywords thin. The concrete first server-independent runbook tranches (R1–R3), deferred
+  tranches and layout are in [[Robot-Runbooks-and-Pigeon]].
 
 ---
 
 ## 8 · Traceability
 
 - **Strategic design:** [[Pigeon Context Map]] §2, §5, §6, §7, §9 · [[Pigeon DDD]] ·
-  [[Steward-Workflow-and-Pigeon]] §2–§4, §6.
+  [[Steward-Workflow-and-Pigeon]] §2–§4, §6 · [[Journey-Note-Shape]] ·
+  [[Robot-Runbooks-and-Pigeon]].
 - **EDO side:** [[00_Index]] · fragments 01–12 ·
   `projecting_spaces/EDO/Artefacts/07_Fragments/00_reporting/2026-12-18_2140_Machbarkeitsstudie-Realisationsstand.md`
   · [[Pigeon-to-regimo-usability-plan]] · `schema/transformations/README.md` ·

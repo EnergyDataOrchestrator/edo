@@ -35,6 +35,12 @@ between the two without reorganisation.
 4. [[Pigeon-EDO-Dependencies]] — what Pigeon needs from EDO per workflow step (01–12):
    verified state, gaps/failures, cross-cutting dependencies, EDO-side cards REF-007..010,
    report corrections and the workflow-sequencing recommendation.
+5. [[Journey-Note-Shape]] — implementation-ready writer specification for a Journey note
+   (file name, metadata, section order, golden example, renderer obligations) refining
+   [[Pigeon Context Map]] §9 decision 12.
+6. [[Robot-Runbooks-and-Pigeon]] — the workflow-sequencing recommendation made concrete:
+   Robot Framework as an acceptance/runbook layer (never the state machine), the first three
+   server-independent tranches R1–R3, deferred tranches and layout.
 
 Related EDO documents: [[Context Map]] · [[DDD]] · [[00_Index]] ·
 [[Pigeon-to-regimo-usability-plan]].
@@ -55,7 +61,7 @@ Full record and open questions: [[Pigeon Context Map]] §9.
 | 6 | **NovaCrate integration:** embedded WebView; edits return to the crate over NovaCrate's iFrame interface. |
 | 7 | **REST backend scope approved:** Pigeon gets a headless REST backend as a first-class API for other clients (same use cases as the desktop shell); `mvn spring-boot:run` becomes the future headless API after wiring and fixing the `8081` port conflict. |
 | 8 | **Vault folder:** `projecting_spaces/PIGEON` accepted. |
-| 9 | **Journey record shape:** one note `YYYY-MM-DD_HHMM_Journey-<LL\|HL>-<slug>.md` under `projecting_spaces/EDO/Artefacts/07_Fragments/00_reporting/`, report conventions, monochrome legend; details in [[Pigeon Context Map]] §9 decision 12. |
+| 9 | **Journey record shape:** one note `YYYY-MM-DD_HHMM_Journey-<LL\|HL>-<slug>.md` under `projecting_spaces/EDO/Artefacts/07_Fragments/00_reporting/`, report conventions, monochrome legend; details in [[Pigeon Context Map]] §9 decision 12 and [[Journey-Note-Shape]]. |
 | 10 | **REST API baseline:** `/api/v1` (health, projects, crate, publish), bearer token `PIGEON_API_TOKEN` (health exempt), loopback bind by default, configurable CORS, port `8091`, Maven profile `headless`; details in [[Pigeon Context Map]] §9 decision 13. |
 | 11 | **Open:** none at strategic level; Phase 3 workflow details remain in [[Steward-Workflow-and-Pigeon]] §6. |
 
@@ -68,9 +74,11 @@ projecting_spaces/PIGEON/
 │   ├── 02_Models/
 │   │   ├── Pigeon Context Map.md  ← DDD strategic design (Phase 0)
 │   │   ├── Pigeon DDD.md          ← DDD conformance: evidence, gaps, advantages
-│   │   └── Pigeon-EDO-Dependencies.md ← Pigeon needs per step + EDO gap cards
+│   │   ├── Pigeon-EDO-Dependencies.md ← Pigeon needs per step + EDO gap cards
+│   │   └── Journey-Note-Shape.md  ← writer spec for the Journey note (decision 12)
 │   ├── 03_Methods/
-│   │   └── Steward-Workflow-and-Pigeon.md
+│   │   ├── Steward-Workflow-and-Pigeon.md
+│   │   └── Robot-Runbooks-and-Pigeon.md ← Robot runbook tranches R1–R3
 │   ├── 04_Instantiations/
 │   ├── 05_Cards/
 │   ├── 06_Tasks/
@@ -106,6 +114,7 @@ projecting_spaces/PIGEON/
 | **DDD conformance note** | Done — [[Pigeon DDD]] (verified against code at `ffc4058`, gaps listed). |
 | **Steward workflow mapping** | Done — [[Steward-Workflow-and-Pigeon]] (steps 01–12). |
 | **Code reality** | Pigeon's Java code implements fetch RDMO project → map to RO-Crate → edit JSON → publish to OEP, and in commit `71a4f6f` the Phase 1–2 cards (PIGEON-001..005): headless REST backend, config hygiene, Runtime Control facade, EDO status/socket observability and exporter/questionary administration behind ports. Steward Workflow (PIGEON-006..009) is **target**; the authoritative work stays in `infrastructure/edo_infra`, `rdmo-steward` and `fuseki-proto`. |
+| **Journey note & runbooks** | Writer spec [[Journey-Note-Shape]] and Robot runbook decision [[Robot-Runbooks-and-Pigeon]] (first tranches R1–R3, server-independent) written 2026-12-19. |
 | **Cards and design closed** | Phase 0 design closed 2026-12-19; Phase 1–3 cards written ([[PIGEON-001-headless-rest-backend]] … [[PIGEON-009-embedded-questionary-wizard]]). Phase 1–2 cards PIGEON-001..005 are implemented in `infrastructure/pigeon` commit `71a4f6f` (local, ahead of `origin/main`); Phase 3 cards PIGEON-006..009 are backlog. EDO-side dependencies and gap cards: [[Pigeon-EDO-Dependencies]]. |
 
 ---

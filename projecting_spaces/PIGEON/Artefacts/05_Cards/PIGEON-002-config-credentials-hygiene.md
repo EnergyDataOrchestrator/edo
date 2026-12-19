@@ -3,7 +3,7 @@ id: "PIGEON-002 — Config, credentials & boundary hygiene: truthful configurati
 type: task
 priority: high
 assignee: "@me"
-status: backlog
+status: done
 epic: "Pigeon steward interface ([[Pigeon Context Map]] §7, Phase 1)"
 created: 2026-12-19
 tags:
@@ -51,6 +51,9 @@ tags:
 - **Boundary with [[PIGEON-001-headless-rest-backend]]:** REST-facing config (API port/host, API token, CORS, web application type, Maven profile `headless`) belongs to PIGEON-001; RDMO/OEP/NovaCrate configuration and legacy retirement belong here.
 - **Decision (2026-12-19):** Pigeon is an out-of-band operator and runs independently of any other EDO part ([[Pigeon Context Map]] §9 decision 4); configuration must not create startup dependencies on EDO services.
 - **Decision (2026-12-19):** NovaCrate integration is an embedded WebView with edits returned over NovaCrate's iFrame interface ([[Pigeon Context Map]] §9 decision 8); the URL wiring is prepared here, the iFrame round-trip is Phase 4.
+
+## Outcome (2026-12-19)
+- Delivered in `infrastructure/pigeon` at commit `71a4f6f`: `.env.example` added and `.env`/`.env.local`/`.env.*.local` gitignored; all environment-specific values exposed via `${...}` placeholders in `application.properties` (RDMO base URL/token, OEP URL/token, NovaCrate URL); the legacy `service/` package and `model/CrateProject` removed; `docs/interfaces.md` marked historical; `docs/openapi.yaml` added; mapper/serializer/validator/adapter/client tests (`RdmoProjectMapperTest`, `RoCrateSerializerTest`, `RoCrateValidatorTest`, `RoCrateMapperTest`, `RdmoApiClientTest`, `OpenEnergyPlatformClientTest`, `FetchProjectsUseCaseTest`).
 
 ## Traceability
 - [[Pigeon Context Map]] §6 (rows Project Capture, RO-Crate Curation, Desktop Shell, Config & Credentials), §7 Phase 1, §9 decisions 4 & 8 · [[Pigeon DDD]] §1.4 (config hygiene, legacy `service/`, `CrateProject`, docs).
