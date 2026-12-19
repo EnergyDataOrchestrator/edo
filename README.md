@@ -1,43 +1,46 @@
 # edo
-An Ontology-Aware Energy Data Orchestrator. A microservice-based framework for intelligent energy system integration
-via Kafka. Developed at Karlsruhe Institute of Technology (KIT).
+An Ontology-Aware Energy Data Orchestrator — the **semantic layer that lets knowledge flow** between research-software
+components and human users in the energy domain. External systems are wired to EDO through **sockets**; every socket
+speaks the **regimo** interlingua via declarative **linkml-map transformations**; the bus (Kafka) carries
+**Notifications** between **publishers and subscribers** — services and humans alike. Developed at Karlsruhe
+Institute of Technology (KIT).
 
-`edo` is the **umbrella repository** of the ecosystem. It does not contain all component code itself; components are
-pinned as a **Git submodule** at a specific commit (ontology, core, socket-rdmo, infrastructure, vue-frontend) or
-tracked directly in this repository (e.g. the `socket-ux`, `socket-founder`, `socket-instrument`,
-`socket-publication`, `socket-publisher` sockets, `components/utils`, `qt-frontend`). Submodules keep ontology
-definitions, infrastructure (Kafka) and functional microservices decoupled, with independent histories and release
-cycles, while still being easy to orchestrate together.
+`edo` is the **umbrella repository** of the ecosystem. EDO is modelled as a set of **bounded contexts** (see
+[Context Map](projecting_spaces/EDO/Artefacts/02_Models/Context%20Map.md) and
+[DDD](projecting_spaces/EDO/Artefacts/02_Models/DDD.md)); their code is either pinned here as a **Git submodule** at
+a specific commit (ontology, core, socket-rdmo, infrastructure, vue-frontend) or tracked directly in this repository
+(e.g. the `socket-ux`, `socket-founder`, `socket-instrument`, `socket-publication`, `socket-publisher` sockets,
+`components/utils`, `qt-frontend`). Submodules keep the bounded contexts decoupled, with independent histories and
+release cycles, while still being easy to orchestrate together.
 
 ## Project Structure
 
 ```orga
 edo/                                    ← umbrella repo  (git@github.com:EnergyDataOrchestrator/edo.git)
-├── core/                               ← submodule: regimo-core
+├── core/                               ← submodule: regimo-core (Communication Model pub/sub registry, Socket framework, aggregates, Projection & Persistence)
 ├── schema/                             ← tracked in edo (model taxonomy: source → pivot → target)
-│   ├── source_models/                  ←   source models (pigeon, sms, …)
+│   ├── source_models/                  ←   source models (pigeon variants, sms) — Questionary Capture
 │   ├── rdmo_model/                     ←   pivot model (RDMO attribute tree)
-│   ├── target_models/                  ←   target models (madmp, regimo)
-│   ├── transformations/                ←   linkml-map transformations
+│   ├── target_models/                  ←   target models (maDMP, regimo interlingua — published language)
+│   ├── transformations/                ← Transformation & Mapping (linkml-map specs: <source>__to__<target>)
 │   ├── crating/                        ←   RO-Crate profiles/templates
-│   └── ontology/                       ← submodule: regimo-ontology (socket ontologies + metadata)
+│   └── ontology/                       ← submodule: regimo-ontology (regimo Ontology context: socket ontologies + metadata)
 ├── components/
-│   ├── socket-rdmo/                    ← submodule: socket-rdmo
-│   ├── socket-ux/                      ← tracked in edo (API socket for the vue-frontend)
+│   ├── socket-rdmo/                    ← submodule: socket-rdmo (Socket / ACL, Questionary Capture, DMP Notification export)
+│   ├── socket-ux/                      ← tracked in edo (human socket: Facade + Questionary Wizard API for the vue-frontend)
 │   ├── socket-founder/                 ← tracked in edo (ROR funder enrichment socket)
 │   ├── socket-instrument/              ← tracked in edo (PIDINST instrument enrichment socket)
 │   ├── socket-publication/             ← tracked in edo (DOI/DataCite enrichment socket)
 │   ├── socket-publisher/               ← tracked in edo (ORCID/ROR enrichment socket)
-│   └── utils/                          ← tracked in edo (helper scripts)
-├── infrastructure/                     ← submodule: regimo-infrastructure (Kafka config, fuseki-proto graph DB, Servers/rdmo-app dev instance)
+│   └── utils/                          ← tracked in edo (Release Tooling)
+├── infrastructure/                     ← submodule: regimo-infrastructure (bus transport plumbing, Fuseki graph store, RDMO dev instance)
 ├── frontend/
-│   ├── vue-frontend/                   ← submodule: vue-frontend
+│   ├── vue-frontend/                   ← submodule: vue-frontend (UI for the human socket)
 │   └── qt-frontend/                    ← tracked in edo (Qt desktop client)
 ├── testing/                            ← tracked in edo (canonical fixtures: rdmo, madmp, pidinst, doi, sms, ro-crate)
-├── projecting_spaces/                  ← tracked in edo (research docs: cards CF1–CF4, fragments, artefacts)
-├── docker-compose.yml                  ← full runtime stack: Kafka + Zookeeper (bus layer),
-│                                         Schema Registry, socket-ux, socket-instrument, NovaCrate,
-│                                         bus-view, regimo-core trigger/recorder (semantic layer)
+├── projecting_spaces/                  ← tracked in edo (research docs incl. 02_Models: Context Map, DDD.md, Abstract Model Trees)
+├── docker-compose.yml                  ← full runtime stack: Kafka + Zookeeper (bus transport), Schema Registry (transport plumbing),
+│                                         socket-ux, socket-instrument, NovaCrate, bus-view, regimo-core trigger/recorder
 ├── pyproject.toml / uv.lock            ← shared Python tooling (linkml, linkml-map, regimo-core, fuseki-proto-tool, …)
 ├── LICENSE
 └── .gitmodules                         ← submodule paths and URLs
@@ -47,32 +50,50 @@ edo/                                    ← umbrella repo  (git@github.com:Energ
 > (2026-11-22); the research cards in `projecting_spaces/` still reference the old path
 > in their dated activity logs — that is intentional history, not a stale link.
 
-| Path | Repository | Category | Purpose |
+| Path | Repository | Subdomain / bounded context | Purpose |
 | :--- | :--- | :--- | :--- |
-| `core/` | `EnergyDataOrchestrator/regimo-core` | **Core** | Base abstractions and internal libraries: Kafka producer/consumer patterns, socket base classes, the 6-header message contract, telemetry, and the RDMO→Fuseki sync engine. |
-| `schema/` | *this repo* (submodule `schema/ontology/` → `EnergyDataOrchestrator/regimo-ontology`) | **Schema** | Model taxonomy `source → pivot → target`: `source_models/`, `rdmo_model/`, `target_models/` (maDMP, regimo), `transformations/`, `crating/`; see `schema/README.md`. The `schema/ontology/` submodule holds the socket ontologies and the historical ontology metadata. |
-| `components/socket-rdmo/` | `EnergyDataOrchestrator/socket-rdmo` | **Logic** | Bridge socket between the energy bus and RDMO: maDMP export plugin, semantic mapping of energy data to RDM metadata. |
-| `components/socket-<unit>/` | *this repo* | **Logic** | Further microservices ("sockets") tracked directly in `edo` (`socket-ux`, `socket-founder`, `socket-instrument`, `socket-publication`, `socket-publisher`) handling specific energy data tasks. |
-| `infrastructure/` | `EnergyDataOrchestrator/regimo-infrastructure` | **Ops** | Kafka configuration, Zookeeper setups, the Fuseki graph-database stack (`fuseki-proto/`), and the local RDMO dev instance (`Servers/rdmo-app`). |
-| `frontend/vue-frontend/` | `EnergyDataOrchestrator/vue-frontend` | **UI** | Web frontend. |
-| `components/socket-ux/`, `frontend/qt-frontend/`, `components/utils/`, `testing/`, `schema/` (outside `ontology/`), `projecting_spaces/`, `docker-compose.yml` | *this repo* | — | Code, fixtures and configuration that belongs to `edo` itself. |
+| `core/` | `EnergyDataOrchestrator/regimo-core` | **Core** · Communication Model · Socket Framework · Projection & Persistence | Shared kernel and engine: Kafka producer/consumer patterns, the `MessageHeader` contract, the **pub/sub registry** (`core/src/regimo_core/registry.py`), the **Socket framework** (`socket.py`: identity + ingest/emit maps), the aggregates (`Transformation`, `Socket`, `Notification`, `Record`), telemetry, and the RDMO→Fuseki sync engine. |
+| `schema/` | *this repo* (submodule `schema/ontology/` → `EnergyDataOrchestrator/regimo-ontology`) | **Core** · regimo Ontology · Transformation & Mapping · Questionary Capture models | Model taxonomy `source → pivot → target`: `source_models/` (pigeon variants, sms), `rdmo_model/` (pivot), `target_models/` (maDMP, **regimo** interlingua — the published language), `transformations/` (`<source>__to__<target>` linkml-map specs, the unit of mapping logic), `crating/`; see `schema/README.md`. The `schema/ontology/` submodule holds the socket ontologies and historical metadata of the regimo Ontology context. |
+| `components/socket-rdmo/` | `EnergyDataOrchestrator/socket-rdmo` | **Supporting** · Questionary Capture · Notifications · Socket (ACL) | Socket wiring RDMO to the bus as an anti-corruption layer: `rdmo-steward` (questionary/catalog management, transformation board) and the maDMP exporter (DMP Notification export plugin). |
+| `components/socket-<unit>/` | *this repo* | **Supporting** · Individual sockets (ACLs) | Ontology-aware, bidirectional sockets tracked directly in `edo` (`socket-ux`, `socket-founder`, `socket-instrument`, `socket-publication`, `socket-publisher`); each declares an **ingest map** (foreign model → regimo) and **emit map** (regimo → foreign / event → remote procedure). |
+| `infrastructure/` | `EnergyDataOrchestrator/regimo-infrastructure` | **Generic** · Instance Administration · bus transport mechanics · Projection & Persistence (graph store) | Kafka configuration, Zookeeper setups, the Fuseki graph-database stack (`fuseki-proto/`), and the local RDMO dev instance (`Servers/rdmo-app`); `edo-infra` is the Instance Administration CLI. |
+| `frontend/vue-frontend/` | `EnergyDataOrchestrator/vue-frontend` | **Supporting** · socket-ux / UI | Web frontend — the UI side of the human socket `socket-ux`. |
+| `frontend/qt-frontend/`, `components/utils/`, `testing/`, `schema/` (outside `ontology/`), `projecting_spaces/`, `docker-compose.yml` | *this repo* | — | Code, fixtures and configuration that belongs to `edo` itself (`components/utils` = Release Tooling). |
 
 > **Rule of thumb:** code inside a submodule directory belongs to *that component's repository* and is committed
 > there. `edo` only records *which commit* of each component is used.
 
 ### Architecture
-- **Core & Semantic Definitions.** Since the components are "ontology aware", the semantic models in `schema/`
-  (`source_models/` → `rdmo_model/` → `target_models/`) are the single source of truth; generated class libraries
-  (LinkML models, Pydantic models, Java POJOs) are consumed by the sockets. `regimo-core` provides the shared bus
-  logic and socket interfaces.
-- **Sockets.** Microservices are named `socket-<functional-unit>` and either live in their own repository (currently
+
+EDO is modelled as a set of **bounded contexts** speaking one **published language** (`regimo`) through a shared
+**Communication Model**; the strategic design and the **ubiquitous language** are documented in
+`projecting_spaces/EDO/Artefacts/02_Models/Context Map.md` and `DDD.md`.
+
+- **Core — regimo interlingua & Transformation & Mapping.** Since EDO is ontology-aware, every socket translates
+  through the **regimo** interlingua (`schema/target_models/regimo/`) using declarative **linkml-map
+  transformations** (`schema/transformations/<source>__to__<target>/`, the unit of mapping logic). The models in
+  `schema/` follow the taxonomy `source → pivot → target` (`source_models/` → `rdmo_model/` → `target_models/`).
+  Generated class libraries (LinkML models, Pydantic models, Java POJOs) are consumed by the sockets.
+- **Sockets.** A **socket** is an ontology-aware, bidirectional adapter wiring an external knowledge source/sink to
+  EDO: inbound it **enriches**/normalises a foreign model into regimo via its **ingest map** (the anti-corruption
+  layer); outbound it reacts to bus **events** and drives remote procedures on the external system via its **emit
+  map**. Sockets are named `socket-<functional-unit>` and either live in their own repository (currently
   `socket-rdmo`, pinned as a submodule) or are tracked directly in `edo` (e.g. `socket-ux`, `socket-founder`,
-  `socket-instrument`, `socket-publication`, `socket-publisher`). Planned: a `socket-template` repository with the
-  Kafka connection logic and ontology parsing as boilerplate for new components.
-- **Kafka Bus Integration.** Planned: a shared "Regimo-Bus-Adapter" library (hosted via GitHub Packages) as a
-  dependency of every socket to handle standardised ontology-metadata headers and schema-based (de)serialisation.
-- **Infrastructure & Orchestration.** Docker Compose defines how the Kafka bus and the sockets are wired together;
-  planned: Kubernetes/Helm and centralised documentation (MkDocs/Sphinx on GitHub Pages).
+  `socket-instrument`, `socket-publication`, `socket-publisher`). `socket-ux` is the **human socket** — the user
+  interface's participant in the Communication Model; the **Facade** is its read-only projection over published
+  **Records**. Planned: a `socket-template` repository with the Kafka connection logic and ontology parsing as
+  boilerplate for new sockets.
+- **Communication Model & bus.** The **Communication Model** is the registry of **publishers and subscribers** on
+  the bus — the model of who talks to whom about what (`core/src/regimo_core/registry.py`, the pub/sub registry).
+  The bus carries **Notifications** (transportable collections of **Statements** expressed in regimo terms — a
+  **DMP** is one of them) emitted in response to **Events**; a consumed Notification's Statements become **Records**
+  persisted in the graph store. The `MessageHeader` contract is the shared kernel; the Confluent **Schema Registry**
+  is transport-level payload (de)serialisation/versioning, **not** the Communication Model. Planned: a shared
+  "Regimo-Bus-Adapter" library (hosted via GitHub Packages) as a dependency of every socket to handle standardised
+  ontology-metadata headers and schema-based (de)serialisation.
+- **Infrastructure & Orchestration.** Docker Compose defines how the bus and the sockets are wired together; the
+  **graph store** (`fuseki-proto`, Projection & Persistence) and **Instance Administration** (`edo-infra`) are
+  generic subdomains. Planned: Kubernetes/Helm and centralised documentation (MkDocs/Sphinx on GitHub Pages).
 
 ## Getting Started
 
@@ -108,17 +129,17 @@ cd infrastructure/Servers/rdmo-app && source env/bin/activate && python manage.p
 uv run edo-infra install-exporter
 ```
 
-Running the semantic layer components **from source** instead of the compose
+Running the semantic-layer sockets/UI **from source** instead of the compose
 stack (useful while developing them):
 
 ```bash
-# socket-ux API (http://localhost:8090)
+# socket-ux API — the human socket (http://localhost:8090)
 cd components/socket-ux
 uv venv .venv && uv pip install --python .venv/bin/python -e ".[test]"
 .venv/bin/uvicorn socket_ux.api:app --port 8090 --reload
 
-# vue-frontend dev server (http://localhost:5173; proxies /ux → :8090,
-# /bus → :8090, /api → :8484 RDMO, /schema-registry → :8081)
+# vue-frontend dev server — UI for the human socket (http://localhost:5173;
+# proxies /ux → :8090, /bus → :8090, /api → :8484 RDMO, /schema-registry → :8081)
 cd frontend/vue-frontend
 pnpm install && pnpm dev
 ```
@@ -245,11 +266,11 @@ still work but are deprecated. Run commands from the repo root via `uv run <comm
 
 | Command | Component | What it drives |
 | :--- | :--- | :--- |
-| `rdmo-steward` | `components/socket-rdmo/rdmo-steward` | RDMO questionary management + transformation registry; `rdmo-steward tui` = the interactive Textual app (legacy alias `rdmo-steward-tui` still works, deprecated) |
-| `edo-infra` | `infrastructure/edo_infra` | instance administration CLI (install datapackage, questionaries, projects; admin TUI views) |
-| `regimo-core` | `core` | internal engine CLI: RDMO→Fuseki sync (`sync`), bus consumption (`consume`), PID request/record (`pid-request`, `pid-record`) |
-| `rel-status` | `components/utils` | release-train status collector + guarded release; `rel-status tui` = the interactive app (legacy alias `rel-status-tui` still works, deprecated) |
-| `fuseki-proto` | `infrastructure/fuseki-proto/tool` | Fuseki prototype maintenance (`start`, `stop`, `restart`, `status`, `ping`, `load`, `backup`, `list-backups`, `restore`, `wipe`) |
+| `rdmo-steward` | `components/socket-rdmo/rdmo-steward` | Questionary Capture: RDMO catalog/questionary management + transformation board; `rdmo-steward tui` = the interactive Textual app (legacy alias `rdmo-steward-tui` still works, deprecated) |
+| `edo-infra` | `infrastructure/edo_infra` | Instance Administration CLI (install datapackage, questionaries, projects; admin TUI views) |
+| `regimo-core` | `core` | engine CLI: Communication Model + Projection & Persistence — RDMO→Fuseki sync (`sync`), bus consumption (`consume`), PID request/record (`pid-request`, `pid-record`) |
+| `rel-status` | `components/utils` | Release Tooling: release-train status collector + guarded release; `rel-status tui` = the interactive app (legacy alias `rel-status-tui` still works, deprecated) |
+| `fuseki-proto` | `infrastructure/fuseki-proto/tool` | Projection & Persistence graph-store maintenance (`start`, `stop`, `restart`, `status`, `ping`, `load`, `backup`, `list-backups`, `restore`, `wipe`) |
 | `socket-instrument` | `components/socket-instrument` | PIDINST instrument enrichment socket (`consume`) |
 | `edo-client` | `frontend/qt-frontend/EdoClient` | Qt desktop client (not a workspace member) |
 
