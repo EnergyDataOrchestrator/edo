@@ -16,12 +16,16 @@ This directory documents and drives the realisation of cards **CF2-003**
   CF2-003): every transformation from the sources into the internal format,
   tagged with a pattern identifier (P1–P47 for DMP, S1–S16 for SMS, N1–N6 for
   the new R4 classes).
-* `dmp__to__regimo/map.linkml-map.yaml`,
-  `sms__to__regimo/map.linkml-map.yaml`,
-  `columns__to__regimo/map.linkml-map.yaml` — the **LinkML Map files**
+* `madmp__to__regimo/map.linkml-map.yaml` (formerly `dmp__to__regimo`),
+  `sms__to__regimo/map.linkml-map.yaml` — the **LinkML Map files**
   (CF2-004 / UPL-004 Stage 2 deliverables): the catalogue compiled into
   linkml-map TransformationSpecifications; the single container of the
-  transformation logic in the second variant. This directory mirrors the
+  transformation logic in the second variant. `sms__to__regimo` was removed
+  2026-12-06 (engine-side envelope unwrapping) and re-authored declaratively
+  under **REF-008** (2026-12-19, JSON:API envelope now inside the map);
+  `columns__to__regimo/map.linkml-map.yaml` was removed 2026-12-06 and is not
+  re-authored — pass `--columns-map` explicitly if a columns map is available.
+  This directory mirrors the
   canonical registry tree `schema/transformations/<source>__to__<target>/`
   (layout convention CF2-012-T01-S03) — **the tree is the single source of
   truth**; sync changes back with `cp` (as with any bundled copy).
@@ -232,8 +236,8 @@ Deliverables (all in place):
 
 | Deliverable | File |
 |---|---|
-| LinkML Map, DMP half (rules P1–P47) | `dmp__to__regimo/map.linkml-map.yaml` (this directory) |
-| LinkML Map, SMS half (rules S1–S16) | `sms__to__regimo/map.linkml-map.yaml` (this directory) |
+| LinkML Map, DMP half (rules P1–P47) | `madmp__to__regimo/map.linkml-map.yaml` (this directory; formerly `dmp__to__regimo`) |
+| LinkML Map, SMS half (rules S1–S16) | `sms__to__regimo/map.linkml-map.yaml` (this directory; re-authored 2026-12-19, REF-008) |
 | Executing tool | `../fuseki-proto/tool/src/fuseki_proto/agnostic_trip.py` (`fuseki-proto agnostic-trip …`) |
 | Test results + validation report | run `../fuseki-proto/data/agnostic-trip/20261119-182411/` (+ §12) |
 
@@ -283,15 +287,15 @@ rule reference in the `description`):
 | P37/P40 | `Distribution.hosted_by` → `Host.title/url` |
 | P38/P39/P41/P42 | `Distribution.license` → `License.license_uri/license_start_date` (needs the F5 patch introducing `LicenseRef`) |
 | P30 | **not derivable as a slot derivation** — dataset↔sensor link via PIDINST free text remains a code-level concern (gap #18) |
-| S1 | `Sensor.title`, `expr: short_name or long_name or device_type_name` |
-| S2/S4 | `Sensor.model` / `.sensor_type`, `populated_from` |
+| S1 | `Sensor.title`, `expr: short_name or long_name or device URI` (REF-008: the `device_type_name` intermediate fallback is dropped — `patterns.md` S1) |
+| S2/S4 | `Sensor.model` / `.sensor_type`, `expr` envelope paths `device.data.attributes.*` (`… or None`) |
 | S3 | `Sensor.manufacturer`, `expr: manufacturer_name.strip() if manufacturer_name else None` (whitespace normalisation) |
-| S5 | `Sensor.identifier`, `expr` dict `{identifier_value: persistent_identifier, identifier_type: 'handle'}` |
+| S5 | `Sensor.identifier`, `expr` dict `{identifier_value: persistent_identifier, identifier_type: 'handle'}`, omitted when the PID is empty (minting is manual) |
 | S6 | **not in the map** — the serialiser mints the device IRI from the JSON:API `data/id` |
-| S7–S9 | `MeasuredProperty.measured_quantity/measured_quantity_name/unit`, `populated_from` |
+| S7–S9 | `MeasuredProperty.measured_quantity/measured_quantity_name/unit`, `expr` envelope paths `data.attributes.*` (`… or None`; S8 falls back `property_name` → `property_uri`) |
 | S10–S12 | `MeasuredProperty.measuring_range_min/max`, `.accuracy`, `.resolution`, `expr` `case` over `property_uri` — compiles the DATASHEET_OVERRIDES table (`…measuredquantities/4/` → −40.0 / 80.0 / "±0.3 K …" / 0.1) |
-| S13–S15 | `MeasuredProperty.sampling_media/compartment/aggregation_type`, `populated_from` |
-| S16 | `Sensor.observes`, `populated_from: device_properties` (assembled by the tool, see §10) |
+| S13–S15 | `MeasuredProperty.sampling_media/compartment/aggregation_type`, `expr` envelope paths `data.attributes.*` (`… or None`) |
+| S16 | `Sensor.observes`, `populated_from: device_properties` (`SmsBundle.device_properties` → `DevicePropertyDocument` → `MeasuredProperty`, see §10) |
 
 Both maps carry the four maDMP CVs (`IdentifierTypeEnum`, `DataAccessEnum`,
 `CertificationEnum`, `LanguageEnum`) as `mirror_source` pass-through enum
@@ -338,17 +342,20 @@ as a single-element list → `multivalued`) and F5 (`license` as an array of
 
 ## 10. Engine-level adaptations (agnostic_trip.py)
 
-Three things cannot be expressed in a map and live in the tool (documented in
-its docstring):
+Three responsibilities cannot be expressed in a map and live in the tool
+(documented in its docstring):
 
-1. **JSON:API unwrapping** — SMS records are enveloped (`data/attributes`);
-   attributes are filtered to the slots the SMS schema knows and the separately
-   fetched device-property records are assembled under `device_properties`
-   before `map_object` runs (the map then addresses them via normal slot
-   derivations).
+1. **Input assembly for SMS records (REF-008)** — the tool fetches the device
+   and device-property JSON:API documents and passes them to `map_object` as
+   one `SmsBundle` object (`{"device": <GET /devices/{id}>,
+   "device_properties": [<GET /device-properties/{id}>…]}`) defined in
+   `sms-source-schema.yaml`. The JSON:API envelope path resolution
+   (`device.data.attributes.*`, `data.attributes.*`) lives in the map; the
+   pre-REF-008 engine-side `_prepare_sms_attributes` helper was removed.
 2. **IRI minting from context** — the Sensor IRI
    `https://sms.atmohub.kit.edu/devices/<data.id>` (S6) comes from the
-   JSON:API envelope, not from the attributes the map sees; the Dataset IRI
+   JSON:API `data/id` in the envelope, not from the attributes the map sees;
+   the Dataset IRI
    `<dmp_id>/dataset:<urlquoted identifier_value>` (P18) is minted from the
    transformed Identifier during serialisation.
 3. **Schema-driven serialiser** — walks each transformed object against the
@@ -412,7 +419,7 @@ not fail the run (same policy as CF2-003).
 ## 14. Related artefacts (CF2-004)
 
 * Card: `../../05_Cards/CF2-004.md` (activity log documents the runs)
-* LinkML Maps: `dmp__to__regimo/map.linkml-map.yaml`, `sms__to__regimo/map.linkml-map.yaml` (this directory; canonical home `schema/transformations/`)
+* LinkML Maps: `madmp__to__regimo/map.linkml-map.yaml` (formerly `dmp__to__regimo`), `sms__to__regimo/map.linkml-map.yaml` (this directory; canonical home `schema/transformations/`)
 * Executing tool: `../fuseki-proto/tool/src/fuseki_proto/agnostic_trip.py` + `tool/README.md` (`agnostic-trip` command)
 * Internal-format schema: `../ontology/Models/regimo-schema.yaml` (reconciled, §9)
 * Run artifacts: `../fuseki-proto/data/agnostic-trip/<timestamp>/`

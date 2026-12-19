@@ -67,6 +67,11 @@ regimo, see `schema/README.md`):
 
 * `madmp__to__regimo` (CF2-004, P1–P47; renamed from `dmp__to__regimo`,
   2026-12-06) — maDMP → regimo, fully declarative (no driver knowledge).
+* `sms__to__regimo` (CF2-004, S1–S16; re-authored 2026-12-19 under REF-008)
+  — SMS device/property JSON:API records → regimo, fully declarative: the
+  JSON:API envelope is addressed inside the map via the envelope classes in
+  `schema/source_models/sms/sms-source-schema.yaml`; verified by
+  `verify_sensor.py` (S1–S6) and `verify_measured_property.py` (S7–S16).
 * `doi__to__regimo` (REF-011) — DataCite DOI JSON:API → regimo
   `Publication`; rules D1–D2 in `patterns_doi.md`; verified by
   `verify_publication.py`.
@@ -92,8 +97,11 @@ to be re-expressed inside the maps of the chain above:
 
 * `answers__to__madmp` (driver assembly concerns; bespoke
   `transformation_madmp.py` + `verify_*.py`)
-* `columns__to__regimo` (rule C6 node matching done by the executing tool)
-* `sms__to__regimo` (SMS JSON:API envelope unwrapping done by the engine)
+* `columns__to__regimo` (rule C6 node matching done by the executing tool;
+  not re-authored — `agnostic_trip.py` no longer pins a default, pass
+  `--columns-map` explicitly)
+
+(2026-12-19: `sms__to__regimo` restored declaratively under REF-008.)
 
 (Legacy note: renamed from `*__to__internal` 2026-12-04, DDD Phase 1 —
 `regimo` is the named interlingua; the target schema file

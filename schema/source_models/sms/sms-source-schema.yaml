@@ -8,6 +8,13 @@ description: >
   Controlled-vocabulary values are carried as URIs into the SMS CV
   (`https://sms-cv.helmholtz.cloud/sms/cv/api/v1/`). Rough-principle schema
   (card CF1-007).
+
+  The JSON:API envelope of the API records (`data.type`/`data.id`/
+  `data.attributes`, `relationships`, `links`, `jsonapi`) is modelled by the
+  envelope classes `SmsBundle` (map input: device document + separately
+  fetched property documents), `DeviceDocument`/`DeviceResource` and
+  `DevicePropertyDocument`/`DevicePropertyResource` (card REF-008), so the
+  `sms__to__regimo` linkml-map can unwrap the envelope declaratively.
 prefixes:
   linkml: https://w3id.org/linkml/
   sms: https://w3id.org/edo/sms#
@@ -20,6 +27,91 @@ imports:
   - linkml:types
 
 classes:
+
+  SmsBundle:
+    description: >
+      Root input of the `sms__to__regimo` map (card REF-008): the SMS device
+      JSON:API document plus the separately fetched device-property JSON:API
+      documents (the ids referenced by the device's `device_properties[]`).
+    tree_root: true
+    attributes:
+      device:
+        description: The `GET /devices/{id}` JSON:API document.
+        range: DeviceDocument
+        inlined: true
+        required: true
+      device_properties:
+        description: The `GET /device-properties/{id}` JSON:API documents (one per device property).
+        range: DevicePropertyDocument
+        multivalued: true
+        inlined_as_list: true
+
+  DeviceDocument:
+    description: JSON:API single-resource document for an SMS device (`data`/`links`/`jsonapi`).
+    attributes:
+      data:
+        range: DeviceResource
+        inlined: true
+        required: true
+      links:
+        description: Opaque JSON:API `links` object — not mapped.
+        range: string
+      jsonapi:
+        description: Opaque JSON:API `jsonapi` object — not mapped.
+        range: string
+
+  DeviceResource:
+    description: JSON:API `data` object of an SMS device document.
+    attributes:
+      type:
+        description: JSON:API resource type (`device`).
+        range: string
+      id:
+        description: SMS internal numeric id (e.g. "67"); carries the Sensor IRI (S6).
+        range: string
+      attributes:
+        description: The device attributes (the SMS `Device` record).
+        range: Device
+        inlined: true
+      relationships:
+        description: Opaque JSON:API `relationships` object — not mapped.
+        range: string
+      links:
+        description: Opaque JSON:API `links` object — not mapped.
+        range: string
+
+  DevicePropertyDocument:
+    description: JSON:API single-resource document for an SMS device property (`data`/`links`/`jsonapi`).
+    attributes:
+      data:
+        range: DevicePropertyResource
+        inlined: true
+        required: true
+      links:
+        description: Opaque JSON:API `links` object — not mapped.
+        range: string
+      jsonapi:
+        description: Opaque JSON:API `jsonapi` object — not mapped.
+        range: string
+
+  DevicePropertyResource:
+    description: JSON:API `data` object of an SMS device-property document.
+    attributes:
+      type:
+        description: JSON:API resource type (`device_property`).
+        range: string
+      id:
+        range: string
+      attributes:
+        description: The device-property attributes (the SMS `DeviceProperty` record).
+        range: DeviceProperty
+        inlined: true
+      relationships:
+        description: Opaque JSON:API `relationships` object — not mapped.
+        range: string
+      links:
+        description: Opaque JSON:API `links` object — not mapped.
+        range: string
 
   Device:
     description: SMS device record (subset of the JSON:API `device` attributes).
@@ -36,8 +128,12 @@ classes:
         range: string
       model:
         range: string
+      inventory_number:
+        range: string
       serial_number:
         range: string
+      manufacturer_uri:
+        range: uriorcurie
       manufacturer_name:
         range: string
       device_type_uri:
@@ -50,6 +146,8 @@ classes:
         range: string
       status_uri:
         range: uriorcurie
+      status_name:
+        range: string
       website:
         range: uriorcurie
       is_public:
@@ -59,6 +157,19 @@ classes:
       is_internal:
         range: boolean
       archived:
+        range: boolean
+      update_description:
+        range: string
+      group_ids:
+        description: SMS owner group ids (not mapped — documented loss).
+        range: string
+        multivalued: true
+      keywords:
+        range: string
+        multivalued: true
+      country:
+        range: string
+      has_system_generated_serial_number:
         range: boolean
       created_at:
         range: datetime

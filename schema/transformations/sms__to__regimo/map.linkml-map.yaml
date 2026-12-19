@@ -1,0 +1,189 @@
+id: https://w3id.org/edo/trafos/sms-to-regimo
+title: SMS device → regimo (linkml-map transformation specification, REF-008; formerly CF2-004 sms-to-internal)
+description: |
+  Compiles the SMS half of the transformation catalogue
+  `schema/transformations/patterns.md` (rules S1–S16) into a linkml-map
+  TransformationSpecification (re-authored under card REF-008; originally
+  CF2-004). Executed by `fuseki-proto agnostic-trip`
+  (tool/src/fuseki_proto/agnostic_trip.py) as the map-driven twin of the
+  hand-coded `trip.py` transform (CF2-003): the LinkML Map file is the single
+  container of the transformation logic, the executing tool only provides the
+  engine (linkml-map ObjectTransformer) and the schema-driven graph serialiser
+  (FEAT-015 paradigm).
+
+  Envelope unwrapping (REF-008): the JSON:API envelope is now unwrapped
+  **inside the map** by addressing the envelope classes added to
+  `sms-source-schema.yaml` (`SmsBundle` -> `DeviceDocument` ->
+  `DeviceResource` -> `attributes: Device`, and `device_properties[]` as
+  `DevicePropertyDocument` -> `DevicePropertyResource` -> `attributes:
+  DeviceProperty`). The map input is one `SmsBundle` object:
+  `{"device": <GET /devices/{id} document>, "device_properties": [<GET
+  /device-properties/{id} documents>]}`. Opened JSON:API `links`,
+  `relationships` and `jsonapi` objects are opaque and not mapped.
+
+  Conventions of this specification:
+
+  * Class derivations are keyed by the *target* class name and carry
+    `populated_from` = the *source* class name — linkml-map's ObjectTransformer
+    looks derivations up by the source class (`populated_from == source_type`).
+  * Slot derivations are keyed by the *target* slot name; `expr` is a LinkML
+    expression (restricted evaluator; null-propagating operators, `case()`,
+    attribute access via schema-known slots — see linkml_map.utils.eval_utils).
+    Nested envelope paths are addressed through the source-schema classes
+    (`device.data.attributes.<slot>` for the Sensor, `data.attributes.<slot>`
+    for each MeasuredProperty document).
+  * `observes` is a nested class derivation: the multivalued source slot
+    `SmsBundle.device_properties` (range `DevicePropertyDocument`) is mapped
+    element-wise to `MeasuredProperty` via the `MeasuredProperty` derivation.
+  * Datasheet overrides (S10–S12) are compiled from `trip.py`'s
+    `DATASHEET_OVERRIDES` table, keyed by the SMS-CV measured-quantity URI
+    (authority per CF1-005 / spec open item 7: the datasheet wins over the
+    SMS record).
+
+  Engine-level adaptations that stay outside the map:
+
+  * S6: the Sensor instance IRI (`https://sms.atmohub.kit.edu/devices/<id>`)
+    is the serializer's subject context, built from the JSON:API `data.id`
+    (`SMS_DEVICE_BASE` in agnostic_trip.py); the Project IRI comes from the
+    transformed `dmp_id.identifier_value` (P5). The serialiser also emits the
+    graph triples schema-driven from `regimo-schema.yaml`.
+  * S5 "mint a handle fallback when the PID is absent" is a manual/provenance
+    decision, not expressible declaratively; the map omits the identifier
+    node when `persistent_identifier` is empty.
+
+  Intentional differences to the CF2-003 `trip.py`/old map behaviour:
+
+  * S1: falls back `short_name` -> `long_name` -> device URI (patterns.md
+    S1), dropping the `device_type_name` intermediate fallback that
+    `trip.py` used.
+  * S8: falls back `property_name` -> `property_uri` (patterns.md S8);
+    `trip.py`/the old map omitted the title when `property_name` was empty.
+  * S5: the Identifier node is omitted (returns None) when
+    `persistent_identifier` is empty instead of emitting an empty node.
+source_schema: ../../source_models/sms/sms-source-schema.yaml
+target_schema: ../../target_models/regimo/regimo-schema.yaml
+prefixes:
+  edo: https://w3id.org/edo/terms/
+  dcterms: http://purl.org/dc/terms/
+  sosa: http://www.w3.org/ns/sosa/
+  smscv: https://sms-cv.helmholtz.cloud/sms/cv/api/v1/
+  xsd: http://www.w3.org/2001/XMLSchema#
+
+class_derivations:
+  Sensor:
+    populated_from: SmsBundle
+    description: >
+      SMS device JSON:API document -> sosa:Sensor. The envelope path
+      (device -> data -> attributes) is addressed in the slot expressions;
+      S6 (the sensor IRI) is realised by the serializer from the JSON:API
+      data/id (engine-level, see the specification description).
+    slot_derivations:
+      title:
+        description: >
+          S1: short_name, falling back to long_name, then the device URI
+          (`https://sms.atmohub.kit.edu/devices/<data.id>`), whitespace
+          normalised. (Intentional difference to trip.py: the device_type_name
+          intermediate fallback is dropped — patterns.md S1 names long_name
+          and the device URI.)
+        expr: >-
+          (device.data.attributes.short_name
+          or device.data.attributes.long_name
+          or ("https://sms.atmohub.kit.edu/devices/" + str(device.data.id))).strip()
+      model:
+        description: "S2: device/data/attributes/model -> edo:model (1:1, whitespace normalised)."
+        expr: >-
+          device.data.attributes.model.strip()
+          if device.data.attributes.model else None
+      manufacturer:
+        description: >
+          S3: device/data/attributes/manufacturer_name -> edo:manufacturer
+          (1:1, whitespace normalised — the fixture carries a trailing blank).
+        expr: >-
+          device.data.attributes.manufacturer_name.strip()
+          if device.data.attributes.manufacturer_name else None
+      sensor_type:
+        description: >
+          S4: device/data/attributes/device_type_uri -> dcterms:type (SMS-CV
+          equipment-type URI passthrough; device_type_name label dropped —
+          documented loss).
+        expr: device.data.attributes.device_type_uri or None
+      identifier:
+        description: >
+          S5: device/data/attributes/persistent_identifier -> edo:identifier
+          Identifier node (identifier_type 'handle' — the SMS PID is a B2INST
+          Handle); omitted when the PID is empty (minting a fallback is a
+          manual/provenance decision, not expressible declaratively).
+        expr: >-
+          {'identifier_value': device.data.attributes.persistent_identifier,
+          'identifier_type': 'handle'}
+          if device.data.attributes.persistent_identifier else None
+      observes:
+        description: >
+          S16: SmsBundle/device_properties (the separately fetched
+          device-property JSON:API documents) -> sosa:observes MeasuredProperty
+          nodes, one per device property (see the MeasuredProperty
+          derivation). Empty property list -> omitted.
+        populated_from: device_properties
+
+  MeasuredProperty:
+    populated_from: DevicePropertyDocument
+    description: >
+      SMS device-property JSON:API document -> sosa:ObservableProperty. CV
+      URIs pass through verbatim; the datasheet overrides (S10-S12) come from
+      trip.py's DATASHEET_OVERRIDES table keyed by the SMS-CV
+      measured-quantity URI (authority per CF1-005 / spec open item 7).
+    slot_derivations:
+      measured_quantity:
+        description: "S7: data/attributes/property_uri -> smscv:measuredQuantity (URI passthrough)."
+        expr: data.attributes.property_uri or None
+      measured_quantity_name:
+        description: >
+          S8: data/attributes/property_name -> dcterms:title (1:1), falling
+          back to the property URI when the name is empty (patterns.md S8;
+          intentional difference to trip.py, which omitted the title).
+        expr: >-
+          data.attributes.property_name or data.attributes.property_uri or None
+      unit:
+        description: "S9: data/attributes/unit_uri -> edo:unit (SMS-CV URI passthrough; unit_name dropped — documented loss); omitted when empty (dimensionless)."
+        expr: data.attributes.unit_uri or None
+      measuring_range_min:
+        description: >
+          S10: data/attributes/measuring_range_min, overridden by the
+          datasheet for the air-temperature quantity
+          (smscv:measuredquantities/4/ -> -40.0; SMS says -80.0).
+        expr: >-
+          case((data.attributes.property_uri == "https://sms-cv.helmholtz.cloud/sms/cv/api/v1/measuredquantities/4/", -40.0),
+          (True, data.attributes.measuring_range_min))
+      measuring_range_max:
+        description: >
+          S10: data/attributes/measuring_range_max, overridden by the
+          datasheet for the air-temperature quantity
+          (smscv:measuredquantities/4/ -> 80.0; SMS says 60.0).
+        expr: >-
+          case((data.attributes.property_uri == "https://sms-cv.helmholtz.cloud/sms/cv/api/v1/measuredquantities/4/", 80.0),
+          (True, data.attributes.measuring_range_max))
+      accuracy:
+        description: >
+          S11: data/attributes/accuracy (often null in SMS), overridden by the
+          datasheet for the air-temperature quantity (smscv:measuredquantities/4/
+          -> '±0.3 K @ 25 °C; ±1.0 K over -40…+80 °C').
+        expr: >-
+          case((data.attributes.property_uri == "https://sms-cv.helmholtz.cloud/sms/cv/api/v1/measuredquantities/4/", "±0.3 K @ 25 °C; ±1.0 K over -40…+80 °C"),
+          (True, data.attributes.accuracy))
+      resolution:
+        description: >
+          S12: data/attributes/resolution (often null in SMS), overridden by
+          the datasheet for the air-temperature quantity
+          (smscv:measuredquantities/4/ -> 0.1).
+        expr: >-
+          case((data.attributes.property_uri == "https://sms-cv.helmholtz.cloud/sms/cv/api/v1/measuredquantities/4/", 0.1),
+          (True, data.attributes.resolution))
+      sampling_media:
+        description: "S13: data/attributes/sampling_media_uri -> smscv:samplingMedia (URI passthrough; sampling_media_name dropped — documented loss); omitted when empty."
+        expr: data.attributes.sampling_media_uri or None
+      compartment:
+        description: "S14: data/attributes/compartment_uri -> smscv:compartment (URI passthrough; compartment_name dropped — documented loss); omitted when empty."
+        expr: data.attributes.compartment_uri or None
+      aggregation_type:
+        description: "S15: data/attributes/aggregation_type_uri -> edo:aggregationType (URI passthrough; aggregation_type_name dropped — documented loss); omitted when empty."
+        expr: data.attributes.aggregation_type_uri or None
