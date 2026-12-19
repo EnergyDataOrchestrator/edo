@@ -284,6 +284,7 @@ tags:
 ## Outcome (2026-12-19)
 - Delivered: `schema/transformations/orcid__to__regimo/` (`map.java-class.yaml`, `plan.yaml` rules O1–O6, `template/OrcidToRegimo.java.jinja2`, checked-in `OrcidToRegimo.java`, Maven `pom.xml`, Java tests), generator `schema/codegen/generate_java_transformation.py` (+ `schema/codegen/README.md`), registry `map.java-class.yaml`/`kind`/`java_class` support, shared runner `run_transformation` / `run_java_class` in `core/src/regimo_core/socket.py` with `impl_kind` on socket declarations, `ORCIDResolver(method="bespoke" | "java-class")` + `PublisherResolver(orcid_method=...)` + `publisher_socket(orcid_method=...)` with A/B tests, `patterns_orcid.md`, `orcid__to__regimo/README.md`, and documentation updates (`schema/transformations/README.md`, `core/README.md`, `components/socket-publisher/README.md`, `schema/ontology/sockets/socket-publisher/README.md`).
 - Verified: `generate_java_transformation.py --check` OK; `verify_person.py` 54/54 checks; `mvn test package` green; full `.venv/bin/pytest` suites green (719 passed); DOI/ROR/PIDINST verify scripts still pass; `orcid__to__regimo` discovered with kind `java-class`.
+- Follow-up: [[REF-013-business-imperative-movement]] — move the remaining ORCID-specific business logic out of `schema/codegen` into `schema/transformations/orcid__to__regimo/plan.yaml` (procedural abstraction step).
 
 ## Traceability
 - Failure documented in [[REF-011-socket-resolver-linkml-maps]]
