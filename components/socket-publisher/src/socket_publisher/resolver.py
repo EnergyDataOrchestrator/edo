@@ -64,6 +64,13 @@ ORCID_TRANSFORMATION = "orcid__to__regimo"
 #: Accepted ORCID resolution methods (REF-012 Wave 2).
 ORCID_METHODS = ("bespoke", "java-class")
 
+#: The registered transformation folder for the declarative ROR → regimo map
+#: (REF-011, ``schema/transformations/ror__to__regimo/``).
+ROR_TRANSFORMATION = "ror__to__regimo"
+
+#: Accepted ROR resolution methods (REF-011 Wave 2).
+ROR_METHODS = ("bespoke", "linkml-map")
+
 _ORCID_RE = re.compile(r"^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$")
 _ROR_RE = re.compile(r"^0[a-z0-9]{8}$")
 _ORCID_PREFIXES = (
@@ -570,12 +577,30 @@ class ORCIDResolver:
 
 
 class RORResolver:
-    """Resolves a ROR id (or name) into Organization statements."""
+    """Resolves a ROR id (or name) into Organization statements.
+
+    ``method`` selects the ROR → regimo implementation (REF-011 Wave 2):
+    ``bespoke`` (the Python mapping table :data:`ROR_MAPPING`, default) or
+    ``linkml-map`` (the declarative map under
+    ``schema/transformations/ror__to__regimo/`` executed through the shared
+    runner with the explicit ``Organization`` class derivation).
+    """
 
     def __init__(self, transport: Optional[Transport] = None,
-                 mapping: ServiceMapping = ROR_MAPPING) -> None:
+                 mapping: ServiceMapping = ROR_MAPPING,
+                 method: str = "bespoke") -> None:
+        if method not in ROR_METHODS:
+            raise ResolverError(
+                f"unknown ROR resolution method {method!r} — expected one "
+                f"of {', '.join(ROR_METHODS)}")
         self._transport = transport
         self._mapping = mapping
+        self._method = method
+
+    @property
+    def method(self) -> str:
+        """The selected ROR transformation method."""
+        return self._method
 
     def resolve(self, ror_id: str) -> List[Statement]:
         """Resolve a direct ROR id into regimo statements."""
@@ -707,7 +732,10 @@ class RORResolver:
         self._verify_identifier(source, ror_id)
         self._check_required_types(
             source, f"{self._mapping.name} record {ror_id}")
-        content = _map_fields(self._mapping, source)
+        if self._method == "linkml-map":
+            content = self._transform_linkml_map(source, ror_id)
+        else:
+            content = _map_fields(self._mapping, source)
         if not content.get("name"):
             raise ResolverError(
                 f"{self._mapping.name} record {ror_id} carries no name — "
@@ -718,6 +746,31 @@ class RORResolver:
         }
         return Statement(iri=self._mapping.iri_base + ror_id,
                          content=content)
+
+    def _transform_linkml_map(self, source: Any, ror_id: str,
+                              class_derivation: str = "Organization") -> Dict[str, Any]:
+        """Run the declarative ROR → regimo map through the shared runner.
+
+        The map has two derivations (``Organization`` and ``Funder``) sharing
+        ``populated_from: RorRecord``, so the class derivation must be selected
+        explicitly. This driver fetches, verifies and wraps the result.
+        """
+        try:
+            from regimo_core.socket import MapRunError, run_transformation
+        except ImportError as exc:
+            raise ResolverError(
+                f"ROR linkml-map transformation unavailable: {exc}") from exc
+        try:
+            result = run_transformation(ROR_TRANSFORMATION, source,
+                                        class_derivation=class_derivation)
+        except MapRunError as exc:
+            raise ResolverError(
+                f"ROR record {ror_id} transformation failed: {exc}") from exc
+        if not isinstance(result, dict):
+            raise ResolverError(
+                f"ROR record {ror_id} transformation returned "
+                f"{type(result).__name__} instead of a mapping")
+        return result
 
     def _verify_identifier(self, source: Any, ror_id: str) -> None:
         if not self._mapping.identifier_path:
@@ -789,16 +842,22 @@ class RORResolver:
 
 
 class PublisherResolver:
-    """Routes a socket-publisher payload to ORCID (persons) or ROR (orgs)."""
+    """Routes a socket-publisher payload to ORCID (persons) or ROR (orgs).
+
+    ``orcid_method`` selects the ORCID transformation (``bespoke`` default or
+    ``java-class``); ``ror_method`` selects the ROR transformation (``bespoke``
+    default or ``linkml-map``).
+    """
 
     def __init__(self, transport: Optional[Transport] = None,
                  orcid: Optional[ORCIDResolver] = None,
                  ror: Optional[RORResolver] = None,
-                 orcid_method: str = "bespoke") -> None:
+                 orcid_method: str = "bespoke",
+                 ror_method: str = "bespoke") -> None:
         self._orcid = orcid if orcid is not None \
             else ORCIDResolver(transport=transport, method=orcid_method)
         self._ror = ror if ror is not None \
-            else RORResolver(transport=transport)
+            else RORResolver(transport=transport, method=ror_method)
 
     def resolve_payload(self, payload: Dict[str, Any]) -> List[Statement]:
         if not isinstance(payload, dict):

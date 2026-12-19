@@ -168,3 +168,23 @@ def test_wiring_with_real_resolver_propagates_failure_loudly() -> None:
     socket.register(communication_model())
     with pytest.raises(ResolverError, match="not found"):
         socket.handle(PID_REQUEST_TOPIC, _example_request())
+
+
+def test_linkml_map_method_declares_impl_kind_and_resolves() -> None:
+    client = FakeBusClient()
+    resolver = RORFunderResolver(transport=_transport(), method="linkml-map")
+    socket = founder_socket(bus_client=client, resolver=resolver,
+                            ror_method="linkml-map")
+    socket.register(communication_model())
+    ingest = socket.declaration()["ingest"][0]
+    assert ingest["spec_ref"] == "ror__to__regimo"
+    assert ingest["impl_kind"] == "linkml-map"
+    result = socket.handle(PID_REQUEST_TOPIC, _example_request())
+    statement = Notification.from_dict(result).statements[0]
+    assert statement.iri == ROR_IRI_BASE + ROR_ID
+    assert statement.content == {
+        "name": ROR_NAME,
+        "identifier": {"identifier_value": ROR_ID,
+                       "identifier_type": "ror"},
+    }
+    assert client.published[0][0] == PID_STATEMENTS_TOPIC

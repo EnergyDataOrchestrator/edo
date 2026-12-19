@@ -8,9 +8,13 @@ serve which regimo slots* lives in one mapping table
    record (the same endpoint the FEAT-013 DOI drop-in uses through
    ``rdmo_steward.doi_plan``; this socket keeps the DOI handling local so it
    does not depend on the steward package).
-2. The declarative mapping table extracts the source fields and maps them
-   onto the slots of the regimo ``Publication`` class
-   (``schema/target_models/regimo/regimo-schema.yaml``).
+2. The selected transformation method extracts the source fields and maps
+   them onto the slots of the regimo ``Publication`` class
+   (``schema/target_models/regimo/regimo-schema.yaml``). Two methods are
+   selectable (REF-011 Wave 2): ``"bespoke"`` (default — the in-code
+   declarative mapping table :data:`DATACITE_MAPPING`) or ``"linkml-map"``
+   (the declarative map ``schema/transformations/doi__to__regimo/``
+   executed via the shared runner in :mod:`regimo_core.socket`).
 3. The result is one :class:`~regimo_core.notifications.Statement` whose
    ``iri`` is the resolvable DOI URI (``https://doi.org/<doi>``) and whose
    ``content`` is the LinkML instance — exactly the payload contract the
@@ -41,6 +45,13 @@ from regimo_core.pid import PIDRequest
 
 DATACITE_API = "https://api.datacite.org/dois/"
 DOI_IRI_BASE = "https://doi.org/"
+
+#: The registered transformation folder for the declarative DOI → regimo map
+#: (REF-011, ``schema/transformations/doi__to__regimo/``).
+DOI_TRANSFORMATION = "doi__to__regimo"
+
+#: Accepted DOI resolution methods (REF-011 Wave 2).
+DOI_METHODS = ("bespoke", "linkml-map")
 
 #: The DOI schemes this socket serves (a request for anything else is refused
 #: loudly instead of being ignored).
@@ -124,9 +135,20 @@ class DataCiteResolver:
     """Resolves a DOI into regimo Publication statements."""
 
     def __init__(self, transport: Optional[Transport] = None,
-                 mapping: ServiceMapping = DATACITE_MAPPING) -> None:
+                 mapping: ServiceMapping = DATACITE_MAPPING,
+                 method: str = "bespoke") -> None:
+        if method not in DOI_METHODS:
+            raise ResolverError(
+                f"unknown DOI resolution method {method!r} — expected one "
+                f"of {', '.join(DOI_METHODS)}")
         self._transport = transport
         self._mapping = mapping
+        self._method = method
+
+    @property
+    def method(self) -> str:
+        """The selected DOI transformation method."""
+        return self._method
 
     # -- the one public operation ------------------------------------------------
 
@@ -137,13 +159,19 @@ class DataCiteResolver:
             raise ResolverError("a DOI request needs a DOI to resolve")
         url = self._mapping.api_prefix + urllib.parse.quote(doi, safe="")
         source = self._get_json(url, f"DataCite record for {doi}")
-        content = self._map_fields(source)
-        self._verify_identifier(source, doi)
+        if self._method == "linkml-map":
+            self._verify_identifier(source, doi)
+            content = self._transform_linkml_map(source, doi)
+        else:
+            content = self._map_fields(source)
+            self._verify_identifier(source, doi)
         if not content.get("title"):
+            source_hint = (self._mapping.fields.get("title")
+                           if self._method == "bespoke" else DOI_TRANSFORMATION)
             raise ResolverError(
                 f"DataCite record for {doi} carries no title at "
-                f"{self._mapping.fields.get('title')!r} — refusing to emit "
-                f"a publication without its title")
+                f"{source_hint!r} — refusing to emit a publication without "
+                f"its title")
         # the DOI itself is verified knowledge — the typed Identifier of the
         # publication (identifier_type: doi); everything else is mapped.
         content["identifier"] = {"identifier_value": doi,
@@ -227,6 +255,30 @@ class DataCiteResolver:
         if not isinstance(data, dict):
             raise ResolverError(f"{what} is not a JSON object")
         return data
+
+    def _transform_linkml_map(self, source: Any, doi: str) -> Dict[str, Any]:
+        """Run the declarative DOI → regimo map through the shared runner.
+
+        The mapping rules live in ``schema/transformations/doi__to__regimo/``;
+        this driver only fetches, verifies and wraps the result.
+        """
+        try:
+            from regimo_core.socket import MapRunError, run_transformation
+        except ImportError as exc:
+            raise ResolverError(
+                f"DOI linkml-map transformation unavailable: {exc}") from exc
+        try:
+            result = run_transformation(DOI_TRANSFORMATION, source,
+                                        class_derivation="Publication")
+        except MapRunError as exc:
+            raise ResolverError(
+                f"DataCite record for {doi} transformation failed: "
+                f"{exc}") from exc
+        if not isinstance(result, dict):
+            raise ResolverError(
+                f"DataCite record for {doi} transformation returned "
+                f"{type(result).__name__} instead of a mapping")
+        return result
 
     def _map_fields(self, source: Any) -> Dict[str, Any]:
         content: Dict[str, Any] = {}

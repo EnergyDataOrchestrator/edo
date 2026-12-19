@@ -562,6 +562,71 @@ def test_ror_identifier_mismatch_is_loud():
         RORResolver(transport=transport).resolve(ROR_ID)
 
 
+# -- ROR linkml-map method (REF-011 Wave 2) --------------------------------------
+
+
+def _ror_methods(record: dict) -> tuple:
+    """Resolve ``record`` through the bespoke + linkml-map methods."""
+    bespoke = RORResolver(transport=FakeTransport({ROR_URL: record}))
+    linkml_map = RORResolver(transport=FakeTransport({ROR_URL: record}),
+                             method="linkml-map")
+    return bespoke.resolve(ROR_ID), linkml_map.resolve(ROR_ID)
+
+
+def test_ror_method_defaults_to_bespoke():
+    assert RORResolver(transport=FakeTransport({})).method == "bespoke"
+
+
+def test_ror_linkml_map_matches_bespoke():
+    bespoke, linkml_map = _ror_methods(ROR_RECORD)
+    assert linkml_map == bespoke
+    assert linkml_map[0].content == {
+        "name": "Deutsche Forschungsgemeinschaft",
+        "identifier": {"identifier_value": ROR_ID,
+                       "identifier_type": "ror"},
+    }
+
+
+def test_ror_linkml_map_missing_name_is_loud():
+    record = {"id": "https://ror.org/" + ROR_ID, "names": [],
+              "types": ["funder"]}
+    transport = FakeTransport({ROR_URL: record})
+    with pytest.raises(ResolverError, match="no name|transformation failed"):
+        RORResolver(transport=transport, method="linkml-map").resolve(ROR_ID)
+
+
+def test_ror_linkml_map_missing_identifier_is_loud():
+    record = dict(ROR_RECORD)
+    del record["id"]
+    transport = FakeTransport({ROR_URL: record})
+    with pytest.raises(ResolverError, match="no identifier"):
+        RORResolver(transport=transport, method="linkml-map").resolve(ROR_ID)
+
+
+def test_ror_linkml_map_identifier_mismatch_is_loud():
+    record = dict(ROR_RECORD, id="https://ror.org/0000000aa")
+    transport = FakeTransport({ROR_URL: record})
+    with pytest.raises(ResolverError, match="ROR mismatch"):
+        RORResolver(transport=transport, method="linkml-map").resolve(ROR_ID)
+
+
+def test_unknown_ror_method_is_loud():
+    with pytest.raises(ResolverError, match="unknown ROR resolution method"):
+        RORResolver(transport=FakeTransport({}), method="regex-magic")
+
+
+def test_publisher_resolver_forwards_the_ror_method():
+    transport = FakeTransport({ROR_URL: ROR_RECORD})
+    resolver = PublisherResolver(transport=transport, ror_method="linkml-map")
+    statements = resolver.resolve_payload(
+        {"pid_kind": "ror", "known": {"ror": ROR_ID}})
+    assert statements[0].content == {
+        "name": "Deutsche Forschungsgemeinschaft",
+        "identifier": {"identifier_value": ROR_ID,
+                       "identifier_type": "ror"},
+    }
+
+
 # -- ROR name search ------------------------------------------------------------
 
 

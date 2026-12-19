@@ -216,6 +216,19 @@ def test_consuming_loop_triggers_the_reaction() -> None:
     assert client.published[0][0] == PID_STATEMENTS_TOPIC
 
 
+def test_linkml_map_method_declares_impl_kind_and_resolves() -> None:
+    socket = publication_socket(doi_method="linkml-map")
+    ingest = socket.declaration()["ingest"][0]
+    assert ingest["spec_ref"] == "doi__to__regimo"
+    assert ingest["impl_kind"] == "linkml-map"
+    resolver = DataCiteResolver(transport=_transport(), method="linkml-map")
+    socket = publication_socket(resolver=resolver, doi_method="linkml-map")
+    socket.register(communication_model())
+    result = socket.handle(PID_REQUEST_TOPIC, _example_request())
+    notification = Notification.from_dict(result)
+    assert notification.statements[0].content["title"] == TITLE
+
+
 def test_unknown_topic_is_loud() -> None:
     socket = publication_socket(resolver=_example_resolver)
     socket.register(communication_model())

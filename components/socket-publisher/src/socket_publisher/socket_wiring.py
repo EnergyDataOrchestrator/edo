@@ -42,6 +42,7 @@ from regimo_core.socket import Socket
 
 from socket_publisher.resolver import (
     ORCID_TRANSFORMATION,
+    ROR_TRANSFORMATION,
     PublisherResolver,
     ResolverError,
 )
@@ -61,7 +62,8 @@ Resolver = Callable[[Dict[str, Any]], Dict[str, Any]]
 
 def publisher_socket(bus_client: Any = None,
                      resolver: Optional[Any] = None,
-                     orcid_method: str = "bespoke") -> Socket:
+                     orcid_method: str = "bespoke",
+                     ror_method: str = "bespoke") -> Socket:
     """The socket-publisher declaration with its reaction wired.
 
     ``bus_client`` is the transport for the emit leg (duck-typed like
@@ -76,6 +78,15 @@ def publisher_socket(bus_client: Any = None,
     (generated Java class via the shared runner). With ``java-class`` the
     ingest map declares ``spec_ref="orcid__to__regimo"`` and
     ``impl_kind="java-class"``.
+
+    ``ror_method`` selects the ROR → regimo implementation (REF-011 Wave 2):
+    ``bespoke`` (legacy Python mapping, default) or ``linkml-map``
+    (declarative map via the shared runner). With ``linkml-map`` the ingest
+    map declares ``spec_ref="ror__to__regimo"`` and
+    ``impl_kind="linkml-map"``.
+
+    The socket has one ingest map for the shared topic, so when both methods
+    are non-bespoke the ORCID ``java-class`` declaration takes precedence.
     """
     socket = Socket(
         SocketSpec(
@@ -93,7 +104,8 @@ def publisher_socket(bus_client: Any = None,
 
     # the lazy HTTP client is only created on the first resolution request;
     # building the default resolver does no I/O.
-    default_resolver = PublisherResolver(orcid_method=orcid_method)
+    default_resolver = PublisherResolver(orcid_method=orcid_method,
+                                         ror_method=ror_method)
 
     def react(payload: Dict[str, Any]) -> Dict[str, Any]:
         active = resolver if resolver is not None else default_resolver
@@ -127,6 +139,10 @@ def publisher_socket(bus_client: Any = None,
         return socket.ingests(
             PID_REQUEST_TOPIC, spec_ref=ORCID_TRANSFORMATION,
             impl_kind="java-class", handler=react)
+    if ror_method == "linkml-map":
+        return socket.ingests(
+            PID_REQUEST_TOPIC, spec_ref=ROR_TRANSFORMATION,
+            impl_kind="linkml-map", handler=react)
     return socket.ingests(PID_REQUEST_TOPIC, handler=react)
 
 

@@ -13,6 +13,8 @@ from socket_publisher import declaration, publisher_socket
 from socket_publisher.resolver import (
     ORCID_API,
     ORCID_SEARCH,
+    ROR_API,
+    ROR_IRI_BASE,
     PublisherResolver,
     ResolverError,
 )
@@ -84,6 +86,19 @@ def _transport() -> FakeTransport:
         ORCID_SEARCH: SEARCH_RESULT,
         ORCID_URL: ORCID_RECORD,
     })
+
+
+ROR_ID = "018mejw64"
+ROR_URL = ROR_API + ROR_ID
+ROR_RECORD = {
+    "id": "https://ror.org/" + ROR_ID,
+    "names": [
+        {"value": "DFG", "types": ["acronym"]},
+        {"value": "Deutsche Forschungsgemeinschaft",
+         "types": ["ror_display", "label"]},
+    ],
+    "types": ["funder", "nonprofit"],
+}
 
 
 def _example_request() -> dict:
@@ -192,4 +207,26 @@ def test_java_class_method_declares_impl_kind_and_resolves() -> None:
     statement = Notification.from_dict(result).statements[0]
     assert statement.content["name"] == "Jane Doe"
     assert statement.content["affiliated_with"] == {"name": "KIT"}
+    assert client.published[0][0] == PID_STATEMENTS_TOPIC
+
+
+def test_ror_linkml_map_method_declares_impl_kind_and_resolves() -> None:
+    client = FakeBusClient()
+    resolver = PublisherResolver(transport=FakeTransport({ROR_URL: ROR_RECORD}),
+                                 ror_method="linkml-map")
+    socket = publisher_socket(bus_client=client, resolver=resolver,
+                              ror_method="linkml-map")
+    socket.register(communication_model())
+    ingest = socket.declaration()["ingest"][0]
+    assert ingest["spec_ref"] == "ror__to__regimo"
+    assert ingest["impl_kind"] == "linkml-map"
+    result = socket.handle(PID_REQUEST_TOPIC, {
+        "project_id": "14", "pid_kind": "ror", "known": {"ror": ROR_ID}})
+    statement = Notification.from_dict(result).statements[0]
+    assert statement.iri == ROR_IRI_BASE + ROR_ID
+    assert statement.content == {
+        "name": "Deutsche Forschungsgemeinschaft",
+        "identifier": {"identifier_value": ROR_ID,
+                       "identifier_type": "ror"},
+    }
     assert client.published[0][0] == PID_STATEMENTS_TOPIC

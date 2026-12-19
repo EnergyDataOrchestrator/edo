@@ -267,3 +267,56 @@ def test_resolve_payload_is_loud_on_a_non_mapping_payload():
     resolver = DataCiteResolver(transport=_transport())
     with pytest.raises(ResolverError, match="mapping"):
         resolver.resolve_payload("not a payload")  # type: ignore[arg-type]
+
+
+# -- DOI linkml-map method (REF-011 Wave 2) -------------------------------------
+
+
+def _doi_methods(record: dict) -> tuple:
+    """Resolve ``record`` through the bespoke + linkml-map methods."""
+    bespoke = DataCiteResolver(transport=FakeTransport({RECORD_URL: record}))
+    linkml_map = DataCiteResolver(transport=FakeTransport({RECORD_URL: record}),
+                                  method="linkml-map")
+    return bespoke.resolve(DOI), linkml_map.resolve(DOI)
+
+
+def test_doi_method_defaults_to_bespoke():
+    assert DataCiteResolver(transport=FakeTransport({})).method == "bespoke"
+
+
+def test_doi_linkml_map_matches_bespoke_on_the_record():
+    bespoke, linkml_map = _doi_methods(RECORD)
+    assert linkml_map == bespoke
+    assert linkml_map[0].content == {
+        "title": TITLE,
+        "identifier": {"identifier_value": DOI, "identifier_type": "doi"},
+    }
+
+
+def test_doi_linkml_map_missing_title_is_loud():
+    record = {"data": {"attributes": {"doi": DOI.lower(), "titles": []}}}
+    transport = FakeTransport({RECORD_URL: record})
+    with pytest.raises(ResolverError, match="no title"):
+        DataCiteResolver(transport=transport, method="linkml-map").resolve(DOI)
+
+
+def test_doi_linkml_map_doi_mismatch_is_loud():
+    record = {"data": {"attributes": {
+        "doi": "10.5445/IR/999999999",
+        "titles": [{"title": TITLE}],
+    }}}
+    transport = FakeTransport({RECORD_URL: record})
+    with pytest.raises(ResolverError, match="DOI mismatch"):
+        DataCiteResolver(transport=transport, method="linkml-map").resolve(DOI)
+
+
+def test_doi_linkml_map_missing_doi_is_loud():
+    record = {"data": {"attributes": {"titles": [{"title": TITLE}]}}}
+    transport = FakeTransport({RECORD_URL: record})
+    with pytest.raises(ResolverError, match="no persistent identifier"):
+        DataCiteResolver(transport=transport, method="linkml-map").resolve(DOI)
+
+
+def test_unknown_doi_method_is_loud():
+    with pytest.raises(ResolverError, match="unknown DOI resolution method"):
+        DataCiteResolver(transport=FakeTransport({}), method="regex-magic")

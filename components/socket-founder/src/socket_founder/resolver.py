@@ -10,8 +10,12 @@ branches. ROR serves two sockets by decree; this one owns the *funder* side
    search endpoint (exact-name match wins; loud when several remain). Only
    records typed ``funder`` are accepted — search candidates are filtered
    and a direct non-funder record is refused loudly.
-2. The declarative mapping table maps the record onto the regimo ``Funder``
-   slots (``name``, inlined typed ``identifier``).
+2. The record maps onto the regimo ``Funder`` slots (``name``, inlined typed
+   ``identifier``) through one of two selectable methods (REF-011 Wave 2):
+   ``bespoke`` (default — the declarative Python mapping table
+   :data:`ROR_FUNDER_MAPPING`) or ``linkml-map`` (the declarative map
+   ``schema/transformations/ror__to__regimo/`` executed via the shared
+   runner).
 3. The result is one :class:`~regimo_core.notifications.Statement` whose
    ``iri`` is the resolvable ROR URI (``https://ror.org/<id>``) and whose
    ``content`` is the LinkML instance — the payload contract the core's
@@ -43,6 +47,13 @@ from regimo_core.pid import PIDRequest
 ROR_API = "https://api.ror.org/v2/organizations/"
 ROR_SEARCH = "https://api.ror.org/v2/organizations"
 ROR_IRI_BASE = "https://ror.org/"
+
+#: The registered transformation folder for the declarative ROR → regimo map
+#: (REF-011, ``schema/transformations/ror__to__regimo/``).
+ROR_TRANSFORMATION = "ror__to__regimo"
+
+#: Accepted ROR funder resolution methods (REF-011 Wave 2).
+FUNDER_METHODS = ("bespoke", "linkml-map")
 
 #: The PID schemes this socket serves (a request for anything else is refused
 #: loudly instead of being ignored).
@@ -219,12 +230,31 @@ def _fetch_json(transport: Transport, url: str, what: str) -> Any:
 
 
 class RORFunderResolver:
-    """Resolves a ROR funder id (or name) into regimo Funder statements."""
+    """Resolves a ROR funder id (or name) into regimo Funder statements.
+
+    ``method`` selects the record → regimo mapping (REF-011 Wave 2):
+    ``bespoke`` (default — the Python mapping table :data:`ROR_FUNDER_MAPPING`)
+    or ``linkml-map`` (the declarative map
+    ``schema/transformations/ror__to__regimo/``, Funder derivation, via the
+    shared runner). Verification, funder-type filtering, the loud name check
+    and the identifier overwrite stay driver-side in both methods.
+    """
 
     def __init__(self, transport: Optional[Transport] = None,
-                 mapping: ServiceMapping = ROR_FUNDER_MAPPING) -> None:
+                 mapping: ServiceMapping = ROR_FUNDER_MAPPING,
+                 method: str = "bespoke") -> None:
+        if method not in FUNDER_METHODS:
+            raise ResolverError(
+                f"unknown ROR funder resolution method {method!r} — expected "
+                f"one of {', '.join(FUNDER_METHODS)}")
         self._transport = transport
         self._mapping = mapping
+        self._method = method
+
+    @property
+    def method(self) -> str:
+        """The selected ROR funder transformation method."""
+        return self._method
 
     # -- the public operations ----------------------------------------------------
 
@@ -361,7 +391,10 @@ class RORFunderResolver:
         self._verify_identifier(source, ror_id)
         self._check_required_types(
             source, f"{self._mapping.name} record {ror_id}")
-        content = _map_fields(self._mapping, source)
+        if self._method == "linkml-map":
+            content = self._transform_linkml_map(source, ror_id)
+        else:
+            content = _map_fields(self._mapping, source)
         if not content.get("name"):
             raise ResolverError(
                 f"{self._mapping.name} record {ror_id} carries no name — "
@@ -372,6 +405,34 @@ class RORFunderResolver:
         }
         return Statement(iri=self._mapping.iri_base + ror_id,
                          content=content)
+
+    def _transform_linkml_map(self, source: Any,
+                              ror_id: str) -> Dict[str, Any]:
+        """Run the declarative ROR → regimo map through the shared runner.
+
+        The mapping rules (R1–R4) live in
+        ``schema/transformations/ror__to__regimo/``; this driver only fetches,
+        verifies (identifier, funder types, loud name check) and wraps the
+        result. Both derivations share ``populated_from: RorRecord``, so the
+        ``Funder`` derivation is selected explicitly.
+        """
+        try:
+            from regimo_core.socket import MapRunError, run_transformation
+        except ImportError as exc:
+            raise ResolverError(
+                f"ROR linkml-map transformation unavailable: {exc}") from exc
+        try:
+            result = run_transformation(
+                ROR_TRANSFORMATION, source, class_derivation="Funder")
+        except MapRunError as exc:
+            raise ResolverError(
+                f"{self._mapping.name} record {ror_id} transformation "
+                f"failed: {exc}") from exc
+        if not isinstance(result, dict):
+            raise ResolverError(
+                f"{self._mapping.name} record {ror_id} transformation "
+                f"returned {type(result).__name__} instead of a mapping")
+        return result
 
     def _verify_identifier(self, source: Any, ror_id: str) -> None:
         if not self._mapping.identifier_path:

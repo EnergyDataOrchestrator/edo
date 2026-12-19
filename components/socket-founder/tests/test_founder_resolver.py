@@ -389,3 +389,82 @@ def test_founder_payload_is_loud_on_a_non_mapping_payload():
     resolver = RORFunderResolver(transport=FakeTransport({}))
     with pytest.raises(ResolverError, match="mapping"):
         resolver.resolve_payload("not a payload")  # type: ignore[arg-type]
+
+
+# -- linkml-map method (REF-011 Wave 2) -----------------------------------------
+
+
+def _funder_methods(record: dict) -> tuple:
+    """Resolve ``record`` through the bespoke + linkml-map methods."""
+    bespoke = RORFunderResolver(transport=FakeTransport({ROR_URL: record}))
+    linkml_map = RORFunderResolver(transport=FakeTransport({ROR_URL: record}),
+                                   method="linkml-map")
+    return bespoke.resolve(ROR_ID), linkml_map.resolve(ROR_ID)
+
+
+def test_founder_method_defaults_to_bespoke():
+    assert RORFunderResolver(transport=FakeTransport({})).method == "bespoke"
+
+
+def test_founder_linkml_map_matches_bespoke_on_ror_record():
+    bespoke, linkml_map = _funder_methods(ROR_RECORD)
+    assert linkml_map == bespoke
+    assert linkml_map[0].content == {
+        "name": ROR_NAME,
+        "identifier": {"identifier_value": ROR_ID,
+                       "identifier_type": "ror"},
+    }
+
+
+def test_founder_linkml_map_missing_name_is_loud():
+    record = {"id": "https://ror.org/" + ROR_ID, "names": [],
+              "types": ["funder"]}
+    transport = FakeTransport({ROR_URL: record})
+    with pytest.raises(ResolverError,
+                       match="no name|transformation failed"):
+        RORFunderResolver(transport=transport, method="linkml-map").resolve(
+            ROR_ID)
+
+
+def test_founder_linkml_map_missing_identifier_is_loud():
+    record = {"names": [{"value": ROR_NAME, "types": ["ror_display"]}],
+              "types": ["funder"]}
+    transport = FakeTransport({ROR_URL: record})
+    with pytest.raises(ResolverError, match="no identifier"):
+        RORFunderResolver(transport=transport, method="linkml-map").resolve(
+            ROR_ID)
+
+
+def test_founder_linkml_map_identifier_mismatch_is_loud():
+    record = dict(ROR_RECORD, id="https://ror.org/0000000aa")
+    transport = FakeTransport({ROR_URL: record})
+    with pytest.raises(ResolverError, match="ROR mismatch"):
+        RORFunderResolver(transport=transport, method="linkml-map").resolve(
+            ROR_ID)
+
+
+def test_founder_linkml_map_non_funder_record_is_loud():
+    record = dict(ROR_RECORD, types=["nonprofit"])
+    transport = FakeTransport({ROR_URL: record})
+    with pytest.raises(ResolverError, match="not a funder record"):
+        RORFunderResolver(transport=transport, method="linkml-map").resolve(
+            ROR_ID)
+
+
+def test_founder_linkml_map_resolve_name_maps_through_the_runner():
+    transport = FakeTransport({ROR_SEARCH_URL_PREFIX: {
+        "items": [FUNDER_ITEM]}})
+    statements = RORFunderResolver(
+        transport=transport, method="linkml-map").resolve_name(ROR_NAME)
+    assert statements[0].iri == ROR_IRI_BASE + ROR_ID
+    assert statements[0].content == {
+        "name": ROR_NAME,
+        "identifier": {"identifier_value": ROR_ID,
+                       "identifier_type": "ror"},
+    }
+
+
+def test_unknown_founder_method_is_loud():
+    with pytest.raises(ResolverError,
+                       match="unknown ROR funder resolution method"):
+        RORFunderResolver(transport=FakeTransport({}), method="regex-magic")

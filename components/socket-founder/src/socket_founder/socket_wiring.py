@@ -40,7 +40,11 @@ from regimo_core.notifications import Notification, notification_registry
 from regimo_core.registry import SocketSpec
 from regimo_core.socket import Socket
 
-from socket_founder.resolver import RORFunderResolver, ResolverError
+from socket_founder.resolver import (
+    ROR_TRANSFORMATION,
+    RORFunderResolver,
+    ResolverError,
+)
 
 #: resolved from the notification registry (the SSOT for *what* is being
 #: moved), not hardcoded — same pattern as the steward's DMP_TOPIC.
@@ -56,7 +60,8 @@ Resolver = Callable[[Dict[str, Any]], Dict[str, Any]]
 
 
 def founder_socket(bus_client: Any = None,
-                   resolver: Optional[Any] = None) -> Socket:
+                   resolver: Optional[Any] = None,
+                   ror_method: str = "bespoke") -> Socket:
     """The socket-founder declaration with its reaction wired.
 
     ``bus_client`` is the transport for the emit leg (duck-typed like
@@ -65,6 +70,12 @@ def founder_socket(bus_client: Any = None,
     publishing (dry-run). ``resolver`` defaults to
     :class:`socket_founder.resolver.RORFunderResolver`; inject one with a
     fake transport to run deterministically without network.
+
+    ``ror_method`` selects the ROR → regimo implementation (REF-011 Wave 2):
+    ``bespoke`` (legacy Python mapping, default) or ``linkml-map`` (the
+    declarative map via the shared runner). With ``linkml-map`` the ingest
+    map declares ``spec_ref="ror__to__regimo"`` and
+    ``impl_kind="linkml-map"``.
     """
     socket = Socket(
         SocketSpec(
@@ -82,7 +93,7 @@ def founder_socket(bus_client: Any = None,
 
     # the lazy HTTP client is only created on the first resolution request;
     # building the default resolver does no I/O.
-    default_resolver = RORFunderResolver()
+    default_resolver = RORFunderResolver(method=ror_method)
 
     def react(payload: Dict[str, Any]) -> Dict[str, Any]:
         active = resolver if resolver is not None else default_resolver
@@ -112,6 +123,10 @@ def founder_socket(bus_client: Any = None,
                            project_id=str(payload.get("project_id", "")))
         return result
 
+    if ror_method == "linkml-map":
+        return socket.ingests(
+            PID_REQUEST_TOPIC, spec_ref=ROR_TRANSFORMATION,
+            impl_kind="linkml-map", handler=react)
     return socket.ingests(PID_REQUEST_TOPIC, handler=react)
 
 

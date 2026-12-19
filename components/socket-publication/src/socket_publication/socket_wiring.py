@@ -37,7 +37,11 @@ from regimo_core.notifications import Notification, notification_registry
 from regimo_core.registry import SocketSpec
 from regimo_core.socket import Socket
 
-from socket_publication.resolver import DataCiteResolver, ResolverError
+from socket_publication.resolver import (
+    DOI_TRANSFORMATION,
+    DataCiteResolver,
+    ResolverError,
+)
 
 #: resolved from the notification registry (the SSOT for *what* is being
 #: moved), not hardcoded — same pattern as the steward's DMP_TOPIC.
@@ -53,7 +57,8 @@ Resolver = Callable[[Dict[str, Any]], Dict[str, Any]]
 
 
 def publication_socket(bus_client: Any = None,
-                       resolver: Optional[Any] = None) -> Socket:
+                       resolver: Optional[Any] = None,
+                       doi_method: str = "bespoke") -> Socket:
     """The socket-publication declaration with its reaction wired.
 
     ``bus_client`` is the transport for the emit leg (duck-typed like
@@ -62,6 +67,12 @@ def publication_socket(bus_client: Any = None,
     publishing (dry-run). ``resolver`` defaults to
     :class:`socket_publication.resolver.DataCiteResolver`; inject one with a
     fake transport to run deterministically without network.
+
+    ``doi_method`` selects the DOI → regimo implementation (REF-011
+    Wave 2): ``bespoke`` (legacy Python mapping table, default) or
+    ``linkml-map`` (declarative map via the shared runner). With
+    ``linkml-map`` the ingest map declares ``spec_ref="doi__to__regimo"``
+    and ``impl_kind="linkml-map"``.
     """
     socket = Socket(
         SocketSpec(
@@ -79,7 +90,7 @@ def publication_socket(bus_client: Any = None,
 
     # the lazy HTTP client is only created on the first resolution request;
     # building the default resolver does no I/O.
-    default_resolver = DataCiteResolver()
+    default_resolver = DataCiteResolver(method=doi_method)
 
     def react(payload: Dict[str, Any]) -> Dict[str, Any]:
         active = resolver if resolver is not None else default_resolver
@@ -109,6 +120,10 @@ def publication_socket(bus_client: Any = None,
                            project_id=str(payload.get("project_id", "")))
         return result
 
+    if doi_method == "linkml-map":
+        return socket.ingests(
+            PID_REQUEST_TOPIC, spec_ref=DOI_TRANSFORMATION,
+            impl_kind="linkml-map", handler=react)
     return socket.ingests(PID_REQUEST_TOPIC, handler=react)
 
 
