@@ -1,0 +1,85 @@
+{
+  "skills": {
+    "javafx-application-lifecycle": {
+      "commit": "0a6b8f197f52941d6bcbe799aa148e0942b5a4c4",
+      "computedHash": "88cc9203b3a9e3870b748a809b6b3f650a971e32a530f740fc02f22e548056d1",
+      "installMode": "copy",
+      "skillPath": "skills/javafx-application-lifecycle/SKILL.md",
+      "source": "JohannesRabauer/javafx-skills",
+      "sourceType": "github"
+    },
+    "javafx-architecture-frameworks": {
+      "commit": "0a6b8f197f52941d6bcbe799aa148e0942b5a4c4",
+      "computedHash": "1c6760904d16c81d6fc945c7c093001b84bf4e57b00c458739b3064004ea873e",
+      "installMode": "copy",
+      "skillPath": "skills/javafx-architecture-frameworks/SKILL.md",
+      "source": "JohannesRabauer/javafx-skills",
+      "sourceType": "github"
+    },
+    "javafx-concurrency-services": {
+      "commit": "0a6b8f197f52941d6bcbe799aa148e0942b5a4c4",
+      "computedHash": "371aabdcb667f814fef1ecb439a479186ce4cb8e845e3959a14d12fc396456c7",
+      "installMode": "copy",
+      "skillPath": "skills/javafx-concurrency-services/SKILL.md",
+      "source": "JohannesRabauer/javafx-skills",
+      "sourceType": "github"
+    },
+    "javafx-forms-validation-preferences": {
+      "commit": "0a6b8f197f52941d6bcbe799aa148e0942b5a4c4",
+      "computedHash": "72ebac37b893a637811b8074e06f0a2c7cafce688f3d585c9c0742a07fb11e99",
+      "installMode": "copy",
+      "skillPath": "skills/javafx-forms-validation-preferences/SKILL.md",
+      "source": "JohannesRabauer/javafx-skills",
+      "sourceType": "github"
+    },
+    "javafx-media-webview-3d": {
+      "commit": "0a6b8f197f52941d6bcbe799aa148e0942b5a4c4",
+      "computedHash": "380bd0a99846c96e39839eef61201f8006001cb8f7058044e730ed8be732d9e6",
+      "installMode": "copy",
+      "skillPath": "skills/javafx-media-webview-3d/SKILL.md",
+      "source": "JohannesRabauer/javafx-skills",
+      "sourceType": "github"
+    },
+    "javafx-properties-bindings": {
+      "commit": "0a6b8f197f52941d6bcbe799aa148e0942b5a4c4",
+      "computedHash": "43043e20118511d79f9248d5a58cd4bff4ddad43e5e839f6b15155b8fc7f4de7",
+      "installMode": "copy",
+      "skillPath": "skills/javafx-properties-bindings/SKILL.md",
+      "source": "JohannesRabauer/javafx-skills",
+      "sourceType": "github"
+    },
+    "javafx-real-world-application-patterns": {
+      "commit": "0a6b8f197f52941d6bcbe799aa148e0942b5a4c4",
+      "computedHash": "c85cacb54f526175ba0dbf8795fbce38affdbc544566c100cacb2ea88931a3c0",
+      "installMode": "copy",
+      "skillPath": "skills/javafx-real-world-application-patterns/SKILL.md",
+      "source": "JohannesRabauer/javafx-skills",
+      "sourceType": "github"
+    },
+    "javafx-testing-packaging-distribution": {
+      "commit": "0a6b8f197f52941d6bcbe799aa148e0942b5a4c4",
+      "computedHash": "6b5b0cd40d78bfc542868076e903c3a6f3d2882530b5070f3a79f774e1203850",
+      "installMode": "copy",
+      "skillPath": "skills/javafx-testing-packaging-distribution/SKILL.md",
+      "source": "JohannesRabauer/javafx-skills",
+      "sourceType": "github"
+    },
+    "javafx-theming-icons-styling": {
+      "commit": "0a6b8f197f52941d6bcbe799aa148e0942b5a4c4",
+      "computedHash": "c5147abe0287cc3a1c1ab4656dced223004d7312d8045b3c3f2a0bf1557945e5",
+      "installMode": "copy",
+      "skillPath": "skills/javafx-theming-icons-styling/SKILL.md",
+      "source": "JohannesRabauer/javafx-skills",
+      "sourceType": "github"
+    },
+    "javafx-ui-layout-navigation": {
+      "commit": "0a6b8f197f52941d6bcbe799aa148e0942b5a4c4",
+      "computedHash": "91a38271261dd9fd134f1af8b54c64a1e909a3fb8b04657a4e9dd968fb5d4102",
+      "installMode": "copy",
+      "skillPath": "skills/javafx-ui-layout-navigation/SKILL.md",
+      "source": "JohannesRabauer/javafx-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
