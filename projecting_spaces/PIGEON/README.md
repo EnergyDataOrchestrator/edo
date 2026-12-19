@@ -52,7 +52,9 @@ Full record and open questions: [[Pigeon Context Map]] §9.
 | 6 | **NovaCrate integration:** embedded WebView; edits return to the crate over NovaCrate's iFrame interface. |
 | 7 | **REST backend scope approved:** Pigeon gets a headless REST backend as a first-class API for other clients (same use cases as the desktop shell); `mvn spring-boot:run` becomes the future headless API after wiring and fixing the `8081` port conflict. |
 | 8 | **Vault folder:** `projecting_spaces/PIGEON` accepted. |
-| 9 | **Open:** Journey note naming/shape under `00_reporting/`; headless REST launcher/profile and port are Phase 1 implementation details (see [[Pigeon Context Map]] §9). |
+| 9 | **Journey record shape:** one note `YYYY-MM-DD_HHMM_Journey-<LL\|HL>-<slug>.md` under `projecting_spaces/EDO/Artefacts/07_Fragments/00_reporting/`, report conventions, monochrome legend; details in [[Pigeon Context Map]] §9 decision 12. |
+| 10 | **REST API baseline:** `/api/v1` (health, projects, crate, publish), bearer token `PIGEON_API_TOKEN` (health exempt), loopback bind by default, configurable CORS, port `8091`, Maven profile `headless`; details in [[Pigeon Context Map]] §9 decision 13. |
+| 11 | **Open:** none at strategic level; Phase 3 workflow details remain in [[Steward-Workflow-and-Pigeon]] §6. |
 
 ## Vault structure
 
@@ -80,9 +82,7 @@ projecting_spaces/PIGEON/
 - **`Artefacts/02_Models`** — strategic and tactical design notes.
 - **`Artefacts/03_Methods`** — how the steward works EDO through Pigeon.
 - **`Artefacts/04_Instantiations`** — concrete instances (later).
-- **`Artefacts/05_Cards`** — cards/features of the Pigeon world (currently
-  [[PIGEON-001-headless-rest-backend]]; Pigeon-relevant EDO cards still live in
-  `projecting_spaces/EDO/Features/`).
+- **`Artefacts/05_Cards`** — cards/features of the Pigeon world (see the card table below; Pigeon-relevant EDO cards still live in `projecting_spaces/EDO/Features/`).
 - **`Artefacts/06_Tasks`** — task breakdowns (later).
 - **`Artefacts/07_Fragments`** — Pigeon-specific fragments (the feasibility fragments
   themselves live in `projecting_spaces/EDO/Artefacts/07_Fragments/`).
@@ -102,7 +102,23 @@ projecting_spaces/PIGEON/
 | **DDD conformance note** | Done — [[Pigeon DDD]] (verified against code at `ffc4058`, gaps listed). |
 | **Steward workflow mapping** | Done — [[Steward-Workflow-and-Pigeon]] (steps 01–12). |
 | **Code reality** | Pigeon's Java code implements a narrow slice today: fetch RDMO project → map to RO-Crate → edit JSON → publish to OEP. Runtime Control, Exporter & Questionary Administration and Steward Workflow are **target**; today that work is done by `infrastructure/edo_infra`, `rdmo-steward` and `fuseki-proto`. |
-| **No code changes yet** | This vault is Phase 0: design only. Phase 1–4 are outlined in [[Pigeon Context Map]] §7. |
+| **Cards and design closed** | Phase 0 design closed 2026-12-19; Phase 1–3 cards written ([[PIGEON-001-headless-rest-backend]] … [[PIGEON-009-embedded-questionary-wizard]]). No code changes yet; Phase 1–4 are outlined in [[Pigeon Context Map]] §7. |
+
+---
+
+### Cards (Phase 1–3)
+
+| Card | Phase | Scope |
+|---|---|---|
+| [[PIGEON-001-headless-rest-backend]] | 1 | Headless REST backend: profile `headless`, port `8091`, `/api/v1` baseline, auth, CORS. |
+| [[PIGEON-002-config-credentials-hygiene]] | 1 | Config and secrets via environment, correct RDMO/NovaCrate URLs, retire legacy `service/` and `CrateProject`, docs. |
+| [[PIGEON-003-runtime-control-facade]] | 2 | `RuntimePort`: component status and start/stop/restart via `edo-infra` / `fuseki-proto`. |
+| [[PIGEON-004-edo-status-socket-observability]] | 2 | Read-only EDO status and socket registry/sync-state observability; no bus membership. |
+| [[PIGEON-005-exporter-questionary-admin]] | 2 | `ExporterAdminPort`: exporters (single authority `rdmo-steward exporters`), variants and preview. |
+| [[PIGEON-006-steward-workflow-model]] | 3 | Step catalogue 01–12, journeys (LL/HL), gates, evidence, journey note rendering. |
+| [[PIGEON-007-steward-workflow-first-slice]] | 3 | Step panels for the implemented path: 02, 09, 10, 11. |
+| [[PIGEON-008-steward-workflow-dryrun-model-steps]] | 3 | Step panels for 01, 03–08 and the high-level repeat (12). |
+| [[PIGEON-009-embedded-questionary-wizard]] | 3 | Embedded Questionary Wizard from socket-ux when present; Pigeon works without it. |
 
 ---
 

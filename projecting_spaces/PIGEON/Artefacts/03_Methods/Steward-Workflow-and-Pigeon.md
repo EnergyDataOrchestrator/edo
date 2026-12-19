@@ -128,7 +128,7 @@ Cross-cutting from the first day: step state derived from artefacts/evidence, th
 
 ## 6 · Open points (to decide with the user)
 
-**Resolved (2026-12-19, [[Pigeon Context Map]] §9):** exporter-install authority = `rdmo-steward exporters`; Pigeon is an out-of-band operator independent of any other EDO part; facade first with CLI-to-library cards [[REF-004-edo-infra-as-library]], [[REF-005-rdmo-steward-as-library]], [[REF-006-fuseki-proto-as-library]]; REST backend scope approved (headless REST API for other clients; wiring and port fix pending); Journey lives as vault notes under `projecting_spaces/EDO/Artefacts/07_Fragments/00_reporting/`; Questionary Wizard lives on socket-ux and Pigeon reaches it as an embedded UI when socket-ux is present; NovaCrate integration is an embedded WebView with edits returned over the NovaCrate iFrame interface; vault folder name `PIGEON` accepted.
+**Resolved (2026-12-19, [[Pigeon Context Map]] §9):** exporter-install authority = `rdmo-steward exporters`; Pigeon is an out-of-band operator independent of any other EDO part; facade first with CLI-to-library cards [[REF-004-edo-infra-as-library]], [[REF-005-rdmo-steward-as-library]], [[REF-006-fuseki-proto-as-library]]; REST backend scope approved with the baseline surface, auth, CORS, port and launcher closed ([[Pigeon Context Map]] §9 decision 13); Journey lives as vault notes under `projecting_spaces/EDO/Artefacts/07_Fragments/00_reporting/` with the note shape closed (decision 12: one note `YYYY-MM-DD_HHMM_Journey-<LL|HL>-<slug>.md`); Questionary Wizard lives on socket-ux and Pigeon reaches it as an embedded UI when socket-ux is present; NovaCrate integration is an embedded WebView with edits returned over the NovaCrate iFrame interface; vault folder name `PIGEON` accepted.
 
 **Still open**
 
@@ -137,4 +137,3 @@ Cross-cutting from the first day: step state derived from artefacts/evidence, th
 - **Gate verification source.** When a gate says "verify verdict is green", is that read from the transformation registry/verify output (EDO) or checked locally by Pigeon? Proposed: read EDO's verdict as evidence; never recompute transformation semantics in Pigeon.
 - **Questionary variant per journey.** Which pigeon variant (OEP, KIT, Dublin Core, Zenodo) applies is driven by the target platform chosen for step 11 — decide where the steward picks it (step 02 vs step 11).
 - **Authoring vs viewing for steps 03–05.** Model/schema authoring lives in the schema repository; proposed: Pigeon shows and links first, editing later only if the schema context exposes a safe surface.
-- **Journey note naming/shape under `00_reporting/`.** Location is decided (`00_reporting/`); the note format, front matter and naming convention for journey records are open.

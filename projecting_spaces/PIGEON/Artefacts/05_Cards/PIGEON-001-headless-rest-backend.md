@@ -31,20 +31,23 @@ tags:
 - Root `docker-compose.yml`: Confluent Schema Registry maps `8081:8081` — port collision; other stack ports include socket-ux `8090`, NovaCrate `3000`, Kafka `9092`.
 
 ## Scope
-1. **Wire an explicit headless mode.** Keep the desktop default (`mvn javafx:run` / `PigeonLauncher`) unchanged. Add a headless entry — a Maven profile (e.g. `-Pheadless` with `spring-boot.run.main-class=edu.kit.iai.infrastructure.PigeonServerApplication` and `spring-boot.run.arguments=--spring.main.web-application-type=servlet`) or a dedicated launcher class (`PigeonHeadlessLauncher` setting `WebApplicationType.SERVLET`). Document the exact command; target: `mvn spring-boot:run` starts the headless API after wiring.
-2. **Move the web-type override.** Remove `spring.main.web-application-type=none` from global `application.properties` into desktop-specific configuration/launcher, so the headless mode is a servlet web application (embedded Tomcat) and the desktop stays standalone.
-3. **Resolve the port conflict.** Make the server port configurable via property/environment (`PIGEON_API_PORT` / `SERVER_PORT`); default outside reserved ports (not `8081`; avoid `8080`, `8090`, `3000`); document the chosen default and any compose changes.
-4. **REST API surface (same use cases as desktop, no domain logic in controllers).**
-   - Keep/verify `GET /api/projects`.
-   - Add the minimal client-useful endpoints for existing desktop use cases (`LoadProjectUseCase`, `PublishProjectUseCase`) and a health/status endpoint; define the baseline contract (paths, JSON, error mapping).
-   - Later phases (2–3) add Runtime Control / Exporter Admin / Steward Workflow endpoints on the same ports/use cases; this card provides the wiring and extension point.
-5. **Security & configuration.** Move secrets out of tracked properties (env/`.env`); make CORS configurable (not hardcoded to `http://localhost:5173`); decide and document authentication for non-local clients (e.g. bearer/API key). Pigeon stays out-of-band: the REST API joins no bus and does not require socket-ux or any other EDO part.
+1. **Wire the explicit headless launcher.** Keep the desktop default (`mvn javafx:run` / `PigeonLauncher`) unchanged. Add the Maven profile `headless` (`mvn spring-boot:run -Pheadless`) setting `spring-boot.run.main-class=edu.kit.iai.infrastructure.PigeonServerApplication`; headless runs as a servlet web application (`spring.main.web-application-type=servlet`), desktop stays standalone. Document the exact commands.
+2. **Move the web-type override.** Drop `spring.main.web-application-type=none` from global `application.properties`; the desktop `PigeonApplication` pins `WebApplicationType.NONE` in code (or desktop-only properties); the headless profile selects the servlet web application.
+3. **Resolve the port conflict (closed by §9 decision 13).** `pigeon.api.port` / `PIGEON_API_PORT`, default `8091`; `pigeon.api.host` / `PIGEON_API_HOST`, default `127.0.0.1`; fail fast with a clear error if binding fails. Do not default to `8081` (Schema Registry) or other reserved ports (`8090`, `8095`, `3000`, `3031`, `9092`, `8080`).
+4. **REST API surface (`/api/v1`, same use cases as desktop, no domain logic in controllers — §9 decision 13).**
+   - `GET /api/v1/health` → 200 `{status, version, timestamp}` (unauthenticated, no EDO dependency).
+   - `GET /api/v1/projects` (`FetchProjectsUseCase`); keep `GET /api/projects` as a deprecated read-only alias in Phase 1.
+   - `GET /api/v1/projects/{id}/crate` (`LoadProjectUseCase`, RO-Crate JSON-LD; 404 when unknown).
+   - `POST /api/v1/projects/{id}/publish` with the RO-Crate JSON-LD draft (`PublishProjectUseCase`; 200 `PublicationResult`, 422 domain/validation failure, 502 upstream transport failure).
+   - Errors as RFC 9457 problem details (`application/problem+json`); `ProjectNotFoundException` → 404, `RdmoApiException` → 502, malformed body → 400.
+   - Later phases add Runtime Control / Exporter Admin / Steward Workflow endpoints under the same rules; this card provides the wiring and extension point.
+5. **Security & configuration (REST-facing).** Auth: `Authorization: Bearer <token>` against `pigeon.api.token` (env `PIGEON_API_TOKEN`), health exempt; no token on loopback disables auth with a warning; non-loopback binding without a token refuses to start. CORS: `pigeon.api.cors-origins` (env `PIGEON_API_CORS_ORIGINS`), comma-separated allowlist, default empty; remove the hardcoded `@CrossOrigin`. Never store the token in tracked properties. Pigeon stays out-of-band: the REST API joins no bus and does not require socket-ux or any other EDO part. (RDMO/OEP/NovaCrate config and legacy retirement are covered by [[PIGEON-002-config-credentials-hygiene]].)
 6. **Tests & docs.** Headless Spring context test; HTTP test for `GET /api/projects` and health; config/port test. Document headless command, env vars, endpoint contract, auth/CORS in `infrastructure/pigeon/README.md` / `docs/`; align or mark as historical the legacy `docs/interfaces.md`.
 
 ## Done Means…
-- Documented headless invocation (`mvn spring-boot:run` via profile/launcher) starts the HTTP server on a configurable non-conflicting port; `mvn javafx:run` desktop remains unchanged.
-- `GET /api/projects` and a health/status endpoint answer over HTTP through the existing use cases; baseline API contract is documented and tested.
-- No hardcoded token, configurable CORS, auth decision documented.
+- Documented headless invocation (`mvn spring-boot:run -Pheadless`) starts the HTTP server on `pigeon.api.port` (default `8091`, default host `127.0.0.1`); `mvn javafx:run` desktop remains unchanged.
+- `/api/v1/health`, `/api/v1/projects`, `/api/v1/projects/{id}/crate` and `/api/v1/projects/{id}/publish` answer over HTTP through the existing use cases; `GET /api/projects` still answers as deprecated alias; baseline API contract (OpenAPI) is documented and tested.
+- Bearer-token auth (health exempt), configurable CORS, no hardcoded token; behaviour on loopback vs non-loopback matches decision 13.
 - Pigeon still runs independently of socket-ux and any other EDO part; out-of-band.
 - `infrastructure/pigeon/README.md` / docs updated with headless usage and configuration.
 
@@ -52,7 +55,8 @@ tags:
 - **Decision (2026-12-19, [[Pigeon Context Map]] §9 #9):** REST backend scope approved — headless REST backend as a first-class API for other clients; implementation pending Phase 1.
 - **Decision (2026-12-19, §9 #4):** Pigeon is an out-of-band operator and runs independently of socket-ux and any other EDO part; the REST API must not introduce a startup dependency on EDO components.
 - Coordinate with the rest of Phase 1 (config hygiene: stale RDMO URL, secrets, port conflict).
-- Open implementation details are listed in [[Pigeon Context Map]] §9: launcher/profile choice, port allocation, REST surface beyond `GET /api/projects`, authentication/CORS for non-local clients.
+- Design details closed by [[Pigeon Context Map]] §9 decision 13 (surface, auth, CORS, port, launcher).
+- Coordinate with [[PIGEON-002-config-credentials-hygiene]] for RDMO/OEP/NovaCrate configuration and legacy retirement.
 - Never copy the hardcoded RDMO token from `application.properties` into documentation, tests or commits.
 
 ## Traceability
