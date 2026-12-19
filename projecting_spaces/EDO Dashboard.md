@@ -31,6 +31,8 @@ const folders = {
   "Tasks":    pagesIn("EDO/Artefacts/06_Tasks").filter(p => p.type === "task"),
   "Subtasks": pagesIn("EDO/Artefacts/06_Tasks").filter(p => p.type === "subtask"),
   "Releases": pagesIn("EDO/Releases"),
+  "PIGEON Cards": pagesIn("PIGEON/Artefacts/05_Cards"),
+  "PIGEON Tasks": pagesIn("PIGEON/Artefacts/06_Tasks"),
 };
 
 const doneOf = v => v.filter(p => p.status === "done").length;
@@ -49,16 +51,27 @@ dv.table(["Level", "Count", "Done", "% done"],
 const pagesIn = folder => Array.from(dv.pages(`"${folder}"`));
 const STATUS = ["backlog", "in-progress", "review", "done"];
 const color = { "done":"#3fb950", "in-progress":"#58a6ff", "review":"#d29922", "backlog":"#8b949e", "active":"#f0883e" };
-const label = {feature:"Feature", "user-story":"User Story", task:"Task", subtask:"Subtask", "release-note":"Release", "release-plan":"Release Plan", review:"Review", bugfix:"Bugfix", decision:"Decision"};
+const label = {feature:"Feature", "user-story":"User Story", task:"Task", subtask:"Subtask", "release-note":"Release", "release-plan":"Release Plan", review:"Review", bug:"Bug", bugfix:"Bugfix", reference:"Reference", decision:"Decision"};
 
-// All tracked cards (stories + tasks + subtasks + features + releases). Epics excluded (different status vocab).
+// All tracked cards (stories + tasks + subtasks + features + releases) from EDO and PIGEON. Epics excluded (no status frontmatter).
 const pages = []
   .concat(pagesIn("EDO/Artefacts/05_Cards"))
   .concat(pagesIn("EDO/Artefacts/06_Tasks"))
   .concat(pagesIn("EDO/Features"))
-  .concat(pagesIn("EDO/Releases"));
+  .concat(pagesIn("EDO/Releases"))
+  .concat(pagesIn("PIGEON/Artefacts/05_Cards"))
+  .concat(pagesIn("PIGEON/Artefacts/06_Tasks"));
 
-dv.paragraph(`**${pages.length} tracked cards (missing status counted as backlog)**`);
+// Normalise status vocabularies so every card lands in a bucket (release/legacy statuses included).
+const bucket = s => {
+  if (s === "done" || s === "shipped" || s === "fixed") return "done";
+  if (s === "in-progress" || s === "active") return "in-progress";
+  if (s === "review") return "review";
+  // backlog, planned, draft, missing/unknown
+  return "backlog";
+};
+
+dv.paragraph(`**${pages.length} tracked cards across EDO + PIGEON (missing status counted as backlog)**`);
 
 // Native group-by over a plain JS array.
 const groupBy = (arr, keyfn) => {
@@ -71,11 +84,10 @@ const rowsByType = groupBy(pages, p => label[p.type] || "Unclassified")
   .map(g => {
     const rows = g.rows;
     const st = {};
-    STATUS.forEach(s => st[s] = rows.filter(r => r.status === s).length);
-    st.active  = rows.filter(r => r.status === "active").length;
-    st.missing = rows.filter(r => !r.status).length;
-    st.total   = rows.length;
-    return { key: g.key, backlog: st.backlog, inprog: st["in-progress"] + st.active, review: st.review, done: st.done, missing: st.missing, total: st.total };
+    STATUS.forEach(s => st[s] = 0);
+    rows.forEach(r => st[bucket(r.status)]++);
+    const missing = rows.filter(r => !r.status).length;
+    return { key: g.key, backlog: st.backlog, inprog: st["in-progress"], review: st.review, done: st.done, missing, total: rows.length };
   });
 
 dv.table(
@@ -374,11 +386,13 @@ dv.table(
 
 ## 11 · PIGEON vault (steward interface)
 
-> Cards live under `PIGEON/Artefacts/05_Cards/` (naming `PIGEON-###`) and describe the Pigeon steward interface. They are **not** part of the EDO epic hierarchy (`CF1`–`CF4`), so they are read here separately.
+> Cards live under `PIGEON/Artefacts/05_Cards/` (naming `PIGEON-###`) and their task breakdown under `PIGEON/Artefacts/06_Tasks/` (naming `PIGEON-###-T##`), describing the Pigeon steward interface. They are **not** part of the EDO epic hierarchy (`CF1`–`CF4`), so they are read here separately.
 
 ```dataviewjs
 const pagesIn = folder => Array.from(dv.pages(`"${folder}"`));
 const cards = pagesIn("PIGEON/Artefacts/05_Cards")
+  .sort((a, b) => a.file.name.localeCompare(b.file.name));
+const tasks = pagesIn("PIGEON/Artefacts/06_Tasks")
   .sort((a, b) => a.file.name.localeCompare(b.file.name));
 
 const phaseOf = p => {
@@ -386,8 +400,9 @@ const phaseOf = p => {
   return m ? `Phase ${m[1]}` : "—";
 };
 const done = cards.filter(p => p.status === "done").length;
+const tasksDone = tasks.filter(p => p.status === "done").length;
 
-dv.paragraph(`**PIGEON vault — ${cards.length} cards, ${done} done** (see [[PIGEON/README|PIGEON]]).`);
+dv.paragraph(`**PIGEON vault — ${cards.length} cards (${done} done), ${tasks.length} tasks (${tasksDone} done)** (see [[PIGEON/README|PIGEON]]).`);
 
 dv.table(
   ["Card", "Status", "Priority", "Phase"],
@@ -398,6 +413,19 @@ dv.table(
     phaseOf(p)
   ])
 );
+
+if (tasks.length) {
+  dv.paragraph(`**Tasks**`);
+  dv.table(
+    ["Task", "Status", "Priority", "Parent"],
+    tasks.map(p => [
+      `[[${p.file.name}]]`,
+      p.status || "—",
+      p.priority || "—",
+      String(p.story || "—")
+    ])
+  );
+}
 ```
 
 ---

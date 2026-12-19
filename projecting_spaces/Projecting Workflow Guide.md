@@ -65,10 +65,10 @@ projecting_spaces/
     ├── Sprints/ · Features/ · Releases/ · Organisation/
     └── Artefacts/
         ├── 02_Models/                 # Pigeon Context Map, Pigeon DDD, Pigeon-EDO-Dependencies, Journey-Note-Shape
-        ├── 03_Methods/                # Steward-Workflow-and-Pigeon, Robot-Runbooks-and-Pigeon
+        ├── 03_Methods/                # Steward-Workflow-and-Pigeon, Robot-Runbooks-and-Pigeon, Transformations-and-Pigeon
         ├── 04_Instantiations/         # Instantiations
         ├── 05_Cards/                  # ★ PIGEON-### cards (steward interface)
-        ├── 06_Tasks/                  # Task / Subtask cards
+        ├── 06_Tasks/                  # Task / Subtask cards (current: PIGEON-006-T01..T06)
         ├── 07_Fragments/              # Feasibility steps
         ├── 08_Images/
         └── 09_ROCrates/
@@ -141,7 +141,7 @@ For a live, computed Jira-style overview (status distribution, per-epic/feature 
 
 ### **PIGEON — Steward Interface**
 - **Purpose**: Work on Pigeon, the steward-facing operator (desktop/headless) that exposes the feasibility workflow (steps 01–11)
-- **Content**: `PIGEON-###` cards (`PIGEON/Artefacts/05_Cards/`); done cards cover the headless REST backend, config/credential hygiene, runtime-control facade, EDO status/observability and exporter/questionary admin
+- **Content**: `PIGEON-###` cards (`PIGEON/Artefacts/05_Cards/`); done cards cover the headless REST backend, config/credential hygiene, runtime-control facade, EDO status/observability and exporter/questionary admin; [[PIGEON-006-steward-workflow-model]] is in-progress with its transformation slice tasks `PIGEON-006-T01..T06` (`PIGEON/Artefacts/06_Tasks/`) done
 - **When to add**: When an action advances the steward interface itself
 
 ### **REF · Pigeon→EDO dependencies**
@@ -315,7 +315,7 @@ Widgets it provides:
 - **Sprint focus** — cards currently in-progress or review
 - **Full card inventory** — a detailed export-style grid for audit
 
-Section **§11 · PIGEON vault** additionally reads `PIGEON/Artefacts/05_Cards/` and lists Pigeon cards by status and phase; strategic context lives in the PIGEON vault docs (`Pigeon Context Map`, `Pigeon DDD`, `Pigeon-EDO-Dependencies`, `Steward-Workflow-and-Pigeon`, `Journey-Note-Shape`, `Robot-Runbooks-and-Pigeon`).
+Section **§11 · PIGEON vault** additionally reads `PIGEON/Artefacts/05_Cards/` and `PIGEON/Artefacts/06_Tasks/` and lists Pigeon cards and tasks by status and phase; strategic context lives in the PIGEON vault docs (`Pigeon Context Map`, `Pigeon DDD`, `Pigeon-EDO-Dependencies`, `Steward-Workflow-and-Pigeon`, `Journey-Note-Shape`, `Robot-Runbooks-and-Pigeon`, `Transformations-and-Pigeon`).
 
 > ⚠️ **Date format caution:** existing cards store `due:` in European `DD.MM.YYYY`, which Dataview parses unreliably. For the due/overdue widgets to be exact, prefer storing dates as ISO `YYYY-MM-DD` on new cards. `created:` is already ISO.
 >

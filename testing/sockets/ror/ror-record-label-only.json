@@ -1,8 +1,0 @@
-{
-  "id": "https://ror.org/018mejw64",
-  "names": [
-    {"value": "Alias", "types": ["alias"]},
-    {"value": "Label Name", "types": ["label"]}
-  ],
-  "types": ["funder", "nonprofit"]
-}

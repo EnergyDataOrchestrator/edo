@@ -3,7 +3,7 @@ id: "PIGEON-006 — Steward Workflow model: step catalogue, journeys, gates and 
 type: task
 priority: high
 assignee: "@me"
-status: backlog
+status: in-progress
 epic: "Pigeon steward interface ([[Pigeon Context Map]] §7, Phase 3)"
 created: 2026-12-19
 tags:
@@ -56,10 +56,17 @@ tags:
 - **Decision (2026-12-19):** Robot Framework is an optional acceptance/runbook layer, never the workflow state machine; first server-independent runbooks R1–R3 ([[Robot-Runbooks-and-Pigeon]]).
 - **Decision (2026-12-19):** Pigeon is an out-of-band operator, independent of any other EDO part; evidence is read, not recomputed ([[Pigeon Context Map]] §9 decision 4).
 - The workflow step catalogue is derived from the fragments; it must not diverge from `07_Fragments/01`–`12`.
+- **Mid-way transformation slice (2026-12-19):** the transformation-management capability and the step 06/07 state provider are decomposed by task cards [[PIGEON-006-T01-transformation-registry-facade]], [[PIGEON-006-T02-transformation-detail-provenance]], [[PIGEON-006-T03-transformation-verification-evidence]], [[PIGEON-006-T04-three-transformation-ways-demo]], [[PIGEON-006-T05-step-06-07-state-evidence-provider]] and [[PIGEON-006-T06-transformation-desktop-cockpit]]; plan and rationale in [[Transformations-and-Pigeon]]. T05's domain types are a minimal subset this card extends (no duplicate types).
+
+## Progress (2026-12-19)
+- **Mid-way transformation slice delivered** in `infrastructure/pigeon` working tree (uncommitted on top of `71a4f6f`; 527 tests green, `BUILD SUCCESS`): transformation registry facade, detail/provenance, delegated verification + codegen drift, three-ways demo, and `TransformationStepStateProvider` deriving steps 06/07 — tasks [[PIGEON-006-T01-transformation-registry-facade]] … [[PIGEON-006-T06-transformation-desktop-cockpit]] all `done`. Domain types `WorkflowStep`, `StepState`, `ArtefactRef`, `Evidence`, `Gate` exist as the minimal subset this card extends (no duplicate types). REST `/api/v1/transformations*` and the desktop cockpit panel (list/detail/verify/ways-demo) are in place.
+- **Still target (remaining scope):** full `WorkflowStep` catalogue 01–12, `Journey` (LL/HL), gates, Journey-note rendering per [[Journey-Note-Shape]], `/api/v1/journeys` endpoints, and the open workflow inputs (entry step, high-level artefacts, gate verification source, questionary variant per journey, authoring vs viewing for steps 03–05). Panels for the remaining steps stay with [[PIGEON-007-steward-workflow-first-slice]] and [[PIGEON-008-steward-workflow-dryrun-model-steps]].
+- Code references: `edu.kit.iai.workflow` (workflow types + `TransformationStepStateProvider`), `edu.kit.iai.application.{ports,usecases}` (transformation ports and use cases), `edu.kit.iai.infrastructure.transformations`, `edu.kit.iai.presentation` (`TransformationAdmin*`) and `edu.kit.iai.presentation.rest`; see [[Transformations-and-Pigeon]] §3.
 
 ## Traceability
 - [[Pigeon Context Map]] §2 (context 1 Steward Workflow), §4 (glossary: Steward, Journey, Step, Artefact, Gate, Evidence), §5 (workflow ownership), §7 Phase 3, §9 decisions 4, 6, 12 · [[Pigeon DDD]] §1.4, §3 · [[Steward-Workflow-and-Pigeon]] §1–§3, §6.
 - Fragments: `projecting_spaces/EDO/Artefacts/07_Fragments/01`–`12`, `00_Index`.
-- Design notes: [[Journey-Note-Shape]] · [[Robot-Runbooks-and-Pigeon]].
+- Design notes: [[Journey-Note-Shape]] · [[Robot-Runbooks-and-Pigeon]] · [[Transformations-and-Pigeon]].
+- Transformation slice tasks: [[PIGEON-006-T01-transformation-registry-facade]], [[PIGEON-006-T02-transformation-detail-provenance]], [[PIGEON-006-T03-transformation-verification-evidence]], [[PIGEON-006-T04-three-transformation-ways-demo]], [[PIGEON-006-T05-step-06-07-state-evidence-provider]], [[PIGEON-006-T06-transformation-desktop-cockpit]].
 - Related cards: [[PIGEON-001-headless-rest-backend]], [[PIGEON-007-steward-workflow-first-slice]], [[PIGEON-008-steward-workflow-dryrun-model-steps]], [[REF-004-edo-infra-as-library]], [[REF-005-rdmo-steward-as-library]], [[REF-006-fuseki-proto-as-library]].
 - Existing EDO cards: [[FEAT-004-pigeon-madmp-edo]] · [[CF2-006-RO-Crate]] · [[CF2-012-transformation-registry]].

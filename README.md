@@ -40,7 +40,7 @@ edo/                                    ← umbrella repo  (git@github.com:Energ
 ├── testing/                            ← tracked in edo (canonical fixtures: rdmo, madmp, pidinst, doi, sms, ro-crate)
 ├── projecting_spaces/                  ← tracked in edo (research docs incl. 02_Models: Context Map, DDD.md, Abstract Model Trees)
 ├── docker-compose.yml                  ← full runtime stack: Kafka + Zookeeper (bus transport), Schema Registry (transport plumbing),
-│                                         socket-ux, socket-instrument, NovaCrate, bus-view, regimo-core trigger/recorder
+│                                         socket-ux, socket-instrument, NovaCrate (:3000 EDO Vue, :3001 Pigeon), bus-view, regimo-core trigger/recorder
 ├── pyproject.toml / uv.lock            ← shared Python tooling (linkml, linkml-map, regimo-core, fuseki-proto-tool, …)
 ├── LICENSE
 └── .gitmodules                         ← submodule paths and URLs
@@ -109,10 +109,14 @@ git submodule update --init --recursive
 uv sync
 
 # Start the full stack: bus (Kafka + Zookeeper) + semantic layer
-# (Schema Registry :8081, socket-ux :8090, NovaCrate :3000, bus-view :8095,
+# (Schema Registry :8081, socket-ux :8090, NovaCrate :3000 for EDO Vue,
+# NovaCrate-Pigeon :3001 for Pigeon, bus-view :8095,
 # regimo-core-trigger/recorder, socket-instrument)
 # Note: regimo-core-trigger needs RDMO_API_TOKEN in .env (see the token step
 # below); until the token is set it restarts in a loop.
+# Note: novacrate-pigeon :3001 is Pigeon's own NovaCrate instance (parent
+# origin http://127.0.0.1:5174); the shared novacrate :3000 targets the Vue
+# dev server http://localhost:5173. Pigeon can also auto-start novacrate-pigeon.
 docker compose up -d
 
 # Start the graph database (Fuseki Full, web UI at http://localhost:3031/)

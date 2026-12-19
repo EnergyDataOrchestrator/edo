@@ -4,6 +4,18 @@ Dieser Ordner enthält datierte Statusberichte im Format
 `YYYY-MM-DD_HHMM_<Titel>.md`. Der jeweils neueste Bericht ist maßgeblich;
 ältere Berichte bleiben als eingefrorene Momentaufnahmen erhalten.
 
+## Journey Notes
+
+Neben den datierten Statusberichten enthalten kann dieser Ordner **Journey Notes** als
+lebende Aufzeichnung eines Steward-Workflow-Durchlaufs (Schritte 01–11, HL/LL). Sie folgen
+den Berichtskonventionen und werden ebenfalls von `./build_pdf.sh` konvertiert:
+
+- Dateiname: `YYYY-MM-DD_HHMM_Journey-<LL|HL>-<slug>.md` (Zeitstempel der Erstellung).
+- Anders als Statusberichte werden Journey Notes als lebende Aufzeichnung an Ort und Stelle
+  aktualisiert.
+- Exakte Struktur, Status-Legende und Beispiel: `projecting_spaces/PIGEON/Artefacts/02_Models/Journey-Note-Shape.md`.
+- Artefakte bleiben an ihren kanonischen Pfaden im Repository und werden verlinkt, nicht kopiert.
+
 ## PDF erzeugen
 
 Voraussetzungen:

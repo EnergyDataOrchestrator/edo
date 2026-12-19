@@ -9,7 +9,8 @@
 # Dockerfile yet (socket-rdmo runs from source, socket-pv-data's build context
 # `components/socket-sms` does not exist).
 #
-# Ports: Kafka 9092, Schema Registry 8081, socket-ux 8090, NovaCrate 3000.
+# Ports: Kafka 9092, Schema Registry 8081, socket-ux 8090, NovaCrate 3000,
+# NovaCrate-Pigeon 3001.
 # Fuseki (graph DB) is NOT part of this file — it lives in
 # infrastructure/fuseki-proto/docker-compose.yml (host port 3031).
 # ---------------------------------------------------------------------------
@@ -104,6 +105,22 @@ services:
         IFRAME_TARGET_ORIGIN: "http://localhost:5173"
     ports:
       - "3000:3000"
+    restart: unless-stopped
+
+  # novacrate-pigeon — dedicated NovaCrate instance embedded by Pigeon
+  # (PIGEON-012). NovaCrate accepts iframe messages from exactly ONE build-time
+  # parent origin (IFRAME_TARGET_ORIGIN); http://localhost:5173 is the EDO Vue
+  # frontend, so Pigeon gets its own instance whose parent origin is Pigeon's
+  # loopback host wrapper (http://127.0.0.1:5174). Host port 3001 keeps it
+  # separate from the EDO instance on 3000. See infrastructure/pigeon/docs/
+  # novacrate-iframe-contract.md.
+  novacrate-pigeon:
+    build:
+      context: https://github.com/kit-data-manager/NovaCrate.git#v1.14.2
+      args:
+        IFRAME_TARGET_ORIGIN: "http://127.0.0.1:5174"
+    ports:
+      - "3001:3000"
     restart: unless-stopped
 
   # bus-view — kafbat UI over the bus: browse topics (edo.pid.request.v1,

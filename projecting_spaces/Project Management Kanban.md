@@ -144,17 +144,47 @@ kanban-plugin: board
 - [x] 🔵 [[PIGEON-003-runtime-control-facade]] Runtime Control facade (Phase 2) — done (`71a4f6f`)
 - [x] 🔵 [[PIGEON-004-edo-status-socket-observability]] EDO status & socket observability (Phase 2) — done (`71a4f6f`)
 - [x] 🔵 [[PIGEON-005-exporter-questionary-admin]] Exporter & Questionary Admin facade (Phase 2) — done (`71a4f6f`)
-- [ ] 🔵 [[PIGEON-006-steward-workflow-model]] Steward workflow model — backlog
+- [ ] 🔵 [[PIGEON-006-steward-workflow-model]] Steward workflow model — *in-progress* · transformation slice T01–T06 done (`infrastructure/pigeon` working tree, 527 tests) · remaining: journeys, gates, step catalogue 01–12, note rendering, `/api/v1/journeys` · story card ([[PIGEON-006-steward-workflow-model]])
+	- [x] 🔵 [[PIGEON-006-T01-transformation-registry-facade]] Transformation registry facade — done
+	- [x] 🔵 [[PIGEON-006-T02-transformation-detail-provenance]] Transformation detail + provenance — done
+	- [x] 🔵 [[PIGEON-006-T03-transformation-verification-evidence]] Transformation verification + evidence — done
+	- [x] 🔵 [[PIGEON-006-T04-three-transformation-ways-demo]] Three transformation ways + fixture demo — done
+	- [x] 🔵 [[PIGEON-006-T05-step-06-07-state-evidence-provider]] Step 06/07 state evidence provider — done
+	- [x] 🔵 [[PIGEON-006-T06-transformation-desktop-cockpit]] Transformation desktop cockpit — done
 - [ ] 🔵 [[PIGEON-007-steward-workflow-first-slice]] Steward workflow first slice — backlog
 - [ ] 🔵 [[PIGEON-008-steward-workflow-dryrun-model-steps]] Steward workflow dry-run model steps — backlog
 - [ ] 🔵 [[PIGEON-009-embedded-questionary-wizard]] Embedded questionary wizard — backlog
+- [ ] 🔵 [[PIGEON-010-round-trip-ro-crate]] Round-trip RO-Crate — backlog
+- [ ] 🔵 [[PIGEON-011-edo-bridge]] EDO Bridge (communication model, regimo-core impulses, RDMO getter/Fuseki triggers) — backlog
+	- [ ] 🔵 [[PIGEON-011-T01-edo-bridge-contract-foundation]] EDO Bridge contract & foundation (serial) — backlog
+	- [ ] 🔵 [[PIGEON-011-T02-communication-model-adapter]] Communication model & overview anchor adapters — backlog
+	- [ ] 🔵 [[PIGEON-011-T03-regimo-core-impulses-adapter]] regimo-core impulses adapter & bridge — backlog
+	- [ ] 🔵 [[PIGEON-011-T04-rdmo-getter-trigger-adapter]] RDMO getter trigger adapter & bridge — backlog
+	- [ ] 🔵 [[PIGEON-011-T05-fuseki-trigger-adapter]] Fuseki trigger adapter & bridge — backlog
+	- [ ] 🔵 [[PIGEON-011-T06-edo-bridge-rest-api]] EDO Bridge REST API — backlog
+	- [ ] 🔵 [[PIGEON-011-T07-edo-bridge-desktop-ui]] EDO Bridge desktop UI (anchored on overview graph) — backlog
+	- [ ] 🔵 [[PIGEON-011-T08-docs-degradation-e2e]] EDO Bridge docs, degradation & e2e — backlog
+- [ ] 🔵 [[PIGEON-012-novacrate-ro-crate-display]] NovaCrate RO-Crate display via running NovaCrate (Vue iframe parity) — backlog
+	- [ ] 🔵 [[PIGEON-012-T01-novacrate-display-contract-foundation]] NovaCrate display contract foundation (serial) — backlog
+	- [ ] 🔵 [[PIGEON-012-T02-novacrate-availability-embed-config]] NovaCrate availability & embed config adapter — backlog
+	- [ ] 🔵 [[PIGEON-012-T03-novacrate-webview-bridge-host]] NovaCrate WebView host & iframe bridge — backlog
+	- [ ] 🔵 [[PIGEON-012-T04-desktop-crate-display-integration]] Desktop RO-Crate display integration — backlog
+	- [ ] 🔵 [[PIGEON-012-T05-novacrate-embed-rest-descriptor]] NovaCrate embed descriptor REST API — backlog
+	- [ ] 🔵 [[PIGEON-012-T06-novacrate-docs-degradation-e2e]] NovaCrate docs, degradation & e2e — backlog
+- [ ] 🔵 [[PIGEON-013-edo-bridge-iframe-app]] EDO Bridge as iframe web app (NovaCrate-parity look & feel, EDO embedding) — backlog
+	- [ ] 🔵 [[PIGEON-013-T01-bridge-iframe-app-foundation]] Bridge iframe app foundation (serial) — backlog
+	- [ ] 🔵 [[PIGEON-013-T02-bridge-overview-anchor-ui]] Bridge overview anchor UI — backlog
+	- [ ] 🔵 [[PIGEON-013-T03-bridge-communication-model-impulses-ui]] Bridge communication model + regimo-core impulses UI — backlog
+	- [ ] 🔵 [[PIGEON-013-T04-bridge-triggers-ui]] Bridge triggers UI — backlog
+	- [ ] 🔵 [[PIGEON-013-T05-bridge-iframe-messenger-context]] Bridge iframe messenger + context/state handling — backlog
+	- [ ] 🔵 [[PIGEON-013-T06-edo-vue-bridge-embed]] EDO Vue bridge embed — backlog
+	- [ ] 🔵 [[PIGEON-013-T07-bridge-deploy-docs-degradation-e2e]] Bridge deploy, docs, degradation & e2e — backlog
+- [ ] 🔵 [[BUG-002]] Pigeon transformation screen: show Fuseki-bound Turtle triples on one screen (remove dead Ways button, merge tabs) — open
 
 
 ## REF · Pigeon→EDO dependencies
 
 - [ ] 🔵 [[REF-001-Pigeon-questionary]] Pigeon questionary — draft (reference card)
-- [x] 🔴 [[REF-002-ACL-check]] ACL check — done
-- [x] 🔴 [[REF-003-core-deepening]] Core deepening — done
 - [ ] 🔵 [[REF-004-edo-infra-as-library]] edo-infra as library — in-progress
 - [ ] 🔵 [[REF-005-rdmo-steward-as-library]] rdmo-steward as library — in-progress
 - [ ] 🔵 [[REF-006-fuseki-proto-as-library]] fuseki-proto as library — backlog
@@ -174,6 +204,8 @@ kanban-plugin: board
 
 ## Done
 
+- [x] 🔴 [[REF-002-ACL-check]] ACL check — done
+- [x] 🔴 [[REF-003-core-deepening]] Core deepening — done
 - [x] 🔵 [[CF2-014-T01]] RO-Crate profile + writer for round trips — done (T01+T02, `feat/roundtrip-ro-crate`)
 	- [x] 🔵 [[CF2-014-T01-S01]] Define the crate profile + folder/naming convention (`09_ROCrates/README.md`)
 	- [x] 🔵 [[CF2-014-T01-S02]] Implement the crate writer reusing the harness components

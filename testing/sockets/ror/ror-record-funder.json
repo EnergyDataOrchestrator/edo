@@ -1,8 +1,0 @@
-{
-  "id": "https://ror.org/018mejw64",
-  "names": [
-    {"value": "DFG", "types": ["acronym"]},
-    {"value": "Deutsche Forschungsgemeinschaft", "types": ["ror_display", "label"]}
-  ],
-  "types": ["funder", "nonprofit"]
-}

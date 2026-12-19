@@ -33,6 +33,20 @@ Grounded in: the code at the current checkout (2026-12-19), the consolidated sta
 > against code or schema files on 2026-12-19. Target capabilities are named as target; they
 > are never presented as existing. Where the 2026-12-18 report is stale, §6 corrects it.
 
+> **Status update (2026-12-19, later in the day) — supersedes the step 03/06/07 rows below.**
+> - **`sms__to__regimo` now exists** as a declarative linkml-map folder with verify scripts
+>   (`schema/transformations/sms__to__regimo/`, REF-008 done) — the *absent* claims below and
+>   in §6 are historical.
+> - **Transformation slice delivered in Pigeon** ([[PIGEON-006-T01-transformation-registry-facade]]
+>   … [[PIGEON-006-T06-transformation-desktop-cockpit]], `infrastructure/pigeon` working tree,
+>   527 tests): registry/detail/verification/ways-demo and the step 06/07 state provider —
+>   rows 06/07 are no longer *CLI-only* for Pigeon's read path; dry-run/SHACL panels remain
+>   [[PIGEON-008-steward-workflow-dryrun-model-steps]].
+> - **PID resolvers landed** (REF-010 done) and **socket transformations are parameterised**
+>   (bespoke / linkml-map / java-class; REF-011/REF-012/REF-013), with the groups in
+>   `schema/transformations/`; step 03's resolver-gap note is historical.
+> - See [[Transformations-and-Pigeon]] §8 for the delivered state.
+
 **Legend (monochrome, same meaning as the reporting convention):**
 `✓` available and verified · `◐` partial / CLI-only / present-with-gap · `✗` missing, failing or blocking · `☐` planned / open decision.
 
