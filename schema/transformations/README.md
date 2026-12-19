@@ -1,12 +1,26 @@
 # schema/transformations/ — the EDO transformation registry
 
-**Paradigm (FEAT-015):** every EDO transformation is **fully described by a
-linkml-map TransformationSpecification**. The executing engines (TUIs, the
-maDMP exporter driver, future publish pipelines) are *generic drivers* — all
-mapping intelligence lives in the map files below. A new transformation is
-"installed" by **dropping a folder into this tree**; the system recognises it
-by convention and exposes it in every TUI (e.g. `rdmo-steward-tui
-transformations`, key `t`), with no code change.
+**Paradigm (FEAT-015):** every EDO transformation is a **declarative,
+installable artifact** discovered by convention. The default artifact kind is
+still a **linkml-map TransformationSpecification** (`map.linkml-map.yaml`):
+all mapping intelligence lives in the map files below, and the executing
+engines (TUIs, the maDMP exporter driver, future publish pipelines) are
+*generic drivers*. A new transformation is "installed" by **dropping a folder
+into this tree**; the system recognises it by convention and exposes it in
+every TUI (e.g. `rdmo-steward-tui transformations`, key `t`), with no code
+change.
+
+**Second artifact kind — procedural `java-class` (REF-012):** when a mapping
+is not expressible as a linkml-map (the ORCID v3.0 attempt under REF-011:
+hyphenated keys unreachable as linkml-map expression variables, eager
+`case()`, imperative control flow), the folder carries a
+`map.java-class.yaml` descriptor plus a structured `plan.yaml` and Jinja2
+template that `schema/codegen/generate_java_transformation.py` renders into a
+checked-in Java class (validated against the source/target LinkML schemas).
+The transformation logic stays declarative and installable; only the generic
+runner differs (`regimo_core.socket.run_java_class` built Maven jar, invoked
+through `run_transformation` dispatch). FEAT-015 is preserved: installable
+artifact + generic engine, no mapping logic in the driver.
 
 ## Layout
 
@@ -14,24 +28,59 @@ transformations`, key `t`), with no code change.
 schema/transformations/
   README.md                          # this convention
   patterns.md                        # rule catalogue (P/S/C) behind the specs
+  patterns_<nick>.md                 # temporary per-slice rule logs (merged later)
   <source>__to__<target>/            # one folder per transformation
-    map.linkml-map.yaml              # THE specification — all mapping logic
+    map.linkml-map.yaml              # THE declarative specification (default kind)
+    OR map.java-class.yaml           # procedural java-class descriptor (REF-012)
+    plan.yaml + template/ + java/    # java-class artifacts (plan, template, checked-in Java)
     README.md                        # provenance: cards, engine, verification
+    verify_*.py                      # slice verify scripts
 ```
 
 Naming rules:
 
 * Folder name: `<source>__to__<target>` (double underscore), lower-kebab
   schema nicknames, e.g. `answers__to__madmp`, `dmp__to__regimo`.
-* The specification file is **always** `map.linkml-map.yaml` — never renamed.
+* The declarative specification file is **always** `map.linkml-map.yaml`; the
+  procedural descriptor is **always** `map.java-class.yaml` — never renamed.
+* A folder carries exactly one of the two descriptor kinds.
 * `source_schema` / `target_schema` inside the spec point at the canonical
   LinkML schemas (repo paths or URIs).
+
+### `map.java-class.yaml` convention (REF-012)
+
+Required keys: `id`, `kind: java-class`, `source_schema`, `target_schema`,
+`java_class`, `java_source`; optional/declared: `source_class`,
+`target_class`, `plan`, `template`, `generator`, `build` (`dir`, `pom`,
+`jar`, `main_class`). `java_source` is **generated and checked in; never
+hand-edited** — edit `plan.yaml` or the template and regenerate with
+`schema/codegen/generate_java_transformation.py` (`--check` fails on drift).
+The generated class exposes `transform(Map)` and a CLI `main` reading one
+JSON object on stdin and writing the mapped JSON object on stdout; the
+shared runner builds the jar on demand and maps failures to a loud
+`JavaClassRunError`. Driver responsibilities (fetch, identifier
+verification/mismatch, Statement IRI, notification/publish) stay in the
+socket, unchanged.
 
 Current transformations (domain layering — questionary → RDMO → maDMP →
 regimo, see `schema/README.md`):
 
 * `madmp__to__regimo` (CF2-004, P1–P47; renamed from `dmp__to__regimo`,
   2026-12-06) — maDMP → regimo, fully declarative (no driver knowledge).
+* `doi__to__regimo` (REF-011) — DataCite DOI JSON:API → regimo
+  `Publication`; rules D1–D2 in `patterns_doi.md`; verified by
+  `verify_publication.py`.
+* `ror__to__regimo` (REF-011) — ROR v2 record → regimo `Organization` /
+  `Funder`; rules R1–R4 in `patterns_ror.md`; verified by
+  `verify_organization.py` / `verify_funder.py`.
+* `pidinst__to__regimo` (REF-011) — PIDINST service record (KIT SMS JSON:API
+  / B2INST) → regimo `Sensor`; rules PI1–PI14 in `patterns_pidinst.md`;
+  verified by `verify_sensor.py`.
+* `orcid__to__regimo` (REF-012) — ORCID v3.0 public record → regimo
+  `Person`; **procedural `java-class`** (the declarative attempt failed,
+  see `patterns_orcid.md`); rules O1–O6 in `patterns_orcid.md`; generated
+  class `org.edo.transformations.orcid.OrcidToRegimo`; verified by
+  `verify_person.py`.
 * `pigeon__to__rdmo` — pigeon → standard RDMO domain. **To be authored.**
 * `pigeon__to__madmp` — pigeon → maDMP. **To be re-authored declaratively**
   (legacy baseline in the folder).
@@ -62,11 +111,15 @@ flat** anymore; new transformations must use the folder layout.
 
 `rdmo_steward.transform_registry.discover(roots)`:
 
-1. scans each root for `**/map.linkml-map.yaml`, then `*.linkml-map.yaml`;
-2. validates each candidate (required keys `id`, `source_schema`,
-   `target_schema`, non-empty `class_derivations`);
+1. scans each root for `**/map.linkml-map.yaml`, `**/map.java-class.yaml`,
+   then the legacy flat `*.linkml-map.yaml`;
+2. validates each candidate — linkml-map: required keys `id`,
+   `source_schema`, `target_schema`, non-empty `class_derivations`;
+   java-class: `kind: java-class`, `id`, `source_schema`, `target_schema`,
+   `java_class`, `java_source`; unknown `kind` is loud;
 3. returns valid specs **and loud errors** — a malformed spec never silently
-   disappears; it shows up as `ERROR <path>` in every TUI.
+   disappears; it shows up as `ERROR <path>` in every TUI. Each `TransformSpec`
+   exposes `kind` (`linkml-map` | `java-class`) and `java_class`.
 
 Roots scanned by default: this folder plus anything listed in the
 `EDO_TRANSFORMATIONS_ROOTS` environment variable (`os.pathsep`-separated).
@@ -74,9 +127,14 @@ The CLI accepts repeatable `--root` to override.
 
 ## Executing a transformation
 
-The registry only *finds* specs. Execution is the job of a linkml-map engine
-(e.g. the ObjectTransformer used by `agnostic-trip`, CF2-004). Each spec's
+The registry only *finds* specs. Execution is the job of the generic runner in
+`core/src/regimo_core/socket.py`: `run_transformation` dispatches on the
+descriptor kind (`linkml-map` → linkml-map ObjectTransformer, e.g. as used by
+`agnostic-trip`, CF2-004; `java-class` → the generated Maven jar). Each spec's
 folder README records which engine realises it and its verification status.
+Socket declarations expose the selected method through `impl_kind`, so a
+socket can be parameterised between `bespoke`, `linkml-map` and `java-class`
+(REF-011 Wave 2).
 
 ## Related cards
 

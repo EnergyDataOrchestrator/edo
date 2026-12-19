@@ -1,0 +1,14 @@
+{
+  "data": {
+    "attributes": {
+      "short_name": "KIT-CN-IAI-Bau445-Weather-Station-Weatherstation",
+      "long_name": "",
+      "manufacturer_name": "FuehlerSysteme eNET International GmbH",
+      "model": "FS6002",
+      "serial_number": "",
+      "device_type_name": "Weather station",
+      "description": "",
+      "persistent_identifier": "21.11157/9b6cdfb9-a4fb-4269-af04-1ef94588f5a8"
+    }
+  }
+}

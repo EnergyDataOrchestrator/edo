@@ -10,15 +10,37 @@ the *funder* side:
 (socket-publisher resolves the *organization* side of ROR behind publishers
 and contributors — same authority, different enrichment target.)
 
-## Conversation (planned)
+## Conversation
 
 1. **consume** a PID *request* Notification — what is already known about the
    funder/funding award (name, grant number, maybe a ROR id),
-2. **resolve** against the ROR REST API (and the funder's award services),
+2. **resolve** against the ROR REST API via
+   `socket_founder.resolver.RORFunderResolver`,
 3. **emit** the resolved knowledge as Statements in regimo terms — consumed
    statements become **Records** immediately (Context Map §7.7). An
-   unresolvable funder surfaces *loudly* (no fabricated answers, CF1-013
-   rule).
+   unresolvable funder surfaces *loudly* (`ResolverError`, no fabricated
+   answers, CF1-013 rule).
+
+## Resolver
+
+`RORFunderResolver` fetches `https://api.ror.org/v2/organizations/<id>` (or
+searches `https://api.ror.org/v2/organizations?query=…`) through an injectable
+transport (`get(url)` returning a response with `status_code`/`json()`,
+satisfied by `httpx.Client`; the real client is created lazily). A declarative
+mapping table (`ROR_FUNDER_MAPPING`, FEAT-015 paradigm) maps the ROR v2 record
+onto the regimo `Funder` slots:
+
+| regimo slot  | source (ROR v2)                                          |
+|--------------|----------------------------------------------------------|
+| `name`       | `names[types contains ror_display].value` (label, then first) |
+| `identifier` | verified ROR id (`id`, normalised to the bare 9-char form) |
+
+Only records typed `funder` are accepted: search candidates are filtered to
+`types` containing `funder`, and a direct non-funder record is refused loudly.
+The resolved Statement's `iri` is `https://ror.org/<id>`; its `content` is the
+regimo LinkML instance. Loud errors: invalid ROR id, HTTP 404/5xx,
+non-JSON/malformed bodies, non-funder records, missing names, identifier
+mismatches, and empty/ambiguous searches.
 
 ## Ontology
 
@@ -27,11 +49,12 @@ socket brings onto the bus.
 
 ## Status
 
-Reaction wired: the socket ingests the PID request (`edo.pid.request.v1`) and
-emits resolved knowledge on `edo.pid.v1`, driven by the engine in core
-(`regimo_core.consume.run_consuming_loop`). The **resolver is pending**: the
-declarative ROR funder mapping table (FEAT-015 paradigm). Until it lands, a
-request surfaces a loud `NotImplementedError` instead of an answer.
+Reaction wired with a **real resolver by default**: the socket ingests the PID
+request (`edo.pid.request.v1`), resolves via `RORFunderResolver` and emits the
+resulting `pid` Notification on `edo.pid.v1`, driven by the engine in core
+(`regimo_core.consume.run_consuming_loop`). Without a bus client it resolves
+and returns the notification without publishing (dry run). Inject a resolver
+with a fake transport for deterministic tests.
 
 ## Tests
 

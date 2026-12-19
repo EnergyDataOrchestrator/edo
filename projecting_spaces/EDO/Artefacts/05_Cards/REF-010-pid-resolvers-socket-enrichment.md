@@ -93,7 +93,10 @@ tags:
   cites `rdmo_steward/doi_plan.py` and seed DOI `10.5445/IR/1000162908`.
 - **Status correction:** the report groups all four sockets as "Resolver noch
   `NotImplementedError`"; `socket-instrument` is already real
-  (`resolver.py:115`, `cli.py:54`). This card covers the three missing ones.
+  `resolver.py:115`, `cli.py:54`). This card covers the three missing ones.
+- **Follow-up (2026-12-19):** the Python mapping tables shipped here are **interim**; the
+  declarative linkml-map promotion and the shared generic map runner are tracked by
+  [[REF-011-socket-resolver-linkml-maps]].
 
 ## Traceability
 - Report: `2026-12-18_2140_Machbarkeitsstudie-Realisationsstand.md` open item #3 (line 371)

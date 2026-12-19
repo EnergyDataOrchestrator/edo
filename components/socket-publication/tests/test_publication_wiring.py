@@ -13,10 +13,15 @@ import json
 import pytest
 
 from regimo_core.consume import run_consuming_loop
+from regimo_core.notifications import Notification
 from regimo_core.registry import communication_model
-from regimo_core.socket import Socket
 
 from socket_publication import declaration, publication_socket
+from socket_publication.resolver import (
+    DATACITE_API,
+    DataCiteResolver,
+    ResolverError,
+)
 from socket_publication.socket_wiring import (
     PID_REQUEST_TOPIC,
     PID_STATEMENTS_TOPIC,
@@ -33,16 +38,62 @@ class FakeBusClient:
         self.published.append((topic, payload, header))
 
 
+class FakeResponse:
+    def __init__(self, data=None, status_code=200):
+        self._data = data
+        self.status_code = status_code
+
+    def json(self):
+        if self._data is None:
+            raise ValueError("no body")
+        return self._data
+
+
+class FakeTransport:
+    """Routes fake GETs by URL prefix (no network)."""
+
+    def __init__(self, routes=None):
+        self.routes = dict(routes or {})
+        self.calls: list[str] = []
+
+    def get(self, url: str) -> FakeResponse:
+        self.calls.append(url)
+        if url in self.routes:
+            value = self.routes[url]
+            return value if isinstance(value, FakeResponse) \
+                else FakeResponse(value)
+        matches = [prefix for prefix in self.routes if url.startswith(prefix)]
+        if matches:
+            prefix = max(matches, key=len)
+            value = self.routes[prefix]
+            return value if isinstance(value, FakeResponse) \
+                else FakeResponse(value)
+        return FakeResponse(status_code=404)
+
+
+DOI = "10.5445/IR/1000162908"
+TITLE = "Semantico – Toolchain for literature classification"
+RECORD_URL = DATACITE_API + "10.5445%2FIR%2F1000162908"
+RECORD = {"data": {"attributes": {
+    "doi": DOI.lower(),
+    "titles": [{"title": TITLE}],
+}}}
+
+
+def _transport() -> FakeTransport:
+    return FakeTransport({RECORD_URL: RECORD})
+
+
 def _example_request() -> dict:
     return {
         "project_id": "14",
         "pid_kind": "doi",
-        "known": {"doi": "10.5445/IR/1000162908"},
+        "known": {"doi": DOI},
     }
 
 
 def _example_resolver(payload: dict) -> dict:
-    # Stand-in for the declarative DataCite mapping table (pending).
+    # Stand-in for the legacy callable resolver contract (pass-through).
     return {"statements": [{"subject": "doi:" + payload["known"]["doi"],
                             "predicate": "is publication of",
                             "object": "kit"}]}
@@ -94,10 +145,50 @@ def test_reaction_without_bus_client_is_a_dry_run() -> None:
     assert statements["statements"]
 
 
-def test_reaction_without_resolver_is_loud() -> None:
+def test_reaction_with_default_resolver_is_loud_on_malformed_input() -> None:
+    """The default resolver is real and loud: malformed input fails before
+    any HTTP call (no network in tests)."""
     socket = publication_socket()
     socket.register(communication_model())
-    with pytest.raises(NotImplementedError, match="no resolver"):
+    with pytest.raises(ResolverError, match="non-empty"):
+        socket.handle(PID_REQUEST_TOPIC, {
+            "project_id": "14", "pid_kind": "doi", "known": {}})
+
+
+def test_wiring_with_real_resolver_publishes_a_pid_notification() -> None:
+    client = FakeBusClient()
+    resolver = DataCiteResolver(transport=_transport())
+    socket = publication_socket(bus_client=client, resolver=resolver)
+    socket.register(communication_model())
+    result = socket.handle(PID_REQUEST_TOPIC, _example_request())
+    notification = Notification.from_dict(result)
+    assert notification.kind == "pid"
+    assert notification.project_id == "14"
+    assert notification.triggered_by == "socket-publication"
+    assert notification.statements[0].iri == "https://doi.org/" + DOI
+    assert notification.statements[0].content["title"] == TITLE
+    topic, payload, header = client.published[0]
+    assert topic == PID_STATEMENTS_TOPIC
+    assert header.schema_id == "regimo"
+    assert "socket-publication" in header.lineage
+    assert Notification.from_dict(payload).notification_id == \
+        notification.notification_id
+
+
+def test_wiring_with_real_resolver_dry_run_returns_the_notification() -> None:
+    socket = publication_socket(
+        resolver=DataCiteResolver(transport=_transport()))
+    socket.register(communication_model())
+    result = socket.handle(PID_REQUEST_TOPIC, _example_request())
+    notification = Notification.from_dict(result)
+    assert notification.statements[0].content["title"] == TITLE
+
+
+def test_wiring_with_real_resolver_propagates_failure_loudly() -> None:
+    socket = publication_socket(
+        resolver=DataCiteResolver(transport=FakeTransport({})))
+    socket.register(communication_model())
+    with pytest.raises(ResolverError, match="not found"):
         socket.handle(PID_REQUEST_TOPIC, _example_request())
 
 

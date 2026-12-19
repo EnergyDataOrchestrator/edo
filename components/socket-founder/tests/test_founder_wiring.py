@@ -6,9 +6,16 @@ import json
 
 import pytest
 
+from regimo_core.notifications import Notification
 from regimo_core.registry import communication_model
 
 from socket_founder import declaration, founder_socket
+from socket_founder.resolver import (
+    ROR_IRI_BASE,
+    ROR_SEARCH,
+    RORFunderResolver,
+    ResolverError,
+)
 from socket_founder.socket_wiring import (
     PID_REQUEST_TOPIC,
     PID_STATEMENTS_TOPIC,
@@ -23,9 +30,55 @@ class FakeBusClient:
         self.published.append((topic, payload, header))
 
 
+class FakeResponse:
+    def __init__(self, data=None, status_code=200):
+        self._data = data
+        self.status_code = status_code
+
+    def json(self):
+        if self._data is None:
+            raise ValueError("no body")
+        return self._data
+
+
+class FakeTransport:
+    """Routes fake GETs: exact URL first, then longest matching prefix."""
+
+    def __init__(self, routes=None):
+        self.routes = dict(routes or {})
+        self.calls: list[str] = []
+
+    def get(self, url: str) -> FakeResponse:
+        self.calls.append(url)
+        if url in self.routes:
+            value = self.routes[url]
+            return value if isinstance(value, FakeResponse) \
+                else FakeResponse(value)
+        matches = [prefix for prefix in self.routes if url.startswith(prefix)]
+        if matches:
+            prefix = max(matches, key=len)
+            value = self.routes[prefix]
+            return value if isinstance(value, FakeResponse) \
+                else FakeResponse(value)
+        return FakeResponse(status_code=404)
+
+
+ROR_ID = "018mejw64"
+ROR_NAME = "Deutsche Forschungsgemeinschaft"
+FUNDER_ITEM = {
+    "id": "https://ror.org/" + ROR_ID,
+    "names": [{"value": ROR_NAME, "types": ["ror_display", "label"]}],
+    "types": ["funder", "nonprofit"],
+}
+
+
+def _transport() -> FakeTransport:
+    return FakeTransport({ROR_SEARCH + "?": {"items": [FUNDER_ITEM]}})
+
+
 def _example_request() -> dict:
     return {"project_id": "14", "pid_kind": "ror",
-            "known": {"funder_name": "Deutsche Forschungsgemeinschaft"}}
+            "known": {"funder_name": ROR_NAME}}
 
 
 def _example_resolver(payload: dict) -> dict:
@@ -65,8 +118,53 @@ def test_reaction_resolves_and_publishes() -> None:
     assert header.schema_id == "regimo"
 
 
-def test_reaction_without_resolver_is_loud() -> None:
+def test_reaction_with_default_resolver_is_loud_on_malformed_input() -> None:
+    """The default resolver is real and loud: malformed input fails before
+    any HTTP call (no network in tests)."""
     socket = founder_socket()
     socket.register(communication_model())
-    with pytest.raises(NotImplementedError, match="no resolver"):
+    with pytest.raises(ResolverError, match="non-empty 'known'"):
+        socket.handle(PID_REQUEST_TOPIC, {
+            "project_id": "14", "pid_kind": "ror", "known": {}})
+
+
+def test_wiring_with_real_resolver_publishes_a_pid_notification() -> None:
+    client = FakeBusClient()
+    resolver = RORFunderResolver(transport=_transport())
+    socket = founder_socket(bus_client=client, resolver=resolver)
+    socket.register(communication_model())
+    result = socket.handle(PID_REQUEST_TOPIC, _example_request())
+    notification = Notification.from_dict(result)
+    assert notification.kind == "pid"
+    assert notification.project_id == "14"
+    assert notification.triggered_by == "socket-founder"
+    statement = notification.statements[0]
+    assert statement.iri == ROR_IRI_BASE + ROR_ID
+    assert statement.content == {
+        "name": ROR_NAME,
+        "identifier": {"identifier_value": ROR_ID,
+                       "identifier_type": "ror"},
+    }
+    topic, payload, header = client.published[0]
+    assert topic == PID_STATEMENTS_TOPIC
+    assert header.schema_id == "regimo"
+    assert "socket-founder" in header.lineage
+    assert Notification.from_dict(payload).notification_id == \
+        notification.notification_id
+
+
+def test_wiring_with_real_resolver_dry_run_returns_the_notification() -> None:
+    socket = founder_socket(
+        resolver=RORFunderResolver(transport=_transport()))
+    socket.register(communication_model())
+    result = socket.handle(PID_REQUEST_TOPIC, _example_request())
+    notification = Notification.from_dict(result)
+    assert notification.statements[0].iri == ROR_IRI_BASE + ROR_ID
+
+
+def test_wiring_with_real_resolver_propagates_failure_loudly() -> None:
+    socket = founder_socket(
+        resolver=RORFunderResolver(transport=FakeTransport({})))
+    socket.register(communication_model())
+    with pytest.raises(ResolverError, match="not found"):
         socket.handle(PID_REQUEST_TOPIC, _example_request())

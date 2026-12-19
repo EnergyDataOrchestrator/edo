@@ -1,0 +1,107 @@
+id: https://w3id.org/edo/trafos/doi-to-regimo
+title: DOI (DataCite) publication knowledge → regimo Publication (linkml-map transformation specification, REF-011)
+description: |
+  Declarative mapping of a DataCite REST API JSON:API DOI record (the full
+  document returned by `https://api.datacite.org/dois/<doi>`, e.g.
+  `testing/doi/datacite-10.5445-ir-1000162908.json`) onto the regimo
+  `Publication` class (`schema/target_models/regimo/regimo-schema.yaml`).
+
+  This spec is the linkml-map twin of the bespoke interim baseline
+  `DATACITE_MAPPING` in
+  `components/socket-publication/src/socket_publication/resolver.py`:
+  `fields["title"] = ["data/attributes/titles/0/title"]` and
+  `identifier_path = "data/attributes/doi"`. To keep the Wave 2 socket tests
+  (A/B equivalence) intact, the map emits ONLY the slots the bespoke resolver
+  emits:
+
+  * D1 `title` from `data.attributes.titles[0].title` (`dcterms:title`, 1:1),
+  * D2 `identifier` = `{"identifier_value": data.attributes.doi,
+    "identifier_type": "doi"}` (inline typed Identifier node).
+
+  JSON:API envelope unwrapping happens inside the map by addressing the
+  envelope classes added to
+  `schema/ontology/sockets/socket-publication/doi-schema.yaml`
+  (`DataCiteDocument` -> `DataCiteResource` -> `DataCiteAttributes`). The
+  complex attributes that are not mapped (`creators`, `subjects`, `types`,
+  `rightsList`, `descriptions`, `fundingReferences`) and the scalar attributes
+  (`publisher`, `publicationYear`, `language`, `url`) are declared with
+  scalar ranges so linkml-map's `dynamic_object` passes their values through
+  unchanged.
+
+  Resolver driver responsibilities (outside the map, unchanged):
+
+  * HTTP fetch of `https://api.datacite.org/dois/<doi>`, JSON parsing and
+    loud `ResolverError` on transport/HTTP/JSON failures (CF1-013 — no
+    fabricated answers);
+  * DOI prefix normalisation (`normalize_doi`) before fetching;
+  * DOI mismatch / missing-DOI verification (`_verify_identifier` compares the
+    record's `data.attributes.doi` case-insensitively with the requested DOI
+    and raises `ResolverError` on absence or mismatch);
+  * overwriting `content["identifier"]` with the verified requested DOI
+    **preserving its case** as the typed Identifier, and building the
+    `Statement` IRI `https://doi.org/<doi>`;
+  * refusing a record without a title (`ResolverError`).
+
+  Documented omissions (see `../patterns_doi.md`): `issued`, `cites` and the
+  source `Creator`/`creators`, `publisher`, `publicationYear`/`resource_type`
+  fields are NOT mapped. Only `title` and `identifier` match the bespoke
+  resolver output in scope (the Wave 2 socket tests assert this exact content
+  dict); source fields without a regimo slot stay in the socket ontology
+  (`doi-schema.yaml`: `Publication` + the DataCite envelope classes) for the
+  planned linkml-map slice, following the bespoke resolver docstring: "Only
+  regimo schema slots are emitted ... source fields without a regimo slot
+  stay in the socket ontology for the planned linkml-map slice."
+
+  Decisions on empty/missing values:
+
+  * `title`: only `titles[0]` is consulted (matching the bespoke path
+    `data/attributes/titles/0/title` / `_first_non_empty`); a missing or
+    empty `titles` array, or an empty first title, yields `None` (the driver
+    raises `ResolverError` "no title" before emitting). The conditional is
+    lazy so missing/empty lists never index out of range.
+  * `identifier`: a missing or empty `data.attributes.doi` yields `None` (the
+    key is present with null value in the map result; the driver's
+    `_verify_identifier` raises `ResolverError` instead of emitting).
+source_schema: ../../ontology/sockets/socket-publication/doi-schema.yaml
+target_schema: ../../target_models/regimo/regimo-schema.yaml
+prefixes:
+  edo: https://w3id.org/edo/terms/
+  dcterms: http://purl.org/dc/terms/
+  xsd: http://www.w3.org/2001/XMLSchema#
+
+class_derivations:
+  Publication:
+    populated_from: DataCiteDocument
+    description: >
+      DataCite JSON:API DOI document -> regimo Publication. Only D1 (title)
+      and D2 (identifier) are mapped to match the bespoke resolver output
+      exactly; driver responsibilities (HTTP fetch, normalisation, DOI
+      verification, loud ResolverError, Statement IRI) stay outside the map.
+    slot_derivations:
+      title:
+        description: >
+          D1: data/attributes/titles[0]/title -> Publication.title
+          (dcterms:title), 1:1. Only the first title entry is consulted
+          (matching the bespoke DATACITE_MAPPING path
+          `data/attributes/titles/0/title` and `_first_non_empty`); an empty
+          or missing titles array, or an empty first title, yields None (the
+          driver raises ResolverError "no title" before emitting). The
+          conditional is lazy so missing/empty lists never index out of
+          range.
+        expr: >-
+          data.attributes.titles[0].title
+          if data.attributes.titles and data.attributes.titles[0].title
+          else None
+      identifier:
+        description: >
+          D2: data/attributes/doi -> Publication.identifier (inline Identifier
+          node with identifier_type 'doi'). The map emits the record DOI as
+          knowledge; the resolver driver overwrites content["identifier"] with
+          the verified requested DOI (case preserved) and owns the missing/DOI
+          mismatch verification, HTTP fetch, normalisation and the Statement
+          IRI https://doi.org/<doi>. A missing or empty attributes.doi yields
+          None (present as null in the map result; the driver's
+          _verify_identifier raises ResolverError instead of emitting).
+        expr: >-
+          {'identifier_value': data.attributes.doi, 'identifier_type': 'doi'}
+          if data.attributes.doi else None

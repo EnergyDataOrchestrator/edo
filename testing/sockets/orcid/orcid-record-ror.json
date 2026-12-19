@@ -1,0 +1,31 @@
+{
+  "orcid-identifier": {"path": "0000-0002-1825-0097"},
+  "person": {
+    "name": {
+      "given-names": {"value": "Josiah"},
+      "family-name": {"value": "Carberry"},
+      "credit-name": null
+    }
+  },
+  "activities-summary": {
+    "employments": {
+      "affiliation-group": [
+        {
+          "summaries": [
+            {
+              "employment-summary": {
+                "organization": {
+                  "name": "Karlsruhe Institute of Technology",
+                  "disambiguated-organization": {
+                    "disambiguated-organization-identifier": "https://ror.org/04t5xt781",
+                    "disambiguation-source": "ROR"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

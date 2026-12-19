@@ -1,0 +1,52 @@
+id: https://w3id.org/edo/trafos/orcid-to-regimo
+title: ORCID public record → regimo Person (procedural Java transformation, REF-012)
+kind: java-class
+description: |
+  Procedural transformation of an ORCID v3.0 public API person record
+  (https://pub.orcid.org/v3.0/<orcid>) onto the regimo `Person` class
+  (`schema/target_models/regimo/regimo-schema.yaml`). Rule ids O1–O6 are
+  logged in `../patterns_orcid.md`; the JSON shapes are described by the
+  LinkML wire classes in
+  `schema/ontology/sockets/socket-publisher/orcid-schema.yaml`
+  (`OrcidPublicRecord` → … → `EmploymentSummary`).
+
+  Why not a linkml-map: the declarative `orcid__to__regimo` attempt failed
+  under REF-011 (2026-12-19) — the ORCID v3.0 wire keys are hyphenated at
+  every level (unreachable as linkml-map expression variables; underscore
+  aliases resolve to None), and the rules are imperative control flow
+  (name precedence, first employment with a named organisation, conditional
+  ROR identifier derivation). See REF-012 for the procedural Java-class
+  path: the transformation plan lives in `plan.yaml`, is validated against
+  the source/target LinkML schemas by
+  `schema/codegen/generate_java_transformation.py` and is rendered through
+  `template/OrcidToRegimo.java.jinja2` into the checked-in class
+  `java/src/main/java/org/edo/transformations/orcid/OrcidToRegimo.java`.
+
+  Driver responsibilities (outside this transformation, unchanged from the
+  bespoke ORCIDResolver in
+  `components/socket-publisher/src/socket_publisher/resolver.py`):
+
+  * HTTP fetch of `https://pub.orcid.org/v3.0/<orcid>` with injectable
+    transport and loud `ResolverError` on transport/HTTP/JSON failures;
+  * ORCID iD normalisation (`normalize_orcid`) and validation;
+  * requested-vs-record identifier verification (`_verify_identifier`:
+    missing identifier / mismatch raise `ResolverError`), overwriting the
+    emitted `identifier.identifier_value` with the verified requested ORCID
+    and building the `Statement` IRI `https://orcid.org/<orcid>`;
+  * name search / ambiguity handling (`resolve_name`);
+  * loud `ResolverError` mapping of transformation failures;
+  * `Notification` emission / `Socket.publish` / dry-run.
+source_schema: ../../ontology/sockets/socket-publisher/orcid-schema.yaml
+target_schema: ../../target_models/regimo/regimo-schema.yaml
+source_class: OrcidPublicRecord
+target_class: Person
+java_class: org.edo.transformations.orcid.OrcidToRegimo
+java_source: java/src/main/java/org/edo/transformations/orcid/OrcidToRegimo.java
+plan: plan.yaml
+template: template/OrcidToRegimo.java.jinja2
+generator: schema/codegen/generate_java_transformation.py
+build:
+  dir: java
+  pom: java/pom.xml
+  jar: java/target/orcid-to-regimo.jar
+  main_class: org.edo.transformations.orcid.OrcidToRegimo

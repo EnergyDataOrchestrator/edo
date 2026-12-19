@@ -1,0 +1,149 @@
+id: https://w3id.org/edo/trafos/pidinst-to-regimo
+title: PIDINST service record → regimo (linkml-map transformation specification, REF-011)
+description: |
+  Compiles the socket-instrument PIDINST knowledge-source mapping into one
+  linkml-map TransformationSpecification (card REF-011). The bespoke baseline
+  is `components/socket-instrument/src/socket_instrument/resolver.py`
+  (`SERVICE_MAPPINGS` entries `kit-sms` and `b2inst`, `_first_non_empty`,
+  identifier verification, Statement IRI); this map carries the field
+  mapping declaratively, one class derivation `Sensor` populated from the
+  root source class `PidinstRecord`. Rule log:
+  `schema/transformations/patterns_pidinst.md` (rules PI1–PI10).
+
+  Input contract: the resolver passes the fetched service record as-is —
+  either the KIT SMS device JSON:API document (`{"data": {"attributes":
+  {...}}}`; source classes `SmsDeviceResource` / `SmsDeviceAttributes`) or
+  the B2INST record (`{"id": ..., "metadata": {...}}`; source class
+  `B2instMetadata`). Both envelope slots (`data`, `metadata`) are optional on
+  `PidinstRecord`; each slot expression selects whichever service shape is
+  present with a lazy conditional (`X if data else Y`).
+
+  Conventions of this specification:
+  * Class derivation is keyed by the *target* class name (`Sensor`) and
+    carries `populated_from` = the *source* root class (`PidinstRecord`) —
+    linkml-map's ObjectTransformer looks derivations up by source class.
+  * Slot derivations are keyed by the *target* slot name; `expr` is a LinkML
+    expression over schema-known source slots (`data.attributes.*` for SMS,
+    `metadata.*` for B2INST). Missing attributes on absent shapes resolve to
+    None safely (DynObj `__getattr__` + LinkML null propagation).
+  * Empty source values are omitted (None), never invented. linkml-map's
+    `map_object` keeps keys whose derived value is None; a driver may drop
+    None-valued entries when building the `Statement.content` (the socket
+    test's "not in content" assertions correspond to None/omitted).
+
+  Driver responsibilities (outside the map — `socket_instrument.resolver`):
+  * HTTP fetch via the injectable `Transport`; handle API resolution
+    (`https://hdl.handle.net/api/handles/<handle>`); service selection by
+    resolved URL prefix; the B2INST URL prefix → API prefix rewrite
+    (`https://b2inst.gwdg.de/records/` → `https://b2inst.gwdg.de/api/records/`).
+  * Identifier verification: the source record's persistent identifier must
+    match the requested handle (loud `ResolverError` on mismatch/missing);
+    the driver overwrites `content["identifier"]` with the verified requested
+    handle. The map maps the source identifier into the same typed Identifier
+    shape (`identifier_type: handle`).
+  * Loud `ResolverError` on unresolvable handles / unmapped services.
+  * Statement IRI `https://hdl.handle.net/<handle>`
+    (`regimo_core.pid.instrument_iri`), `Notification.emit`, `Socket.publish`.
+
+  Documented omissions:
+  * `description` is NOT mapped: the regimo `Sensor` class has no
+    `description` slot (the bespoke `SENSOR_SLOTS` lists it, but the fixture
+    and real SMS records carry `description: ""` and the B2INST record has
+    none; the socket tests assert `"description" not in content`).
+  * B2INST `metadata.InstrumentType[0].instrumentTypeName` (human label
+    "Weatherstation") is dropped; `sensor_type` takes the equipment-type URI.
+  * `LandingPage` (B2INST), B2INST `id`, SMS envelope `type` / `id` /
+    `links` / `relationships` / `jsonapi`, and SMS attributes the resolver
+    never reads (status, inventory number, timestamps, flags, owner groups,
+    keywords, manufacturer URI) are opaque and not carried.
+
+  Known range discrepancy: regimo `Sensor.sensor_type` has range `uriorcurie`,
+  but the KIT SMS service provides the plain label `device_type_name`
+  ("Weather station"). The bespoke `kit-sms` mapping passes that label
+  through and the socket test expects the plain string; linkml-map does not
+  reject it (expr-derived values receive no target-range coercion) and this
+  map passes it through verbatim. The B2INST service provides an
+  `instrumentTypeIdentifierValue` URI (SMS-CV equipment type 108).
+source_schema: ../../ontology/sockets/socket-instrument/pidinst-schema.yaml
+target_schema: ../../target_models/regimo/regimo-schema.yaml
+prefixes:
+  edo: https://w3id.org/edo/terms/
+  dcterms: http://purl.org/dc/terms/
+  sosa: http://www.w3.org/ns/sosa/
+  smscv: https://sms-cv.helmholtz.cloud/sms/cv/api/v1/
+  xsd: http://www.w3.org/2001/XMLSchema#
+class_derivations:
+  Sensor:
+    populated_from: PidinstRecord
+    description: >
+      One PIDINST service record (KIT SMS device document or B2INST record)
+      -> regimo sosa:Sensor. The service shape is selected in each slot
+      expression by the presence of the optional root slot `data` (SMS) vs
+      `metadata` (B2INST). Empty source values are omitted (None), never
+      invented. `description` is intentionally not mapped (no regimo slot).
+    slot_derivations:
+      title:
+        description: >
+          PI1 (SMS) / PI2 (B2INST): SMS `data/attributes/short_name`
+          falling back to `data/attributes/long_name`, else B2INST
+          `metadata/Name`. Bespoke: `kit-sms` fields.title (two paths, first
+          non-empty), `b2inst` fields.title.
+        expr: >-
+          (data.attributes.short_name or data.attributes.long_name or None)
+          if data else (metadata.Name or None)
+      model:
+        description: >
+          PI3: SMS `data/attributes/model` (bespoke `kit-sms`
+          fields.model). B2INST carries no model field -> omitted.
+        expr: >-
+          (data.attributes.model or None) if data else None
+      manufacturer:
+        description: >
+          PI4 (SMS) / PI5 (B2INST): SMS `data/attributes/manufacturer_name`,
+          else B2INST `metadata/Manufacturer/0/manufacturerName`. Bespoke:
+          `kit-sms` fields.manufacturer, `b2inst` fields.manufacturer.
+        expr: >-
+          (data.attributes.manufacturer_name or None)
+          if data else
+          ((metadata.Manufacturer[0].manufacturerName or None)
+          if metadata and metadata.Manufacturer else None)
+      serial_number:
+        description: >
+          PI6: SMS `data/attributes/serial_number` (bespoke `kit-sms`
+          fields.serial_number); omitted when empty. B2INST carries no
+          serial number -> omitted.
+        expr: >-
+          (data.attributes.serial_number or None) if data else None
+      sensor_type:
+        description: >
+          PI7 (SMS) / PI8 (B2INST): SMS `data/attributes/device_type_name`
+          (plain label, e.g. "Weather station" — known range discrepancy vs
+          regimo uriorcurie, passed through verbatim like the bespoke
+          kit-sms mapping), else B2INST
+          `metadata/InstrumentType/0/instrumentTypeIdentifier/instrumentTypeIdentifierValue`
+          (equipment-type URI). Bespoke: `kit-sms` / `b2inst`
+          fields.sensor_type. The B2INST `instrumentTypeName` label is
+          dropped (documented omission).
+        expr: >-
+          (data.attributes.device_type_name or None)
+          if data else
+          ((metadata.InstrumentType[0].instrumentTypeIdentifier.instrumentTypeIdentifierValue or None)
+          if metadata and metadata.InstrumentType else None)
+      identifier:
+        description: >
+          PI9 (SMS) / PI10 (B2INST): SMS
+          `data/attributes/persistent_identifier`, else B2INST
+          `metadata/Identifier/identifierValue` -> inlined typed Identifier
+          {identifier_value, identifier_type: 'handle'}. Omitted when the
+          source PID is empty. The driver verifies the source PID against the
+          requested handle and overwrites the identifier with the verified
+          requested handle; handle API resolution and the statement IRI
+          (https://hdl.handle.net/<handle>) stay in the resolver.
+        expr: >-
+          {'identifier_value': data.attributes.persistent_identifier,
+          'identifier_type': 'handle'}
+          if data and data.attributes.persistent_identifier
+          else ({'identifier_value': metadata.Identifier.identifierValue,
+          'identifier_type': 'handle'}
+          if metadata and metadata.Identifier and metadata.Identifier.identifierValue
+          else None)

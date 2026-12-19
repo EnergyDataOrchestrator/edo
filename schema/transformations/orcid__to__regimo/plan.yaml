@@ -1,0 +1,63 @@
+plan_version: 1
+id: https://w3id.org/edo/trafos/orcid-to-regimo-plan
+title: ORCID v3.0 public record → regimo Person (procedural transformation plan, REF-012)
+description: >-
+  Structured procedural transformation plan consumed by
+  schema/codegen/generate_java_transformation.py and rendered through
+  template/OrcidToRegimo.java.jinja2 into the checked-in Java class
+  java/src/main/java/org/edo/transformations/orcid/OrcidToRegimo.java.
+  Rule ids O1–O6 are logged in schema/transformations/patterns_orcid.md.
+  This file is the reviewable source of the procedural mapping rules:
+  editing it requires regenerating the Java class (the generator --check
+  mode fails on drift).
+
+source_class: OrcidPublicRecord
+target_class: Person
+
+identifier:
+  rule_id: O1
+  path: [orcid-identifier, path]
+  identifier_type: orcid
+  missing_error: >-
+    ORCID record carries no persistent identifier at 'orcid-identifier/path'
+    — refusing to enrich a person I cannot identify
+
+name:
+  rule_id: O2
+  missing_error_rule_id: O3
+  preferred_path: [person, name, credit-name, value]
+  given_path: [person, name, given-names, value]
+  family_path: [person, name, family-name, value]
+  join_with: " "
+  missing_error: >-
+    ORCID record {orcid} carries no name — refusing to emit a person
+    statement without a name
+
+affiliation:
+  rule_id: O4
+  path:
+    - activities-summary
+    - employments
+    - affiliation-group
+    - "*"
+    - summaries
+    - "*"
+    - employment-summary
+  organization_key: organization
+  name_key: name
+  first_with_name: true
+  ror:
+    rule_id: O5
+    drop_rule_id: O6
+    disambiguated_key: disambiguated-organization
+    identifier_key: disambiguated-organization-identifier
+    source_key: disambiguation-source
+    source_value: ROR
+    identifier_marker: ror.org/
+    prefixes:
+      - https://ror.org/
+      - http://ror.org/
+      - ror.org/
+      - "ror:"
+    pattern: "^0[a-z0-9]{8}$"
+    identifier_type: ror

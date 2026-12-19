@@ -1,0 +1,137 @@
+id: https://w3id.org/edo/trafos/ror-to-regimo
+title: ROR v2 record → regimo (linkml-map transformation specification, REF-011)
+description: |
+  Compiles the ROR v2 → regimo slice of the socket-resolver enrichment
+  mapping (card REF-011) into a linkml-map TransformationSpecification.
+  Provenance: replaces the interim bespoke Python mapping tables
+  `ROR_MAPPING` (components/socket-publisher/src/socket_publisher/resolver.py)
+  and `ROR_FUNDER_MAPPING` (components/socket-founder/src/socket_founder/
+  resolver.py) with declarative derivations (FEAT-015). Rule ids R1–R4 are
+  logged in `../patterns_ror.md` (temporary provenance log, merged into
+  `../patterns.md` later).
+
+  Canonical source schema decision (REF-011): ONE source schema —
+  `schema/ontology/sockets/socket-publisher/ror-organization-schema.yaml` —
+  is the single source of truth for the ROR v2 record. Its root class
+  `RorRecord` models the ROR v2 record keys (`id`, `names` of `RorName`
+  entries with `value`/`types`, and `types`); the existing `Organization`
+  stub class is kept. The socket-founder `Funder`/`FundingAward` stub in
+  `schema/ontology/sockets/socket-founder/ror-funder-schema.yaml` stays in
+  place and documents that regimo `Funder` is derived from this canonical
+  `RorRecord`.
+
+  Two class derivations in this map, both populated_from the same canonical
+  source root class `RorRecord`:
+
+  * `Organization` — regimo `Organization`;
+  * `Funder` — regimo `Funder`.
+
+  Both derivations apply the identical rules (R1–R4) and produce the same
+  `name` + `identifier` dict. Because they share `populated_from`, callers
+  MUST pass an explicit `class_derivation=` (the linkml-map-seed ambiguity
+  lesson); `map_object(src, source_type="RorRecord")` alone is ambiguous and
+  raises.
+
+  Rules compiled here:
+
+  * R1–R3 `name`: select the first `names[]` entry whose `types` contain
+    `ror_display` (R1), else the first entry whose `types` contain `label`
+    (R2), else the first `names[]` entry's `value` (R3). Implemented with a
+    lazy conditional (not `case()`, which evaluates eagerly) and list
+    comprehensions over the declared `RorName` entries.
+  * R4 `identifier`: the bare lowercase ROR id derived from the record `id`
+    (`https://ror.org/018mejw64` -> `018mejw64`) with
+    `identifier_type: ror`.
+
+  Driver responsibilities (deliberately NOT encoded in the map):
+
+  * HTTP fetch from the ROR API and injectable transport.
+  * Identifier normalisation/validation of the requested ROR id, and
+    verification against the record `id`; each resolver (socket-publisher
+    `RORResolver` and socket-founder `RORFunderResolver`) overwrites
+    `content["identifier"]` with the verified bare id.
+  * Name-search and ambiguity handling.
+  * Funder type filtering: socket-founder filters records with
+    `required_types=("funder",)` (`_check_required_types` / search candidate
+    filtering) — the map itself does not filter on `types`, so a non-funder
+    record still maps to identical shape here (the loud refusal is driver
+    side and belongs to the socket tests).
+  * Loud `ResolverError` on missing name/identifier mismatch/etc.
+  * Statement IRI `https://ror.org/<id>` and the `Notification`/publish
+    contract.
+
+  Omitted fields (no regimo slot / out of RESOLVER scope): `aliases`,
+  `country`, `website`, `grant_symbol` (the source schema stubs keep them for
+  future slices; the resolvers emit only regimo slots).
+source_schema: ../../ontology/sockets/socket-publisher/ror-organization-schema.yaml
+target_schema: ../../target_models/regimo/regimo-schema.yaml
+prefixes:
+  edo: https://w3id.org/edo/terms/
+  foaf: http://xmlns.com/foaf/0.1/
+  ror: https://ror.org/
+  xsd: http://www.w3.org/2001/XMLSchema#
+
+class_derivations:
+  Organization:
+    populated_from: RorRecord
+    description: >
+      ROR v2 record -> regimo Organization. Uses the same R1–R4 name/identifier
+      rules as the Funder derivation; the two derivations share
+      `populated_from` RorRecord, so callers must pass this derivation
+      explicitly. Funder-type filtering is a driver concern (socket-founder
+      `required_types=("funder",)`), not part of this derivation.
+    slot_derivations:
+      name:
+        description: >
+          R1–R3: ror_display name first (R1), else label (R2), else the first
+          names[] value (R3); None when no names are present. Lazy conditional
+          (case() evaluates eagerly).
+        expr: >-
+          ([n.value for n in (names or []) if "ror_display" in (n.types or [])][0]
+          if [n.value for n in (names or []) if "ror_display" in (n.types or [])]
+          else ([n.value for n in (names or []) if "label" in (n.types or [])][0]
+          if [n.value for n in (names or []) if "label" in (n.types or [])]
+          else ((names or [])[0].value if (names or []) else None)))
+      identifier:
+        description: >
+          R4: bare lowercase ROR id from the record `id`
+          (`https://ror.org/018mejw64` -> `018mejw64`) plus identifier_type
+          `ror`; omitted when `id` is absent. The driver verifies the
+          requested id against the record and overwrites
+          content["identifier"] with the verified bare id.
+        expr: >-
+          {'identifier_value': id.replace("https://ror.org/", "").strip("/").lower(),
+          'identifier_type': 'ror'}
+          if id else None
+
+  Funder:
+    populated_from: RorRecord
+    description: >
+      ROR v2 record -> regimo Funder. Same R1–R4 name/identifier rules as the
+      Organization derivation. The funder `types` filter
+      (`required_types=("funder",)` in socket-founder's resolver) is
+      deliberately a driver concern and is NOT encoded here: a non-funder
+      record maps to the same name/identifier shape; the resolver refuses it
+      loudly. Callers must select this derivation explicitly because both
+      derivations share `populated_from` RorRecord.
+    slot_derivations:
+      name:
+        description: >
+          R1–R3: ror_display name first (R1), else label (R2), else the first
+          names[] value (R3); None when no names are present.
+        expr: >-
+          ([n.value for n in (names or []) if "ror_display" in (n.types or [])][0]
+          if [n.value for n in (names or []) if "ror_display" in (n.types or [])]
+          else ([n.value for n in (names or []) if "label" in (n.types or [])][0]
+          if [n.value for n in (names or []) if "label" in (n.types or [])]
+          else ((names or [])[0].value if (names or []) else None)))
+      identifier:
+        description: >
+          R4: bare lowercase ROR id from the record `id` plus identifier_type
+          `ror`; omitted when `id` is absent. The socket-founder driver
+          verifies/normalises the requested ROR id and overwrites
+          content["identifier"] with the verified bare id.
+        expr: >-
+          {'identifier_value': id.replace("https://ror.org/", "").strip("/").lower(),
+          'identifier_type': 'ror'}
+          if id else None
