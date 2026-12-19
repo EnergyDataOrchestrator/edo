@@ -1,0 +1,12 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ns1: <https://w3id.org/edo/terms/> .
+
+<urn:uuid:c53e860f-3c5e-5aac-b418-d2507e07ecdc> a ns1:Project ;
+    dcterms:language "eng" ;
+    dcterms:title "maDMP for Experimental dataset of charge and discharge patterns in a 1200Ah OpzS battery bank [zenodo]" ;
+    ns1:dmpId <urn:uuid:c53e860f-3c5e-5aac-b418-d2507e07ecdc#b-f1b12626dda7327d> .
+
+<urn:uuid:c53e860f-3c5e-5aac-b418-d2507e07ecdc#b-f1b12626dda7327d> a ns1:Identifier ;
+    dcterms:identifier "urn:uuid:c53e860f-3c5e-5aac-b418-d2507e07ecdc" ;
+    dcterms:type "urn" .
+

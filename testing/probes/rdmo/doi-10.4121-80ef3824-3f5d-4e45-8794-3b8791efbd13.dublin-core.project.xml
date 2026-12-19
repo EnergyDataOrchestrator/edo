@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:dc="http://purl.org/dc/elements/1.1/" created="2026-12-06T23:42:16.221289+01:00" required="2.1.0" version="2.5.2">
+	<title>Electric Vehicle Charging Session Data of Large Office Parking Lot [dublin-core]</title>
+	<description>The dataset corresponds to the a.s.r. living lab of the SmoothEMS met GridShield project. The living lab is an office parking lot located in Utrecht, the Netherlands, that hosts EV charging infrastructure for employees and visitors. All datapoints describe electric vehicle charging sessions recorded on-site. The data was collected between August 25th, 2020 and October 2nd, 2024. At the end of the measurement period, about 300 charging points were installed on-site.</description>
+	<catalog dc:uri="https://kit.edu/terms/questions/catalog/pigeon_dc"/>
+	<values>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/distribution/access_url"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>https://data.4tu.nl/datasets/80ef3824-3f5d-4e45-8794-3b8791efbd13</text>
+			<option/>
+			<file/>
+			<value_type>url</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:16.217791+01:00</created>
+			<updated>2026-12-06T23:42:16.217792+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/distribution/title"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>The dataset corresponds to the a.s.r. living lab of the SmoothEMS met GridShield project. The living lab is an office parking lot located in Utrecht, the Netherlands, that hosts EV charging infrastructure for employees and visitors. All datapoints describe electric vehicle charging sessions recorded on-site. The data was collected between August 25th, 2020 and October 2nd, 2024. At the end of the measurement period, about 300 charging points were installed on-site. (Dataset, published via 4TU.ResearchData, 2025).</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:16.217974+01:00</created>
+			<updated>2026-12-06T23:42:16.217974+01:00</updated>
+		</value>
+	</values>
+	<created>2026-12-06T23:42:16.217197+01:00</created>
+	<updated>2026-12-06T23:42:16.217328+01:00</updated>
+</project>

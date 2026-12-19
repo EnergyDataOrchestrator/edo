@@ -1,0 +1,12 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ns1: <https://w3id.org/edo/terms/> .
+
+<urn:uuid:f8235f1b-9427-571f-b9f7-4d708059d327> a ns1:Project ;
+    dcterms:language "eng" ;
+    dcterms:title "maDMP for Experimental data, Green's function correction code and numerical setups used in Wave propagation modelling approach for improved assessment of the acoustic field in closed test section wind tunnels" ;
+    ns1:dmpId <urn:uuid:f8235f1b-9427-571f-b9f7-4d708059d327#b-7bded71829d2051b> .
+
+<urn:uuid:f8235f1b-9427-571f-b9f7-4d708059d327#b-7bded71829d2051b> a ns1:Identifier ;
+    dcterms:identifier "urn:uuid:f8235f1b-9427-571f-b9f7-4d708059d327" ;
+    dcterms:type "urn" .
+

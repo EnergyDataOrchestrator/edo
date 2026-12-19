@@ -1,0 +1,57 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix ns1: <https://w3id.org/edo/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:uuid:1d0406cf-483e-59cf-a2d1-1753a9679d69> a ns1:Project ;
+    dcterms:language "eng" ;
+    dcterms:title "maDMP for Semantico – Toolchain for literature classification" ;
+    dcat:dataset <urn:uuid:1d0406cf-483e-59cf-a2d1-1753a9679d69/dataset:None> ;
+    ns1:dmpId <urn:uuid:1d0406cf-483e-59cf-a2d1-1753a9679d69#b-7cec0882973dd5ce> ;
+    ns1:hasContact <urn:uuid:1d0406cf-483e-59cf-a2d1-1753a9679d69#b-2ffe955567274a49> ;
+    ns1:hasFunding <urn:uuid:1d0406cf-483e-59cf-a2d1-1753a9679d69#b-aee46a1dbc2b71e9> .
+
+<urn:uuid:1d0406cf-483e-59cf-a2d1-1753a9679d69#b-071866c034b3acfe> a ns1:Identifier ;
+    dcterms:identifier "https://helmholtz-metadaten.de/about-hmc" ;
+    dcterms:type "url" .
+
+<urn:uuid:1d0406cf-483e-59cf-a2d1-1753a9679d69#b-2ffe955567274a49> a foaf:Person ;
+    foaf:name "Mohamed Anis Koubaa" .
+
+<urn:uuid:1d0406cf-483e-59cf-a2d1-1753a9679d69#b-487177421bf256dc> a ns1:Host ;
+    dcterms:title "Generic data centre" .
+
+<urn:uuid:1d0406cf-483e-59cf-a2d1-1753a9679d69#b-7cec0882973dd5ce> a ns1:Identifier ;
+    dcterms:identifier "urn:uuid:1d0406cf-483e-59cf-a2d1-1753a9679d69" ;
+    dcterms:type "urn" .
+
+<urn:uuid:1d0406cf-483e-59cf-a2d1-1753a9679d69#b-90bc69ab76eaba77> a ns1:Funder ;
+    foaf:name "Helmholtz Metadata Collaboration" ;
+    ns1:identifier <urn:uuid:1d0406cf-483e-59cf-a2d1-1753a9679d69#b-071866c034b3acfe> .
+
+<urn:uuid:1d0406cf-483e-59cf-a2d1-1753a9679d69#b-aee46a1dbc2b71e9> a ns1:Funding ;
+    ns1:funder <urn:uuid:1d0406cf-483e-59cf-a2d1-1753a9679d69#b-90bc69ab76eaba77> ;
+    ns1:fundingStatus "granted" .
+
+<urn:uuid:1d0406cf-483e-59cf-a2d1-1753a9679d69#b-e88c9061448e4399> a dcat:Distribution ;
+    dcterms:title "Storage during the project" ;
+    ns1:dataAccess "open" .
+
+<urn:uuid:1d0406cf-483e-59cf-a2d1-1753a9679d69#b-fd62ed52040c0914> a dcat:Distribution ;
+    dcterms:title "Preservation after the project" ;
+    ns1:dataAccess "open" ;
+    ns1:hostedBy <urn:uuid:1d0406cf-483e-59cf-a2d1-1753a9679d69#b-487177421bf256dc> ;
+    ns1:pidSystem "doi" .
+
+<urn:uuid:1d0406cf-483e-59cf-a2d1-1753a9679d69/dataset:None> a dcat:Dataset ;
+    dcterms:description "Toolchain to find and analyse relevant literature (Text, published via Zenodo, 2023)." ;
+    dcterms:title "Dataset #1" ;
+    dcat:distribution <urn:uuid:1d0406cf-483e-59cf-a2d1-1753a9679d69#b-e88c9061448e4399>,
+        <urn:uuid:1d0406cf-483e-59cf-a2d1-1753a9679d69#b-fd62ed52040c0914> ;
+    dcat:keyword "Literature classification",
+        "Ontology",
+        "Ontology learning" ;
+    ns1:personalData false ;
+    ns1:sensitiveData false .
+

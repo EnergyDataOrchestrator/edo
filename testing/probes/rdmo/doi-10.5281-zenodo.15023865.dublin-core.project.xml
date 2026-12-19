@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:dc="http://purl.org/dc/elements/1.1/" created="2026-12-06T23:42:26.656665+01:00" required="2.1.0" version="2.5.2">
+	<title>Dataset for article &quot;Unveiling Openness in Energy Research: A Bibliometric Analysis Focusing on Open Access and Data Sharing Practices&quot; [dublin-core]</title>
+	<description>This dataset was used as a data corpus for a bibliometric analysis with the title &quot;Unveiling Openness in Energy Research: A Bibliometric Analysis Focusing on Open Access and Data Sharing Practices&quot;. 
+
+The CSV file (2024-12-06_OpenAlex_API_download_works_Energy_Germany_(2013-2023)) was collected on December 6th, 2024, by using the OpenAlex API and search criteria: OpenAlex field &quot;Energy&quot;, continent “Europe”, country “Germany”, and publication years 2013 – 2023. Based on this file, two sample files were extracted - one by subfield (2024-12-06_OpenAlex_API_dwonload_works_Energy_Germany_(2013-2023)_sampled_by_subfield) and another by year group (2024-12-06_OpenAlex_API_download_works_Energy_Germany_(2013-2023)_sampled_by_year_group).  
+
+This dataset was collected and used to answer the following research questions: 
+
+-        What percentage of energy research publications are OA? How do the types (gold, green, etc.) of these publications differ?
+
+-        Are there notable differences in OA and data sharing practices in different subfields of energy research? 
+
+-        How commonly are datasets for energy studies shared? What are the primary repositories used? 
+
+-        What kind of data sharing or publication practices are widespread? How has this evolved over the last decade?</description>
+	<catalog dc:uri="https://kit.edu/terms/questions/catalog/pigeon_dc"/>
+	<values>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/distribution/access_url"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>https://zenodo.org/doi/10.5281/zenodo.15023865</text>
+			<option/>
+			<file/>
+			<value_type>url</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:26.652988+01:00</created>
+			<updated>2026-12-06T23:42:26.652989+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/distribution/title"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>This dataset was used as a data corpus for a bibliometric analysis with the title &quot;Unveiling Openness in Energy Research: A Bibliometric Analysis Focusing on Open Access and Data Sharing Practices&quot;. 
+
+The CSV file (2024-12-06_OpenAlex_API_download_works_Energy_Germany_(2013-2023)) was collected on December 6th, 2024, by using the OpenAlex API and search criteria: OpenAlex field &quot;Energy&quot;, continent “Europe”, country “Germany”, and publication years 2013 – 2023. Based on this file, two sample files were extracted - one by subfield (2024-12-06_OpenAlex_API_dwonload_works_Energy_Germany_(2013-2023)_sampled_by_subfield) and another by year group (2024-12-06_OpenAlex_API_download_works_Energy_Germany_(2013-2023)_sampled_by_year_group).  
+
+This dataset was collected and used to answer the following research questions: 
+
+-        What percentage of energy research publications are OA? How do the types (gold, green, etc.) of these publications differ?
+
+-        Are there notable differences in OA and data sharing practices in different subfields of energy research? 
+
+-        How commonly are datasets for energy studies shared? What are the primary repositories used? 
+
+-        What kind of data sharing or publication practices are widespread? How has this evolved over the last decade? (Dataset, published via Zenodo, 2025).</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:26.653166+01:00</created>
+			<updated>2026-12-06T23:42:26.653166+01:00</updated>
+		</value>
+	</values>
+	<created>2026-12-06T23:42:26.652380+01:00</created>
+	<updated>2026-12-06T23:42:26.652522+01:00</updated>
+</project>

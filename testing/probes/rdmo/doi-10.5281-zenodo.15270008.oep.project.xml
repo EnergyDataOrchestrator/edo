@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:dc="http://purl.org/dc/elements/1.1/" created="2026-12-06T23:42:12.460148+01:00" required="2.1.0" version="2.5.2">
+	<title>Energy Domain Datasets [oep]</title>
+	<description>This is new benchmark datasets derived from real‑world energy industry sources, comprising manually validated ground‑truth annotations aligned with the energy domain ontology, to foster reproducible evaluation and accelerate future research.</description>
+	<catalog dc:uri="https://kit.edu/terms/questions/catalog/pigeon"/>
+	<values>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/distribution/access_url"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>https://zenodo.org/doi/10.5281/zenodo.15270008</text>
+			<option/>
+			<file/>
+			<value_type>url</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:12.456990+01:00</created>
+			<updated>2026-12-06T23:42:12.456990+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/distribution/title"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>This is new benchmark datasets derived from real‑world energy industry sources, comprising manually validated ground‑truth annotations aligned with the energy domain ontology, to foster reproducible evaluation and accelerate future research. (Dataset, published via Zenodo, 2025).</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:12.457057+01:00</created>
+			<updated>2026-12-06T23:42:12.457058+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/dataset_licenses/name"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>Creative Commons Attribution 4.0 International</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:12.457142+01:00</created>
+			<updated>2026-12-06T23:42:12.457142+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/description"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>This is new benchmark datasets derived from real‑world energy industry sources, comprising manually validated ground‑truth annotations aligned with the energy domain ontology, to foster reproducible evaluation and accelerate future research.</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:12.456660+01:00</created>
+			<updated>2026-12-06T23:42:12.456661+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/project_context/publisher"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>Zenodo</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:12.456917+01:00</created>
+			<updated>2026-12-06T23:42:12.456917+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/oep/resources/publication_date"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>2025</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:12.456834+01:00</created>
+			<updated>2026-12-06T23:42:12.456835+01:00</updated>
+		</value>
+	</values>
+	<created>2026-12-06T23:42:12.456102+01:00</created>
+	<updated>2026-12-06T23:42:12.456213+01:00</updated>
+</project>

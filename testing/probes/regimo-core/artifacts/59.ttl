@@ -1,0 +1,12 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ns1: <https://w3id.org/edo/terms/> .
+
+<urn:uuid:06cbe9f6-f189-52d4-b002-b6b683f4cb77> a ns1:Project ;
+    dcterms:language "eng" ;
+    dcterms:title "maDMP for Hybrid Energy Storage Dataset [zenodo]" ;
+    ns1:dmpId <urn:uuid:06cbe9f6-f189-52d4-b002-b6b683f4cb77#b-54b5ac691cac21e4> .
+
+<urn:uuid:06cbe9f6-f189-52d4-b002-b6b683f4cb77#b-54b5ac691cac21e4> a ns1:Identifier ;
+    dcterms:identifier "urn:uuid:06cbe9f6-f189-52d4-b002-b6b683f4cb77" ;
+    dcterms:type "urn" .
+

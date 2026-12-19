@@ -1,0 +1,12 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ns1: <https://w3id.org/edo/terms/> .
+
+<urn:uuid:ad1d7df8-217d-5fbb-a27a-7535e2a00b78> a ns1:Project ;
+    dcterms:language "eng" ;
+    dcterms:title "maDMP for yep test" ;
+    ns1:dmpId <urn:uuid:ad1d7df8-217d-5fbb-a27a-7535e2a00b78#b-ca94c8bc0fc218c0> .
+
+<urn:uuid:ad1d7df8-217d-5fbb-a27a-7535e2a00b78#b-ca94c8bc0fc218c0> a ns1:Identifier ;
+    dcterms:identifier "urn:uuid:ad1d7df8-217d-5fbb-a27a-7535e2a00b78" ;
+    dcterms:type "urn" .
+

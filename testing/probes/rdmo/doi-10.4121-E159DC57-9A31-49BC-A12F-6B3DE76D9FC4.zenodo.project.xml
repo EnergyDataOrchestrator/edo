@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:dc="http://purl.org/dc/elements/1.1/" created="2026-12-06T23:42:39.293182+01:00" required="2.1.0" version="2.5.2">
+	<title>Experimental data, Green's function correction code and numerical setups used in Wave propagation modelling approach for improved assessment of the acoustic field in closed test section wind tunnels [zenodo]</title>
+	<description>This dataset contains experimental acoustic data recorded in a Low Turbulence wind Tunnel (LTT) 2020 campaign. This data was collected with a phased-microphone array. The goal of the campaign was to investigate the influence of reflections and any acoustic disturbances (such as background noise) on the accuracy of the acoustic results. Numerical acoustic simulations were run to predict the acoustic response of the wind tunnel test section. Based on the results from the numerical simulations, the post-processing of experimental acoustic data was improved, by correcting the Green's function used in Beamforming. The numerical setups, the numerical results and the MATLAB code used to calculate the Green's function correction are included in this dataset.This experimental data, numerical simulations and post-processing code provide the basis for the results of the publication: Mourão Bento, H. F., et. al. Wave propagation modelling approach for improved assessment of the acoustic field in closed test section wind tunnels. Journal of Sound and Vibration (2025).The numerical setups can be opened with COMSOL Multiphysics software.This dataset includes:&lt;strong&gt;dataset_main.7z:&lt;/strong&gt; COMSOL acoustic numerical setups and their results. Post-processing MATLAB code to calculate a Green's function correction from the numerical acoustic data.&lt;strong&gt;LTT_experimental_data.7z&lt;/strong&gt;: Experimental phased-microphone array acoustic data collected during the LTT campaign.&lt;strong&gt;README File:&lt;/strong&gt; This file provides an overview of the content of the folder, explanation of the data format, and the relevant context for understanding the dataset. This file also contains citation guidelines</description>
+	<catalog dc:uri="https://kit.edu/terms/questions/catalog/pigeon_zenodo"/>
+	<values>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/creator/name"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>Hugo F. Mourão Bento</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:39.286701+01:00</created>
+			<updated>2026-12-06T23:42:39.286702+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/description"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>This dataset contains experimental acoustic data recorded in a Low Turbulence wind Tunnel (LTT) 2020 campaign. This data was collected with a phased-microphone array. The goal of the campaign was to investigate the influence of reflections and any acoustic disturbances (such as background noise) on the accuracy of the acoustic results. Numerical acoustic simulations were run to predict the acoustic response of the wind tunnel test section. Based on the results from the numerical simulations, the post-processing of experimental acoustic data was improved, by correcting the Green's function used in Beamforming. The numerical setups, the numerical results and the MATLAB code used to calculate the Green's function correction are included in this dataset.This experimental data, numerical simulations and post-processing code provide the basis for the results of the publication: Mourão Bento, H. F., et. al. Wave propagation modelling approach for improved assessment of the acoustic field in closed test section wind tunnels. Journal of Sound and Vibration (2025).The numerical setups can be opened with COMSOL Multiphysics software.This dataset includes:&lt;strong&gt;dataset_main.7z:&lt;/strong&gt; COMSOL acoustic numerical setups and their results. Post-processing MATLAB code to calculate a Green's function correction from the numerical acoustic data.&lt;strong&gt;LTT_experimental_data.7z&lt;/strong&gt;: Experimental phased-microphone array acoustic data collected during the LTT campaign.&lt;strong&gt;README File:&lt;/strong&gt; This file provides an overview of the content of the folder, explanation of the data format, and the relevant context for understanding the dataset. This file also contains citation guidelines</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:39.286924+01:00</created>
+			<updated>2026-12-06T23:42:39.286925+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/doi"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>https://doi.org/10.4121/e159dc57-9a31-49bc-a12f-6b3de76d9fc4</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:39.288422+01:00</created>
+			<updated>2026-12-06T23:42:39.288423+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/grant/id"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>https://helmholtz-metadaten.de/about-hmc</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:39.288259+01:00</created>
+			<updated>2026-12-06T23:42:39.288259+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/keywords"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>Aerospace Engineering</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:39.287041+01:00</created>
+			<updated>2026-12-06T23:42:39.287042+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/keywords"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>FOS: Mechanical engineering</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:39.287129+01:00</created>
+			<updated>2026-12-06T23:42:39.287129+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/keywords"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>Engineering</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:39.287207+01:00</created>
+			<updated>2026-12-06T23:42:39.287208+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/keywords"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>Green's function</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:39.287283+01:00</created>
+			<updated>2026-12-06T23:42:39.287284+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/keywords"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>Green's function correction</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:39.287361+01:00</created>
+			<updated>2026-12-06T23:42:39.287362+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/keywords"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>Acoustic modelling</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:39.287435+01:00</created>
+			<updated>2026-12-06T23:42:39.287435+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/keywords"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>Reflections</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:39.287509+01:00</created>
+			<updated>2026-12-06T23:42:39.287509+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/keywords"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>Closed test section wind tunnel</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:39.287581+01:00</created>
+			<updated>2026-12-06T23:42:39.287581+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/keywords"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>Aeroacoustic testing</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:39.287655+01:00</created>
+			<updated>2026-12-06T23:42:39.287655+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/keywords"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>Acoustic measurements</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:39.287729+01:00</created>
+			<updated>2026-12-06T23:42:39.287729+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/keywords"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>Beamforming</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:39.287807+01:00</created>
+			<updated>2026-12-06T23:42:39.287808+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/keywords"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>Wind tunnel</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:39.287878+01:00</created>
+			<updated>2026-12-06T23:42:39.287878+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/keywords"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>Reverberant room</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:39.287951+01:00</created>
+			<updated>2026-12-06T23:42:39.287951+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/language"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>en</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:39.288105+01:00</created>
+			<updated>2026-12-06T23:42:39.288105+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/license"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>Creative Commons Attribution 4.0 International</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:39.288599+01:00</created>
+			<updated>2026-12-06T23:42:39.288601+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/publication_date"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>2025</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:39.288022+01:00</created>
+			<updated>2026-12-06T23:42:39.288022+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/related_identifier/identifier"/>
+			<set_prefix>0</set_prefix>
+			<set_index>0</set_index>
+			<set_collection>True</set_collection>
+			<collection_index>0</collection_index>
+			<text>https://data.4tu.nl/datasets/e159dc57-9a31-49bc-a12f-6b3de76d9fc4</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:39.288176+01:00</created>
+			<updated>2026-12-06T23:42:39.288177+01:00</updated>
+		</value>
+		<value>
+			<attribute dc:uri="https://kit.edu/terms/domain/project/dataset/publication/zenodo/title"/>
+			<set_prefix/>
+			<set_index>0</set_index>
+			<set_collection>False</set_collection>
+			<collection_index>0</collection_index>
+			<text>This dataset contains experimental acoustic data recorded in a Low Turbulence wind Tunnel (LTT) 2020 campaign. This data was collected with a phased-microphone array. The goal of the campaign was to investigate the influence of reflections and any acoustic disturbances (such as background noise) on the accuracy of the acoustic results. Numerical acoustic simulations were run to predict the acoustic response of the wind tunnel test section. Based on the results from the numerical simulations, the post-processing of experimental acoustic data was improved, by correcting the Green's function used in Beamforming. The numerical setups, the numerical results and the MATLAB code used to calculate the Green's function correction are included in this dataset.This experimental data, numerical simulations and post-processing code provide the basis for the results of the publication: Mourão Bento, H. F., et. al. Wave propagation modelling approach for improved assessment of the acoustic field in closed test section wind tunnels. Journal of Sound and Vibration (2025).The numerical setups can be opened with COMSOL Multiphysics software.This dataset includes:&lt;strong&gt;dataset_main.7z:&lt;/strong&gt; COMSOL acoustic numerical setups and their results. Post-processing MATLAB code to calculate a Green's function correction from the numerical acoustic data.&lt;strong&gt;LTT_experimental_data.7z&lt;/strong&gt;: Experimental phased-microphone array acoustic data collected during the LTT campaign.&lt;strong&gt;README File:&lt;/strong&gt; This file provides an overview of the content of the folder, explanation of the data format, and the relevant context for understanding the dataset. This file also contains citation guidelines (Dataset, published via 4TU.ResearchData, 2025).</text>
+			<option/>
+			<file/>
+			<value_type>text</value_type>
+			<unit/>
+			<external_id/>
+			<created>2026-12-06T23:42:39.288337+01:00</created>
+			<updated>2026-12-06T23:42:39.288338+01:00</updated>
+		</value>
+	</values>
+	<created>2026-12-06T23:42:39.285990+01:00</created>
+	<updated>2026-12-06T23:42:39.286115+01:00</updated>
+</project>
