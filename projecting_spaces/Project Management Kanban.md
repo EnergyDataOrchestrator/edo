@@ -77,20 +77,14 @@ kanban-plugin: board
 	- [ ] 🔵 [[CF2-011-T03-S01]] Wire the loader into the exporter mapping spec / renderer
 	- [ ] 🔵 [[CF2-011-T03-S02]] Verify end-to-end export of a Pigeon project (live smoke) + document EDO-internal decisions
 - [ ] 🔵 [[CF2-009-questionary-generation]] Generate RDMO questionary artifacts from a platform schema ([[FEAT-014]])
-- [ ] 🔵 [[CF2-013-mapping-TUI]] Mapping TUI — generate/edit/run mappings (bespoke renderer vs linkml-map), parametrised performance comparison; M1 = linkml-map renderer v2 identical on the seed · story card ([[CF2-013-mapping-TUI]])
+- [ ] 🔵 [[CF2-013-mapping-TUI]] Mapping TUI — generate/edit/run mappings (bespoke renderer vs linkml-map), parametrised performance comparison; M1 = linkml-map renderer v2 identical on the seed · *in-progress* · story card ([[CF2-013-mapping-TUI]])
 - [ ] 🔵 [[CF2-013-T02]] TUI generate/edit screens with loud spec validation
 	- [ ] 🔵 [[CF2-013-T02-S01]] Generate screen: scaffold a mapping spec from schema/answers
 	- [ ] 🔵 [[CF2-013-T02-S02]] Edit screen: spec editing with loud validation errors
 - [ ] 🔵 [[CF2-013-T03]] TUI run + compare screens (engine parametrisation, timing + trace report)
 	- [ ] 🔵 [[CF2-013-T03-S01]] Run screen: execute either engine over a spec + seed
 	- [ ] 🔵 [[CF2-013-T03-S02]] Compare screen: parametrised timing + trace-matrix report
-- [ ] 🔵 [[CF2-014-round-trip-RO-Crate]] Round-trip RO-Crate: emit, consume and verify transformation reproducibility ([[FEAT-018]]) · story card ([[CF2-014-round-trip-RO-Crate]])
-- [ ] 🔵 [[CF2-014-T01]] RO-Crate profile + writer for round trips
-	- [ ] 🔵 [[CF2-014-T01-S01]] Define the crate profile + folder/naming convention (`09_ROCrates/README.md`)
-	- [ ] 🔵 [[CF2-014-T01-S02]] Implement the crate writer reusing the harness components
-- [ ] 🔵 [[CF2-014-T02]] TUI consumption: verify reproducibility from a crate
-	- [ ] 🔵 [[CF2-014-T02-S01]] Crate reader + re-execution verifier (loud verdict + diff)
-	- [ ] 🔵 [[CF2-014-T02-S02]] Crate browser screen: list, evidence pane, guided re-run
+- [ ] 🔵 [[CF2-014-round-trip-RO-Crate]] Round-trip RO-Crate: emit, consume and verify transformation reproducibility ([[FEAT-018]]) · *in-progress* · T01+T02 done · story card ([[CF2-014-round-trip-RO-Crate]])
 - [ ] 🔵 [[CF2-014-T03]] Emission on every round trip + docs/tests *(stretch)*
 	- [ ] 🔵 [[CF2-014-T03-S01]] Auto-emit from the run/compare path + store one example crate
 	- [ ] 🔵 [[CF2-014-T03-S02]] Documentation + regression tests (reproducibility round-trip test)
@@ -143,12 +137,48 @@ kanban-plugin: board
 	  - [ ] 🟡 [[CF4-002-T03-S02]] Run validation + iterate until instances conform
 
 
+## PIGEON — Steward Interface
+
+- [x] 🔵 [[PIGEON-001-headless-rest-backend]] Headless REST backend (Phase 1) — done (infrastructure/pigeon `71a4f6f`)
+- [x] 🔵 [[PIGEON-002-config-credentials-hygiene]] Config, credentials & boundary hygiene (Phase 1) — done (`71a4f6f`)
+- [x] 🔵 [[PIGEON-003-runtime-control-facade]] Runtime Control facade (Phase 2) — done (`71a4f6f`)
+- [x] 🔵 [[PIGEON-004-edo-status-socket-observability]] EDO status & socket observability (Phase 2) — done (`71a4f6f`)
+- [x] 🔵 [[PIGEON-005-exporter-questionary-admin]] Exporter & Questionary Admin facade (Phase 2) — done (`71a4f6f`)
+- [ ] 🔵 [[PIGEON-006-steward-workflow-model]] Steward workflow model — backlog
+- [ ] 🔵 [[PIGEON-007-steward-workflow-first-slice]] Steward workflow first slice — backlog
+- [ ] 🔵 [[PIGEON-008-steward-workflow-dryrun-model-steps]] Steward workflow dry-run model steps — backlog
+- [ ] 🔵 [[PIGEON-009-embedded-questionary-wizard]] Embedded questionary wizard — backlog
+
+
+## REF · Pigeon→EDO dependencies
+
+- [ ] 🔵 [[REF-001-Pigeon-questionary]] Pigeon questionary — draft (reference card)
+- [x] 🔴 [[REF-002-ACL-check]] ACL check — done
+- [x] 🔴 [[REF-003-core-deepening]] Core deepening — done
+- [ ] 🔵 [[REF-004-edo-infra-as-library]] edo-infra as library — in-progress
+- [ ] 🔵 [[REF-005-rdmo-steward-as-library]] rdmo-steward as library — in-progress
+- [ ] 🔵 [[REF-006-fuseki-proto-as-library]] fuseki-proto as library — backlog
+- [ ] 🔵 [[REF-007-questionary-wizard-embed-contract]] Questionary wizard embed contract — backlog
+- [x] 🔴 [[REF-008-sms-to-regimo-declarative-map]] SMS → regimo declarative map — done
+- [ ] 🔵 [[REF-009-rdmo-to-madmp-map-parity]] RDMO → maDMP map parity — backlog
+- [x] 🔴 [[REF-010-pid-resolvers-socket-enrichment]] Real PID resolvers for enrichment sockets — done
+- [ ] 🔵 [[REF-011-socket-resolver-linkml-maps]] Socket resolver linkml-maps & shared runner — in-progress
+- [x] 🔴 [[REF-012-procedural-transformation-java-codegen]] Procedural transformation plans as Java classes — done
+- [x] 🔴 [[REF-013-business-imperative-movement]] Business-imperative movement into plan.yaml — done
+
+
 ## In Progress
 
 
 
 ## Done
 
+- [x] 🔵 [[CF2-014-T01]] RO-Crate profile + writer for round trips — done (T01+T02, `feat/roundtrip-ro-crate`)
+	- [x] 🔵 [[CF2-014-T01-S01]] Define the crate profile + folder/naming convention (`09_ROCrates/README.md`)
+	- [x] 🔵 [[CF2-014-T01-S02]] Implement the crate writer reusing the harness components
+- [x] 🔵 [[CF2-014-T02]] TUI consumption: verify reproducibility from a crate — done
+	- [x] 🔵 [[CF2-014-T02-S01]] Crate reader + re-execution verifier (loud verdict + diff)
+	- [x] 🔵 [[CF2-014-T02-S02]] Crate browser screen: list, evidence pane, guided re-run
 - [x] 🔴 [[CF2-013-T01]] linkml-map-backed renderer v2: identical maDMP on the seed (M1)
 	  — done (2026-12-03, `feat/mapping-tui`: S01 spec `4ce1bbc` + S02 adapter `47be501` + S03 gate — all subtasks in Done; M1 VERIFIED via `verify_m1_parity.py`)
 	- [x] 🔴 [[CF2-013-T01-S03]] M1 verification harness: bespoke ≡ v2 on the seed (compare harness + structural gate)
@@ -301,6 +331,6 @@ kanban-plugin: board
 
 %% kanban:settings
 ```
-{"kanban-plugin":"board","list-collapse":[true,true,true,false,false,false,false,false,true,true,true]}
+{"kanban-plugin":"board","list-collapse":[true,true,true,true,true,true,true,true,true,true,true,false,true]}
 ```
 %%

@@ -24,6 +24,8 @@ Work is organised into a standard **four-level agile hierarchy** so each item is
 
 The projecting workflow tracks EDO software development — and specifically its **feasibility study** — so that research, design and implementation decisions are made in one place. The feasibility study (`EDO/Artefacts/07_Fragments/`) acts as the concrete, step-by-step plan that implements the four EDO core functionalities (CF1–CF4). Its actions are promoted into individual **cards** and managed through the kanban.
 
+Alongside the EDO space sits the **PIGEON vault** (`PIGEON/`), the steward-facing interface: Pigeon is the out-of-band operator (facade first) through which a data steward runs the feasibility workflow (steps 01–11). It mirrors the EDO artefact layout and carries its own cards (`PIGEON-###`), while **Pigeon→EDO dependencies** are tracked as `REF-###` cards in the EDO card folder.
+
 ## Project Structure
 
 ```
@@ -32,32 +34,44 @@ projecting_spaces/
 ├── Project Management Kanban.md        # SINGLE unified kanban (interactive advancement board)
 ├── EDO Dashboard.md                    # ★ Jira-style advancement dashboard (Dataview, auto-generated)
 ├── Projecting Workflow Guide.md        # This guide
-└── EDO/                               # EDO project space
-    ├── CF1.md                          # Core Function 1 — Access available source of Information
-    ├── CF2.md                          # Core Function 2 — Present information in suitable form
-    ├── CF3.md                          # Core Function 3 — Easy way to edit metadata
-    ├── CF4.md                          # Core Function 4 — Publish & search via target platforms
-    ├── Sprints/                        # ★ Sprint planning notes (instantiated from the Sprint Planning template)
-    ├── Features/                       # ★ Feature cards (name the git branch feat/<slug>; see Feature template)
-    ├── Releases/                       # ★ Release note cards (REL-*, one per release train cut) + Release Plan.md
-    ├── Organisation/                   # ★ Templates for the work hierarchy (Obsidian template folder)
-    │   ├── Epic template.md            #   Epic template
-    │   ├── Feature template.md         #   Feature template
-    │   ├── User Story template.md      #   User Story template
-    │   ├── Task template.md            #   Task template
-    │   ├── Subtask template.md         #   Subtask template
-    │   ├── Bug template.md             #   Bugfix card template (BUG-* cards in 06_Tasks)
-    │   └── Sprint Planning template.md #   Sprint planning (process note, not a work card)
-    └── Artefacts/                      # EDO artefacts (feature-type documents)
-        ├── 01_Constructs/              # Constructs
-        ├── 02_Models/                  # Data models (e.g. mduid abstract model trees)
-        ├── 03_Methods/                 # Methods (e.g. Databus, RDMO questionaries)
-        ├── 04_Instantiations/          # Instantiations
-        ├── 05_Cards/                   # ★ User Story cards (linked from the kanban)
-        ├── 06_Tasks/                   # ★ Task / Subtask / Bugfix / tool cards (incl. TOOL-*, BUG-*)
-        ├── 07_Fragments/               # ★ Feasibility study steps (01–12)
-        ├── 08_Images/                  # Image assets
-        └── 09_ROCrates/                # ★ RO-Crate vault: emitted round-trip crates (timestamped folders + zips)
+├── EDO/                               # EDO project space
+│   ├── CF1.md                          # Core Function 1 — Access available source of Information
+│   ├── CF2.md                          # Core Function 2 — Present information in suitable form
+│   ├── CF3.md                          # Core Function 3 — Easy way to edit metadata
+│   ├── CF4.md                          # Core Function 4 — Publish & search via target platforms
+│   ├── Sprints/                        # ★ Sprint planning notes (instantiated from the Sprint Planning template)
+│   ├── Features/                       # ★ Feature cards (name the git branch feat/<slug>; see Feature template)
+│   ├── Releases/                       # ★ Release note cards (REL-*, one per release train cut) + Release Plan.md
+│   ├── Organisation/                   # ★ Templates for the work hierarchy (Obsidian template folder)
+│   │   ├── Epic template.md            #   Epic template
+│   │   ├── Feature template.md         #   Feature template
+│   │   ├── User Story template.md      #   User Story template
+│   │   ├── Task template.md            #   Task template
+│   │   ├── Subtask template.md         #   Subtask template
+│   │   ├── Bug template.md             #   Bugfix card template (BUG-* cards in 06_Tasks)
+│   │   └── Sprint Planning template.md #   Sprint planning (process note, not a work card)
+│   └── Artefacts/                      # EDO artefacts (feature-type documents)
+│       ├── 01_Constructs/              # Constructs
+│       ├── 02_Models/                  # Data models (e.g. mduid abstract model trees)
+│       ├── 03_Methods/                 # Methods (e.g. Databus, RDMO questionaries)
+│       ├── 04_Instantiations/          # Instantiations
+│       ├── 05_Cards/                   # ★ User Story cards (linked from the kanban)
+│       ├── 06_Tasks/                   # ★ Task / Subtask / Bugfix / tool cards (incl. TOOL-*, BUG-*)
+│       ├── 07_Fragments/               # ★ Feasibility study steps (01–12)
+│       ├── 08_Images/                  # Image assets
+│       └── 09_ROCrates/                # ★ RO-Crate vault: emitted round-trip crates (timestamped folders + zips)
+└── PIGEON/                            # PIGEON steward-interface vault (mirrors the EDO layout)
+    ├── README.md                      # Vault overview & boundaries
+    ├── Sprints/ · Features/ · Releases/ · Organisation/
+    └── Artefacts/
+        ├── 02_Models/                 # Pigeon Context Map, Pigeon DDD, Pigeon-EDO-Dependencies, Journey-Note-Shape
+        ├── 03_Methods/                # Steward-Workflow-and-Pigeon, Robot-Runbooks-and-Pigeon
+        ├── 04_Instantiations/         # Instantiations
+        ├── 05_Cards/                  # ★ PIGEON-### cards (steward interface)
+        ├── 06_Tasks/                  # Task / Subtask cards
+        ├── 07_Fragments/              # Feasibility steps
+        ├── 08_Images/
+        └── 09_ROCrates/
 ```
 
 > **Template location:** Obsidian's Templates plugin is configured to read from `EDO/Organisation/` (see `.obsidian/templates.json`). Create new Epics, Features, User Stories, Tasks and Subtasks from these templates.
@@ -68,12 +82,14 @@ The kanban (Obsidian **Kanban plugin** board) is the **single interactive board 
 
 0. **Backlog (unscoped)** — items not yet assigned to an epic (e.g. review/retrospective actions).
 1. **EDO — EPICS** — the Epic cards (`EDO/CF<n>.md`), one per core function (CF1–CF4).
-2. **Features** — all Feature cards (`EDO/Features/<FEAT-nnn>.md`), each with a measure of advancement; epics are *not* listed here, only Features.
-3. **Releases** — the release train rows (R1–R6 with their tags/dates) linking the [[REL-*]] release-note cards in `EDO/Releases/`; a row is ticked when its cut is shipped.
-3. **One Backlog column per Epic (CF1 · Backlog … CF4 · Backlog)** — holds that epic's **Task / Subtask** cards that are not yet started. Each column contains **exclusively Task cards with their Subtask cards nested beneath them**. Features and User Stories are *not* listed here — they live in **Features** (features) and in their card files (stories).
-4. **In Progress** — **Task / Subtask** cards currently being worked.
-5. **Done** — **Task / Subtask** cards completed.
-6. **Review & Feedback** — items awaiting review / feedback.
+2. **Releases** — the release train rows (R1–R6 with their tags/dates) linking the [[REL-*]] release-note cards in `EDO/Releases/`; a row is ticked when its cut is shipped.
+3. **Features** — all Feature cards (`EDO/Features/<FEAT-nnn>.md`), each with a measure of advancement; epics are *not* listed here, only Features.
+4. **One Backlog column per Epic (CF1 · Backlog … CF4 · Backlog)** — holds that epic's **Task / Subtask** cards that are not yet started. Each column contains **exclusively Task cards with their Subtask cards nested beneath them**. Features and User Stories are *not* listed here — they live in **Features** (features) and in their card files (stories).
+5. **PIGEON — Steward Interface** — the `PIGEON-###` cards (steward-interface work).
+6. **REF · Pigeon→EDO dependencies** — the `REF-###` cards (EDO-side capabilities Pigeon depends on).
+7. **In Progress** — **Task / Subtask** cards currently being worked (and active PIGEON/REF cards).
+8. **Done** — completed cards.
+9. **Review & Feedback** — items awaiting review / feedback.
 
 **Colour dots express EPIC membership, not status.** Every work item is prefixed with its epic's dot, so it is still identifiable when it moves into a column holding cards from multiple epics:
 
@@ -123,6 +139,16 @@ For a live, computed Jira-style overview (status distribution, per-epic/feature 
 - **Content**: Feasibility steps 11 & 11b (OEP publishing + LinkML Map for target repository)
 - **When to add**: When an action feeds the "publish & search" capability
 
+### **PIGEON — Steward Interface**
+- **Purpose**: Work on Pigeon, the steward-facing operator (desktop/headless) that exposes the feasibility workflow (steps 01–11)
+- **Content**: `PIGEON-###` cards (`PIGEON/Artefacts/05_Cards/`); done cards cover the headless REST backend, config/credential hygiene, runtime-control facade, EDO status/observability and exporter/questionary admin
+- **When to add**: When an action advances the steward interface itself
+
+### **REF · Pigeon→EDO dependencies**
+- **Purpose**: Cross-boundary work Pigeon needs from EDO (REST/CLI-as-library, socket resolvers, transformation mappings)
+- **Content**: `REF-###` cards (`EDO/Artefacts/05_Cards/`); they record the EDO-side contract Pigeon depends on and are referenced from PIGEON cards
+- **When to add**: When Pigeon requires a new capability or change on the EDO side
+
 ### **Review & Feedback**
 - **Purpose**: Quality assurance, peer review, and feedback cycles
 - **Content**: Feasibility step 12 (high-level repetition, scalability analysis, lessons learned)
@@ -153,12 +179,14 @@ User Story cards follow an ID scheme that groups them by core function:
 
 ```
 CF1-001     CF2-001   CF2-0011   CF3-001   CF4-001   REV-001
-CF1-002     CF2-002   CF2-0021   CF3-002   CF4-002
-CF1-003 …   CF2-003 …
+CF1-002     CF2-002   CF2-0021   CF3-002   CF4-002   REF-001
+CF1-003 …   CF2-003 …                             PIGEON-001
 ```
 
 - **`CF<n>-<###>`** — User Stories under core function *n*
 - **`REV-###`** — review / synthesis stories (e.g. the high-level repetition)
+- **`REF-###`** — Pigeon→EDO dependency cards (`EDO/Artefacts/05_Cards/`)
+- **`PIGEON-###`** — steward-interface stories (`PIGEON/Artefacts/05_Cards/`)
 - **`FEAT-<nnn>`** — Features (grouped by core function; the branch is `feat/<slug>`)
 - **`T<xx>`** — Tasks under a User Story (`<CFn-<###>-T<xx>`)
 - **`S<aa>`** — Subtasks under a Task (`<CFn-<###>-T<xx>-S<aa>`)
@@ -287,6 +315,8 @@ Widgets it provides:
 - **Sprint focus** — cards currently in-progress or review
 - **Full card inventory** — a detailed export-style grid for audit
 
+Section **§11 · PIGEON vault** additionally reads `PIGEON/Artefacts/05_Cards/` and lists Pigeon cards by status and phase; strategic context lives in the PIGEON vault docs (`Pigeon Context Map`, `Pigeon DDD`, `Pigeon-EDO-Dependencies`, `Steward-Workflow-and-Pigeon`, `Journey-Note-Shape`, `Robot-Runbooks-and-Pigeon`).
+
 > ⚠️ **Date format caution:** existing cards store `due:` in European `DD.MM.YYYY`, which Dataview parses unreliably. For the due/overdue widgets to be exact, prefer storing dates as ISO `YYYY-MM-DD` on new cards. `created:` is already ISO.
 >
 > 📎 **Money frontmatter:** the dashboard reads `status` (all cards), `epic` (stories/tasks), `feature` (stories/tasks), `priority` and `assignee`. Where a card lacks `epic`, the dashboard infers it from the ID prefix (`CF1-…` → CF1, etc.), so per-`Epic` advancement still works for legacy cards. On new cards, always set `epic`/`feature` explicitly in frontmatter.
@@ -319,4 +349,4 @@ The strategic DDD refactoring is tracked on branch `refactor/ddd`, phased per `E
 - Contact: EDO project lead
 - Reference: This guide is located at `projecting_spaces/Projecting Workflow Guide.md`
 
-Last Updated: 2026-12-04
+Last Updated: 2026-12-19

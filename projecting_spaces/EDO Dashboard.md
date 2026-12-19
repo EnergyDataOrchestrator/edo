@@ -4,6 +4,7 @@ tags:
   - meta
   - dashboard
 created: 2026-11-30
+updated: 2026-12-19
 ---
 
 # EDO Dashboard — Advancement View
@@ -11,6 +12,7 @@ created: 2026-11-30
 > A Jira-style **advancement dashboard** generated live from card frontmatter via [Dataview](https://blacksmithgu.github.io/obsidian-dataview/).
 > Cards are the single source of truth on the [[Project Management Kanban]]; this dashboard only *reads* their `status`.
 > **Status vocabulary:** `backlog · in-progress · review · done` (Epics use `active`).
+> The separate [[PIGEON/README|PIGEON]] vault (steward interface, `PIGEON-` cards) is summarised in §11.
 
 Progress is colour-coded: <span style="color:#3fb950">done</span>, <span style="color:#58a6ff">in-progress</span>, <span style="color:#d29922">review</span>, <span style="color:#8b949e">backlog</span>.
 
@@ -364,6 +366,36 @@ dv.table(
     refName(p.epic) || "—",
     p.priority || "—",
     p.assignee || "—"
+  ])
+);
+```
+
+---
+
+## 11 · PIGEON vault (steward interface)
+
+> Cards live under `PIGEON/Artefacts/05_Cards/` (naming `PIGEON-###`) and describe the Pigeon steward interface. They are **not** part of the EDO epic hierarchy (`CF1`–`CF4`), so they are read here separately.
+
+```dataviewjs
+const pagesIn = folder => Array.from(dv.pages(`"${folder}"`));
+const cards = pagesIn("PIGEON/Artefacts/05_Cards")
+  .sort((a, b) => a.file.name.localeCompare(b.file.name));
+
+const phaseOf = p => {
+  const m = String(p.epic || "").match(/Phase\s*(\d)/);
+  return m ? `Phase ${m[1]}` : "—";
+};
+const done = cards.filter(p => p.status === "done").length;
+
+dv.paragraph(`**PIGEON vault — ${cards.length} cards, ${done} done** (see [[PIGEON/README|PIGEON]]).`);
+
+dv.table(
+  ["Card", "Status", "Priority", "Phase"],
+  cards.map(p => [
+    `[[${p.file.name}]]`,
+    p.status || "—",
+    p.priority || "—",
+    phaseOf(p)
   ])
 );
 ```
