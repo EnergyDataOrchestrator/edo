@@ -49,16 +49,20 @@ The socket is **parameterised by method** (REF-011 Wave 2, REF-012):
 * **ORCID** — `ORCIDResolver(..., method="bespoke" | "java-class")`;
   `PublisherResolver(..., orcid_method=...)` forwards the choice;
   `publisher_socket(..., orcid_method=...)` registers the PID ingest with
-  `impl_kind="java-class"` (and `spec_ref="orcid__to__regimo"`) or the
-  default bespoke path. The procedural `java-class` transformation lives in
-  `schema/transformations/orcid__to__regimo/` (descriptor
-  `map.java-class.yaml`, plan + template → checked-in `OrcidToRegimo`,
-  rules O1–O6 in `patterns_orcid.md`); the declarative linkml-map attempt
-  failed (REF-012), the bespoke mapping table stays runnable for A/B
-  comparison.
+  `impl_kind="java-class"` (and `spec_ref="orcid__to__regimo"`) when the
+  schema-derived default selects `java-class`. The procedural `java-class`
+  transformation lives in `schema/transformations/orcid__to__regimo/`
+  (descriptor `map.java-class.yaml`, plan + template → checked-in
+  `OrcidToRegimo`, rules O1–O6 in `patterns_orcid.md`); the declarative
+  linkml-map attempt failed (REF-012), the bespoke mapping table stays
+  runnable for A/B comparison via explicit `method="bespoke"`.
 * **ROR** — declarative `ror__to__regimo` linkml-map (REF-011) is the
-  intended replacement for the bespoke `ROR_MAPPING` (rules R1–R4 in
-  `patterns_ror.md`); the bespoke path stays default in this slice.
+  default derived from `schema/transformations/ror__to__regimo/`
+  (rules R1–R4 in `patterns.md`, section "ROR → Internes Format"); the
+  bespoke `ROR_MAPPING` is only used
+  when requested explicitly with `method="bespoke"`. When both ORCID and ROR
+  are non-bespoke, the single shared PID ingest map exposes the ORCID
+  `java-class` declaration (ORCID takes precedence).
 
 The shared runner in `regimo_core.socket` (`run_transformation` dispatching
 `linkml-map` / `java-class`) executes the transformation; fetch, transport
@@ -87,9 +91,10 @@ with a fake transport for deterministic tests.
 
 **Transformation status:** ORCID — procedural `java-class` declared/verified
 (`schema/transformations/orcid__to__regimo/`, REF-012; bespoke baseline kept
-for A/B); ROR — declarative `ror__to__regimo` declared/verified (REF-011;
-bespoke still default). Socket declarations expose `impl_kind`
-(`linkml-map` | `java-class`).
+for A/B); ROR — declarative `ror__to__regimo` declared/verified (REF-011).
+Defaults are derived from the transformation folders (`java-class` for ORCID,
+`linkml-map` for ROR); `bespoke` is explicitly selectable only. Socket
+declarations expose `impl_kind` (`linkml-map` | `java-class`).
 
 ## Tests
 

@@ -78,13 +78,13 @@ regimo, see `schema/README.md`):
   `schema/source_models/sms/sms-source-schema.yaml`; verified by
   `verify_sensor.py` (S1–S6) and `verify_measured_property.py` (S7–S16).
 * `doi__to__regimo` (REF-011) — DataCite DOI JSON:API → regimo
-  `Publication`; rules D1–D2 in `patterns_doi.md`; verified by
+  `Publication`; rules D1–D2 in `patterns.md`; verified by
   `verify_publication.py`.
 * `ror__to__regimo` (REF-011) — ROR v2 record → regimo `Organization` /
-  `Funder`; rules R1–R4 in `patterns_ror.md`; verified by
+  `Funder`; rules R1–R4 in `patterns.md`; verified by
   `verify_organization.py` / `verify_funder.py`.
 * `pidinst__to__regimo` (REF-011) — PIDINST service record (KIT SMS JSON:API
-  / B2INST) → regimo `Sensor`; rules PI1–PI14 in `patterns_pidinst.md`;
+  / B2INST) → regimo `Sensor`; rules PI1–PI14 in `patterns.md`;
   verified by `verify_sensor.py`.
 * `orcid__to__regimo` (REF-012) — ORCID v3.0 public record → regimo
   `Person`; **procedural `java-class`** (the declarative attempt failed,
@@ -94,6 +94,12 @@ regimo, see `schema/README.md`):
 * `pigeon__to__rdmo` — pigeon → standard RDMO domain. **To be authored.**
 * `pigeon__to__madmp` — pigeon → maDMP. **To be re-authored declaratively**
   (legacy baseline in the folder).
+* `rdmo__to__madmp` — standard RDMO domain → maDMP. **Blocked, not
+  authored:** the declarative feasibility finding (2026-12-19, REF-014,
+  `rdmo__to__madmp/README.md`) puts it in the same class as ORCID (no
+  answer-store source schema, imperative presence rules, engine gaps,
+  target-schema divergences). Path decision (answer-envelope source schema
+  + procedural `java-class`, or hybrid) is open (REF-009).
 
 Removed 2026-12-06 — their specs carried transformation knowledge *outside*
 linkml/linkml-map (driver assembly, engine-level adaptation), which violates
@@ -145,9 +151,15 @@ The registry only *finds* specs. Execution is the job of the generic runner in
 descriptor kind (`linkml-map` → linkml-map ObjectTransformer, e.g. as used by
 `agnostic-trip`, CF2-004; `java-class` → the generated Maven jar). Each spec's
 folder README records which engine realises it and its verification status.
-Socket declarations expose the selected method through `impl_kind`, so a
-socket can be parameterised between `bespoke`, `linkml-map` and `java-class`
-(REF-011 Wave 2).
+Socket declarations expose the selected method through `impl_kind`.
+
+Sockets are parameterised (`bespoke`, `linkml-map`, `java-class`), but the
+**default is derived from the transformation folder** under
+`schema/transformations/<spec_ref>/` — never from a hardcoded default:
+`map.linkml-map.yaml` present → `linkml-map`; else only
+`map.java-class.yaml` present → `java-class`; when both exist,
+`linkml-map` wins. `bespoke` is never chosen implicitly and stays explicitly
+selectable via `method="bespoke"` (REF-011 Wave 2).
 
 ## Related cards
 

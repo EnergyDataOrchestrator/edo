@@ -42,6 +42,11 @@ from regimo_core.pid import PIDRequest
 from regimo_core.registry import SocketSpec
 from regimo_core.socket import Socket
 
+from socket_instrument.resolver import (
+    PIDINST_TRANSFORMATION,
+    resolve_pidinst_method,
+)
+
 #: resolved from the notification registry (the SSOT for *what* is being
 #: moved), not hardcoded — same pattern as the steward's DMP_TOPIC.
 PID_REQUEST_TOPIC = notification_registry().kind("pid-request").topic
@@ -54,6 +59,7 @@ SOUGHT_SCHEME = "pidinst"
 
 def instrument_socket(bus_client: Any = None,
                       resolver: Optional[Any] = None,
+                      pidinst_method: Optional[str] = None,
                       ) -> Socket:
     """The socket-instrument declaration with its reaction wired.
 
@@ -64,7 +70,17 @@ def instrument_socket(bus_client: Any = None,
     statements — anything with ``resolve(handle) -> List[Statement]``, e.g.
     :class:`socket_instrument.resolver.PIDINSTResolver`; without it the
     reaction raises loudly.
+
+    ``pidinst_method`` selects the PIDINST → regimo implementation
+    (REF-011 Wave 2). The default is derived from the transformation folder
+    under ``schema/transformations/`` (``linkml-map`` when
+    ``map.linkml-map.yaml`` is present); ``bespoke`` (legacy Python mapping
+    table) stays explicitly selectable. With ``linkml-map`` the ingest map
+    declares ``spec_ref="pidinst__to__regimo"`` and
+    ``impl_kind="linkml-map"``. The injected ``resolver`` should be built
+    with the matching ``PIDINSTResolver(method=...)``.
     """
+    pidinst_method = resolve_pidinst_method(pidinst_method)
     socket = Socket(
         SocketSpec(
             socket_id="socket-instrument",
@@ -104,6 +120,10 @@ def instrument_socket(bus_client: Any = None,
                            project_id=notification.project_id)
         return notification.to_dict()
 
+    if pidinst_method == "linkml-map":
+        return socket.ingests(
+            PID_REQUEST_TOPIC, spec_ref=PIDINST_TRANSFORMATION,
+            impl_kind="linkml-map", handler=react)
     return socket.ingests(PID_REQUEST_TOPIC, handler=react)
 
 

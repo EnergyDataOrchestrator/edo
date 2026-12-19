@@ -193,6 +193,18 @@ def test_wiring_with_real_resolver_propagates_failure_loudly() -> None:
         socket.handle(PID_REQUEST_TOPIC, _example_request())
 
 
+def test_default_method_derives_java_class_for_orcid_from_schema() -> None:
+    ingest = publisher_socket().declaration()["ingest"][0]
+    assert ingest["spec_ref"] == "orcid__to__regimo"
+    assert ingest["impl_kind"] == "java-class"
+
+
+def test_ror_default_derives_linkml_map_when_orcid_is_bespoke() -> None:
+    ingest = publisher_socket(orcid_method="bespoke").declaration()["ingest"][0]
+    assert ingest["spec_ref"] == "ror__to__regimo"
+    assert ingest["impl_kind"] == "linkml-map"
+
+
 def test_java_class_method_declares_impl_kind_and_resolves() -> None:
     client = FakeBusClient()
     resolver = PublisherResolver(transport=_transport(),
@@ -213,8 +225,10 @@ def test_java_class_method_declares_impl_kind_and_resolves() -> None:
 def test_ror_linkml_map_method_declares_impl_kind_and_resolves() -> None:
     client = FakeBusClient()
     resolver = PublisherResolver(transport=FakeTransport({ROR_URL: ROR_RECORD}),
+                                 orcid_method="bespoke",
                                  ror_method="linkml-map")
     socket = publisher_socket(bus_client=client, resolver=resolver,
+                              orcid_method="bespoke",
                               ror_method="linkml-map")
     socket.register(communication_model())
     ingest = socket.declaration()["ingest"][0]

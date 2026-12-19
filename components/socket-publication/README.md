@@ -36,6 +36,12 @@ the regimo LinkML instance. Loud errors: empty DOI, invalid/mismatched DOI,
 HTTP 404/5xx, non-JSON or non-object bodies, and records missing a title or
 DOI. The transport is injectable so tests run without network.
 
+The resolver is parameterised by method (REF-011 Wave 2). The default derives
+from `schema/transformations/doi__to__regimo/`: `map.linkml-map.yaml` is
+present, so `linkml-map` is selected and the PID ingest declares
+`spec_ref="doi__to__regimo"` / `impl_kind="linkml-map"`; `bespoke` (the
+`DATACITE_MAPPING` table) stays explicitly selectable only.
+
 Machinery precedent: the FEAT-013 DOI drop-in
 (`components/socket-rdmo/rdmo-steward`, `rdmo_steward/doi_plan.py`) — this
 socket generalises it from "DOI → answers" to "DOI → bus knowledge"

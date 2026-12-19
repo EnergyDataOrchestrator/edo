@@ -40,10 +40,27 @@ from __future__ import annotations
 import re
 import urllib.parse
 from dataclasses import dataclass
-from typing import Any, Dict, List, Optional, Protocol, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 from regimo_core.notifications import Statement
-from regimo_core.pid import PIDRequest
+from regimo_core.socket import (
+    FieldRule,
+    MapRunError,
+    ResolverError,
+    Transport,
+    fetch_json,
+    first_non_empty,
+    get_path,
+    is_request_form,
+    iter_path,
+    known_ror,
+    looks_like_ror_id,
+    map_fields,
+    normalize_ror,
+    parse_request,
+    resolve_method,
+    run_transformation,
+)
 
 ORCID_API = "https://pub.orcid.org/v3.0/"
 ORCID_SEARCH = "https://pub.orcid.org/v3.0/expanded-search/"
@@ -72,34 +89,12 @@ ROR_TRANSFORMATION = "ror__to__regimo"
 ROR_METHODS = ("bespoke", "linkml-map")
 
 _ORCID_RE = re.compile(r"^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$")
-_ROR_RE = re.compile(r"^0[a-z0-9]{8}$")
 _ORCID_PREFIXES = (
     "https://orcid.org/",
     "http://orcid.org/",
     "orcid.org/",
     "orcid:",
 )
-_ROR_PREFIXES = (
-    "https://ror.org/",
-    "http://ror.org/",
-    "ror.org/",
-    "ror:",
-)
-
-
-@dataclass(frozen=True)
-class FieldRule:
-    """One regimo slot: source paths tried in order; first non-empty wins.
-
-    When ``join`` is set, the paths are *components* of one value (each
-    path's first non-empty value is collected and joined with ``join``)
-    instead of fallback alternatives — e.g. ``given-names`` + ``family-name``
-    into one person name.
-    """
-
-    slot: str
-    paths: Tuple[str, ...]
-    join: str = ""
 
 
 @dataclass(frozen=True)
@@ -153,14 +148,31 @@ ROR_MAPPING = ServiceMapping(
 SERVICE_MAPPINGS = (ORCID_MAPPING, ROR_MAPPING)
 
 
-class ResolverError(RuntimeError):
-    """Raised when a PID cannot be resolved honestly (loud, never silent)."""
+def resolve_orcid_method(method: Optional[str] = None) -> str:
+    """Resolve the ORCID transformation method (default from the schema)."""
+    if method is not None and method not in ORCID_METHODS:
+        raise ResolverError(
+            f"unknown ORCID resolution method {method!r} — expected one of "
+            f"{', '.join(ORCID_METHODS)}")
+    try:
+        return resolve_method(ORCID_TRANSFORMATION, method,
+                              allowed=ORCID_METHODS)
+    except MapRunError as exc:
+        raise ResolverError(
+            f"cannot resolve ORCID transformation method: {exc}") from exc
 
 
-class Transport(Protocol):
-    """The HTTP half (duck-typed; satisfied by ``httpx.Client``)."""
-
-    def get(self, url: str) -> Any: ...
+def resolve_ror_method(method: Optional[str] = None) -> str:
+    """Resolve the ROR transformation method (default from the schema)."""
+    if method is not None and method not in ROR_METHODS:
+        raise ResolverError(
+            f"unknown ROR resolution method {method!r} — expected one of "
+            f"{', '.join(ROR_METHODS)}")
+    try:
+        return resolve_method(ROR_TRANSFORMATION, method, allowed=ROR_METHODS)
+    except MapRunError as exc:
+        raise ResolverError(
+            f"cannot resolve ROR transformation method: {exc}") from exc
 
 
 # -- identifier normalisation -------------------------------------------------
@@ -176,16 +188,6 @@ def normalize_orcid(orcid: str) -> str:
             break
     return value.rstrip("/").upper()
 
-
-def normalize_ror(ror_id: str) -> str:
-    """Strip a known ROR prefix and canonicalise to the bare 9-char id."""
-    value = (ror_id or "").strip()
-    lowered = value.lower()
-    for prefix in _ROR_PREFIXES:
-        if lowered.startswith(prefix):
-            value = value[len(prefix):].strip()
-            break
-    return value.rstrip("/").lower()
 
 
 def split_name(name: str) -> Tuple[str, str]:
@@ -207,109 +209,13 @@ def split_name(name: str) -> Tuple[str, str]:
     return " ".join(parts[:-1]), parts[-1]
 
 
-# -- path engine --------------------------------------------------------------
+# -- shared path/fetch/mapping toolkit (moved to regimo_core.socket) ----------
 
-
-def _iter_path(source: Any, path: str):
-    """Yield values at ``path``; supports dict keys, numeric indices, ``*``
-    wildcards over lists and ``?field=value`` list selectors (match a field's
-    value or an entry in a list-valued field, case-insensitive)."""
-    nodes: List[Any] = [source]
-    for part in path.split("/"):
-        next_nodes: List[Any] = []
-        for node in nodes:
-            if isinstance(node, dict):
-                if part in node:
-                    next_nodes.append(node[part])
-            elif isinstance(node, list):
-                if part == "*":
-                    next_nodes.extend(node)
-                elif part.isdigit() and int(part) < len(node):
-                    next_nodes.append(node[int(part)])
-                elif part.startswith("?"):
-                    key, _, expected = part[1:].partition("=")
-                    for item in node:
-                        if not isinstance(item, dict):
-                            continue
-                        candidate = item.get(key)
-                        if isinstance(candidate, list):
-                            matched = any(
-                                str(value).casefold() == expected.casefold()
-                                for value in candidate)
-                        else:
-                            matched = (candidate is not None and
-                                       str(candidate).casefold() ==
-                                       expected.casefold())
-                        if matched:
-                            next_nodes.append(item)
-        nodes = next_nodes
-        if not nodes:
-            return
-    for node in nodes:
-        yield node
-
-
-def _get_path(source: Any, path: str) -> Any:
-    """Simple single value at ``path`` (no wildcard/selector)."""
-    node: Any = source
-    for part in path.split("/"):
-        if isinstance(node, dict) and part in node:
-            node = node[part]
-        elif isinstance(node, list) and part.isdigit() \
-                and int(part) < len(node):
-            node = node[int(part)]
-        else:
-            return None
-    return node
-
-
-def _first_non_empty(source: Any, paths: Tuple[str, ...]) -> Any:
-    for path in paths:
-        for node in _iter_path(source, path):
-            if node not in (None, ""):
-                return node
-    return None
-
-
-def _fetch_json(transport: Transport, url: str, what: str) -> Any:
-    try:
-        response = transport.get(url)
-    except Exception as exc:
-        raise ResolverError(f"{what}: transport error: {exc}") from exc
-    status = getattr(response, "status_code", 200)
-    if status == 404:
-        raise ResolverError(
-            f"{what}: not found (HTTP 404 at {url}) — no knowledge to "
-            f"enrich (CF1-013: no fabricated answers)")
-    if status >= 400:
-        raise ResolverError(f"{what}: HTTP {status}")
-    try:
-        data = response.json()
-    except Exception as exc:
-        raise ResolverError(f"{what} is not JSON: {exc}") from exc
-    if not isinstance(data, dict):
-        raise ResolverError(f"{what} is not a JSON object")
-    return data
-
-
-def _map_fields(mapping: ServiceMapping, source: Any) -> Dict[str, Any]:
-    content: Dict[str, Any] = {}
-    for rule in mapping.fields:
-        if rule.slot in content:
-            continue
-        if rule.join:
-            values = []
-            for path in rule.paths:
-                value = _first_non_empty(source, (path,))
-                if value not in (None, ""):
-                    values.append(str(value).strip())
-            if values:
-                content[rule.slot] = rule.join.join(values)
-        else:
-            value = _first_non_empty(source, rule.paths)
-            if value not in (None, ""):
-                content[rule.slot] = value
-    return content
+_iter_path = iter_path
+_get_path = get_path
+_first_non_empty = first_non_empty
+_fetch_json = fetch_json
+_map_fields = map_fields
 
 
 def _query_value(value: str) -> str:
@@ -324,14 +230,10 @@ class ORCIDResolver:
 
     def __init__(self, transport: Optional[Transport] = None,
                  mapping: ServiceMapping = ORCID_MAPPING,
-                 method: str = "bespoke") -> None:
-        if method not in ORCID_METHODS:
-            raise ResolverError(
-                f"unknown ORCID resolution method {method!r} — expected one "
-                f"of {', '.join(ORCID_METHODS)}")
+                 method: Optional[str] = None) -> None:
         self._transport = transport
         self._mapping = mapping
-        self._method = method
+        self._method = resolve_orcid_method(method)
 
     @property
     def method(self) -> str:
@@ -375,12 +277,8 @@ class ORCIDResolver:
         class); this driver only fetches, verifies and wraps the result.
         """
         try:
-            from regimo_core.socket import MapRunError, run_transformation
-        except ImportError as exc:
-            raise ResolverError(
-                f"ORCID java-class transformation unavailable: {exc}") from exc
-        try:
-            result = run_transformation(ORCID_TRANSFORMATION, source)
+            result = run_transformation(ORCID_TRANSFORMATION, source,
+                                        method="java-class")
         except MapRunError as exc:
             raise ResolverError(
                 f"ORCID record {orcid} transformation failed: {exc}") from exc
@@ -570,7 +468,7 @@ class ORCIDResolver:
                 "ror.org/" not in identifier.casefold():
             return ""
         ror_id = normalize_ror(identifier)
-        return ror_id if _ROR_RE.match(ror_id) else ""
+        return ror_id if looks_like_ror_id(ror_id) else ""
 
 
 # -- ROR ----------------------------------------------------------------------
@@ -579,23 +477,22 @@ class ORCIDResolver:
 class RORResolver:
     """Resolves a ROR id (or name) into Organization statements.
 
-    ``method`` selects the ROR → regimo implementation (REF-011 Wave 2):
-    ``bespoke`` (the Python mapping table :data:`ROR_MAPPING`, default) or
-    ``linkml-map`` (the declarative map under
-    ``schema/transformations/ror__to__regimo/`` executed through the shared
-    runner with the explicit ``Organization`` class derivation).
+    ``method`` selects the ROR → regimo implementation (REF-011 Wave 2).
+    The default is derived from the transformation folder under
+    ``schema/transformations/ror__to__regimo/``: ``linkml-map`` when
+    ``map.linkml-map.yaml`` is present, else ``java-class`` when
+    ``map.java-class.yaml`` is present; ``bespoke`` (the Python mapping table
+    :data:`ROR_MAPPING`) stays explicitly selectable. ``linkml-map`` executes
+    the declarative map through the shared runner with the explicit
+    ``Organization`` class derivation.
     """
 
     def __init__(self, transport: Optional[Transport] = None,
                  mapping: ServiceMapping = ROR_MAPPING,
-                 method: str = "bespoke") -> None:
-        if method not in ROR_METHODS:
-            raise ResolverError(
-                f"unknown ROR resolution method {method!r} — expected one "
-                f"of {', '.join(ROR_METHODS)}")
+                 method: Optional[str] = None) -> None:
         self._transport = transport
         self._mapping = mapping
-        self._method = method
+        self._method = resolve_ror_method(method)
 
     @property
     def method(self) -> str:
@@ -607,7 +504,7 @@ class RORResolver:
         ror_id = normalize_ror(ror_id)
         if not ror_id:
             raise ResolverError("a ROR request needs a ROR id to resolve")
-        if not _ROR_RE.match(ror_id):
+        if not looks_like_ror_id(ror_id):
             raise ResolverError(
                 f"not a valid ROR id: {ror_id!r} (expected 0 followed by 8 "
                 f"alphanumerics, e.g. 018mejw64)")
@@ -660,7 +557,7 @@ class RORResolver:
                 f"supply a ROR id")
         ror_id = normalize_ror(str(
             chosen.get(self._mapping.identifier_path) or ""))
-        if not ror_id or not _ROR_RE.match(ror_id):
+        if not ror_id or not looks_like_ror_id(ror_id):
             raise ResolverError(
                 f"ROR search for {name!r} returned a candidate without a "
                 f"valid id ({chosen.get(self._mapping.identifier_path)!r})")
@@ -756,13 +653,9 @@ class RORResolver:
         explicitly. This driver fetches, verifies and wraps the result.
         """
         try:
-            from regimo_core.socket import MapRunError, run_transformation
-        except ImportError as exc:
-            raise ResolverError(
-                f"ROR linkml-map transformation unavailable: {exc}") from exc
-        try:
             result = run_transformation(ROR_TRANSFORMATION, source,
-                                        class_derivation=class_derivation)
+                                        class_derivation=class_derivation,
+                                        method="linkml-map")
         except MapRunError as exc:
             raise ResolverError(
                 f"ROR record {ror_id} transformation failed: {exc}") from exc
@@ -844,16 +737,19 @@ class RORResolver:
 class PublisherResolver:
     """Routes a socket-publisher payload to ORCID (persons) or ROR (orgs).
 
-    ``orcid_method`` selects the ORCID transformation (``bespoke`` default or
-    ``java-class``); ``ror_method`` selects the ROR transformation (``bespoke``
-    default or ``linkml-map``).
+    ``orcid_method`` selects the ORCID transformation (default derived from
+    ``schema/transformations/orcid__to__regimo/`` — ``java-class`` there;
+    ``bespoke`` stays explicitly selectable); ``ror_method`` selects the ROR
+    transformation (default derived from
+    ``schema/transformations/ror__to__regimo/`` — ``linkml-map``;
+    ``bespoke`` stays explicitly selectable).
     """
 
     def __init__(self, transport: Optional[Transport] = None,
                  orcid: Optional[ORCIDResolver] = None,
                  ror: Optional[RORResolver] = None,
-                 orcid_method: str = "bespoke",
-                 ror_method: str = "bespoke") -> None:
+                 orcid_method: Optional[str] = None,
+                 ror_method: Optional[str] = None) -> None:
         self._orcid = orcid if orcid is not None \
             else ORCIDResolver(transport=transport, method=orcid_method)
         self._ror = ror if ror is not None \
@@ -906,24 +802,14 @@ class PublisherResolver:
 # -- payload helpers ----------------------------------------------------------
 
 
-def _is_request_form(payload: Dict[str, Any]) -> bool:
-    return ("request" in payload or "kind" in payload
-            or "notification_id" in payload)
-
-
-def _parse_request(payload: Dict[str, Any]) -> PIDRequest:
-    try:
-        return PIDRequest.from_payload(payload)
-    except Exception as exc:
-        raise ResolverError(f"malformed pid-request payload: {exc}") from exc
+_is_request_form = is_request_form
+_parse_request = parse_request
+_known_ror = known_ror
+_looks_like_ror_id = looks_like_ror_id
 
 
 def _looks_like_orcid_id(value: str) -> bool:
     return bool(_ORCID_RE.match(normalize_orcid(value)))
-
-
-def _looks_like_ror_id(value: str) -> bool:
-    return bool(_ROR_RE.match(normalize_ror(value)))
 
 
 def _known_orcid(known: Dict[str, Any]) -> str:
@@ -969,25 +855,6 @@ def _known_name(known: Dict[str, Any]) -> str:
         return f"{given} {family}"
     return given or family
 
-
-def _known_ror(known: Dict[str, Any]) -> str:
-    if not isinstance(known, dict):
-        return ""
-    for key in ("ror", "ror_id"):
-        value = known.get(key)
-        if isinstance(value, str) and value.strip():
-            return value.strip()
-    identifier = known.get("identifier")
-    if isinstance(identifier, dict) and \
-            str(identifier.get("identifier_type") or "").strip().casefold() \
-            == "ror":
-        value = identifier.get("identifier_value")
-        if isinstance(value, str) and value.strip():
-            return value.strip()
-    handle = known.get("handle")
-    if isinstance(handle, str) and _looks_like_ror_id(handle):
-        return handle.strip()
-    return ""
 
 
 def _looks_like_orcid_known(known: Dict[str, Any]) -> bool:

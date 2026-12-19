@@ -185,3 +185,81 @@ def test_the_declarative_mapping_table_covers_b2inst():
     assert b2inst.url_prefix == "https://b2inst.gwdg.de/records/"
     assert b2inst.api_prefix == "https://b2inst.gwdg.de/api/records/"
     assert b2inst.identifier_path.endswith("Identifier/identifierValue")
+
+
+# -- linkml-map method (REF-011 Wave 2) -----------------------------------------
+
+
+def test_instrument_method_defaults_to_linkml_map():
+    assert PIDINSTResolver(transport=FakeTransport({})).method == "linkml-map"
+
+
+def test_instrument_linkml_map_matches_bespoke_on_the_kit_sms_device():
+    bespoke = PIDINSTResolver(transport=_transport(),
+                              method="bespoke").resolve(HANDLE)
+    linkml_map = PIDINSTResolver(transport=_transport(),
+                                 method="linkml-map").resolve(HANDLE)
+    assert linkml_map == bespoke
+    content = linkml_map[0].content
+    assert content["title"] == \
+        "KIT-CN-IAI-Bau445-Weather-Station-Weatherstation"
+    assert content["manufacturer"] == \
+        "FuehlerSysteme eNET International GmbH"
+    assert content["model"] == "FS6002"
+    assert content["sensor_type"] == "Weather station"
+    assert content["identifier"] == {"identifier_value": HANDLE,
+                                     "identifier_type": "handle"}
+    # empty source fields are omitted (map None values dropped by the driver)
+    assert "serial_number" not in content
+    assert "description" not in content
+
+
+def test_instrument_linkml_map_matches_bespoke_on_the_b2inst_record():
+    def transport():
+        return _transport(**{
+            HANDLE_API: {"values": [{"type": "URL",
+                                     "data": {"value": B2INST_URL}}]},
+            B2INST_API: B2INST_RECORD,
+        })
+
+    bespoke = PIDINSTResolver(transport=transport(),
+                              method="bespoke").resolve(HANDLE)
+    linkml_map = PIDINSTResolver(transport=transport(),
+                                 method="linkml-map").resolve(HANDLE)
+    assert linkml_map == bespoke
+    content = linkml_map[0].content
+    assert content["title"] == B2INST_RECORD["metadata"]["Name"]
+    assert content["manufacturer"] == \
+        "FuehlerSysteme eNET International GmbH"
+    assert content["sensor_type"] == \
+        "https://sms-cv.helmholtz.cloud/sms/cv/api/v1/equipmenttypes/108/"
+    assert content["identifier"] == {"identifier_value": HANDLE,
+                                     "identifier_type": "handle"}
+    assert "model" not in content
+    assert "serial_number" not in content
+    assert "description" not in content
+
+
+def test_instrument_linkml_map_missing_identifier_is_loud():
+    attributes = dict(SMS_DEVICE["data"]["attributes"])
+    del attributes["persistent_identifier"]
+    transport = _transport(**{
+        SMS_URL: {"data": {"attributes": attributes}}})
+    with pytest.raises(ResolverError, match="no persistent identifier"):
+        PIDINSTResolver(transport=transport,
+                        method="linkml-map").resolve(HANDLE)
+
+
+def test_instrument_linkml_map_identifier_mismatch_is_loud():
+    other = dict(SMS_DEVICE["data"]["attributes"],
+                 persistent_identifier="21.11157/other")
+    transport = _transport(**{SMS_URL: {"data": {"attributes": other}}})
+    with pytest.raises(ResolverError, match="handle mismatch"):
+        PIDINSTResolver(transport=transport,
+                        method="linkml-map").resolve(HANDLE)
+
+
+def test_unknown_instrument_method_is_loud():
+    with pytest.raises(ResolverError,
+                       match="unknown PIDINST resolution method"):
+        PIDINSTResolver(transport=FakeTransport({}), method="regex-magic")

@@ -256,14 +256,15 @@ def test_orcid_identifier_mismatch_is_loud():
 
 def _orcid_methods(record: dict) -> tuple:
     """Resolve ``record`` through the bespoke + java-class methods."""
-    bespoke = ORCIDResolver(transport=FakeTransport({ORCID_URL: record}))
+    bespoke = ORCIDResolver(transport=FakeTransport({ORCID_URL: record}),
+                            method="bespoke")
     java_class = ORCIDResolver(transport=FakeTransport({ORCID_URL: record}),
                                method="java-class")
     return bespoke.resolve(ORCID_ID), java_class.resolve(ORCID_ID)
 
 
-def test_orcid_method_defaults_to_bespoke():
-    assert ORCIDResolver(transport=FakeTransport({})).method == "bespoke"
+def test_orcid_method_defaults_to_java_class():
+    assert ORCIDResolver(transport=FakeTransport({})).method == "java-class"
 
 
 def test_orcid_java_class_matches_bespoke_on_ringgold_affiliation():
@@ -567,14 +568,15 @@ def test_ror_identifier_mismatch_is_loud():
 
 def _ror_methods(record: dict) -> tuple:
     """Resolve ``record`` through the bespoke + linkml-map methods."""
-    bespoke = RORResolver(transport=FakeTransport({ROR_URL: record}))
+    bespoke = RORResolver(transport=FakeTransport({ROR_URL: record}),
+                          method="bespoke")
     linkml_map = RORResolver(transport=FakeTransport({ROR_URL: record}),
                              method="linkml-map")
     return bespoke.resolve(ROR_ID), linkml_map.resolve(ROR_ID)
 
 
-def test_ror_method_defaults_to_bespoke():
-    assert RORResolver(transport=FakeTransport({})).method == "bespoke"
+def test_ror_method_defaults_to_linkml_map():
+    assert RORResolver(transport=FakeTransport({})).method == "linkml-map"
 
 
 def test_ror_linkml_map_matches_bespoke():

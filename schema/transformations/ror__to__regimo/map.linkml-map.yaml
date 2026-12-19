@@ -7,8 +7,7 @@ description: |
   `ROR_MAPPING` (components/socket-publisher/src/socket_publisher/resolver.py)
   and `ROR_FUNDER_MAPPING` (components/socket-founder/src/socket_founder/
   resolver.py) with declarative derivations (FEAT-015). Rule ids R1–R4 are
-  logged in `../patterns_ror.md` (temporary provenance log, merged into
-  `../patterns.md` later).
+  logged in `../patterns.md` (section "ROR → Internes Format").
 
   Canonical source schema decision (REF-011): ONE source schema —
   `schema/ontology/sockets/socket-publisher/ror-organization-schema.yaml` —

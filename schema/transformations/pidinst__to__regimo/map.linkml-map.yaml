@@ -8,7 +8,8 @@ description: |
   identifier verification, Statement IRI); this map carries the field
   mapping declaratively, one class derivation `Sensor` populated from the
   root source class `PidinstRecord`. Rule log:
-  `schema/transformations/patterns_pidinst.md` (rules PI1–PI10).
+  `schema/transformations/patterns.md` (section "PIDINST → Internes
+  Format", rules PI1–PI14).
 
   Input contract: the resolver passes the fetched service record as-is —
   either the KIT SMS device JSON:API document (`{"data": {"attributes":

@@ -40,8 +40,13 @@ handle via the handle.net REST API, matches the resolved URL against the
 declarative `SERVICE_MAPPINGS` table (FEAT-015 paradigm — URL prefix → JSON
 field paths → regimo `Sensor` slots) and verifies that the record's own
 `persistent_identifier` repeats the requested handle before enriching.
-Promoting the mapping table into a linkml-map under `schema/transformations/`
-(with a LinkML description of the source records) is the next slice.
+
+The socket is parameterised by method (REF-011 Wave 2): the default derives
+from `schema/transformations/pidinst__to__regimo/` — its
+`map.linkml-map.yaml` is present, so `linkml-map` is the default and the PID
+ingest declares `spec_ref="pidinst__to__regimo"` / `impl_kind="linkml-map"`.
+`bespoke` (the in-code `SERVICE_MAPPINGS` table) stays explicitly selectable
+(`--method bespoke`).
 
 The round end to end:
 

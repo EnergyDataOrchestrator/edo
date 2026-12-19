@@ -7,8 +7,8 @@
 **Specification:** [`map.linkml-map.yaml`](map.linkml-map.yaml) — the linkml-map
 twin of the bespoke interim `DATACITE_MAPPING` in
 `components/socket-publication/src/socket_publication/resolver.py`
-(rules D1–D2 of the temporary pattern log
-[`../patterns_doi.md`](../patterns_doi.md)).
+(rules D1–D2 of the pattern log
+[`../patterns.md`](../patterns.md), section "DOI (DataCite) → Internes Format").
 
 ## Provenance
 
@@ -29,8 +29,8 @@ twin of the bespoke interim `DATACITE_MAPPING` in
   added under `testing/sockets/doi/`.
 * **Target:** `Publication` class (`title`, `identifier`/`Identifier`) in
   `schema/target_models/regimo/regimo-schema.yaml`.
-* **Pattern log:** [`../patterns_doi.md`](../patterns_doi.md) (temporary; the
-  coordinator merges it into `../patterns.md`).
+* **Pattern log:** [`../patterns.md`](../patterns.md), section "DOI
+  (DataCite) → Internes Format".
 
 ## Map scope (A/B equivalence)
 

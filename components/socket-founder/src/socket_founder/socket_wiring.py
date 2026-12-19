@@ -44,6 +44,7 @@ from socket_founder.resolver import (
     ROR_TRANSFORMATION,
     RORFunderResolver,
     ResolverError,
+    resolve_funder_method,
 )
 
 #: resolved from the notification registry (the SSOT for *what* is being
@@ -61,7 +62,7 @@ Resolver = Callable[[Dict[str, Any]], Dict[str, Any]]
 
 def founder_socket(bus_client: Any = None,
                    resolver: Optional[Any] = None,
-                   ror_method: str = "bespoke") -> Socket:
+                   ror_method: Optional[str] = None) -> Socket:
     """The socket-founder declaration with its reaction wired.
 
     ``bus_client`` is the transport for the emit leg (duck-typed like
@@ -71,12 +72,15 @@ def founder_socket(bus_client: Any = None,
     :class:`socket_founder.resolver.RORFunderResolver`; inject one with a
     fake transport to run deterministically without network.
 
-    ``ror_method`` selects the ROR → regimo implementation (REF-011 Wave 2):
-    ``bespoke`` (legacy Python mapping, default) or ``linkml-map`` (the
-    declarative map via the shared runner). With ``linkml-map`` the ingest
-    map declares ``spec_ref="ror__to__regimo"`` and
-    ``impl_kind="linkml-map"``.
+    ``ror_method`` selects the ROR → regimo implementation (REF-011 Wave 2).
+    The default is derived from the transformation folder under
+    ``schema/transformations/`` (``linkml-map`` when
+    ``map.linkml-map.yaml`` is present, else ``java-class``); ``bespoke``
+    (legacy Python mapping) stays explicitly selectable. With
+    ``linkml-map`` the ingest map declares ``spec_ref="ror__to__regimo"``
+    and ``impl_kind="linkml-map"``.
     """
+    ror_method = resolve_funder_method(ror_method)
     socket = Socket(
         SocketSpec(
             socket_id="socket-founder",

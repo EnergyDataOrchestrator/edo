@@ -6,6 +6,11 @@ as a linkml-map ``map.linkml-map.yaml`` next to its ``README.md`` (glossary:
 schema — it only reads the specification. This module walks the directory and
 reports what the specifications declare (id, title, source/target schema
 paths, class-mapping count); it never executes anything.
+
+The canonical implementation now lives in
+:func:`regimo_core.socket.list_transformations` (shared kernel). socket-ux is
+a non-workspace member with its own virtualenv, so when ``regimo_core`` is not
+importable the identical fallback below keeps the listing working standalone.
 """
 
 from __future__ import annotations
@@ -15,14 +20,16 @@ from typing import Any
 
 import yaml
 
+try:
+    from regimo_core.socket import (
+        list_transformations as _core_list_transformations,
+    )
+except ImportError:  # pragma: no cover - isolated socket-ux virtualenv
+    _core_list_transformations = None
 
-def list_transformations(schema_dir: Path) -> list[dict[str, Any]]:
-    """All Transformation specifications under ``<schema_dir>/transformations/``.
 
-    Only directories matching ``<source>__to__<target>`` are listed. A missing
-    or unparsable map is reported honestly (``has_map: false`` / ``error``) —
-    the listing stays usable for the directories that do parse.
-    """
+def _fallback_list_transformations(schema_dir: Path) -> list[dict[str, Any]]:
+    """Standalone implementation identical to ``regimo_core.socket``."""
     root = schema_dir / "transformations"
     if not root.is_dir():
         return []
@@ -61,8 +68,21 @@ def list_transformations(schema_dir: Path) -> list[dict[str, Any]]:
                 if not isinstance(mappings, (list, dict)):
                     # linkml-map's ObjectTransformer form uses class_derivations
                     mappings = spec.get("class_derivations")
-                entry["class_mappings"] = len(mappings) if isinstance(mappings, (list, dict)) else 0
+                entry["class_mappings"] = (
+                    len(mappings) if isinstance(mappings, (list, dict)) else 0)
         else:
             entry["error"] = "map.linkml-map.yaml missing"
         out.append(entry)
     return out
+
+
+def list_transformations(schema_dir: Path) -> list[dict[str, Any]]:
+    """All Transformation specifications under ``<schema_dir>/transformations/``.
+
+    Only directories matching ``<source>__to__<target>`` are listed. A missing
+    or unparsable map is reported honestly (``has_map: false`` / ``error``) —
+    the listing stays usable for the directories that do parse.
+    """
+    if _core_list_transformations is not None:
+        return _core_list_transformations(schema_dir)
+    return _fallback_list_transformations(schema_dir)

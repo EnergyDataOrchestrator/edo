@@ -42,6 +42,12 @@ regimo LinkML instance. Loud errors: invalid ROR id, HTTP 404/5xx,
 non-JSON/malformed bodies, non-funder records, missing names, identifier
 mismatches, and empty/ambiguous searches.
 
+The resolver is parameterised by method (REF-011 Wave 2). The default derives
+from `schema/transformations/ror__to__regimo/`: `map.linkml-map.yaml` is
+present, so `linkml-map` is selected and the PID ingest declares
+`spec_ref="ror__to__regimo"` / `impl_kind="linkml-map"`; `bespoke` (the
+`ROR_FUNDER_MAPPING` table) stays explicitly selectable only.
+
 ## Ontology
 
 `schema/ontology/sockets/socket-founder/` — the ROR funder knowledge this

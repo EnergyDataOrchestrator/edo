@@ -41,6 +41,7 @@ from socket_publication.resolver import (
     DOI_TRANSFORMATION,
     DataCiteResolver,
     ResolverError,
+    resolve_doi_method,
 )
 
 #: resolved from the notification registry (the SSOT for *what* is being
@@ -58,7 +59,7 @@ Resolver = Callable[[Dict[str, Any]], Dict[str, Any]]
 
 def publication_socket(bus_client: Any = None,
                        resolver: Optional[Any] = None,
-                       doi_method: str = "bespoke") -> Socket:
+                       doi_method: Optional[str] = None) -> Socket:
     """The socket-publication declaration with its reaction wired.
 
     ``bus_client`` is the transport for the emit leg (duck-typed like
@@ -69,11 +70,14 @@ def publication_socket(bus_client: Any = None,
     fake transport to run deterministically without network.
 
     ``doi_method`` selects the DOI → regimo implementation (REF-011
-    Wave 2): ``bespoke`` (legacy Python mapping table, default) or
-    ``linkml-map`` (declarative map via the shared runner). With
-    ``linkml-map`` the ingest map declares ``spec_ref="doi__to__regimo"``
-    and ``impl_kind="linkml-map"``.
+    Wave 2). The default is derived from the transformation folder under
+    ``schema/transformations/`` (EDO rule: transformation knowledge lives in
+    the schema): ``linkml-map`` when ``map.linkml-map.yaml`` is present,
+    else ``java-class``; ``bespoke`` (legacy Python mapping table) stays
+    explicitly selectable. With ``linkml-map`` the ingest map declares
+    ``spec_ref="doi__to__regimo"`` and ``impl_kind="linkml-map"``.
     """
+    doi_method = resolve_doi_method(doi_method)
     socket = Socket(
         SocketSpec(
             socket_id="socket-publication",

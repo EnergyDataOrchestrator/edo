@@ -2,7 +2,9 @@
 
 Declarative, FEAT-015 paradigm: the knowledge about *which service serves
 which fields* lives in one mapping table (:data:`SERVICE_MAPPINGS`), not in
-code branches. One round per handle:
+code branches — or, selectable per resolver, in the declarative linkml-map
+``schema/transformations/pidinst__to__regimo/`` executed through the shared
+runner (REF-011 Wave 2). One round per handle:
 
 1. ``https://hdl.handle.net/api/handles/<handle>`` resolves the PIDINST to a
    URL (the 10320/loc redirection, read from the handle record's ``URL``
@@ -23,20 +25,37 @@ instead of answering with silence. The transport is injectable (anything with
 a ``get(url)`` returning a response-like object with ``status_code``/``json()``
 — e.g. ``httpx.Client``) so tests run without network.
 
-The mapping table is deliberately small and inspectable; promoting it into a
-linkml-map under ``schema/transformations/`` (with a LinkML description of the
-source records) is the planned next slice — see the socket's ontology README.
+The mapping table is deliberately small and inspectable; the equivalent
+declarative linkml-map lives under ``schema/transformations/pidinst__to__regimo/``
+and is selected by default (derived from the transformation folder);
+``method="bespoke"`` stays the explicit legacy opt-in.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any, Dict, List, Optional, Protocol
+from typing import Any, Dict, List, Optional
 
 from regimo_core.notifications import Statement
 from regimo_core.pid import instrument_iri
+from regimo_core.socket import (
+    MapRunError,
+    ResolverError,
+    Transport,
+    first_non_empty,
+    map_fields,
+    resolve_method,
+    run_transformation,
+)
 
 HANDLE_API = "https://hdl.handle.net/api/handles/"
+
+#: The registered transformation folder for the declarative PIDINST → regimo
+#: map (REF-011, ``schema/transformations/pidinst__to__regimo/``).
+PIDINST_TRANSFORMATION = "pidinst__to__regimo"
+
+#: Accepted PIDINST resolution methods (REF-011 Wave 2).
+PIDINST_METHODS = ("bespoke", "linkml-map")
 
 #: The regimo Sensor slots the resolver fills (subset of
 #: schema/target_models/regimo/regimo-schema.yaml). ``identifier`` is the
@@ -102,28 +121,49 @@ SERVICE_MAPPINGS = (
 )
 
 
-class ResolverError(RuntimeError):
-    """Raised when a handle cannot be resolved honestly (loud, never silent)."""
-
-
-class Transport(Protocol):
-    """The HTTP half (duck-typed; satisfied by ``httpx.Client``)."""
-
-    def get(self, url: str) -> Any: ...
+def resolve_pidinst_method(method: Optional[str] = None) -> str:
+    """Resolve the PIDINST transformation method (default from the schema)."""
+    if method is not None and method not in PIDINST_METHODS:
+        raise ResolverError(
+            f"unknown PIDINST resolution method {method!r} — expected "
+            f"one of {', '.join(PIDINST_METHODS)}")
+    try:
+        return resolve_method(PIDINST_TRANSFORMATION, method,
+                              allowed=PIDINST_METHODS)
+    except MapRunError as exc:
+        raise ResolverError(
+            f"cannot resolve PIDINST transformation method: {exc}") from exc
 
 
 class PIDINSTResolver:
-    """Resolves a PIDINST handle into regimo Sensor statements."""
+    """Resolves a PIDINST handle into regimo Sensor statements.
+
+    ``method`` selects the record → regimo mapping (REF-011 Wave 2). The
+    default is derived from ``schema/transformations/pidinst__to__regimo/``
+    (``linkml-map`` when its map is present); ``bespoke`` (the in-code
+    declarative mapping tables :data:`SERVICE_MAPPINGS`) stays explicitly
+    selectable. Fetching, service selection, identifier verification, the
+    loud error contract and the identifier overwrite stay driver-side in
+    both methods.
+    """
 
     def __init__(self, transport: Optional[Transport] = None,
                  handle_api: str = HANDLE_API,
-                 mappings=SERVICE_MAPPINGS) -> None:
+                 mappings=SERVICE_MAPPINGS,
+                 method: Optional[str] = None) -> None:
+        method = resolve_pidinst_method(method)
         if transport is None:
             import httpx
             transport = httpx.Client(timeout=30.0, follow_redirects=True)
         self._transport = transport
         self._handle_api = handle_api
         self._mappings = mappings
+        self._method = method
+
+    @property
+    def method(self) -> str:
+        """The selected PIDINST transformation method."""
+        return self._method
 
     # -- the one public operation ------------------------------------------------
 
@@ -135,8 +175,12 @@ class PIDINSTResolver:
         url = self._resolve_handle_url(handle)
         mapping = self._mapping_for(url)
         source = self._get_json(mapping, url)
-        content = self._map_fields(mapping, source)
-        self._verify_identifier(mapping, source, handle)
+        if self._method == "linkml-map":
+            self._verify_identifier(mapping, source, handle)
+            content = self._transform_linkml_map(mapping, source, handle)
+        else:
+            content = self._map_fields(mapping, source)
+            self._verify_identifier(mapping, source, handle)
         # the handle itself is verified knowledge — the typed Identifier of
         # the sensor (a PIDINST handle is an ePIC handle, "identifier_type:
         # handle"); everything else comes from the mapped record.
@@ -189,31 +233,38 @@ class PIDINSTResolver:
         except Exception as exc:
             raise ResolverError(f"{what} is not JSON: {exc}") from exc
 
+    def _transform_linkml_map(self, mapping: ServiceMapping, source: Any,
+                              handle: str) -> Dict[str, Any]:
+        """Run the declarative PIDINST → regimo map through the shared runner.
+
+        The mapping rules (PI1–PI10) live in
+        ``schema/transformations/pidinst__to__regimo/``; this driver only
+        fetches, verifies and wraps the result. The map emits keys with
+        ``None`` for absent source fields; drop those (and empty strings) to
+        keep the same content contract as the bespoke table (the map's
+        description assigns that filtering to the driver).
+        """
+        try:
+            result = run_transformation(
+                PIDINST_TRANSFORMATION, source, class_derivation="Sensor",
+                method="linkml-map")
+        except MapRunError as exc:
+            raise ResolverError(
+                f"{mapping.name} record for {handle} transformation "
+                f"failed: {exc}") from exc
+        if not isinstance(result, dict):
+            raise ResolverError(
+                f"{mapping.name} record for {handle} transformation "
+                f"returned {type(result).__name__} instead of a mapping")
+        return {slot: value for slot, value in result.items()
+                if value is not None and value != ""}
+
     def _map_fields(self, mapping: ServiceMapping, source: Any) -> Dict[str, Any]:
-        content: Dict[str, Any] = {}
-        for slot, paths in mapping.fields.items():
-            value = self._first_non_empty(source, paths)
-            if value not in (None, ""):
-                content[slot] = value
-        return content
+        return map_fields(mapping, source)
 
     @staticmethod
     def _first_non_empty(source: Any, paths: List[str]) -> Any:
-        for path in paths:
-            node: Any = source
-            ok = True
-            for part in path.split("/"):
-                if isinstance(node, dict) and part in node:
-                    node = node[part]
-                elif isinstance(node, list) and part.isdigit() \
-                        and int(part) < len(node):
-                    node = node[int(part)]
-                else:
-                    ok = False
-                    break
-            if ok and node not in (None, ""):
-                return node
-        return None
+        return first_non_empty(source, paths)
 
     def _verify_identifier(self, mapping: ServiceMapping,
                            source: Any, handle: str) -> None:

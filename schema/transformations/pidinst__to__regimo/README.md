@@ -10,7 +10,8 @@
 **Specification:** [`map.linkml-map.yaml`](map.linkml-map.yaml) — the single
 container of the mapping logic (one `Sensor` class derivation populated from
 the root source class `PidinstRecord`). Rule log:
-[`../patterns_pidinst.md`](../patterns_pidinst.md) (rules PI1–PI14).
+[`../patterns.md`](../patterns.md) (section "PIDINST → Internes Format",
+rules PI1–PI14).
 
 ## Provenance
 

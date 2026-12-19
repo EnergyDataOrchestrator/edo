@@ -11,11 +11,13 @@ branches. ROR serves two sockets by decree; this one owns the *funder* side
    records typed ``funder`` are accepted — search candidates are filtered
    and a direct non-funder record is refused loudly.
 2. The record maps onto the regimo ``Funder`` slots (``name``, inlined typed
-   ``identifier``) through one of two selectable methods (REF-011 Wave 2):
-   ``bespoke`` (default — the declarative Python mapping table
-   :data:`ROR_FUNDER_MAPPING`) or ``linkml-map`` (the declarative map
-   ``schema/transformations/ror__to__regimo/`` executed via the shared
-   runner).
+   ``identifier``) through one of three selectable methods (REF-011 Wave 2).
+   The default is derived from the transformation folder under
+   ``schema/transformations/ror__to__regimo/``: ``linkml-map`` when
+   ``map.linkml-map.yaml`` is present, else ``java-class`` when
+   ``map.java-class.yaml`` is present. ``bespoke`` (the declarative Python
+   mapping table :data:`ROR_FUNDER_MAPPING`) stays explicitly selectable.
+   ``linkml-map`` executes the declarative map via the shared runner.
 3. The result is one :class:`~regimo_core.notifications.Statement` whose
    ``iri`` is the resolvable ROR URI (``https://ror.org/<id>``) and whose
    ``content`` is the LinkML instance — the payload contract the core's
@@ -36,13 +38,29 @@ the planned linkml-map slice rather than inventing target keys.
 
 from __future__ import annotations
 
-import re
 import urllib.parse
 from dataclasses import dataclass
-from typing import Any, Dict, List, Optional, Protocol, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 from regimo_core.notifications import Statement
-from regimo_core.pid import PIDRequest
+from regimo_core.socket import (
+    FieldRule,
+    MapRunError,
+    ResolverError,
+    Transport,
+    fetch_json,
+    first_non_empty,
+    get_path,
+    is_request_form,
+    iter_path,
+    known_ror,
+    looks_like_ror_id,
+    map_fields,
+    normalize_ror,
+    parse_request,
+    resolve_method,
+    run_transformation,
+)
 
 ROR_API = "https://api.ror.org/v2/organizations/"
 ROR_SEARCH = "https://api.ror.org/v2/organizations"
@@ -58,23 +76,6 @@ FUNDER_METHODS = ("bespoke", "linkml-map")
 #: The PID schemes this socket serves (a request for anything else is refused
 #: loudly instead of being ignored).
 FUNDER_SCHEMES = ("ror", "funder", "organization", "organisation", "org")
-
-_ROR_RE = re.compile(r"^0[a-z0-9]{8}$")
-_ROR_PREFIXES = (
-    "https://ror.org/",
-    "http://ror.org/",
-    "ror.org/",
-    "ror:",
-)
-
-
-@dataclass(frozen=True)
-class FieldRule:
-    """One regimo slot: source paths tried in order; first non-empty wins."""
-
-    slot: str
-    paths: Tuple[str, ...]
-
 
 @dataclass(frozen=True)
 class ServiceMapping:
@@ -109,147 +110,54 @@ ROR_FUNDER_MAPPING = ServiceMapping(
 SERVICE_MAPPINGS = (ROR_FUNDER_MAPPING,)
 
 
-class ResolverError(RuntimeError):
-    """Raised when a funder cannot be resolved honestly (loud, never silent)."""
+def resolve_funder_method(method: Optional[str] = None) -> str:
+    """Resolve the ROR funder method (default from the schema)."""
+    if method is not None and method not in FUNDER_METHODS:
+        raise ResolverError(
+            f"unknown ROR funder resolution method {method!r} — expected "
+            f"one of {', '.join(FUNDER_METHODS)}")
+    try:
+        return resolve_method(ROR_TRANSFORMATION, method,
+                              allowed=FUNDER_METHODS)
+    except MapRunError as exc:
+        raise ResolverError(
+            f"cannot resolve ROR funder transformation method: {exc}") from exc
 
 
-class Transport(Protocol):
-    """The HTTP half (duck-typed; satisfied by ``httpx.Client``)."""
+# -- shared path/fetch/mapping toolkit (moved to regimo_core.socket) ----------
 
-    def get(self, url: str) -> Any: ...
-
-
-def normalize_ror(ror_id: str) -> str:
-    """Strip a known ROR prefix and canonicalise to the bare 9-char id."""
-    value = (ror_id or "").strip()
-    lowered = value.lower()
-    for prefix in _ROR_PREFIXES:
-        if lowered.startswith(prefix):
-            value = value[len(prefix):].strip()
-            break
-    return value.rstrip("/").lower()
-
-
-def _looks_like_ror_id(value: str) -> bool:
-    return bool(_ROR_RE.match(normalize_ror(value)))
-
-
-# -- path engine --------------------------------------------------------------
-
-
-def _iter_path(source: Any, path: str):
-    """Yield values at ``path``; supports dict keys, numeric indices, ``*``
-    wildcards over lists and ``?field=value`` list selectors (match a field's
-    value or an entry in a list-valued field, case-insensitive)."""
-    nodes: List[Any] = [source]
-    for part in path.split("/"):
-        next_nodes: List[Any] = []
-        for node in nodes:
-            if isinstance(node, dict):
-                if part in node:
-                    next_nodes.append(node[part])
-            elif isinstance(node, list):
-                if part == "*":
-                    next_nodes.extend(node)
-                elif part.isdigit() and int(part) < len(node):
-                    next_nodes.append(node[int(part)])
-                elif part.startswith("?"):
-                    key, _, expected = part[1:].partition("=")
-                    for item in node:
-                        if not isinstance(item, dict):
-                            continue
-                        candidate = item.get(key)
-                        if isinstance(candidate, list):
-                            matched = any(
-                                str(value).casefold() == expected.casefold()
-                                for value in candidate)
-                        else:
-                            matched = (candidate is not None and
-                                       str(candidate).casefold() ==
-                                       expected.casefold())
-                        if matched:
-                            next_nodes.append(item)
-        nodes = next_nodes
-        if not nodes:
-            return
-    for node in nodes:
-        yield node
-
-
-def _get_path(source: Any, path: str) -> Any:
-    node: Any = source
-    for part in path.split("/"):
-        if isinstance(node, dict) and part in node:
-            node = node[part]
-        elif isinstance(node, list) and part.isdigit() \
-                and int(part) < len(node):
-            node = node[int(part)]
-        else:
-            return None
-    return node
-
-
-def _first_non_empty(source: Any, paths: Tuple[str, ...]) -> Any:
-    for path in paths:
-        for node in _iter_path(source, path):
-            if node not in (None, ""):
-                return node
-    return None
-
-
-def _map_fields(mapping: ServiceMapping, source: Any) -> Dict[str, Any]:
-    content: Dict[str, Any] = {}
-    for rule in mapping.fields:
-        if rule.slot in content:
-            continue
-        value = _first_non_empty(source, rule.paths)
-        if value not in (None, ""):
-            content[rule.slot] = value
-    return content
+_iter_path = iter_path
+_get_path = get_path
+_first_non_empty = first_non_empty
+_map_fields = map_fields
+_looks_like_ror_id = looks_like_ror_id
 
 
 def _fetch_json(transport: Transport, url: str, what: str) -> Any:
-    try:
-        response = transport.get(url)
-    except Exception as exc:
-        raise ResolverError(f"{what}: transport error: {exc}") from exc
-    status = getattr(response, "status_code", 200)
-    if status == 404:
-        raise ResolverError(
-            f"{what}: not found (HTTP 404 at {url}) — no funder knowledge "
-            f"to enrich (CF1-013: no fabricated answers)")
-    if status >= 400:
-        raise ResolverError(f"{what}: HTTP {status}")
-    try:
-        data = response.json()
-    except Exception as exc:
-        raise ResolverError(f"{what} is not JSON: {exc}") from exc
-    if not isinstance(data, dict):
-        raise ResolverError(f"{what} is not a JSON object")
-    return data
+    return fetch_json(transport, url, what,
+                      not_found_hint="no funder knowledge to enrich")
 
 
 class RORFunderResolver:
     """Resolves a ROR funder id (or name) into regimo Funder statements.
 
-    ``method`` selects the record → regimo mapping (REF-011 Wave 2):
-    ``bespoke`` (default — the Python mapping table :data:`ROR_FUNDER_MAPPING`)
-    or ``linkml-map`` (the declarative map
-    ``schema/transformations/ror__to__regimo/``, Funder derivation, via the
-    shared runner). Verification, funder-type filtering, the loud name check
-    and the identifier overwrite stay driver-side in both methods.
+    ``method`` selects the record → regimo mapping (REF-011 Wave 2). The
+    default is derived from the transformation folder under
+    ``schema/transformations/ror__to__regimo/``: ``linkml-map`` when
+    ``map.linkml-map.yaml`` is present, else ``java-class``; ``bespoke`` (the
+    Python mapping table :data:`ROR_FUNDER_MAPPING`) stays explicitly
+    selectable. ``linkml-map`` executes the declarative map with the Funder
+    derivation via the shared runner. Verification, funder-type filtering, the
+    loud name check and the identifier overwrite stay driver-side in both
+    methods.
     """
 
     def __init__(self, transport: Optional[Transport] = None,
                  mapping: ServiceMapping = ROR_FUNDER_MAPPING,
-                 method: str = "bespoke") -> None:
-        if method not in FUNDER_METHODS:
-            raise ResolverError(
-                f"unknown ROR funder resolution method {method!r} — expected "
-                f"one of {', '.join(FUNDER_METHODS)}")
+                 method: Optional[str] = None) -> None:
         self._transport = transport
         self._mapping = mapping
-        self._method = method
+        self._method = resolve_funder_method(method)
 
     @property
     def method(self) -> str:
@@ -263,7 +171,7 @@ class RORFunderResolver:
         ror_id = normalize_ror(ror_id)
         if not ror_id:
             raise ResolverError("a ROR funder request needs a ROR id to resolve")
-        if not _ROR_RE.match(ror_id):
+        if not looks_like_ror_id(ror_id):
             raise ResolverError(
                 f"not a valid ROR id: {ror_id!r} (expected 0 followed by 8 "
                 f"alphanumerics, e.g. 018mejw64)")
@@ -316,7 +224,7 @@ class RORFunderResolver:
                 f"supply a ROR id")
         ror_id = normalize_ror(str(
             chosen.get(self._mapping.identifier_path) or ""))
-        if not ror_id or not _ROR_RE.match(ror_id):
+        if not ror_id or not looks_like_ror_id(ror_id):
             raise ResolverError(
                 f"ROR funder search for {name!r} returned a candidate "
                 f"without a valid id "
@@ -417,13 +325,9 @@ class RORFunderResolver:
         ``Funder`` derivation is selected explicitly.
         """
         try:
-            from regimo_core.socket import MapRunError, run_transformation
-        except ImportError as exc:
-            raise ResolverError(
-                f"ROR linkml-map transformation unavailable: {exc}") from exc
-        try:
             result = run_transformation(
-                ROR_TRANSFORMATION, source, class_derivation="Funder")
+                ROR_TRANSFORMATION, source, class_derivation="Funder",
+                method="linkml-map")
         except MapRunError as exc:
             raise ResolverError(
                 f"{self._mapping.name} record {ror_id} transformation "
@@ -503,33 +407,6 @@ class RORFunderResolver:
 # -- payload helpers ----------------------------------------------------------
 
 
-def _is_request_form(payload: Dict[str, Any]) -> bool:
-    return ("request" in payload or "kind" in payload
-            or "notification_id" in payload)
-
-
-def _parse_request(payload: Dict[str, Any]) -> PIDRequest:
-    try:
-        return PIDRequest.from_payload(payload)
-    except Exception as exc:
-        raise ResolverError(f"malformed pid-request payload: {exc}") from exc
-
-
-def _known_ror(known: Dict[str, Any]) -> str:
-    if not isinstance(known, dict):
-        return ""
-    for key in ("ror", "ror_id"):
-        value = known.get(key)
-        if isinstance(value, str) and value.strip():
-            return value.strip()
-    identifier = known.get("identifier")
-    if isinstance(identifier, dict) and \
-            str(identifier.get("identifier_type") or "").strip().casefold() \
-            == "ror":
-        value = identifier.get("identifier_value")
-        if isinstance(value, str) and value.strip():
-            return value.strip()
-    handle = known.get("handle")
-    if isinstance(handle, str) and _looks_like_ror_id(handle):
-        return handle.strip()
-    return ""
+_is_request_form = is_request_form
+_parse_request = parse_request
+_known_ror = known_ror

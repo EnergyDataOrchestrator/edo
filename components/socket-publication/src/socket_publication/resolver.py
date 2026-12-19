@@ -11,10 +11,11 @@ serve which regimo slots* lives in one mapping table
 2. The selected transformation method extracts the source fields and maps
    them onto the slots of the regimo ``Publication`` class
    (``schema/target_models/regimo/regimo-schema.yaml``). Two methods are
-   selectable (REF-011 Wave 2): ``"bespoke"`` (default — the in-code
-   declarative mapping table :data:`DATACITE_MAPPING`) or ``"linkml-map"``
-   (the declarative map ``schema/transformations/doi__to__regimo/``
-   executed via the shared runner in :mod:`regimo_core.socket`).
+   selectable (REF-011 Wave 2): ``"linkml-map"`` (default — derived from the
+   descriptor under ``schema/transformations/doi__to__regimo/`` and executed
+   via the shared runner in :mod:`regimo_core.socket`) or ``"bespoke"``
+   (explicit legacy opt-in: the in-code declarative mapping table
+   :data:`DATACITE_MAPPING`).
 3. The result is one :class:`~regimo_core.notifications.Statement` whose
    ``iri`` is the resolvable DOI URI (``https://doi.org/<doi>``) and whose
    ``content`` is the LinkML instance — exactly the payload contract the
@@ -38,10 +39,21 @@ from __future__ import annotations
 
 import urllib.parse
 from dataclasses import dataclass
-from typing import Any, Dict, List, Optional, Protocol
+from typing import Any, Dict, List, Optional
 
 from regimo_core.notifications import Statement
-from regimo_core.pid import PIDRequest
+from regimo_core.socket import (
+    MapRunError,
+    ResolverError,
+    Transport,
+    fetch_json,
+    first_non_empty,
+    get_path,
+    map_fields,
+    parse_request,
+    resolve_method,
+    run_transformation,
+)
 
 DATACITE_API = "https://api.datacite.org/dois/"
 DOI_IRI_BASE = "https://doi.org/"
@@ -65,6 +77,19 @@ _DOI_PREFIXES = (
     "http://dx.doi.org/",
     "doi:",
 )
+
+
+def resolve_doi_method(method: Optional[str] = None) -> str:
+    """Resolve the DOI transformation method (default from schema/transformations)."""
+    if method is not None and method not in DOI_METHODS:
+        raise ResolverError(
+            f"unknown DOI resolution method {method!r} — expected one of "
+            f"{', '.join(DOI_METHODS)}")
+    try:
+        return resolve_method(DOI_TRANSFORMATION, method, allowed=DOI_METHODS)
+    except MapRunError as exc:
+        raise ResolverError(
+            f"cannot resolve DOI transformation method: {exc}") from exc
 
 
 @dataclass(frozen=True)
@@ -97,14 +122,9 @@ DATACITE_MAPPING = ServiceMapping(
 SERVICE_MAPPINGS = (DATACITE_MAPPING,)
 
 
-class ResolverError(RuntimeError):
-    """Raised when a DOI cannot be resolved honestly (loud, never silent)."""
-
-
-class Transport(Protocol):
-    """The HTTP half (duck-typed; satisfied by ``httpx.Client``)."""
-
-    def get(self, url: str) -> Any: ...
+#: Backwards-compatible aliases for the shared path helpers moved to core.
+_get_path = get_path
+_first_non_empty = first_non_empty
 
 
 def normalize_doi(doi: str) -> str:
@@ -118,32 +138,15 @@ def normalize_doi(doi: str) -> str:
     return value
 
 
-def _get_path(source: Any, path: str) -> Any:
-    node: Any = source
-    for part in path.split("/"):
-        if isinstance(node, dict) and part in node:
-            node = node[part]
-        elif isinstance(node, list) and part.isdigit() \
-                and int(part) < len(node):
-            node = node[int(part)]
-        else:
-            return None
-    return node
-
-
 class DataCiteResolver:
     """Resolves a DOI into regimo Publication statements."""
 
     def __init__(self, transport: Optional[Transport] = None,
                  mapping: ServiceMapping = DATACITE_MAPPING,
-                 method: str = "bespoke") -> None:
-        if method not in DOI_METHODS:
-            raise ResolverError(
-                f"unknown DOI resolution method {method!r} — expected one "
-                f"of {', '.join(DOI_METHODS)}")
+                 method: Optional[str] = None) -> None:
         self._transport = transport
         self._mapping = mapping
-        self._method = method
+        self._method = resolve_doi_method(method)
 
     @property
     def method(self) -> str:
@@ -192,11 +195,7 @@ class DataCiteResolver:
                 f"got {type(payload).__name__}")
         if "request" in payload or "kind" in payload \
                 or "notification_id" in payload:
-            try:
-                request = PIDRequest.from_payload(payload)
-            except Exception as exc:
-                raise ResolverError(
-                    f"malformed pid-request payload: {exc}") from exc
+            request = parse_request(payload)
             sought = request.sought.strip().casefold()
             if sought not in SOUGHT_SCHEMES:
                 raise ResolverError(
@@ -236,25 +235,9 @@ class DataCiteResolver:
         return self._transport
 
     def _get_json(self, url: str, what: str) -> Any:
-        try:
-            response = self._http().get(url)
-        except Exception as exc:
-            raise ResolverError(
-                f"{what}: transport error: {exc}") from exc
-        status = getattr(response, "status_code", 200)
-        if status == 404:
-            raise ResolverError(
-                f"{what}: not found (HTTP 404 at {url}) — no publication "
-                f"knowledge to enrich (CF1-013: no fabricated answers)")
-        if status >= 400:
-            raise ResolverError(f"{what}: HTTP {status}")
-        try:
-            data = response.json()
-        except Exception as exc:
-            raise ResolverError(f"{what} is not JSON: {exc}") from exc
-        if not isinstance(data, dict):
-            raise ResolverError(f"{what} is not a JSON object")
-        return data
+        return fetch_json(
+            self._http(), url, what,
+            not_found_hint="no publication knowledge to enrich")
 
     def _transform_linkml_map(self, source: Any, doi: str) -> Dict[str, Any]:
         """Run the declarative DOI → regimo map through the shared runner.
@@ -263,13 +246,9 @@ class DataCiteResolver:
         this driver only fetches, verifies and wraps the result.
         """
         try:
-            from regimo_core.socket import MapRunError, run_transformation
-        except ImportError as exc:
-            raise ResolverError(
-                f"DOI linkml-map transformation unavailable: {exc}") from exc
-        try:
             result = run_transformation(DOI_TRANSFORMATION, source,
-                                        class_derivation="Publication")
+                                        class_derivation="Publication",
+                                        method="linkml-map")
         except MapRunError as exc:
             raise ResolverError(
                 f"DataCite record for {doi} transformation failed: "
@@ -281,25 +260,16 @@ class DataCiteResolver:
         return result
 
     def _map_fields(self, source: Any) -> Dict[str, Any]:
-        content: Dict[str, Any] = {}
-        for slot, paths in self._mapping.fields.items():
-            value = self._first_non_empty(source, paths)
-            if value not in (None, ""):
-                content[slot] = value
-        return content
+        return map_fields(self._mapping, source)
 
     @staticmethod
     def _first_non_empty(source: Any, paths: List[str]) -> Any:
-        for path in paths:
-            node = _get_path(source, path)
-            if node not in (None, ""):
-                return node
-        return None
+        return first_non_empty(source, paths)
 
     def _verify_identifier(self, source: Any, doi: str) -> None:
         if not self._mapping.identifier_path:
             return
-        recorded = _get_path(source, self._mapping.identifier_path)
+        recorded = get_path(source, self._mapping.identifier_path)
         recorded = str(recorded).strip() if recorded is not None else ""
         if not recorded:
             raise ResolverError(

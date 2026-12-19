@@ -45,6 +45,8 @@ from socket_publisher.resolver import (
     ROR_TRANSFORMATION,
     PublisherResolver,
     ResolverError,
+    resolve_orcid_method,
+    resolve_ror_method,
 )
 
 #: resolved from the notification registry (the SSOT for *what* is being
@@ -62,8 +64,8 @@ Resolver = Callable[[Dict[str, Any]], Dict[str, Any]]
 
 def publisher_socket(bus_client: Any = None,
                      resolver: Optional[Any] = None,
-                     orcid_method: str = "bespoke",
-                     ror_method: str = "bespoke") -> Socket:
+                     orcid_method: Optional[str] = None,
+                     ror_method: Optional[str] = None) -> Socket:
     """The socket-publisher declaration with its reaction wired.
 
     ``bus_client`` is the transport for the emit leg (duck-typed like
@@ -74,20 +76,22 @@ def publisher_socket(bus_client: Any = None,
     fake transport to run deterministically without network.
 
     ``orcid_method`` selects the ORCID → regimo implementation (REF-012
-    Wave 2): ``bespoke`` (legacy Python mapping, default) or ``java-class``
-    (generated Java class via the shared runner). With ``java-class`` the
-    ingest map declares ``spec_ref="orcid__to__regimo"`` and
-    ``impl_kind="java-class"``.
+    Wave 2). The default is derived from the transformation folder under
+    ``schema/transformations/``: ``java-class`` when
+    ``map.java-class.yaml`` is present, else ``linkml-map``; ``bespoke``
+    stays explicitly selectable. With ``java-class`` the ingest map declares
+    ``spec_ref="orcid__to__regimo"`` and ``impl_kind="java-class"``.
 
-    ``ror_method`` selects the ROR → regimo implementation (REF-011 Wave 2):
-    ``bespoke`` (legacy Python mapping, default) or ``linkml-map``
-    (declarative map via the shared runner). With ``linkml-map`` the ingest
-    map declares ``spec_ref="ror__to__regimo"`` and
-    ``impl_kind="linkml-map"``.
+    ``ror_method`` selects the ROR → regimo implementation (REF-011 Wave 2),
+    with its default derived the same way (``linkml-map`` when
+    ``map.linkml-map.yaml`` is present). With ``linkml-map`` the ingest map
+    declares ``spec_ref="ror__to__regimo"`` and ``impl_kind="linkml-map"``.
 
     The socket has one ingest map for the shared topic, so when both methods
     are non-bespoke the ORCID ``java-class`` declaration takes precedence.
     """
+    orcid_method = resolve_orcid_method(orcid_method)
+    ror_method = resolve_ror_method(ror_method)
     socket = Socket(
         SocketSpec(
             socket_id="socket-publisher",

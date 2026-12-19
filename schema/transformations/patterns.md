@@ -30,7 +30,7 @@ Notes on the two value-driven patterns:
 
 ---
 
-# EDO Transformation Catalogue: maDMP & SMS → Internes Format
+# EDO Transformation Catalogue: maDMP, SMS, Columns, DOI, ROR & PIDINST → Internes Format
 
 This section is the CF2-003 deliverable (fragment `[[06_Transformationen]]`):
 it tags **every** transformation from the EDO sources into the internal format
@@ -41,7 +41,14 @@ v0.2; CF1-006) with a pattern identifier from the catalogue above. This is a
 CF1-004): here the source is the **maDMP document** (DMP) already produced by
 that plugin, plus the **SMS device/property JSON** (`testing/sms/`). The
 targets are the internal-format
-classes.
+classes. The socket-resolver knowledge sources — **DOI (DataCite)**, **ROR**
+and **PIDINST** (card REF-011) — follow in the last sections, merged from
+their former temporary logs (`patterns_doi.md`, `patterns_ror.md`,
+`patterns_pidinst.md`); the declarative-failure finding for ORCID stays in
+[`patterns_orcid.md`](patterns_orcid.md), and the `rdmo__to__madmp`
+declarative-feasibility finding (same class as ORCID, card REF-014, no
+rules authored) lives in
+[`rdmo__to__madmp/README.md`](rdmo__to__madmp/README.md).
 
 Each table row answers the four questions of CF2-003 / fragment 06 in the two
 right-most columns:
@@ -270,6 +277,269 @@ on the EDO level:
 > catalog/ELN source exists. Linkage **decision** made in CF2-005: reference
 > (`Dataset prov:wasGeneratedBy Sensor`), join key = sensor PID; see
 > `schema/target_models/regimo/linkage-strategy.md` + `projecting_spaces/EDO/Artefacts/04_Instantiations/linked-instance.example.json`).
+
+## DOI (DataCite) → Internes Format (Publication)
+
+> Merged from the former temporary log `patterns_doi.md` (card **REF-011**,
+> 2026-12-19). Rule ids are stable (`D1`, `D2`, ...). Source is the full
+> DataCite REST API JSON:API document (`https://api.datacite.org/dois/<doi>`,
+> fixture `testing/doi/datacite-10.5445-ir-1000162908.json`); target is the
+> regimo `Publication` class (`schema/target_models/regimo/regimo-schema.yaml`).
+
+*Source schema:* `schema/ontology/sockets/socket-publication/doi-schema.yaml`
+(extended backward-compatibly for REF-011 with the JSON:API envelope classes
+`DataCiteDocument` → `DataCiteResource` → `DataCiteAttributes` →
+`DataCiteTitle`).
+
+*Map:* `schema/transformations/doi__to__regimo/map.linkml-map.yaml`
+(`id: https://w3id.org/edo/trafos/doi-to-regimo`; class derivation
+`Publication` with `populated_from: DataCiteDocument`).
+
+*Bespoke interim baseline:*
+`components/socket-publication/src/socket_publication/resolver.py`
+(`DATACITE_MAPPING` / `ServiceMapping`: `fields["title"] =
+["data/attributes/titles/0/title"]`, `identifier_path =
+"data/attributes/doi"`, `_get_path`, `_first_non_empty`, `_verify_identifier`).
+
+### Publication class (from DataCite DOI JSON:API `data.attributes`)
+
+| # | Source (DataCite JSON) | Target (regimo Publication) | Pattern (Category) | 1:1? | Missing → | Provenance |
+|---|---|---|---|---|---|---|
+| D1 | `data.attributes.titles[0].title` | Publication `title` (`dcterms:title`) | `direct-property-mapping` (Property-Level) | 1:1 | null (map yields `None` for missing/empty `titles` or empty first title; driver raises `ResolverError` "carries no title") | Bespoke `DATACITE_MAPPING.fields["title"] = ["data/attributes/titles/0/title"]` (`_first_non_empty` + `_get_path`) → linkml-map `class_derivations.Publication.slot_derivations.title.expr` (`data.attributes.titles[0].title if data.attributes.titles and data.attributes.titles[0].title else None`) → `verify_publication.py` checks `D1:bespoke_path_title`, `D1:title`, `D1:title_matches_source`, `D1:empty_titles_none`, `D1:missing_titles_none`, `D1:empty_title_none`, `D1:only_first_title_consulted` |
+| D2 | `data.attributes.doi` | Publication `identifier` → **Identifier** node (`identifier_value` = DOI, `identifier_type` = `doi`) | `nesting` + `default-injection` (typed Identifier, fixed type `doi`) | 1:1 (DOI string) + derived type | null (map yields `None` for missing/empty `doi`; driver `_verify_identifier` raises `ResolverError` and overwrites with verified requested DOI) | Bespoke `DATACITE_MAPPING.identifier_path = "data/attributes/doi"` (`_verify_identifier`: missing/mismatch raises `ResolverError`; `resolve()` overwrites `content["identifier"]` with the requested DOI case preserved and emits Statement IRI `https://doi.org/<doi>`) → linkml-map `class_derivations.Publication.slot_derivations.identifier.expr` (`{'identifier_value': data.attributes.doi, 'identifier_type': 'doi'} if data.attributes.doi else None`) → `verify_publication.py` checks `D2:bespoke_path_doi`, `D2:identifier`, `D2:identifier_shape`, `D2:identifier_value`, `D2:identifier_type`, `D2:missing_doi_none`, `D2:empty_doi_none`, `D2:doi_case_preserved_from_source`, `A:exact_content` |
+
+> **Envelope (structural context):** the JSON:API envelope `data` → `id`,
+> `type`, `attributes` is unwrapped **inside the map** through the source
+> schema classes added for REF-011 (`DataCiteDocument.data` →
+> `DataCiteResource.attributes` → `DataCiteAttributes`), mirroring the SMS map
+> envelope pattern (SMS → regimo REF-008). Provenance: map
+> `class_derivations.Publication.populated_from: DataCiteDocument`; verify
+> checks `contract:fixture_root_keys_modelled`,
+> `contract:fixture_resource_keys_modelled`,
+> `contract:fixture_attribute_keys_modelled`, `A:envelope_unwrapped`.
+
+> **Driver responsibilities (outside the map):** HTTP fetch of
+> `https://api.datacite.org/dois/<doi>`, JSON parsing and loud `ResolverError`
+> on transport/HTTP/JSON failures (CF1-013); DOI prefix normalisation
+> (`normalize_doi`); DOI mismatch / missing-DOI verification
+> (`_verify_identifier`); overwriting `content["identifier"]` with the verified
+> requested DOI (case preserved); Statement IRI `https://doi.org/<doi>`;
+> refusing a record without a title. Provenance: bespoke
+> `DataCiteResolver.resolve` docstring + implementation; documented in
+> `map.linkml-map.yaml` description and `doi__to__regimo/README.md`; verify
+> checks `A:exact_content`, `A:no_extra_slots`, `D1:empty_titles_none`,
+> `D2:missing_doi_none`.
+
+### Documented omissions (DOI)
+
+These source fields stay in the socket ontology
+(`schema/ontology/sockets/socket-publication/doi-schema.yaml`) and are **not**
+mapped in this slice. Provenance for the decision: the bespoke resolver
+docstring states: "Only regimo schema slots are emitted (`title` and the
+inlined typed `identifier`); source fields without a regimo slot (publisher,
+year, creators, resource type) stay in the socket ontology for the planned
+linkml-map slice rather than inventing target keys." The Wave 2 socket tests
+(`components/socket-publication/tests/test_publication_resolver.py`) assert
+the exact content dict `{"title": ..., "identifier": {...}}`.
+
+| # | Source (DataCite JSON) | Target candidate (regimo) | Status | Provenance |
+|---|---|---|---|---|
+| O1 | `data.attributes.publisher` | none in regimo `Publication` slots in scope (`regimo-schema.yaml` `Publication`: `title`, `identifier`, `issued`, `cites`) | omitted (source ontology slot `publisher` kept) | bespoke resolver docstring ("publisher ... stay in the socket ontology"); map `doi-schema.yaml` `DataCiteAttributes` opaque scalar slot; verify `A:no_extra_slots` |
+| O2 | `data.attributes.publicationYear` (and `types.resourceType`) | `issued` candidate only via cast year→date, not emitted by bespoke resolver | omitted; mapping `issued` from `publicationYear` deferred (would break Wave 2 exact-content assertion) | bespoke resolver docstring ("year ... resource type"); `DATACITE_MAPPING.fields` contains only `title`, `identifier_path` only `data/attributes/doi`; verify `A:no_extra_slots` |
+| O3 | `data.attributes.creators` / `Creator` (name, givenName, familyName, affiliation) | regimo has no `Creator` class in scope; `Publication` has no creator slot | omitted (source `Creator` class + `DataCiteAttributes.creators` slot kept opaque) | bespoke resolver docstring ("creators ... stay in the socket ontology"); `DATACITE_MAPPING.fields` has no creators entry; verify `A:no_extra_slots` |
+| O4 | `subjects`, `language`, `rightsList`, `descriptions`, `fundingReferences`, `url`, `types` | no regimo `Publication` slot in scope | omitted; kept opaque (scalar-range slots) so `dynamic_object` passes values through unmapped | map description; `doi-schema.yaml` `DataCiteAttributes` slot descriptions; verify `contract:fixture_attribute_keys_modelled` (keys modelled, not mapped) and `A:no_extra_slots` |
+| O5 | `data.attributes.doi` verification, normalisation, Statement IRI `https://doi.org/<doi>` | Statement IRI / driver concerns | outside the map (driver responsibility) | bespoke `DataCiteResolver.resolve` / `normalize_doi` / `_verify_identifier`; map description; verify `D2:missing_doi_none`, `D2:doi_case_preserved_from_source` |
+
+## ROR → Internes Format (Organization / Funder)
+
+> Merged from the former temporary log `patterns_ror.md` (card **REF-011**,
+> 2026-12-19). Map folder: [`ror__to__regimo/`](ror__to__regimo/) —
+> specification `ror__to__regimo/map.linkml-map.yaml`, id
+> `https://w3id.org/edo/trafos/ror-to-regimo`.
+
+Canonical source schema:
+`schema/ontology/sockets/socket-publisher/ror-organization-schema.yaml`
+(root class `RorRecord` `{id, names: RorName[{value, types}], types}`, added
+alongside the existing `Organization` stub). The socket-founder stub
+`ror-funder-schema.yaml` keeps `Funder`/`FundingAward` and documents the
+canonical source. Target schema:
+`schema/target_models/regimo/regimo-schema.yaml` (`Organization`, `Funder`,
+`Identifier`).
+
+### Rules (ROR)
+
+| # | Source (ROR v2 record) | Target (regimo) | Pattern (Category) | 1:1? | Missing → |
+|---|---|---|---|---|---|
+| R1 | `names/?types=ror_display/value` | Organization/Funder `name` | `direct-property-mapping` (list selector, first `ror_display` entry) | 1:1 | fall back to R2 (lazy conditional; `case()` is eager) |
+| R2 | `names/?types=label/value` | Organization/Funder `name` | `direct-property-mapping` (fallback, first `label` entry) | 1:1 | fall back to R3 |
+| R3 | `names/*/value` (first entry) | Organization/Funder `name` | `direct-property-mapping` (fallback, first name value) | 1:1 | map yields `None`; driver raises loud `ResolverError` (no fabricated name) |
+| R4 | `id` | Organization/Funder `identifier` → **Identifier** node (`identifier_value` = bare lowercase ROR id, `identifier_type` = `ror`) | `nesting` + identifier normalisation/type injection | 1:1 (URI → bare id) | map omits when `id` absent; driver verifies/refuses loudly |
+
+> **Both derivations reuse the same rules.** `Organization` and `Funder` are
+> two `class_derivations` both `populated_from: RorRecord`, applying the same
+> R1–R4 expressions and producing the same `name` + `identifier` dict. Because
+> `populated_from` is shared, callers must pass an explicit
+> `class_derivation=` (the linkml-map-seed ambiguity lesson).
+
+> **Funder `types` filtering is driver-side.** The map deliberately does not
+> filter on `types`: socket-founder applies
+> `required_types=("funder",)` (`ROR_FUNDER_MAPPING` in
+> `components/socket-founder/src/socket_founder/resolver.py`,
+> `_check_required_types` and search-candidate filtering), refusing a
+> non-funder record loudly with `ResolverError`. That refusal is covered by
+> `components/socket-founder/tests/test_founder_resolver.py`, not by the map
+> verify scripts; both verify scripts prove a non-funder record still maps to
+> the same shape.
+
+> **Other driver responsibilities (not in the map):** HTTP fetch with
+> injectable transport; identifier normalisation/validation and mismatch
+> verification (each resolver overwrites `content["identifier"]` with the
+> verified bare id); name search and ambiguity handling; loud `ResolverError`;
+> Statement IRI `https://ror.org/<id>`; `Notification`/publish contract.
+
+### Provenance: bespoke baseline → linkml-map → verify (ROR)
+
+Bespoke baselines (REF-010 interim, kept runnable for A/B comparison):
+
+* `components/socket-publisher/src/socket_publisher/resolver.py` —
+  `ROR_MAPPING = ServiceMapping(name="ror", identifier_path="id",
+  identifier_type="ror", iri_base=..., fields=(FieldRule("name",
+  ("names/?types=ror_display/value",)), FieldRule("name",
+  ("names/?types=label/value",)), FieldRule("name", ("names/*/value",))))`.
+* `components/socket-founder/src/socket_founder/resolver.py` —
+  `ROR_FUNDER_MAPPING` (same three `FieldRule`s plus
+  `required_types=("funder",)`; `identifier_path="id"`,
+  `identifier_type="ror"`).
+
+| Rule | Bespoke baseline | linkml-map derivation / slot_derivation | Verify script checks |
+|---|---|---|---|
+| R1 | `ROR_MAPPING` / `ROR_FUNDER_MAPPING` first `FieldRule("name", ("names/?types=ror_display/value",))` | `Organization.name`, `Funder.name` — first list-comprehension branch | `verify_organization.py`: `R1/R4:funder_fixture_maps`, `R1:ror_display_selected_over_first_acronym`; `verify_funder.py`: `R1/R4:funder_fixture_maps`, `R1-R4:organization_and_funder_identical` |
+| R2 | second `FieldRule("name", ("names/?types=label/value",))` | `Organization.name`, `Funder.name` — second branch | `verify_organization.py`: `R2:label_fallback`; `verify_funder.py`: `R2:label_fallback` |
+| R3 | third `FieldRule("name", ("names/*/value",))` | `Organization.name`, `Funder.name` — third branch (`names[0].value` guarded) | `verify_organization.py`: `R3:first_name_fallback`, `R1-R3:empty_names_yields_no_name`, `R1-R3:absent_names_yields_no_name`; `verify_funder.py`: `R3:first_name_fallback` |
+| R4 | `identifier_path="id"`, `identifier_type="ror"`, `normalize_ror`, `_verify_identifier`, `content["identifier"] = {...}` | `Organization.identifier`, `Funder.identifier` — `id.replace("https://ror.org/", "").strip("/").lower()` + `identifier_type: "ror"` | `verify_organization.py`: `R4:bare_lowercase_identifier`; `verify_funder.py`: `R1/R4:funder_fixture_maps` (expected `018mejw64`) |
+
+Driver-only behaviours remain in the resolvers and are **not** rules of the
+map: `required_types=("funder",)` filtering (socket-founder), HTTP fetch,
+name search/ambiguity, mismatch verification, loud `ResolverError`,
+`Statement(iri="https://ror.org/<id>", ...)`.
+
+### Omitted fields (ROR)
+
+No regimo slot in the v0.2 `Organization`/`Funder` classes (out of RESOLVER
+scope; retained in the source schema stubs for future slices):
+
+| ROR v2 field | Reason |
+|---|---|
+| `aliases` (non-display `names[]` entries) | no regimo slot emitted by the resolvers |
+| `country` | no regimo slot |
+| `website` | no regimo slot |
+| `grant_symbol` | no regimo slot (funder-specific, future slice) |
+
+Fixtures: `testing/sockets/ror/{ror-record-funder.json,
+ror-record-label-only.json, ror-record-minimal.json,
+ror-record-non-funder.json}`. Verification:
+
+```sh
+.venv/bin/python schema/transformations/ror__to__regimo/verify_organization.py
+.venv/bin/python schema/transformations/ror__to__regimo/verify_funder.py
+```
+
+Both scripts run `rdmo_steward.transform_registry.discover` (clean, spec found
+with id `https://w3id.org/edo/trafos/ror-to-regimo`, class count 2).
+
+## PIDINST → Internes Format (Sensor)
+
+> Merged from the former temporary log `patterns_pidinst.md` (card **REF-011**,
+> 2026-12-19). **Scope:** the PIDINST instrument knowledge sources resolved by
+> `socket-instrument` (`kit-sms` KIT SMS device JSON:API and `b2inst` HZDR
+> B2INST record), compiled into the linkml-map transformation
+> `schema/transformations/pidinst__to__regimo/` (rule ids `PI1`…`PI14`).
+
+Source: the record fetched as-is by `socket_instrument.resolver.PIDINSTResolver`
+— either the KIT SMS device JSON:API document (`data/attributes/…`) or the
+B2INST record (`metadata/…`). Target: regimo `Sensor`
+(`schema/target_models/regimo/regimo-schema.yaml`). Node notation in the
+Source column follows the bespoke `SERVICE_MAPPINGS` `/`-joined paths.
+
+### Sensor class (from PIDINST service records)
+
+| # | Source (PIDINST) | Target (internal) | Pattern (Category) | 1:1? | Missing → |
+|---|---|---|---|---|---|
+| PI1 | `kit-sms` · `data/attributes/short_name` → fallback `data/attributes/long_name` | Sensor `dcterms:title` (`title`) | `direct-property-mapping` (Property-Level) + fallback | 1:1 | omit (None when both empty; `data` absent selects B2INST) |
+| PI2 | `b2inst` · `metadata/Name` | Sensor `dcterms:title` (`title`) | `direct-property-mapping` (Property-Level) | 1:1 | omit (None when empty) |
+| PI3 | `kit-sms` · `data/attributes/model` | Sensor `model` | `direct-property-mapping` | 1:1 | omit (B2INST carries no model) |
+| PI4 | `kit-sms` · `data/attributes/manufacturer_name` | Sensor `manufacturer` | `direct-property-mapping` | 1:1 | omit |
+| PI5 | `b2inst` · `metadata/Manufacturer/0/manufacturerName` | Sensor `manufacturer` | `direct-property-mapping` (list indexing) | 1:1 | omit (empty `Manufacturer` list guarded) |
+| PI6 | `kit-sms` · `data/attributes/serial_number` | Sensor `serial_number` | `direct-property-mapping` | 1:1 | omit (fixture value empty) |
+| PI7 | `kit-sms` · `data/attributes/device_type_name` | Sensor `sensor_type` | `direct-property-mapping` (plain label; **range discrepancy** vs `uriorcurie`, see caveats) | 1:1 | omit |
+| PI8 | `b2inst` · `metadata/InstrumentType/0/instrumentTypeIdentifier/instrumentTypeIdentifierValue` | Sensor `sensor_type` | `direct-property-mapping` (URI passthrough) | 1:1 (URI) | omit; `instrumentTypeName` label dropped |
+| PI9 | `kit-sms` · `data/attributes/persistent_identifier` | Sensor `identifier` → **Identifier** node (`identifier_value`, `identifier_type: handle`) | `nesting` + `default-injection` (type `handle`) | 1:1 | omit (None when empty); driver verifies/overwrites handle |
+| PI10 | `b2inst` · `metadata/Identifier/identifierValue` | Sensor `identifier` → **Identifier** node (`identifier_value`, `identifier_type: handle`) | `nesting` + `default-injection` (type `handle`) | 1:1 | omit (None when empty); driver verifies/overwrites handle |
+| PI11 | record shape dispatch: `data` present → SMS; otherwise `metadata` → B2INST | all Sensor slots | `conditional-shape-selection` (lazy `X if data else Y`) | n/a | None (empty record → all slots omitted) |
+| PI12 | driver-verified requested handle (after source identifier check) | Sensor `identifier` (typed node overwritten by driver) | driver-side `identifier-verification` + overwrite (not in the map) | 1:1 | loud `ResolverError` (missing/mismatch) |
+| PI13 | SMS `data/attributes/description` (B2INST none) | *(none — regimo `Sensor` has no `description` slot)* | documented omission | n/a | omitted by design |
+| PI14 | empty source value (`""` / absent / empty list) | all mapped slots | map-side omission (`… or None`, guarded list indexing) | n/a | omitted (None), never invented |
+
+> **Caveats / Lost (Sensor):** regimo `Sensor.sensor_type` has range
+> `uriorcurie`, but the KIT SMS service provides a plain label
+> (`device_type_name` = `"Weather station"`); the bespoke `kit-sms` mapping
+> passes it through and the socket test expects the plain string, so the map
+> does not invent a URI (linkml-map applies no target-range coercion to
+> expr-derived values; the B2INST shape does provide the equipment-type URI).
+> `description` is not mapped because the target class has no such slot (the
+> bespoke `SENSOR_SLOTS` lists it; fixture/real records are empty and the
+> socket tests assert it absent). B2INST `instrumentTypeName` label,
+> `LandingPage`, B2INST `id`, SMS envelope `type`/`id`/`links`/`relationships`/
+> `jsonapi`, and SMS attributes the resolver never reads (status, inventory
+> number, timestamps, flags, owner groups, keywords, manufacturer URI) are not
+> carried.
+
+### Provenance trace (bespoke → linkml-map → verify) (PIDINST)
+
+Bespoke baseline: `components/socket-instrument/src/socket_instrument/resolver.py`
+(`SERVICE_MAPPINGS`, `_first_non_empty`, `_map_fields`, `_verify_identifier`,
+`resolve`). Map: `schema/transformations/pidinst__to__regimo/map.linkml-map.yaml`
+(one class derivation `Sensor`, populated_from `PidinstRecord`). Verify:
+`schema/transformations/pidinst__to__regimo/verify_sensor.py`.
+
+| Rule | Bespoke baseline (`SERVICE_MAPPINGS` / resolver) | Map derivation (`class_derivations.Sensor.slot_derivations`) | Verify check(s) |
+|---|---|---|---|
+| PI1 | `kit-sms` `fields["title"] = ["data/attributes/short_name", "data/attributes/long_name"]` (`_first_non_empty`) | `title` (SMS branch) | `SMS:title`, `SMS:PI1:fallback_long_name`, `SMS:PI1:both_empty_omitted`, `SMS:PI1:long_name_missing_omitted` |
+| PI2 | `b2inst` `fields["title"] = ["metadata/Name"]` | `title` (B2INST branch) | `B2INST:title`, `B2INST:PI2:empty_title_omitted` |
+| PI3 | `kit-sms` `fields["model"] = ["data/attributes/model"]` | `model` | `SMS:model`, `SMS:PI3:empty_model_omitted` |
+| PI4 | `kit-sms` `fields["manufacturer"] = ["data/attributes/manufacturer_name"]` | `manufacturer` (SMS branch) | `SMS:manufacturer`, `SMS:PI4:empty_manufacturer_omitted` |
+| PI5 | `b2inst` `fields["manufacturer"] = ["metadata/Manufacturer/0/manufacturerName"]` | `manufacturer` (B2INST branch) | `B2INST:manufacturer`, `B2INST:PI5:empty_manufacturer_list_omitted` |
+| PI6 | `kit-sms` `fields["serial_number"] = ["data/attributes/serial_number"]` | `serial_number` | `SMS:serial_number_absent`, `SMS:PI6:serial_number_maps`, `SMS:PI6:empty_serial_number_omitted`, `B2INST:serial_number_absent` |
+| PI7 | `kit-sms` `fields["sensor_type"] = ["data/attributes/device_type_name"]` | `sensor_type` (SMS branch) | `SMS:sensor_type`, `SMS:PI7:empty_sensor_type_omitted` |
+| PI8 | `b2inst` `fields["sensor_type"] = ["metadata/InstrumentType/0/instrumentTypeIdentifier/instrumentTypeIdentifierValue"]` | `sensor_type` (B2INST branch) | `B2INST:sensor_type`, `B2INST:PI8:empty_instrument_type_list_omitted`, `B2INST:PI8:missing_instrument_type_identifier_omitted` |
+| PI9 | `kit-sms` `identifier_path="data/attributes/persistent_identifier"` (`_verify_identifier`) + `content["identifier"]` | `identifier` (SMS branch) | `SMS:identifier`, `SMS:PI9:empty_identifier_omitted` |
+| PI10 | `b2inst` `identifier_path="metadata/Identifier/identifierValue"` (`_verify_identifier`) + `content["identifier"]` | `identifier` (B2INST branch) | `B2INST:identifier`, `B2INST:PI10:empty_identifier_omitted`, `B2INST:PI10:missing_identifier_omitted` |
+| PI11 | `_mapping_for(url)` selects `kit-sms` vs `b2inst` by URL prefix (driver) | all slot `expr`s: `X if data else Y` | `SMS:*`, `B2INST:*`, `BOTH:empty_record_all_none` |
+| PI12 | `resolve()`: `_verify_identifier` then `content["identifier"] = {"identifier_value": handle, "identifier_type": "handle"}`; `instrument_iri(handle)`; loud `ResolverError` | not in map (map produces the same Identifier shape from the source PID) | `SMS:identifier`, `B2INST:identifier`, `SMS:content_keys`, `B2INST:content_keys` |
+| PI13 | `SENSOR_SLOTS` includes `"description"`; `kit-sms` `fields["description"] = ["data/attributes/description"]`; real records empty; tests assert `"description" not in content` | mapped slots omit `description` (no regimo slot) | `SMS:description_absent`, `B2INST:description_absent`, `BOTH:empty_record_all_none` |
+| PI14 | `_map_fields`: `if value not in (None, ""): content[slot] = value` | every slot `expr`: `… or None` / guarded indexing | `SMS:serial_number_absent`, `SMS:PI1:both_empty_omitted`, `SMS:PI3/PI4/PI7/PI9:*empty*`, `B2INST:PI2/PI5/PI8/PI10:*`, `BOTH:empty_record_all_none` |
+
+### Driver-side responsibilities (not in the map) (PIDINST)
+
+HTTP fetch (`Transport`), handle API resolution, service selection by URL
+prefix, B2INST `api_prefix` rewrite (`/records/<id>` → `/api/records/<id>`),
+source-handle verification and overwrite, loud `ResolverError`,
+`Notification.emit`, `Socket.publish`, and the statement IRI
+`https://hdl.handle.net/<handle>`.
+
+### Documented omissions (PIDINST)
+
+* `description` — no regimo `Sensor` slot (PI13).
+* B2INST `metadata.InstrumentType[0].instrumentTypeName` — human label
+  dropped; `sensor_type` takes the URI (PI8).
+* Opaque/unmapped keys: B2INST `LandingPage`, B2INST `id`; SMS envelope
+  `type`/`id`/`links`/`relationships`/`jsonapi`; SMS attributes not read by
+  the resolver (status, inventory number, timestamps, flags, owner groups,
+  keywords, manufacturer URI).
+* `sensor_type` plain label vs `uriorcurie` range discrepancy (PI7) —
+  documented caveat; no fabricated URI.
+
+Related cards: REF-010 · REF-011 · FEAT-015 · CF2-004 · CF2-012.
 
 ## Notes
 

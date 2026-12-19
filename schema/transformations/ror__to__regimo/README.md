@@ -12,8 +12,7 @@
 **Specification:** [`map.linkml-map.yaml`](map.linkml-map.yaml) — the single
 container of the transformation logic (linkml-map
 TransformationSpecification, rules R1–R4 logged in
-[`../patterns_ror.md`](../patterns_ror.md); the log is temporary and merged
-into `../patterns.md` later).
+[`../patterns.md`](../patterns.md), section "ROR → Internes Format").
 
 ## Canonical source-schema decision
 

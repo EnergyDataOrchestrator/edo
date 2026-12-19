@@ -170,6 +170,12 @@ def test_wiring_with_real_resolver_propagates_failure_loudly() -> None:
         socket.handle(PID_REQUEST_TOPIC, _example_request())
 
 
+def test_default_method_derives_linkml_map_from_schema() -> None:
+    ingest = founder_socket().declaration()["ingest"][0]
+    assert ingest["spec_ref"] == "ror__to__regimo"
+    assert ingest["impl_kind"] == "linkml-map"
+
+
 def test_linkml_map_method_declares_impl_kind_and_resolves() -> None:
     client = FakeBusClient()
     resolver = RORFunderResolver(transport=_transport(), method="linkml-map")

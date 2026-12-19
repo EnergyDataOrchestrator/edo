@@ -396,14 +396,16 @@ def test_founder_payload_is_loud_on_a_non_mapping_payload():
 
 def _funder_methods(record: dict) -> tuple:
     """Resolve ``record`` through the bespoke + linkml-map methods."""
-    bespoke = RORFunderResolver(transport=FakeTransport({ROR_URL: record}))
+    bespoke = RORFunderResolver(transport=FakeTransport({ROR_URL: record}),
+                                method="bespoke")
     linkml_map = RORFunderResolver(transport=FakeTransport({ROR_URL: record}),
                                    method="linkml-map")
     return bespoke.resolve(ROR_ID), linkml_map.resolve(ROR_ID)
 
 
-def test_founder_method_defaults_to_bespoke():
-    assert RORFunderResolver(transport=FakeTransport({})).method == "bespoke"
+def test_founder_method_defaults_to_linkml_map():
+    assert RORFunderResolver(transport=FakeTransport({})).method == \
+        "linkml-map"
 
 
 def test_founder_linkml_map_matches_bespoke_on_ror_record():

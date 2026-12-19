@@ -274,14 +274,16 @@ def test_resolve_payload_is_loud_on_a_non_mapping_payload():
 
 def _doi_methods(record: dict) -> tuple:
     """Resolve ``record`` through the bespoke + linkml-map methods."""
-    bespoke = DataCiteResolver(transport=FakeTransport({RECORD_URL: record}))
+    bespoke = DataCiteResolver(transport=FakeTransport({RECORD_URL: record}),
+                               method="bespoke")
     linkml_map = DataCiteResolver(transport=FakeTransport({RECORD_URL: record}),
                                   method="linkml-map")
     return bespoke.resolve(DOI), linkml_map.resolve(DOI)
 
 
-def test_doi_method_defaults_to_bespoke():
-    assert DataCiteResolver(transport=FakeTransport({})).method == "bespoke"
+def test_doi_method_defaults_to_linkml_map():
+    assert DataCiteResolver(transport=FakeTransport({})).method == \
+        "linkml-map"
 
 
 def test_doi_linkml_map_matches_bespoke_on_the_record():

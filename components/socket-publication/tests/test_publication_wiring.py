@@ -229,6 +229,12 @@ def test_linkml_map_method_declares_impl_kind_and_resolves() -> None:
     assert notification.statements[0].content["title"] == TITLE
 
 
+def test_default_method_derives_linkml_map_from_schema() -> None:
+    ingest = publication_socket().declaration()["ingest"][0]
+    assert ingest["spec_ref"] == "doi__to__regimo"
+    assert ingest["impl_kind"] == "linkml-map"
+
+
 def test_unknown_topic_is_loud() -> None:
     socket = publication_socket(resolver=_example_resolver)
     socket.register(communication_model())

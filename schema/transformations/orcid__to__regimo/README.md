@@ -81,12 +81,16 @@ Generator: `schema/codegen/generate_java_transformation.py` (see
 `ORCIDResolver(transport=..., method="bespoke" | "java-class")` in
 `components/socket-publisher/src/socket_publisher/resolver.py`.
 
-* `bespoke` (default) — REF-010 mapping tables (kept runnable for A/B).
-* `java-class` — verifies the identifier, then calls
+The default is derived from this transformation folder: because
+`map.java-class.yaml` is present, `java-class` is selected without passing a
+method. `bespoke` is explicitly selectable only (for A/B).
+
+* `java-class` (default here) — verifies the identifier, then calls
   `regimo_core.socket.run_transformation("orcid__to__regimo", record,
   roots=[...])`; `PublisherResolver(..., orcid_method=...)` forwards the
   choice; `socket_wiring.publisher_socket(orcid_method=...)` registers the
   ingest with `impl_kind="java-class"`.
+* `bespoke` — REF-010 mapping tables (kept runnable for A/B).
 
 `run_transformation` dispatches on the descriptor kind: `linkml-map` (the
 linkml-map engine) or `java-class` (runs the built jar; builds it with

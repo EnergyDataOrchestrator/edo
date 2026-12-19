@@ -42,7 +42,8 @@ description: |
     `Statement` IRI `https://doi.org/<doi>`;
   * refusing a record without a title (`ResolverError`).
 
-  Documented omissions (see `../patterns_doi.md`): `issued`, `cites` and the
+  Documented omissions (see `../patterns.md`, section "DOI (DataCite) →
+  Internes Format"): `issued`, `cites` and the
   source `Creator`/`creators`, `publisher`, `publicationYear`/`resource_type`
   fields are NOT mapped. Only `title` and `identifier` match the bespoke
   resolver output in scope (the Wave 2 socket tests assert this exact content

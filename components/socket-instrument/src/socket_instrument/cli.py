@@ -17,7 +17,7 @@ from regimo_core.consume import run_consuming_loop
 from regimo_core.lib.bus import BusClient
 from regimo_core.registry import communication_model
 
-from socket_instrument.resolver import PIDINSTResolver
+from socket_instrument.resolver import PIDINST_METHODS, PIDINSTResolver
 from socket_instrument.socket_wiring import (
     PID_REQUEST_TOPIC,
     instrument_socket,
@@ -41,8 +41,12 @@ def main() -> None:
               help="Consumer group of the reaction loop.")
 @click.option("--max-events", "max_events", default=None, type=int, metavar="N",
               help="Exit after N handled requests (default: run until Ctrl-C).")
+@click.option("--method", "pidinst_method",
+              type=click.Choice(PIDINST_METHODS), default=None,
+              help=("PIDINST → regimo mapping method (bespoke or linkml-map); "
+                    "default derived from schema/transformations."))
 @click.option("-v", "--verbose", is_flag=True, help="Log at INFO instead of WARNING.")
-def consume(kafka_servers, group_id, max_events, verbose):
+def consume(kafka_servers, group_id, max_events, pidinst_method, verbose):
     """React to PID requests: resolve the handle, publish the knowledge."""
     logging.basicConfig(level=logging.INFO if verbose else logging.WARNING,
                         format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -51,7 +55,8 @@ def consume(kafka_servers, group_id, max_events, verbose):
     socket = instrument_socket(
         bus_client=BusClient(bootstrap_servers=kafka_servers,
                              group_id="socket-instrument"),
-        resolver=PIDINSTResolver(),
+        resolver=PIDINSTResolver(method=pidinst_method),
+        pidinst_method=pidinst_method,
     ).register(communication_model())
     click.echo(f"socket-instrument consume: kafka={kafka_servers} "
                f"group={group_id}")

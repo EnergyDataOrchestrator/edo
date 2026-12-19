@@ -11,6 +11,11 @@ from regimo_core.pid import instrument_iri
 from regimo_core.registry import communication_model
 
 from socket_instrument import declaration, instrument_socket
+from socket_instrument.resolver import (
+    HANDLE_API,
+    PIDINSTResolver,
+    ResolverError,
+)
 from socket_instrument.socket_wiring import (
     PID_REQUEST_TOPIC,
     PID_STATEMENTS_TOPIC,
@@ -141,8 +146,75 @@ def test_reaction_is_loud_on_a_request_without_a_handle() -> None:
         socket.handle(PID_REQUEST_TOPIC, notification.to_dict())
 
 
-def test_reaction_without_resolver_is_loud() -> None:
+def test_reaction_without_resolver_is_loud():
     socket = instrument_socket()
     socket.register(communication_model())
     with pytest.raises(NotImplementedError, match="no resolver"):
         socket.handle(PID_REQUEST_TOPIC, _example_request())
+
+
+HANDLE = "21.11157/9b6cdfb9-a4fb-4269-af04-1ef94588f5a8"
+SMS_URL = "https://sms.atmohub.kit.edu/backend/api/v1/devices/67/"
+SMS_DEVICE = {"data": {"attributes": {
+    "short_name": "Weather station",
+    "persistent_identifier": HANDLE,
+}}}
+
+
+class FakeResponse:
+    def __init__(self, data=None, status_code=200):
+        self._data = data
+        self.status_code = status_code
+
+    def json(self):
+        if self._data is None:
+            raise ValueError("no body")
+        return self._data
+
+
+class FakeTransport:
+    def __init__(self, routes):
+        self.routes = routes
+
+    def get(self, url: str) -> FakeResponse:
+        for prefix, data in self.routes.items():
+            if url.startswith(prefix):
+                return FakeResponse(data)
+        return FakeResponse(status_code=404)
+
+
+def test_default_method_derives_linkml_map_from_schema() -> None:
+    ingest = instrument_socket().declaration()["ingest"][0]
+    assert ingest["spec_ref"] == "pidinst__to__regimo"
+    assert ingest["impl_kind"] == "linkml-map"
+
+
+def test_linkml_map_method_declares_impl_kind_and_resolves() -> None:
+    client = FakeBusClient()
+    transport = FakeTransport({
+        HANDLE_API: {"values": [{"type": "URL",
+                                 "data": {"value": SMS_URL}}]},
+        SMS_URL: SMS_DEVICE,
+    })
+    resolver = PIDINSTResolver(transport=transport, method="linkml-map")
+    socket = instrument_socket(bus_client=client, resolver=resolver,
+                               pidinst_method="linkml-map")
+    socket.register(communication_model())
+    ingest = socket.declaration()["ingest"][0]
+    assert ingest["spec_ref"] == "pidinst__to__regimo"
+    assert ingest["impl_kind"] == "linkml-map"
+    result = socket.handle(PID_REQUEST_TOPIC, _example_request(HANDLE))
+    statement = Notification.from_dict(result).statements[0]
+    assert statement.iri == instrument_iri(HANDLE)
+    assert statement.content == {
+        "title": "Weather station",
+        "identifier": {"identifier_value": HANDLE,
+                       "identifier_type": "handle"},
+    }
+    assert client.published[0][0] == PID_STATEMENTS_TOPIC
+
+
+def test_unknown_method_is_loud() -> None:
+    with pytest.raises(ResolverError,
+                       match="unknown PIDINST resolution method"):
+        instrument_socket(pidinst_method="regex-magic")
