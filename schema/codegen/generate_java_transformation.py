@@ -1,31 +1,37 @@
 #!/usr/bin/env python3
-"""Generate a Java transformation class from a procedural plan (REF-012).
+"""Generate a Java transformation class from a procedural plan (REF-013).
 
 The generator reads a ``map.java-class.yaml`` descriptor plus its structured
 ``plan.yaml`` and renders the Java class through a Jinja2 template.  It is
-generic over descriptors of the same grammar; the concrete ORCID →
-regimo instance lives in ``schema/transformations/orcid__to__regimo/``.
+generic over procedural plans: the plan is self-describing and declares its
+own schema and validation contract, so this module carries no
+invention-specific business logic, target slots, enum values or error texts.
 
-Validation is loud and schema-driven (LinkML ``SchemaView``):
+Validation is loud and schema-driven (LinkML ``SchemaView``) and driven by the
+plan's ``contract``:
 
 * the descriptor declares ``kind: java-class`` and all required artifact keys;
-* ``source_class`` / ``target_class`` exist in their LinkML schemas;
-* every plan path traverses declared source slots (hyphenated wire slot names
-  included; ``*`` wildcards must sit on multivalued slots);
-* the target regimo slots (``Person.name``/``identifier``/``affiliated_with``,
-  ``Organization.name``/``identifier``, ``Identifier.identifier_value``/
-  ``identifier_type``) exist and the ``orcid``/``ror`` enum values are
-  permissible in ``IdentifierTypeEnum``.
+* plan scalars/lists are non-empty, ``plan_version`` is supported and
+  ``source_class`` / ``target_class`` match the descriptor;
+* every ``contract.source_paths`` entry traverses declared source slots
+  (``*`` wildcards must sit on multivalued slots; ``append_refs`` resolve
+  scalar slot names from the plan and append them to the base path);
+* every ``target_bindings`` class/slot and ``target_enums`` enum/permitted
+  value/slot range exists in the target schema;
+* ``contract.required_true`` literals are true and ``contract.enum_fields``
+  values are permitted by their declared target enum.
 
-Generation is deterministic: the template receives precomputed Java literals
-and file sha256 provenance — no timestamps, no environment-dependent data.
-``--check`` exits non-zero when the checked-in Java source drifts from the
+Generation is deterministic: the template receives the plan, descriptor
+metadata and file sha256 provenance — no timestamps, no environment-dependent
+data.  ``--check`` exits non-zero when a checked-in Java source drifts from the
 plan/template/schemas.
 
 Usage (from the repo root)::
 
     .venv/bin/python schema/codegen/generate_java_transformation.py
     .venv/bin/python schema/codegen/generate_java_transformation.py --check
+    .venv/bin/python schema/codegen/generate_java_transformation.py \\
+        --descriptor schema/transformations/<source>__to__<target>/map.java-class.yaml
 """
 from __future__ import annotations
 
@@ -38,10 +44,9 @@ from typing import Any, Dict, List, Sequence
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
-DEFAULT_DESCRIPTOR = (
-    REPO / "schema" / "transformations" / "orcid__to__regimo"
-    / "map.java-class.yaml"
-)
+TRANSFORMATIONS_DIR = REPO / "schema" / "transformations"
+DESCRIPTOR_FILENAME = "map.java-class.yaml"
+DESCRIPTOR_GLOB = f"*/{DESCRIPTOR_FILENAME}"
 
 #: keys the generator requires on a java-class descriptor
 REQUIRED_DESCRIPTOR_KEYS = (
@@ -50,15 +55,8 @@ REQUIRED_DESCRIPTOR_KEYS = (
     "plan", "template", "generator",
 )
 
-#: target regimo slots the generated class emits (validated in the schema)
-TARGET_SLOTS: Dict[str, Sequence[str]] = {
-    "Person": ("name", "identifier", "affiliated_with"),
-    "Organization": ("name", "identifier"),
-    "Identifier": ("identifier_value", "identifier_type"),
-}
-
-#: enum carrying the identifier type CV (must permit orcid + ror)
-IDENTIFIER_TYPE_ENUM = "IdentifierTypeEnum"
+#: plan metadata keys every procedural plan must declare
+PLAN_METADATA_KEYS = ("id", "source_class", "target_class", "contract")
 
 
 class GenerationError(RuntimeError):
@@ -217,78 +215,229 @@ def _walk_class_path(
     return current
 
 
-def _validate_source_paths(
-    sv: Any, source_class: str, plan: Dict[str, Any]
-) -> Dict[str, str | None]:
-    schema_label = "source"
-    final: Dict[str, str | None] = {}
+# -- plan contract validation --------------------------------------------------
 
-    identifier = _mapping(plan.get("identifier"), "plan.identifier", Path("."))
-    final["identifier"] = _walk_class_path(
-        sv, source_class, identifier.get("path"),
-        "plan.identifier.path", schema_label)
+def _resolve_ref(plan: Dict[str, Any], ref: str, label: str) -> Any:
+    """Resolve a dotted key reference against the plan mapping."""
+    if not isinstance(ref, str) or not ref.strip():
+        raise GenerationError(f"{label} must be a non-empty dotted reference")
+    current: Any = plan
+    for part in ref.split("."):
+        if not isinstance(current, dict) or part not in current:
+            raise GenerationError(
+                f"{label}: reference {ref!r} does not exist in the plan "
+                f"(missing {part!r})")
+        current = current[part]
+    return current
 
-    name = _mapping(plan.get("name"), "plan.name", Path("."))
-    for key in ("preferred_path", "given_path", "family_path"):
-        _walk_class_path(sv, source_class, name.get(key),
-                         f"plan.name.{key}", schema_label)
 
-    affiliation = _mapping(
-        plan.get("affiliation"), "plan.affiliation", Path("."))
-    employment_class = _walk_class_path(
-        sv, source_class, affiliation.get("path"),
-        "plan.affiliation.path", schema_label)
-    if employment_class is None:
+def _require_path(value: Any, label: str) -> List[str]:
+    if (not isinstance(value, list) or not value
+            or not all(isinstance(part, str) and part.strip()
+                       for part in value)):
         raise GenerationError(
-            "plan.affiliation.path must end on a class (the employment "
-            "summary), not a scalar slot")
-    organization_key = affiliation.get("organization_key")
-    name_key = affiliation.get("name_key")
-    _walk_class_path(
-        sv, employment_class, [organization_key, name_key],
-        "plan.affiliation organization/name keys", schema_label)
-    ror = _mapping(
-        affiliation.get("ror"), "plan.affiliation.ror", Path("."))
-    _walk_class_path(
-        sv, employment_class,
-        [organization_key, ror.get("disambiguated_key"),
-         ror.get("identifier_key")],
-        "plan.affiliation.ror identifier path", schema_label)
-    _walk_class_path(
-        sv, employment_class,
-        [organization_key, ror.get("disambiguated_key"), ror.get("source_key")],
-        "plan.affiliation.ror source path", schema_label)
-    return final
+            f"{label} must be a non-empty list of non-empty strings")
+    return [str(part) for part in value]
 
 
-def _validate_target_schema(sv: Any, target_class: str) -> None:
+def _iter_contract_source_paths(
+    plan: Dict[str, Any], contract: Dict[str, Any]
+):
+    """Yield ``(label, full_path, must_end_on_class)`` from the contract."""
+    entries = contract.get("source_paths")
+    if not isinstance(entries, list) or not entries:
+        raise GenerationError(
+            "plan.contract.source_paths must be a non-empty list")
+    for index, entry in enumerate(entries):
+        entry_label = f"plan.contract.source_paths[{index}]"
+        if not isinstance(entry, dict) or not entry:
+            raise GenerationError(f"{entry_label} must be a non-empty mapping")
+        ref = entry.get("ref")
+        if not isinstance(ref, str) or not ref.strip():
+            raise GenerationError(
+                f"{entry_label}.ref must be a non-empty string")
+        base_path = _require_path(
+            _resolve_ref(plan, ref, f"{entry_label}.ref"),
+            f"plan.{ref} (from {entry_label}.ref)")
+        path = list(base_path)
+        append_refs = entry.get("append_refs")
+        if append_refs is not None:
+            if not isinstance(append_refs, list) or not append_refs:
+                raise GenerationError(
+                    f"{entry_label}.append_refs must be a non-empty list")
+            for append_index, append_ref in enumerate(append_refs):
+                append_label = f"{entry_label}.append_refs[{append_index}]"
+                if not isinstance(append_ref, str) or not append_ref.strip():
+                    raise GenerationError(
+                        f"{append_label} must be a non-empty string")
+                value = _resolve_ref(plan, append_ref, append_label)
+                if not isinstance(value, str) or not value.strip():
+                    raise GenerationError(
+                        f"{append_label} ({append_ref!r}) must resolve to a "
+                        f"non-empty string")
+                path.append(value)
+        must_end_on_class = entry.get("must_end_on_class", False)
+        if not isinstance(must_end_on_class, bool):
+            raise GenerationError(
+                f"{entry_label}.must_end_on_class must be a boolean")
+        explicit_label = entry.get("label")
+        if explicit_label is not None and (
+                not isinstance(explicit_label, str)
+                or not explicit_label.strip()):
+            raise GenerationError(
+                f"{entry_label}.label must be a non-empty string")
+        if explicit_label:
+            label = explicit_label
+        elif append_refs:
+            label = f"plan.{ref} + " + ", ".join(append_refs)
+        else:
+            label = f"plan.{ref}"
+        yield label, path, must_end_on_class
+
+
+def _validate_source_paths(
+    sv: Any, source_class: str, plan: Dict[str, Any],
+    contract: Dict[str, Any]
+) -> None:
+    for label, path, must_end_on_class in _iter_contract_source_paths(
+            plan, contract):
+        final_class = _walk_class_path(sv, source_class, path, label, "source")
+        if must_end_on_class and final_class is None:
+            raise GenerationError(
+                f"{label}: path must end on a class, not a scalar slot")
+
+
+def _validate_target_bindings(
+    sv: Any, target_class: str, plan: Dict[str, Any]
+) -> None:
     schema_label = "target"
     _require_class(sv, target_class, "target_class", schema_label)
-    for class_name, slots in TARGET_SLOTS.items():
-        _require_class(sv, class_name, "target slot holder", schema_label)
+    bindings = plan.get("target_bindings")
+    if not isinstance(bindings, dict) or not bindings:
+        raise GenerationError(
+            "plan.target_bindings must be a non-empty mapping "
+            "class -> role -> slot")
+    for class_name, roles in bindings.items():
+        if not isinstance(roles, dict) or not roles:
+            raise GenerationError(
+                f"plan.target_bindings.{class_name} must be a non-empty "
+                f"mapping role -> slot")
+        _require_class(
+            sv, class_name,
+            f"plan.target_bindings.{class_name}", schema_label)
         induced = _induced_slots(sv, class_name)
-        missing = [slot for slot in slots if slot not in induced]
-        if missing:
-            raise GenerationError(
-                f"target schema class {class_name} is missing required "
-                f"slot(s): {', '.join(missing)}")
+        for role, slot_name in roles.items():
+            if not isinstance(slot_name, str) or not slot_name.strip():
+                raise GenerationError(
+                    f"plan.target_bindings.{class_name}.{role} must be a "
+                    f"non-empty slot name")
+            if slot_name not in induced:
+                raise GenerationError(
+                    f"target schema class {class_name} has no slot "
+                    f"{slot_name!r} (plan.target_bindings.{class_name}.{role}); "
+                    f"declared slots: {', '.join(sorted(induced))}")
+
+
+def _validate_target_enums(sv: Any, plan: Dict[str, Any]) -> Dict[str, set]:
+    """Validate plan.target_enums against the target schema; return permitted."""
+    enums_spec = plan.get("target_enums")
+    if enums_spec is None:
+        return {}
+    if not isinstance(enums_spec, dict) or not enums_spec:
+        raise GenerationError("plan.target_enums must be a non-empty mapping")
     enums = sv.all_enums()
-    enum_def = enums.get(IDENTIFIER_TYPE_ENUM)
-    if enum_def is None:
-        raise GenerationError(
-            f"target schema has no enum {IDENTIFIER_TYPE_ENUM!r}")
-    permissible = enum_def.permissible_values or {}
-    for value in ("orcid", "ror"):
-        if value not in permissible:
+    permitted_by_enum: Dict[str, set] = {}
+    for enum_name, spec in enums_spec.items():
+        label = f"plan.target_enums.{enum_name}"
+        if not isinstance(spec, dict) or not spec:
+            raise GenerationError(f"{label} must be a non-empty mapping")
+        enum_def = enums.get(enum_name)
+        if enum_def is None:
             raise GenerationError(
-                f"target schema enum {IDENTIFIER_TYPE_ENUM} has no "
-                f"permissible value {value!r}")
-    identifier_type_range = _induced_slots(sv, "Identifier")[
-        "identifier_type"].range
-    if identifier_type_range != IDENTIFIER_TYPE_ENUM:
-        raise GenerationError(
-            f"target schema slot Identifier.identifier_type range is "
-            f"{identifier_type_range!r}, expected {IDENTIFIER_TYPE_ENUM!r}")
+                f"target schema has no enum {enum_name!r} ({label})")
+        permitted = spec.get("permitted")
+        if (not isinstance(permitted, list) or not permitted
+                or not all(isinstance(value, str) and value
+                           for value in permitted)):
+            raise GenerationError(
+                f"{label}.permitted must be a non-empty list of non-empty "
+                f"strings")
+        permissible_values = enum_def.permissible_values or {}
+        for value in permitted:
+            if value not in permissible_values:
+                raise GenerationError(
+                    f"target schema enum {enum_name} has no permissible value "
+                    f"{value!r} ({label}.permitted)")
+        slot_spec = spec.get("slot")
+        if slot_spec is not None:
+            if not isinstance(slot_spec, dict) or not slot_spec:
+                raise GenerationError(
+                    f"{label}.slot must be a non-empty mapping")
+            slot_class = slot_spec.get("class")
+            slot_name = slot_spec.get("slot")
+            if not isinstance(slot_class, str) or not slot_class.strip():
+                raise GenerationError(
+                    f"{label}.slot.class must be a non-empty string")
+            if not isinstance(slot_name, str) or not slot_name.strip():
+                raise GenerationError(
+                    f"{label}.slot.slot must be a non-empty string")
+            _require_class(sv, slot_class, f"{label}.slot.class", "target")
+            induced = _induced_slots(sv, slot_class)
+            if slot_name not in induced:
+                raise GenerationError(
+                    f"target schema class {slot_class} has no slot "
+                    f"{slot_name!r} ({label}.slot); declared slots: "
+                    f"{', '.join(sorted(induced))}")
+            slot_range = induced[slot_name].range
+            if slot_range != enum_name:
+                raise GenerationError(
+                    f"target schema slot {slot_class}.{slot_name} range is "
+                    f"{slot_range!r}, expected {enum_name!r} ({label}.slot)")
+        permitted_by_enum[enum_name] = set(permitted)
+    return permitted_by_enum
+
+
+def _validate_contract_checks(
+    plan: Dict[str, Any], contract: Dict[str, Any],
+    permitted_by_enum: Dict[str, set]
+) -> None:
+    required_true = contract.get("required_true")
+    if required_true is not None:
+        if not isinstance(required_true, list):
+            raise GenerationError(
+                "plan.contract.required_true must be a list")
+        for index, ref in enumerate(required_true):
+            label = f"plan.contract.required_true[{index}]"
+            if not isinstance(ref, str) or not ref.strip():
+                raise GenerationError(f"{label} must be a non-empty reference")
+            value = _resolve_ref(plan, ref, label)
+            if value is not True:
+                raise GenerationError(
+                    f"plan.{ref} must be true (got {value!r} from {label})")
+    enum_fields = contract.get("enum_fields")
+    if enum_fields is not None:
+        if not isinstance(enum_fields, dict):
+            raise GenerationError(
+                "plan.contract.enum_fields must be a mapping field -> enum")
+        for field_ref, enum_name in enum_fields.items():
+            label = f"plan.contract.enum_fields.{field_ref}"
+            if not isinstance(field_ref, str) or not field_ref.strip():
+                raise GenerationError(
+                    "plan.contract.enum_fields keys must be non-empty "
+                    "references")
+            if not isinstance(enum_name, str) or not enum_name.strip():
+                raise GenerationError(
+                    f"{label} must be a non-empty enum name")
+            if enum_name not in permitted_by_enum:
+                raise GenerationError(
+                    f"{label} references unknown enum {enum_name!r} "
+                    f"(declare it in plan.target_enums)")
+            value = _resolve_ref(plan, field_ref, label)
+            if value not in permitted_by_enum[enum_name]:
+                raise GenerationError(
+                    f"plan.{field_ref} value {value!r} is not permitted by "
+                    f"{enum_name} (permitted: "
+                    f"{', '.join(sorted(permitted_by_enum[enum_name]))})")
 
 
 # -- plan validation ----------------------------------------------------------
@@ -300,13 +449,34 @@ def _require_str(mapping: Dict[str, Any], key: str, label: str) -> str:
     return value
 
 
-def _require_path(mapping: Dict[str, Any], key: str, label: str) -> List[str]:
-    value = mapping.get(key)
-    if (not isinstance(value, list) or not value
-            or not all(isinstance(part, str) and part for part in value)):
+def _validate_plan_values(value: Any, label: str) -> None:
+    """Generic non-empty validation of every plan scalar/collection."""
+    if isinstance(value, dict):
+        if not value:
+            raise GenerationError(f"{label} must not be empty")
+        for key, item in value.items():
+            if not isinstance(key, str) or not key.strip():
+                raise GenerationError(
+                    f"{label} contains a non-string/empty key {key!r}")
+            _validate_plan_values(item, f"{label}.{key}")
+    elif isinstance(value, list):
+        if not value:
+            raise GenerationError(f"{label} must not be empty")
+        for index, item in enumerate(value):
+            _validate_plan_values(item, f"{label}[{index}]")
+    elif isinstance(value, str):
+        if value == "":
+            raise GenerationError(f"{label} must be a non-empty string")
+    elif isinstance(value, bool):
+        pass
+    elif isinstance(value, (int, float)):
+        pass
+    elif value is None:
+        raise GenerationError(f"{label} must not be null")
+    else:
         raise GenerationError(
-            f"{label}.{key} must be a non-empty list of non-empty strings")
-    return value
+            f"{label} has unsupported YAML value type "
+            f"{type(value).__name__}")
 
 
 def _load_plan(plan_path: Path, descriptor: Dict[str, Any]) -> Dict[str, Any]:
@@ -315,7 +485,11 @@ def _load_plan(plan_path: Path, descriptor: Dict[str, Any]) -> Dict[str, Any]:
         raise GenerationError(
             f"plan {plan_path}: unsupported plan_version "
             f"{plan.get('plan_version')!r} (expected 1)")
-    _require_str(plan, "id", "plan")
+    for key in PLAN_METADATA_KEYS:
+        if key not in plan:
+            raise GenerationError(
+                f"plan {plan_path} is missing required key {key!r}")
+    _validate_plan_values(plan, "plan")
     source_class = _require_str(plan, "source_class", "plan")
     target_class = _require_str(plan, "target_class", "plan")
     if source_class != descriptor["source_class"]:
@@ -326,56 +500,10 @@ def _load_plan(plan_path: Path, descriptor: Dict[str, Any]) -> Dict[str, Any]:
         raise GenerationError(
             f"plan {plan_path}: target_class {target_class!r} does not match "
             f"descriptor target_class {descriptor['target_class']!r}")
-
-    identifier = _mapping(
-        plan.get("identifier"), "plan.identifier", plan_path)
-    for key in ("rule_id", "identifier_type", "missing_error"):
-        _require_str(identifier, key, "plan.identifier")
-    _require_path(identifier, "path", "plan.identifier")
-
-    name = _mapping(plan.get("name"), "plan.name", plan_path)
-    for key in ("rule_id", "missing_error_rule_id", "missing_error"):
-        _require_str(name, key, "plan.name")
-    join_with = name.get("join_with")
-    if not isinstance(join_with, str) or join_with == "":
+    contract = plan.get("contract")
+    if not isinstance(contract, dict) or not contract:
         raise GenerationError(
-            "plan.name.join_with must be a non-empty string")
-    for key in ("preferred_path", "given_path", "family_path"):
-        _require_path(name, key, "plan.name")
-
-    affiliation = _mapping(
-        plan.get("affiliation"), "plan.affiliation", plan_path)
-    for key in ("rule_id", "organization_key", "name_key"):
-        _require_str(affiliation, key, "plan.affiliation")
-    _require_path(affiliation, "path", "plan.affiliation")
-    if affiliation.get("first_with_name") is not True:
-        raise GenerationError(
-            "plan.affiliation.first_with_name must be true (the generated "
-            "Java class implements first-named-employment selection)")
-
-    ror = _mapping(
-        affiliation.get("ror"), "plan.affiliation.ror", plan_path)
-    for key in ("rule_id", "drop_rule_id", "disambiguated_key",
-                "identifier_key", "source_key", "source_value",
-                "identifier_marker", "pattern", "identifier_type"):
-        _require_str(ror, key, f"plan.affiliation.ror")
-    prefixes = ror.get("prefixes")
-    if (not isinstance(prefixes, list) or not prefixes
-            or not all(isinstance(prefix, str) and prefix
-                       for prefix in prefixes)):
-        raise GenerationError(
-            "plan.affiliation.ror.prefixes must be a non-empty list of "
-            "non-empty strings")
-
-    if identifier["identifier_type"] not in ("orcid", "ror"):
-        raise GenerationError(
-            f"plan.identifier.identifier_type {identifier['identifier_type']!r} "
-            f"is not a validated regimo IdentifierTypeEnum value")
-    if ror["identifier_type"] not in ("orcid", "ror"):
-        raise GenerationError(
-            f"plan.affiliation.ror.identifier_type "
-            f"{ror['identifier_type']!r} is not a validated regimo "
-            f"IdentifierTypeEnum value")
+            f"plan {plan_path}: contract must be a non-empty mapping")
     return plan
 
 
@@ -394,11 +522,16 @@ def _render(
     source_sv = _schema_view(source_schema, "source")
     target_sv = _schema_view(target_schema, "target")
 
+    contract = _mapping(
+        plan.get("contract"), "plan.contract", plan_path)
+
     source_class = _require_str(descriptor, "source_class", "descriptor")
     target_class = _require_str(descriptor, "target_class", "descriptor")
     _require_class(source_sv, source_class, "source_class", "source")
-    _validate_source_paths(source_sv, source_class, plan)
-    _validate_target_schema(target_sv, target_class)
+    _validate_source_paths(source_sv, source_class, plan, contract)
+    _validate_target_bindings(target_sv, target_class, plan)
+    permitted_by_enum = _validate_target_enums(target_sv, plan)
+    _validate_contract_checks(plan, contract, permitted_by_enum)
 
     java_class = str(descriptor["java_class"]).strip()
     if "." not in java_class:
@@ -411,11 +544,6 @@ def _render(
         raise GenerationError(
             f"descriptor java_class {java_class!r} is not a valid "
             f"fully-qualified Java class name")
-
-    identifier = plan["identifier"]
-    name = plan["name"]
-    affiliation = plan["affiliation"]
-    ror = affiliation["ror"]
 
     source_id = str(getattr(source_sv.schema, "id", "") or "")
     target_id = str(getattr(target_sv.schema, "id", "") or "")
@@ -440,35 +568,7 @@ def _render(
         "target_class_expr": _java_string(target_class),
         "java_package": java_package,
         "java_class_name": class_name,
-        "identifier_path_expr": _java_string_list(identifier["path"]),
-        "identifier_type_expr": _java_string(identifier["identifier_type"]),
-        "identifier_missing_error_expr": _java_string(
-            identifier["missing_error"]),
-        "name_preferred_path_expr": _java_string_list(name["preferred_path"]),
-        "name_given_path_expr": _java_string_list(name["given_path"]),
-        "name_family_path_expr": _java_string_list(name["family_path"]),
-        "name_join_with_expr": _java_string(name["join_with"]),
-        "name_missing_error_expr": _java_string(name["missing_error"]),
-        "affiliation_path_expr": _java_string_list(affiliation["path"]),
-        "organization_key_expr": _java_string(affiliation["organization_key"]),
-        "organization_name_key_expr": _java_string(affiliation["name_key"]),
-        "ror_disambiguated_key_expr": _java_string(ror["disambiguated_key"]),
-        "ror_identifier_key_expr": _java_string(ror["identifier_key"]),
-        "ror_source_key_expr": _java_string(ror["source_key"]),
-        "ror_source_value_expr": _java_string(ror["source_value"]),
-        "ror_identifier_marker_expr": _java_string(ror["identifier_marker"]),
-        "ror_prefixes_expr": _java_string_list(ror["prefixes"]),
-        "ror_pattern_expr": _java_string(ror["pattern"]),
-        "ror_identifier_type_expr": _java_string(ror["identifier_type"]),
-        "name_slot_expr": _java_string(TARGET_SLOTS["Person"][0]),
-        "identifier_slot_expr": _java_string(TARGET_SLOTS["Person"][1]),
-        "affiliated_with_slot_expr": _java_string(TARGET_SLOTS["Person"][2]),
-        "identifier_value_slot_expr": _java_string(TARGET_SLOTS["Identifier"][0]),
-        "identifier_type_slot_expr": _java_string(TARGET_SLOTS["Identifier"][1]),
-        "organization_name_slot_expr": _java_string(
-            TARGET_SLOTS["Organization"][0]),
-        "organization_identifier_slot_expr": _java_string(
-            TARGET_SLOTS["Organization"][1]),
+        "plan": plan,
     }
 
     try:
@@ -481,6 +581,8 @@ def _render(
         undefined=StrictUndefined,
         keep_trailing_newline=True,
     )
+    env.filters["java_string"] = _java_string
+    env.filters["java_string_list"] = _java_string_list
     try:
         template = env.get_template(template_path.name)
         return template.render(**context)
@@ -532,51 +634,72 @@ def generate(descriptor_path: Path) -> tuple[Path, str]:
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Generate a Java transformation class from a procedural "
-                    "plan (REF-012).")
+        description="Generate Java transformation classes from procedural "
+                    "plans (java-class descriptors).")
     parser.add_argument(
-        "--descriptor", default=str(DEFAULT_DESCRIPTOR),
-        help="path to map.java-class.yaml (default: ORCID → regimo)")
+        "--descriptor", default=None,
+        help="path to a map.java-class.yaml descriptor (default: discover "
+             f"all {_rel(TRANSFORMATIONS_DIR)}/{DESCRIPTOR_GLOB})")
     parser.add_argument(
         "--check", action="store_true",
         help="do not write; fail when the checked-in Java source drifts")
     args = parser.parse_args(argv)
 
     try:
-        output_path, source = generate(Path(args.descriptor))
-        if args.check:
-            if not output_path.is_file():
-                print(
-                    f"DRIFT: generated Java source is missing: {output_path}",
-                    file=sys.stderr)
-                return 1
-            current = output_path.read_text(encoding="utf-8")
-            if current != source:
-                diff = difflib.unified_diff(
-                    current.splitlines(keepends=True),
-                    source.splitlines(keepends=True),
-                    fromfile=f"{_rel(output_path)} (checked in)",
-                    tofile=f"{_rel(output_path)} (generated)",
-                )
-                sys.stderr.write("".join(diff))
-                print(
-                    f"DRIFT: {_rel(output_path)} differs from the plan/template "
-                    f"— regenerate with {_rel(Path(__file__))}",
-                    file=sys.stderr)
-                return 1
-            print(f"OK: {_rel(output_path)} is up to date")
-            return 0
-        output_path.parent.mkdir(parents=True, exist_ok=True)
-        if output_path.is_file() and \
-                output_path.read_text(encoding="utf-8") == source:
-            print(f"unchanged: {_rel(output_path)}")
-            return 0
-        output_path.write_text(source, encoding="utf-8")
-        print(f"generated: {_rel(output_path)}")
-        return 0
+        if args.descriptor:
+            descriptors = [Path(args.descriptor)]
+        else:
+            descriptors = sorted(TRANSFORMATIONS_DIR.glob(DESCRIPTOR_GLOB))
+            if not descriptors:
+                raise GenerationError(
+                    f"no {DESCRIPTOR_FILENAME} descriptors found under "
+                    f"{_rel(TRANSFORMATIONS_DIR)}")
+        ok = True
+        for descriptor_path in descriptors:
+            output_path, source = generate(descriptor_path)
+            if args.check:
+                if not _check_output(output_path, source):
+                    ok = False
+            else:
+                _write_output(output_path, source)
+        return 0 if ok else 1
     except GenerationError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
+
+
+def _check_output(output_path: Path, source: str) -> bool:
+    if not output_path.is_file():
+        print(
+            f"DRIFT: generated Java source is missing: {output_path}",
+            file=sys.stderr)
+        return False
+    current = output_path.read_text(encoding="utf-8")
+    if current != source:
+        diff = difflib.unified_diff(
+            current.splitlines(keepends=True),
+            source.splitlines(keepends=True),
+            fromfile=f"{_rel(output_path)} (checked in)",
+            tofile=f"{_rel(output_path)} (generated)",
+        )
+        sys.stderr.write("".join(diff))
+        print(
+            f"DRIFT: {_rel(output_path)} differs from the plan/template "
+            f"— regenerate with {_rel(Path(__file__))}",
+            file=sys.stderr)
+        return False
+    print(f"OK: {_rel(output_path)} is up to date")
+    return True
+
+
+def _write_output(output_path: Path, source: str) -> None:
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    if output_path.is_file() and \
+            output_path.read_text(encoding="utf-8") == source:
+        print(f"unchanged: {_rel(output_path)}")
+        return
+    output_path.write_text(source, encoding="utf-8")
+    print(f"generated: {_rel(output_path)}")
 
 
 if __name__ == "__main__":

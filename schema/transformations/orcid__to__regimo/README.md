@@ -31,12 +31,12 @@ descriptor kind.
 | Path | Role |
 |---|---|
 | `map.java-class.yaml` | Transformation descriptor — kind `java-class`, id `https://w3id.org/edo/trafos/orcid-to-regimo`, schemas, java class, plan/template/build pointers. Discovered/validated by `rdmo_steward.transform_registry` alongside `map.linkml-map.yaml`. |
-| `plan.yaml` | Reviewable source of the procedural rules O1–O6 (paths, join, guards, errors, ROR regex/prefixes). Editing it requires regenerating the Java class. |
+| `plan.yaml` | Self-describing source of the procedural rules O1–O6 (paths, join, guards, errors, ROR regex/prefixes) plus the generator contract (`target_bindings`, `target_enums`, `contract`). Editing it requires regenerating the Java class. |
 | `template/OrcidToRegimo.java.jinja2` | Jinja2 code template rendering the plan into Java. |
 | `java/pom.xml` | Standalone Maven project (Jackson databind, JUnit 5) building `target/orcid-to-regimo.jar`. |
 | `java/src/main/java/org/edo/transformations/orcid/OrcidToRegimo.java` | **Generated** class — checked in, never hand-edited; `--check` fails on drift. |
 | `java/src/test/java/.../OrcidToRegimoTest.java` | JUnit test of the generated class (rules O1–O6). |
-| `../../codegen/generate_java_transformation.py` | Generator: validates the plan against the source/target LinkML schemas and renders the class (`--check` drift mode). |
+| `../../codegen/generate_java_transformation.py` | Generic generator (REF-013): discovers `map.java-class.yaml` descriptors, validates the self-describing plan against the source/target LinkML schemas and renders the class (`--check` drift mode). Contains no ORCID-specific rules. |
 | `verify_person.py` | Slice verification (discovery, contract, generator `--check`, A/B equivalence, loud failures). |
 | `../patterns_orcid.md` | Rule log and provenance table (temporary, merged into `patterns.md` later). |
 

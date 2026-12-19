@@ -55,6 +55,11 @@ Required keys: `id`, `kind: java-class`, `source_schema`, `target_schema`,
 `jar`, `main_class`). `java_source` is **generated and checked in; never
 hand-edited** — edit `plan.yaml` or the template and regenerate with
 `schema/codegen/generate_java_transformation.py` (`--check` fails on drift).
+The generator is **generic** (REF-013): it discovers `map.java-class.yaml`
+descriptors and validates/renders the **self-describing** `plan.yaml`
+(`target_bindings`, `target_enums`, `contract.source_paths`/`required_true`/
+`enum_fields`) against the LinkML schemas — no transformation rules live in
+`schema/codegen` (see `schema/codegen/README.md`).
 The generated class exposes `transform(Map)` and a CLI `main` reading one
 JSON object on stdin and writing the mapped JSON object on stdout; the
 shared runner builds the jar on demand and maps failures to a loud

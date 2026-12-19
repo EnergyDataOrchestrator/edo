@@ -9,10 +9,71 @@ description: >-
   Rule ids O1–O6 are logged in schema/transformations/patterns_orcid.md.
   This file is the reviewable source of the procedural mapping rules:
   editing it requires regenerating the Java class (the generator --check
-  mode fails on drift).
+  mode fails on drift). The plan is self-describing: `target_bindings`,
+  `target_enums` and `contract` declare the schema bindings and the
+  validation contract consumed by the generic generator.
 
 source_class: OrcidPublicRecord
 target_class: Person
+
+# Target slot bindings used by the template; validated against the target
+# LinkML schema by the generator (class existence + induced slots).
+target_bindings:
+  Person:
+    name: name
+    identifier: identifier
+    affiliated_with: affiliated_with
+  Organization:
+    name: name
+    identifier: identifier
+  Identifier:
+    identifier_value: identifier_value
+    identifier_type: identifier_type
+
+# Enum constraints used by the template; validated against the target
+# LinkML schema (enum exists, allowed values permissible, slot range).
+target_enums:
+  IdentifierTypeEnum:
+    permitted:
+      - orcid
+      - ror
+    slot:
+      class: Identifier
+      slot: identifier_type
+
+# Generic validation contract interpreted by the generator. Paths are
+# dotted references into this plan; `append_refs` appends the referenced
+# scalar slot names to the base path before walking the source schema.
+contract:
+  source_paths:
+    - ref: identifier.path
+    - ref: name.preferred_path
+    - ref: name.given_path
+    - ref: name.family_path
+    - ref: affiliation.path
+      must_end_on_class: true
+    - ref: affiliation.path
+      append_refs:
+        - affiliation.organization_key
+        - affiliation.name_key
+      label: plan.affiliation organization/name keys
+    - ref: affiliation.path
+      append_refs:
+        - affiliation.organization_key
+        - affiliation.ror.disambiguated_key
+        - affiliation.ror.identifier_key
+      label: plan.affiliation.ror identifier path
+    - ref: affiliation.path
+      append_refs:
+        - affiliation.organization_key
+        - affiliation.ror.disambiguated_key
+        - affiliation.ror.source_key
+      label: plan.affiliation.ror source path
+  required_true:
+    - affiliation.first_with_name
+  enum_fields:
+    identifier.identifier_type: IdentifierTypeEnum
+    affiliation.ror.identifier_type: IdentifierTypeEnum
 
 identifier:
   rule_id: O1

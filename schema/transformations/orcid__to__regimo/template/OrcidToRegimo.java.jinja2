@@ -40,42 +40,42 @@ public final class {{ java_class_name }} {
     public static final String TARGET_CLASS = {{ target_class_expr }};
 
     // Rule O1 — identifier path / type / missing error.
-    private static final List<String> IDENTIFIER_PATH = {{ identifier_path_expr }};
-    private static final String IDENTIFIER_TYPE = {{ identifier_type_expr }};
-    private static final String IDENTIFIER_MISSING_ERROR = {{ identifier_missing_error_expr }};
+    private static final List<String> IDENTIFIER_PATH = {{ plan.identifier.path | java_string_list }};
+    private static final String IDENTIFIER_TYPE = {{ plan.identifier.identifier_type | java_string }};
+    private static final String IDENTIFIER_MISSING_ERROR = {{ plan.identifier.missing_error | java_string }};
 
     // Rule O2 — name precedence and join.
-    private static final List<String> NAME_PREFERRED_PATH = {{ name_preferred_path_expr }};
-    private static final List<String> NAME_GIVEN_PATH = {{ name_given_path_expr }};
-    private static final List<String> NAME_FAMILY_PATH = {{ name_family_path_expr }};
-    private static final String NAME_JOIN_WITH = {{ name_join_with_expr }};
+    private static final List<String> NAME_PREFERRED_PATH = {{ plan.name.preferred_path | java_string_list }};
+    private static final List<String> NAME_GIVEN_PATH = {{ plan.name.given_path | java_string_list }};
+    private static final List<String> NAME_FAMILY_PATH = {{ plan.name.family_path | java_string_list }};
+    private static final String NAME_JOIN_WITH = {{ plan.name.join_with | java_string }};
 
     // Rule O3 — missing-name error.
-    private static final String NAME_MISSING_ERROR = {{ name_missing_error_expr }};
+    private static final String NAME_MISSING_ERROR = {{ plan.name.missing_error | java_string }};
 
     // Rule O4 — affiliation selection / organisation name.
-    private static final List<String> AFFILIATION_PATH = {{ affiliation_path_expr }};
-    private static final String ORGANIZATION_KEY = {{ organization_key_expr }};
-    private static final String ORGANIZATION_NAME_KEY = {{ organization_name_key_expr }};
+    private static final List<String> AFFILIATION_PATH = {{ plan.affiliation.path | java_string_list }};
+    private static final String ORGANIZATION_KEY = {{ plan.affiliation.organization_key | java_string }};
+    private static final String ORGANIZATION_NAME_KEY = {{ plan.affiliation.name_key | java_string }};
 
     // Rule O5 — ROR identifier derivation; Rule O6 — non-ROR (Ringgold) drop.
-    private static final String ROR_DISAMBIGUATED_KEY = {{ ror_disambiguated_key_expr }};
-    private static final String ROR_IDENTIFIER_KEY = {{ ror_identifier_key_expr }};
-    private static final String ROR_SOURCE_KEY = {{ ror_source_key_expr }};
-    private static final String ROR_SOURCE_VALUE = {{ ror_source_value_expr }};
-    private static final String ROR_IDENTIFIER_MARKER = {{ ror_identifier_marker_expr }};
-    private static final List<String> ROR_PREFIXES = {{ ror_prefixes_expr }};
-    private static final Pattern ROR_PATTERN = Pattern.compile({{ ror_pattern_expr }});
-    private static final String ROR_IDENTIFIER_TYPE = {{ ror_identifier_type_expr }};
+    private static final String ROR_DISAMBIGUATED_KEY = {{ plan.affiliation.ror.disambiguated_key | java_string }};
+    private static final String ROR_IDENTIFIER_KEY = {{ plan.affiliation.ror.identifier_key | java_string }};
+    private static final String ROR_SOURCE_KEY = {{ plan.affiliation.ror.source_key | java_string }};
+    private static final String ROR_SOURCE_VALUE = {{ plan.affiliation.ror.source_value | java_string }};
+    private static final String ROR_IDENTIFIER_MARKER = {{ plan.affiliation.ror.identifier_marker | java_string }};
+    private static final List<String> ROR_PREFIXES = {{ plan.affiliation.ror.prefixes | java_string_list }};
+    private static final Pattern ROR_PATTERN = Pattern.compile({{ plan.affiliation.ror.pattern | java_string }});
+    private static final String ROR_IDENTIFIER_TYPE = {{ plan.affiliation.ror.identifier_type | java_string }};
 
     // Target regimo slots validated against the target schema by the generator.
-    private static final String NAME_SLOT = {{ name_slot_expr }};
-    private static final String IDENTIFIER_SLOT = {{ identifier_slot_expr }};
-    private static final String AFFILIATED_WITH_SLOT = {{ affiliated_with_slot_expr }};
-    private static final String IDENTIFIER_VALUE_SLOT = {{ identifier_value_slot_expr }};
-    private static final String IDENTIFIER_TYPE_SLOT = {{ identifier_type_slot_expr }};
-    private static final String ORGANIZATION_NAME_SLOT = {{ organization_name_slot_expr }};
-    private static final String ORGANIZATION_IDENTIFIER_SLOT = {{ organization_identifier_slot_expr }};
+    private static final String NAME_SLOT = {{ plan.target_bindings.Person.name | java_string }};
+    private static final String IDENTIFIER_SLOT = {{ plan.target_bindings.Person.identifier | java_string }};
+    private static final String AFFILIATED_WITH_SLOT = {{ plan.target_bindings.Person.affiliated_with | java_string }};
+    private static final String IDENTIFIER_VALUE_SLOT = {{ plan.target_bindings.Identifier.identifier_value | java_string }};
+    private static final String IDENTIFIER_TYPE_SLOT = {{ plan.target_bindings.Identifier.identifier_type | java_string }};
+    private static final String ORGANIZATION_NAME_SLOT = {{ plan.target_bindings.Organization.name | java_string }};
+    private static final String ORGANIZATION_IDENTIFIER_SLOT = {{ plan.target_bindings.Organization.identifier | java_string }};
 
     private static final ObjectMapper MAPPER = new ObjectMapper();
 

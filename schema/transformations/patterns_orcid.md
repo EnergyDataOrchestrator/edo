@@ -81,13 +81,16 @@ Bespoke baseline (REF-010 interim, kept runnable for A/B comparison,
 Procedural java-class path (REF-012, `method="java-class"`):
 
 * `schema/transformations/orcid__to__regimo/plan.yaml` — structured,
-  reviewable source of rules O1–O6 (paths, join, required guards, error
-  messages, ROR regex/prefixes).
+  self-describing source of rules O1–O6 (paths, join, guards, error
+  messages, ROR regex/prefixes) plus the generic generator contract
+  (`target_bindings`, `target_enums`, `contract`).
 * `schema/transformations/orcid__to__regimo/template/OrcidToRegimo.java.jinja2`
   — code template rendering the plan into Java.
-* `schema/codegen/generate_java_transformation.py` — validates the plan
-  against the source/target LinkML schemas and renders the class
-  (deterministic; `--check` fails on drift).
+* `schema/codegen/generate_java_transformation.py` — generic generator
+  (REF-013): discovers `map.java-class.yaml` descriptors, validates the
+  self-describing plan against the source/target LinkML schemas and renders the
+  class (deterministic; `--check` fails on drift). Carries no ORCID-specific
+  rules.
 * `schema/transformations/orcid__to__regimo/java/.../OrcidToRegimo.java` —
   checked-in generated class (never hand-edited).
 * `core/src/regimo_core/socket.py` — shared runner

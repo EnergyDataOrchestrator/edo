@@ -149,6 +149,47 @@ tags:
   declarative template-context mapping from plan keys, and how other future
   imperative transformations reuse the same contract.
 
+## Outcome (2026-12-19)
+
+- **Generic generator achieved.** `schema/codegen/generate_java_transformation.py`
+  now carries no ORCID-specific logic: removed `DEFAULT_DESCRIPTOR`,
+  `TARGET_SLOTS`, `IDENTIFIER_TYPE_ENUM`, the ORCID-shaped
+  `_validate_source_paths` / `_validate_target_schema` / `_load_plan` grammar
+  and the ORCID template-context keys. It now:
+  - discovers every `schema/transformations/*/map.java-class.yaml`
+    (`--descriptor <path>` optional to select one);
+  - validates the plan metadata (`plan_version`, `id`, `source_class`,
+    `target_class`, `contract`) and the self-describing plan contract:
+    `contract.source_paths` (`ref`, `append_refs`, `must_end_on_class`,
+    `label`), `contract.required_true`, `contract.enum_fields`,
+    `target_bindings`, `target_enums` — walked/checked through LinkML
+    `SchemaView` on the source and target schemas;
+  - renders deterministically with a generic context (`plan` + provenance) and
+    the `java_string` / `java_string_list` Jinja filters.
+- **Business logic moved into the artifact.**
+  `schema/transformations/orcid__to__regimo/plan.yaml` is now
+  self-describing: added `target_bindings` (Person/Organization/Identifier),
+  `target_enums` (`IdentifierTypeEnum` with `permitted: [orcid, ror]` and
+  slot binding) and `contract` (`source_paths` with `append_refs`,
+  `required_true: [affiliation.first_with_name]`, `enum_fields`). The rule
+  keys O1–O6 are unchanged.
+  `template/OrcidToRegimo.java.jinja2` now reads the plan directly
+  (`plan.identifier.path | java_string_list`, `plan.target_bindings.*`, …)
+  instead of generator-supplied `*_expr` variables.
+- **Verification:**
+  - `generate_java_transformation.py --check` OK (discovery, and with
+    `--descriptor`);
+  - generated `OrcidToRegimo.java` differs from the REF-012 baseline only in
+    the `plan.yaml` sha256 provenance header line (body byte-identical);
+  - `schema/transformations/orcid__to__regimo/verify_person.py` →
+    **54/54 checks passed**;
+  - `mvn -q -B -f schema/transformations/orcid__to__regimo/java/pom.xml test
+    package` green.
+- **Documentation updated:** `schema/codegen/README.md` (generic generator +
+  self-describing plan contract), `orcid__to__regimo/README.md`,
+  `patterns_orcid.md` provenance, `schema/transformations/README.md`
+  `map.java-class.yaml` convention.
+
 ## Traceability
 - Preceding commits 2026-12-19: `76782f5` (REF-010..REF-012; commit message
   records this next step) and `76d01bd` (REF-008; commit message repeats
