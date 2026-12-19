@@ -97,6 +97,8 @@ def map_record(tr: ObjectTransformer, record: dict, derivation_name: str) -> dic
 
 def check_discovery_and_contract() -> None:
     spec = yaml.safe_load(MAP_FILE.read_text(encoding="utf-8"))
+    if not isinstance(spec, dict):
+        raise ValueError(f"{MAP_FILE}: expected a YAML mapping")
     check("contract:id", spec.get("id") == MAP_ID, f"id={spec.get('id')!r}")
     for key, target in (("source_schema", SRC_SCHEMA),
                         ("target_schema", TGT_SCHEMA)):

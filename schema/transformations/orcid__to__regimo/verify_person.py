@@ -189,6 +189,8 @@ def check_contract() -> None:
           f"build.jar={build.get('jar')!r}")
 
     plan = yaml.safe_load(PLAN.read_text(encoding="utf-8"))
+    if not isinstance(plan, dict):
+        raise ValueError(f"{PLAN}: expected a YAML mapping")
     check("contract:plan_version", plan.get("plan_version") == 1,
           f"plan_version={plan.get('plan_version')!r}")
     rule_ids = [
