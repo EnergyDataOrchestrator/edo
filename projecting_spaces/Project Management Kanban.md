@@ -160,11 +160,12 @@ kanban-plugin: board
 - [ ] 🔵 [[REF-006-fuseki-proto-as-library]] fuseki-proto as library — backlog
 - [ ] 🔵 [[REF-007-questionary-wizard-embed-contract]] Questionary wizard embed contract — backlog
 - [x] 🔴 [[REF-008-sms-to-regimo-declarative-map]] SMS → regimo declarative map — done
-- [ ] 🔵 [[REF-009-rdmo-to-madmp-map-parity]] RDMO → maDMP map parity — backlog
+- [ ] 🔵 [[REF-009-rdmo-to-madmp-map-parity]] RDMO → maDMP map parity — backlog · blocked on path decision ([[REF-014-rdmo-to-madmp-declarative-feasibility]])
 - [x] 🔴 [[REF-010-pid-resolvers-socket-enrichment]] Real PID resolvers for enrichment sockets — done
 - [ ] 🔵 [[REF-011-socket-resolver-linkml-maps]] Socket resolver linkml-maps & shared runner — in-progress
 - [x] 🔴 [[REF-012-procedural-transformation-java-codegen]] Procedural transformation plans as Java classes — done
 - [x] 🔴 [[REF-013-business-imperative-movement]] Business-imperative movement into plan.yaml — done
+- [x] 🔴 [[REF-014-rdmo-to-madmp-declarative-feasibility]] rdmo__to__madmp declarative feasibility finding — done
 
 
 ## In Progress

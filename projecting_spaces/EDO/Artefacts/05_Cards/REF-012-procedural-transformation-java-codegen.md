@@ -294,6 +294,8 @@ tags:
   [[REF-010-pid-resolvers-socket-enrichment]], [[CF2-004-LinkML-Map]],
   [[CF2-012-transformation-registry]], [[FEAT-015-transformation-registry]],
   [[CF1-007-LinkML-descriptions]].
+- Same failure class documented later for RDMO:
+  [[REF-014-rdmo-to-madmp-declarative-feasibility]] (`rdmo__to__madmp`).
 - Code: `components/socket-publisher/src/socket_publisher/resolver.py`,
   `components/socket-publisher/tests/test_publisher_resolver.py`,
   `components/socket-publisher/tests/test_publisher_wiring.py`,

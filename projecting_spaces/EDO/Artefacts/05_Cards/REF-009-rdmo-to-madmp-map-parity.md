@@ -27,9 +27,17 @@ tags:
 
 ## Current state (verified 2026-12-19, code)
 - `schema/transformations/rdmo__to__madmp/` contains **only `README.md`**
-  ("Status: to be authored"). Required map: `map.linkml-map.yaml`,
+  (status now **blocked — declarative feasibility finding documented**,
+  REF-014). Required map: `map.linkml-map.yaml`,
   `source_schema = ../../rdmo_model/rdmo.linkml.yaml`,
   `target_schema = ../../target_models/madmp/madmp-edo.yaml`.
+- **Declarative feasibility finding (2026-12-19):** see
+  [[REF-014-rdmo-to-madmp-declarative-feasibility]] and the folder README —
+  `rdmo__to__madmp` is the **same class of failure as ORCID** (no source
+  schema for the RDMO answer store, presence-sensitive imperative rules,
+  `uuid5`/engine gaps, target-schema divergences from the exporter). Do not
+  author `map.linkml-map.yaml` before the path decision (envelope source
+  schema + procedural `java-class`, or hybrid).
 - The folder README names the **parity partner**: `components/socket-rdmo/madmp-exporter/`
   (declarative spec
   `components/socket-rdmo/madmp-exporter/src/rdmo_madmp_exporter/transfo_spec/madmp-export.mapping.yaml`;
@@ -80,6 +88,14 @@ tags:
 - `schema/transformations/README.md` and the folder README are updated; tests/verify green.
 
 ## Notes / Decisions
+- **Feasibility finding (2026-12-19):** `rdmo__to__madmp` is stacked in the
+  same case as ORCID (declarative linkml-map not viable as-is) — evidence in
+  [[REF-014-rdmo-to-madmp-declarative-feasibility]] and
+  `schema/transformations/rdmo__to__madmp/README.md` (B1–B4: no answer-store
+  source schema; presence-sensitive imperative rules; two-level `uuid5` /
+  engine gaps; target schema ↔ exporter divergences). Decision on the path
+  (envelope source schema first + procedural `java-class` recommended) is
+  **open**; REF-009 stays backlog and blocked on it.
 - **Decision (2026-12-06, usability plan #2):** `rdmo__to__madmp` lives in parallel to the
   `madmp-exporter`; both stay behind a parity gate.
 - **Decision (2026-12-04, FEAT-015):** mapping logic lives only in the linkml-map spec;

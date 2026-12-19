@@ -200,6 +200,9 @@ tags:
   [[REF-011-socket-resolver-linkml-maps]],
   [[REF-010-pid-resolvers-socket-enrichment]],
   [[FEAT-015-transformation-registry]], [[CF2-004-LinkML-Map]].
+- Generalisation to RDMO documented in
+  [[REF-014-rdmo-to-madmp-declarative-feasibility]] (`rdmo__to__madmp`,
+  procedural `java-class` recommended, path decision open in REF-009).
 - Code: `schema/codegen/generate_java_transformation.py`,
   `schema/codegen/README.md`,
   `schema/transformations/orcid__to__regimo/plan.yaml`,
