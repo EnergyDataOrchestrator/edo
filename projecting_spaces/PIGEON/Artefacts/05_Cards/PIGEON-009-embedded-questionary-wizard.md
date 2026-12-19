@@ -28,7 +28,9 @@ tags:
 - Decisions recorded: Questionary Wizard is on socket-ux ([[Pigeon Context Map]] §9 decisions 7, 10); Pigeon does not require socket-ux to run (decision 4).
 - `infrastructure/pigeon` already uses a WebView (`MainController.setupNova()`) that loads a URL and pushes `postMessage`; no generic embedded-UI mechanism exists yet.
 - `rdmo-steward` provides variant/preview/seed/drop-in capabilities (`variants.py`, `preview.py`, `seed.py`, `dropin.py`, `creation.py`) but no wizard UX (see [[PIGEON-005-exporter-questionary-admin]] and [[REF-005-rdmo-steward-as-library]]).
-- socket-ux host port in root `docker-compose.yml`: `8090`. Exact wizard URL/route and context contract are **not yet verified** — establish them with socket-ux at implementation start.
+- **Verified 2026-12-19 (code):** the route exists in `frontend/vue-frontend/src/router/index.ts:36-40` — `path: '/questionary'`, `name: 'questionary-wizard'`, `component: QuestionaryWizardView.vue`, `meta: { minRole: 'fellow' }`. `QuestionaryWizardView.vue` is a six-step AMT3 screen: step 1 selects a pigeon Catalog variant (via `listVariants()`), steps 2–5 delegate to RDMO (`window.settings?.rdmoUrl ?? "http://localhost:8000"`), step 6 lists registered transformations read-only via `listTransformations()`. Backend endpoints in `components/socket-ux/src/socket_ux/api.py`: `GET /api/v1/questionary/variants` (line 316, fellow+) and `GET /api/v1/transformations` (line 331, fellow+). `components/socket-ux/src/socket_ux/questionary.py:36` exposes only `list_variants(schema_dir)`.
+- **Gap:** no embed mode, no project-id/variant/RDMO-URL context contract, no origin/iframe/auth scheme, no absent-state contract, no wizard state/answer API. Tracked in [[REF-007-questionary-wizard-embed-contract]].
+- socket-ux host port in root `docker-compose.yml`: `8090`.
 
 ## Scope
 1. **Availability detection, out-of-band.** Configurable socket-ux base URL (`pigeon.socket-ux.url`, default `http://localhost:8090`); check availability via a health/endpoint call with short timeouts; never block startup; never require socket-ux.
@@ -52,5 +54,6 @@ tags:
 ## Traceability
 - [[Pigeon Context Map]] §2 (contexts 1, 3, 7), §3 (optional Open Host Service from socket-ux), §5 (step 02), §7 Phase 3, §9 decisions 3, 4, 7, 10 · [[Pigeon DDD]] §1.1, §1.4, §3 · [[Steward-Workflow-and-Pigeon]] §2–§3.
 - EDO strategic design: [[Context Map]] (socket-ux, bounded context 8).
-- Related cards: [[PIGEON-005-exporter-questionary-admin]], [[PIGEON-007-steward-workflow-first-slice]], [[REF-005-rdmo-steward-as-library]], [[CF2-001-Pigeon-questionary]].
-- Code/docs: root `docker-compose.yml` (`socket-ux` service, port `8090`), `infrastructure/pigeon/src/main/java/edu/kit/iai/presentation/MainController.java`.
+- Related cards: [[PIGEON-005-exporter-questionary-admin]], [[PIGEON-007-steward-workflow-first-slice]], [[REF-005-rdmo-steward-as-library]], [[REF-007-questionary-wizard-embed-contract]], [[CF2-001-Pigeon-questionary]], [[CF2-0011-questionary-workflow]], [[REF-001-Pigeon-questionary]].
+- Code/docs: root `docker-compose.yml` (`socket-ux` service, port `8090`), `frontend/vue-frontend/src/router/index.ts:36-40`, `frontend/vue-frontend/src/views/QuestionaryWizardView.vue`, `components/socket-ux/src/socket_ux/api.py:316,331`, `components/socket-ux/src/socket_ux/questionary.py:36`, `infrastructure/pigeon/src/main/java/edu/kit/iai/presentation/MainController.java`.
+- [[Pigeon-EDO-Dependencies]] §2 (step 02), §5 item 1.

@@ -29,6 +29,7 @@ tags:
   - `infrastructure/fuseki-proto/tool/src/fuseki_proto/`: `trip.py` (`shacl_validate`), `agnostic_trip.py` (`run_map`, `transform`, `linked_instance`), `ro_crate.py`.
   - Schema/model artefacts under `schema/` (source models, transformations, target models), fragments 03–08 and 12 under `projecting_spaces/EDO/Artefacts/07_Fragments/`.
 - Remaining open workflow inputs in [[Steward-Workflow-and-Pigeon]] §6: entry step (01 vs 02), high-level artefacts, gate verification source, questionary variant per journey, authoring vs viewing for steps 03–05.
+- EDO-side dependencies for these steps are tracked in [[Pigeon-EDO-Dependencies]]: missing SMS declarative map ([[REF-008-sms-to-regimo-declarative-map]]), missing `rdmo__to__madmp` map + parity gate ([[REF-009-rdmo-to-madmp-map-parity]]), missing PID resolvers for enrichment ([[REF-010-pid-resolvers-socket-enrichment]]); library conversions [[REF-005-rdmo-steward-as-library]] / [[REF-006-fuseki-proto-as-library]].
 
 ## Scope
 1. **Step 01 · Definition:** link/create the definition note (vault path) as the first artefact; confirm with the user whether a journey starts at 01 or 02 before marking it a gate.
@@ -54,6 +55,7 @@ tags:
 
 ## Traceability
 - [[Pigeon Context Map]] §2 (Steward Workflow; contexts 2–4), §5 (steps 01, 03–08, 12), §7 Phase 3, §9 decisions 4, 5, 12 · [[Pigeon DDD]] §1.4, §3 · [[Steward-Workflow-and-Pigeon]] §2–§4, §6.
-- EDO cards: [[REF-005-rdmo-steward-as-library]] · [[REF-006-fuseki-proto-as-library]] · [[CF2-011-Pigeon-RDMO-mapping]] · [[CF2-012-transformation-registry]] · [[CF2-013-mapping-TUI]].
+- EDO cards: [[REF-005-rdmo-steward-as-library]] · [[REF-006-fuseki-proto-as-library]] · [[REF-008-sms-to-regimo-declarative-map]] · [[REF-009-rdmo-to-madmp-map-parity]] · [[REF-010-pid-resolvers-socket-enrichment]] · [[CF2-011-Pigeon-RDMO-mapping]] · [[CF2-012-transformation-registry]] · [[CF2-013-mapping-TUI]].
+- [[Pigeon-EDO-Dependencies]] §2 (steps 01, 03–08, 12), §5.
 - Related cards: [[PIGEON-006-steward-workflow-model]], [[PIGEON-007-steward-workflow-first-slice]], [[PIGEON-003-runtime-control-facade]], [[PIGEON-004-edo-status-socket-observability]].
 - Code: `components/socket-rdmo/rdmo-steward/src/rdmo_steward/{preview,mapping_inspector,transformation_preview,transform_registry,transform_scaffold,feasibility,pattern_catalogue,pattern_interview,model_tui,rdmo_attributes_to_linkml}.py`, `infrastructure/fuseki-proto/tool/src/fuseki_proto/{trip,agnostic_trip,ro_crate}.py`, `schema/**`.
