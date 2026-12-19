@@ -1,0 +1,132 @@
+---
+type: vault-index
+title: "PIGEON — Pigeon as EDO's steward interface (vault)"
+status: draft               # draft | review | accepted
+created: 2026-12-19
+owner: "@me"
+tags:
+  - pigeon
+  - vault
+  - index
+---
+
+# PIGEON — Pigeon as EDO's steward interface
+
+> **One-liner:** This vault holds the strategic design and working documents for turning
+> `infrastructure/pigeon` into the **ultimate interface for EDO**: launch EDO, monitor EDO
+> and its sockets, manage/install/remove RDMO exporters and questionaries, and let the
+> **data steward realise the feasibility workflow** in
+> `projecting_spaces/EDO/Artefacts/07_Fragments/` (steps 01–12).
+
+Mirrors the structure of the EDO vault (`projecting_spaces/EDO/`) so documents can move
+between the two without reorganisation.
+
+---
+
+## Reading order
+
+1. [[Pigeon Context Map]] — **start here.** Domain vision, subdomain classification, the
+   eight bounded contexts, context map, glossary seed, workflow ownership, verified
+   implementation status, phased plan, decisions and open questions.
+2. [[Pigeon DDD]] — what DDD conformance already exists in Pigeon's code, what the gaps
+   are, the advantages, and where Pigeon deliberately stops.
+3. [[Steward-Workflow-and-Pigeon]] — the feasibility workflow (steps 01–12) mapped to EDO
+   contexts and Pigeon contexts/capabilities, step by step, with a recommended first slice.
+
+Related EDO documents: [[Context Map]] · [[DDD]] · [[00_Index]] ·
+[[Pigeon-to-regimo-usability-plan]].
+
+---
+
+## Decisions recorded (2026-12-19)
+
+Full record and open questions: [[Pigeon Context Map]] §9.
+
+| # | Decision |
+|---|---|
+| 1 | **Exporter authority:** `rdmo-steward exporters` is the single authority for installing/removing RDMO exporters; `edo-infra install-exporter` is retired/redirected. |
+| 2 | **Out-of-band operator:** Pigeon is not a bus participant; it reads registries/sync state/evidence and invokes authoritative tooling. It runs independently of socket-ux and of any other EDO part. |
+| 3 | **Facade first:** Pigeon calls `edo-infra`, `fuseki-proto`, `rdmo-steward` behind ports; process supervision stays out. CLI→library conversions are tracked in [[REF-004-edo-infra-as-library]], [[REF-005-rdmo-steward-as-library]], [[REF-006-fuseki-proto-as-library]]. |
+| 4 | **Journey record:** a Journey lives as vault notes under `projecting_spaces/EDO/Artefacts/07_Fragments/00_reporting/`. |
+| 5 | **socket-ux is the UX bridge:** the Questionary Wizard lives on socket-ux; Pigeon reaches it as an embedded UI when socket-ux is present. Pigeon does not require socket-ux or any other EDO part to run. |
+| 6 | **NovaCrate integration:** embedded WebView; edits return to the crate over NovaCrate's iFrame interface. |
+| 7 | **REST backend scope approved:** Pigeon gets a headless REST backend as a first-class API for other clients (same use cases as the desktop shell); `mvn spring-boot:run` becomes the future headless API after wiring and fixing the `8081` port conflict. |
+| 8 | **Vault folder:** `projecting_spaces/PIGEON` accepted. |
+| 9 | **Open:** Journey note naming/shape under `00_reporting/`; headless REST launcher/profile and port are Phase 1 implementation details (see [[Pigeon Context Map]] §9). |
+
+## Vault structure
+
+```
+projecting_spaces/PIGEON/
+├── README.md                      ← this index
+├── Artefacts/
+│   ├── 02_Models/
+│   │   ├── Pigeon Context Map.md  ← DDD strategic design (Phase 0)
+│   │   └── Pigeon DDD.md          ← DDD conformance: evidence, gaps, advantages
+│   ├── 03_Methods/
+│   │   └── Steward-Workflow-and-Pigeon.md
+│   ├── 04_Instantiations/
+│   ├── 05_Cards/
+│   ├── 06_Tasks/
+│   ├── 07_Fragments/
+│   ├── 08_Images/
+│   └── 09_ROCrates/
+├── Features/
+├── Organisation/
+├── Releases/
+└── Sprints/
+```
+
+- **`Artefacts/02_Models`** — strategic and tactical design notes.
+- **`Artefacts/03_Methods`** — how the steward works EDO through Pigeon.
+- **`Artefacts/04_Instantiations`** — concrete instances (later).
+- **`Artefacts/05_Cards`** — cards/features of the Pigeon world (currently
+  [[PIGEON-001-headless-rest-backend]]; Pigeon-relevant EDO cards still live in
+  `projecting_spaces/EDO/Features/`).
+- **`Artefacts/06_Tasks`** — task breakdowns (later).
+- **`Artefacts/07_Fragments`** — Pigeon-specific fragments (the feasibility fragments
+  themselves live in `projecting_spaces/EDO/Artefacts/07_Fragments/`).
+- **`Artefacts/08_Images`** — diagrams and figures.
+- **`Artefacts/09_ROCrates`** — RO-Crate artefacts of this vault.
+- **`Features/`, `Releases/`, `Sprints/`** — Pigeon planning documents.
+- **`Organisation/`** — Pigeon cards/projects inherit the shared templates from
+  `projecting_spaces/EDO/Organisation/` until Pigeon-specific templates exist.
+
+---
+
+## Status (Phase 0, 2026-12-19)
+
+| Area | State |
+|---|---|
+| **Strategic design** | Done — [[Pigeon Context Map]] (8 bounded contexts, context map, glossary seed). |
+| **DDD conformance note** | Done — [[Pigeon DDD]] (verified against code at `ffc4058`, gaps listed). |
+| **Steward workflow mapping** | Done — [[Steward-Workflow-and-Pigeon]] (steps 01–12). |
+| **Code reality** | Pigeon's Java code implements a narrow slice today: fetch RDMO project → map to RO-Crate → edit JSON → publish to OEP. Runtime Control, Exporter & Questionary Administration and Steward Workflow are **target**; today that work is done by `infrastructure/edo_infra`, `rdmo-steward` and `fuseki-proto`. |
+| **No code changes yet** | This vault is Phase 0: design only. Phase 1–4 are outlined in [[Pigeon Context Map]] §7. |
+
+---
+
+## Code and tooling this vault describes
+
+- **Pigeon application:** `infrastructure/pigeon` (JavaFX + Spring Boot, package `edu.kit.iai`; own git repository).
+- **Existing runtime/admin tooling to be surfaced:** `infrastructure/edo_infra` (`stack`, `instance`, `setup_instance`, `install_exporter`, `install_pigeon_questionary`, `install_questionary`, `create-project-from-doi`, `reset-projects`, `add-dataset`, `admin_tui`).
+- **Questionary/exporter tooling:** `components/socket-rdmo/rdmo-steward` (`exporters`, `variants`, `preview`, `seed`, `dropin`, `feasibility`, `mapping_inspector`, `socket_wiring`, `cli`, `tui`).
+- **UX bridge (optional, consumed when present):** `socket-ux` (EDO bounded context 8) — hosts the Questionary Wizard (embedded UI in Pigeon when present) and is the bridge between EDO and every user experience, including Pigeon; Pigeon never requires it to be running.
+- **Semantic/triple-store prototyping:** `infrastructure/fuseki-proto`.
+- **Questionary variant model:** `schema/source_models/pigeon/variants/` (`oep`, `kit`, `dublin-core`, `zenodo`).
+- **Stack definition:** root `docker-compose.yml`.
+
+---
+
+## Conventions
+
+- **File names.** Strategic notes are prefixed `Pigeon` (`Pigeon Context Map.md`,
+  `Pigeon DDD.md`) to avoid duplicate-name ambiguity with the EDO vault's `Context Map.md`
+  and `DDD.md` inside the shared `projecting_spaces/.obsidian` vault.
+- **Terminology.** Glossary terms and their statuses live in [[Pigeon Context Map]] §4;
+  reuse them (`Steward`, `Journey`, `Step`, `Artefact`, `Gate`, `Evidence`, `Component`,
+  `Stack`, `Runtime state`, …). Keep the language friction list in mind: say
+  *Pigeon (app)* for the cockpit and *pigeon model* for `schema/source_models/pigeon/`.
+- **Present vs. target is always labelled.** Every status claim is dated and verified
+  against code; target capabilities say so explicitly.
+- **Links.** Use Obsidian wikilinks (`[[...]]`); do not alias with a pipe inside tables.
