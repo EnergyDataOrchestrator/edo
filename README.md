@@ -111,6 +111,8 @@ uv sync
 # Start the full stack: bus (Kafka + Zookeeper) + semantic layer
 # (Schema Registry :8081, socket-ux :8090, NovaCrate :3000, bus-view :8095,
 # regimo-core-trigger/recorder, socket-instrument)
+# Note: regimo-core-trigger needs RDMO_API_TOKEN in .env (see the token step
+# below); until the token is set it restarts in a loop.
 docker compose up -d
 
 # Start the graph database (Fuseki Full, web UI at http://localhost:3031/)
@@ -121,12 +123,17 @@ uv run fuseki-proto status       # verify; datasets /projects (persisted) + /sha
 # Start the RDMO dev instance (details: infrastructure/README.md)
 cd infrastructure/Servers/rdmo-app && source env/bin/activate && python manage.py runserver
 # → http://127.0.0.1:8000/  (admin / admin — local dev only)
-# Note: the vue-frontend dev proxy targets :8484 — for the vue dev server run
-# `python manage.py runserver 127.0.0.1:8484` (or adjust vite.config.ts)
+# The vue-frontend dev proxy also targets :8000 (see vite.config.ts).
 
-# One-time (idempotent): install the maDMP export plugin into RDMO
-# (package + registration + GET /api/v1/madmp/projects/{pk}/ API route)
-uv run edo-infra install-exporter
+# One-time (idempotent), from the edo root: install the maDMP export plugin
+# into RDMO (package + registration + GET /api/v1/madmp/projects/{pk}/ API
+# route) and create a DRF token for machine access
+uv run edo-infra install-exporter --create-token admin
+
+# Put the printed token into the git-ignored .env and recreate the trigger
+# container so it can poll RDMO
+echo "RDMO_API_TOKEN=<token>" >> .env
+docker compose up -d regimo-core-trigger
 ```
 
 Running the semantic-layer sockets/UI **from source** instead of the compose
@@ -139,7 +146,7 @@ uv venv .venv && uv pip install --python .venv/bin/python -e ".[test]"
 .venv/bin/uvicorn socket_ux.api:app --port 8090 --reload
 
 # vue-frontend dev server — UI for the human socket (http://localhost:5173;
-# proxies /ux → :8090, /bus → :8090, /api → :8484 RDMO, /schema-registry → :8081)
+# proxies /ux → :8090, /bus → :8090, /api → :8000 RDMO, /schema-registry → :8081)
 cd frontend/vue-frontend
 pnpm install && pnpm dev
 ```
