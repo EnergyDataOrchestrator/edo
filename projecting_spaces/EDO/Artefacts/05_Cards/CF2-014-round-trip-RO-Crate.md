@@ -3,7 +3,7 @@ id: "CF2-014 — Round-trip RO-Crate: emit, consume and verify transformation re
 type: user-story
 priority: high
 assignee: "@me"
-status: active
+status: in-progress
 feature: "[[FEAT-018]]"
 epic: "[[CF2]]"
 created: 2026-12-02
@@ -63,3 +63,4 @@ Every round trip — run a mapping spec with engine `bespoke` and/or `linkml-map
 ## Activity Log / Notes
 - *2026-12-02:* Card created from the FEAT-018 decomposition; sprint 2 re-planned to include it (user decision: run within this sprint).
 - *2026-12-03:* **T01+T02 done** (sprint pull-forward, compressed schedule): branch `feat/roundtrip-ro-crate` open (socket-rdmo); crate profile of record in `09_ROCrates/README.md`; writer/verifier in `roundtrip_crate.py` (reuses `transformation_run`, `transformation_eval`, exporter `validation`); CLI `roundtrip-crate` + `crate-verify`; `CrateBrowserScreen` (app key `c`, guided re-run `v`). Suite 243 passed (was 234); live smoke: emit → verify → REPRODUCIBLE. [[CF2-014-T03]] (auto-emission + example crate in the vault) stays stretch → Sprint 3 per cut order.
+- *2026-12-19 — Status reconciliation:* T01/T02 + S01/S02 done; T03 + subtasks (stretch) remain open. Status normalised from `active` to `in-progress`.

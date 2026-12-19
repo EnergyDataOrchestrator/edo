@@ -3,7 +3,7 @@ id: "REF-010 — Real PID resolvers for socket-publication, socket-publisher and
 type: task
 priority: medium
 assignee: "@me"
-status: backlog
+status: done
 epic: "Pigeon steward interface ([[Pigeon Context Map]] §7, Phase 3; feasibility steps 03/08 enrichment)"
 created: 2026-12-19
 tags:
@@ -97,6 +97,11 @@ tags:
 - **Follow-up (2026-12-19):** the Python mapping tables shipped here are **interim**; the
   declarative linkml-map promotion and the shared generic map runner are tracked by
   [[REF-011-socket-resolver-linkml-maps]].
+
+## Outcome (2026-12-19)
+- Delivered (commit `76782f5`): real resolvers wired as defaults in `components/socket-{publication,publisher,founder}/src/socket_*/resolver.py` + `socket_wiring.py` — `DataCiteResolver` (socket-publication), `ORCIDResolver` + `RORResolver` (socket-publisher), `RORFunderResolver` (socket-founder); each with injectable transport and loud typed `ResolverError`. Fetch, transport injection, normalisation, identifier-mismatch verification, error handling and `Notification`/publish/dry-run preserved from `socket-instrument`'s pattern.
+- Tests: `test_publication_resolver.py` / `test_publication_wiring.py`, `test_publisher_resolver.py` / `test_publisher_wiring.py`, `test_founder_resolver.py` / `test_founder_wiring.py` (mocked transport; seed DOI `10.5445/IR/1000162908` in publication fixtures — no live-network smoke recorded).
+- Interim status: the Python mapping tables shipped here are the bespoke branch; the declarative linkml-map promotion + shared generic runner are tracked by [[REF-011-socket-resolver-linkml-maps]] (Wave 1 DOI/ROR/PIDINST maps delivered; ORCID re-scoped to [[REF-012-procedural-transformation-java-codegen]]).
 
 ## Traceability
 - Report: `2026-12-18_2140_Machbarkeitsstudie-Realisationsstand.md` open item #3 (line 371)

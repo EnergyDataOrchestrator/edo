@@ -2,7 +2,7 @@
 id: LinkML Map für Transformation ins interne Format
 type: user-story
 epic: "[[CF2]]"
-status: backlog
+status: done
 priority: high
 assignee: "@me"
 created: 2026-11-09
@@ -118,3 +118,4 @@ tags:
   `dcterms:requires` the types module. **Repetition verified:** running
   reproduce.sh over the archived source reproduced the archived JSON Schema
   byte-identically.
+- *2026-12-19 — Status reconciliation:* scenario tested 2026-11-19 (see log above). Current map locations are `schema/transformations/madmp__to__regimo/` and `schema/transformations/sms__to__regimo/` (the old `dmp-to-internal`/`sms-to-internal` paths are historical); findings F8–F12 are recorded in `schema/transformations/README.md` §13. Status set to `done`.

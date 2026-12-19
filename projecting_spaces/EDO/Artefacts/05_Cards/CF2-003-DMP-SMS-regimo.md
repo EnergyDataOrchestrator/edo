@@ -2,7 +2,7 @@
 id: Transformationen von DMP und SMS ins interne Format
 type: user-story
 epic: "[[CF2]]"
-status: backlog
+status: in-progress
 priority: high
 assignee: "@me"
 created: 2026-11-09
@@ -67,3 +67,4 @@ tags:
 	- **F4 (sosa namespace):** `sample-project.ttl` `sosa:` → `http://www.w3.org/ns/sosa/` (slash), matching spec §3.1, the SHACL shapes and trip.py/agnostic_trip.py output. Verified via rdflib: all sosa IRIs expand to the slash form.
 	- **F5 (dcat:format encoding):** spec §3.3 and §4 example now document the Media-Type-**IRI** representation `http://purl.org/NET/mediatypes/<type>` (matches `sample-project.ttl` and trip.py); catalogue P34 harmonised (realised as substring → media-type IRI, F10 nuance).
 	- Validated: spec §4 JSON block parses (title/format updated); `sample-project.ttl` parses with rdflib (56 triples, all sosa IRIs slash-form). Findings table `trafos/README.md` §6: F3/F4/F5 → Resolved.
+- *2026-12-19 — Status reconciliation:* scenarios 1 and 3 are realised (`trip.py`, `fuseki-proto trip verify` 41/41); scenario 2 remains open solely on finding F1 (`edo:hasContact sh:minCount 1` in `infrastructure/fuseki-proto/shapes/project-claim-shapes.ttl` vs the P6 omission; `trip.py` still logs the conflict). Status set to `in-progress`.

@@ -3,7 +3,7 @@ id: "CF2-013 — Mapping TUI: generate, edit and run transformations (renderer v
 type: user-story
 priority: high
 assignee: "@me"
-status: backlog
+status: in-progress
 feature: "[[FEAT-015]]"
 epic: "[[CF2]]"
 created: 2026-12-03
@@ -80,3 +80,4 @@ The first milestone is a **second version of the renderer based on linkml** (lin
 - *2026-12-03:* Card created from the closed-loop discussion (FEAT-015/FEAT-017/FEAT-016 convergence): rebuild the renderer as a linkml-based v2, wrap both engines in one TUI, compare performances by parametrisation.
 - *2026-12-04:* Decomposed into [[CF2-013-T01]] (+S01–S03), [[CF2-013-T02]] (+S01–S02), [[CF2-013-T03]] (+S01–S02); cards committed (`419eeae`) and added to the CF2 backlog. Dependency noted: T01 builds on the registry tree landed by [[CF2-012-T01-S03]] and the cost-section derivations of [[CF2-012-T03-S01]] (no file collision; ordering matters).
 - *2026-12-03 (T01 complete):* **Milestone M1 verified** — `verify_m1_parity.py` gate: bespoke ≡ linkml-map v2 on the seed (31 rows), field-level parity over 66 leaf paths / 0 deviations, structural checks 37/37 on BOTH outputs, all documented normalisations identical to the pytest parity suite (S01 spec `4ce1bbc`, S02 adapter `47be501`, S03 harness). The run-with-either-engine scenario above is thereby satisfied at the harness level; the TUI run/compare screens (T03) remain.
+- *2026-12-19 — Status reconciliation:* T01 + S01–S03 done (M1 verified); T02/T03 and their subtasks remain backlog. Status set to `in-progress`.

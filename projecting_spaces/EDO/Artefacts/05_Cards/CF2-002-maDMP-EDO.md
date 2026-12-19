@@ -112,3 +112,6 @@ Given your role at KIT and your interest in didactics, this is a modern, robust 
 LinkML makes **Neo4j** a much stronger contender for your stack because it mitigates the "semantic weakness" of property graphs. You get the developer-friendly, high-performance nature of Neo4j, while keeping your data strictly compliant with FAIR principles and the RDA maDMP standard via your LinkML schema.
 
 Does this "LinkML-as-gatekeeper" approach feel like it aligns with how you want to manage the data pipeline for the Energy Data Orchestrator?
+
+## Activity Log / Notes
+- *2026-12-19 — Status reconciliation:* the maDMP target model and its generation pipeline exist (`schema/target_models/madmp/`: `maDMP-model-1.2.yaml`, `madmp-edo.yaml` canonical subset, `Translation-Bindings/maDMP-pre-process.py`; pipeline documented in `projecting_spaces/EDO/Artefacts/03_Methods/maDMP-LinkML-Pipeline.md`). The AC scenario (a newly released schema version automatically issues a new LinkML) is not yet exercised as a repeatable/release-triggered step, so status remains `backlog`.

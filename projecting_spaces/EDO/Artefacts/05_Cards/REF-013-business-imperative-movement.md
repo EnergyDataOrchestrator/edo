@@ -3,7 +3,7 @@ id: "REF-013 — Business-imperative movement: move procedural transformation lo
 type: task
 priority: medium
 assignee: "@me"
-status: backlog
+status: done
 epic: "Pigeon steward interface ([[Pigeon Context Map]] §7, Phase 3; feasibility steps 03/08 enrichment)"
 created: 2026-12-19
 tags:

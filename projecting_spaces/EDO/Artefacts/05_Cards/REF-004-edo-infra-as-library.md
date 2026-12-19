@@ -3,7 +3,7 @@ id: "REF-004 — edo-infra as library: runtime and admin operations behind a pub
 type: task
 priority: medium
 assignee: "@me"
-status: backlog
+status: in-progress
 epic: "Pigeon steward interface ([[Pigeon Context Map]] §7, Phase 2; facade first)"
 created: 2026-12-19
 tags:
@@ -51,6 +51,10 @@ tags:
 - **Decision (2026-12-19):** exporter install/remove authority = `rdmo-steward exporters`; `edo-infra install-exporter` retires/redirects (§9 decision 3).
 - Out of scope: moving process supervision into Pigeon, re-implementing Docker Compose logic, changing the stack definition in root `docker-compose.yml`.
 - Keep `click` in the CLI layer only; tests should import the library directly.
+
+## Progress (2026-12-19)
+- **Done:** `infrastructure` commit `1400b86` (`feat(edo-infra): redirect install-exporter to rdmo-steward authority`): `edo_infra/install_exporter.py` is now a thin, deprecated redirect that delegates every action to the `rdmo_steward.exporters` library API — no second exporter installer implementation remains (`install_exporter.py` docstring records the authority decision).
+- **Still open:** `edo_infra/stack.py` still imports `click` (`raise click.ClickException`, `click.echo`) — no `EdoInfraError` hierarchy or structured result types yet; `infrastructure/edo_infra/README.md` lacks a documented public API vs internal section; library-API tests not yet added. Done Means not yet met.
 
 ## Traceability
 - [[Pigeon Context Map]] §2 (Runtime Control, Exporter Admin), §6 (present status), §7 Phase 2, §9 decisions 3 & 5 · [[Pigeon DDD]] §1.4, §3 · [[Steward-Workflow-and-Pigeon]] §2–§3.

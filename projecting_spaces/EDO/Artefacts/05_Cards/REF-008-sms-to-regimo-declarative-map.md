@@ -3,7 +3,7 @@ id: "REF-008 — SMS → regimo declarative linkml-map (re-authoring the removed
 type: task
 priority: medium
 assignee: "@me"
-status: backlog
+status: done
 epic: "Pigeon steward interface ([[Pigeon Context Map]] §7, Phase 3; feasibility steps 03/06/07)"
 created: 2026-12-19
 tags:
@@ -85,6 +85,11 @@ tags:
   unwrapping lived in the engine; the knowledge is re-expressed inside maps of the chain.
 - The report notes the SMS datasets were conserved and the pattern exists — the gap is the
   declarative map, not the source data.
+
+## Outcome (2026-12-19)
+- Delivered (commit `76d01bd`): `schema/transformations/sms__to__regimo/` restored declaratively — `map.linkml-map.yaml` (rules S1–S16), `README.md`, `verify_sensor.py`, `verify_measured_property.py`. The JSON:API envelope classes (`SmsBundle`, `DeviceDocument`, `DeviceResource`, `DevicePropertyDocument`, `DevicePropertyResource`) were added to `schema/source_models/sms/sms-source-schema.yaml`, so the map addresses the envelope paths itself and the engine-side `_prepare_sms_attributes` unwrapping helper was removed.
+- Verified: `verify_sensor.py` 31/31 checks; `verify_measured_property.py` 80/80 checks; full-map equivalence to the old CF2-004 report (`device-67.json` + properties 157–161); `rdmo_steward.transform_registry.discover` clean for `madmp__to__regimo` + `sms__to__regimo`.
+- Follow-ups: `agnostic_trip.py` (infrastructure `329c673`) now resolves the restored default and no longer pins a missing `columns__to__regimo` default; `schema/transformations/README.md` current-transformations list updated. S5 (handle minting) remains manual/provenance, S6 (sensor IRI) remains serializer subject context — documented in the folder README.
 
 ## Traceability
 - Report: `projecting_spaces/EDO/Artefacts/07_Fragments/00_reporting/2026-12-18_2140_Machbarkeitsstudie-Realisationsstand.md`

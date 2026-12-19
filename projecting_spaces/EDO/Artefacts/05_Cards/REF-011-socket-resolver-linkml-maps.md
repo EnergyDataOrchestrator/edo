@@ -3,7 +3,7 @@ id: "REF-011 — Socket resolver linkml-maps and shared generic map runner in re
 type: task
 priority: medium
 assignee: "@me"
-status: backlog
+status: in-progress
 epic: "Pigeon steward interface ([[Pigeon Context Map]] §7, Phase 3; feasibility steps 03/08 enrichment)"
 created: 2026-12-19
 tags:
@@ -84,6 +84,12 @@ tags:
 - **Decision (2026-12-04, FEAT-015):** every transformation is fully described by a linkml-map TransformationSpecification; engines are generic drivers.
 - **`spec_ref` link:** `EmitMap`/`IngestMap` already carry `spec_ref`, so the runner can resolve the map from the socket declaration — insight for the runner API; check whether `transform_registry` is importable from `regimo_core` or whether the runner resolves by folder convention / `EDO_TRANSFORMATIONS_ROOTS`.
 - **Submodule boundary:** `schema/ontology` is a submodule — extend socket source-schema stubs there deliberately and commit per submodule convention.
+
+## Progress (2026-12-19)
+- **Wave 1 delivered** (commit `76782f5`): declarative `schema/transformations/{doi,ror,pidinst}__to__regimo/` maps with README + verify scripts (`verify_publication.py`, `verify_organization.py`/`verify_funder.py`, `verify_sensor.py`) and `patterns_{doi,ror,pidinst}.md`. ORCID declarative attempt failed → re-scoped to [[REF-012-procedural-transformation-java-codegen]].
+- **Shared runner landed** (core submodule commit `483fe12`, root bump in `130ae95`): `core/src/regimo_core/socket.py` exposes `run_map`, `run_java_class` and the kind-dispatching `run_transformation`; `EmitMap`/`IngestMap` carry `impl_kind` (`linkml-map` | `java-class`, validated loudly) and socket declarations expose it.
+- **ORCID parameterised** (commit `76782f5` / `130ae95`): `ORCIDResolver(method="bespoke" | "java-class")`, `PublisherResolver(orcid_method=...)`, `publisher_socket(orcid_method=...)` with A/B tests through the shared runner.
+- **Open:** parameterise `doi`/`ror`/`pidinst` resolvers across `bespoke` | `linkml-map` via the shared runner; make `socket-instrument` use `pidinst__to__regimo`; merge `patterns_{doi,ror,pidinst}.md` into `patterns.md` as tabular provenance logs; update socket ontology README status from “stub” to declared/verified.
 
 ## Traceability
 - Trigger: REF-010 interim resolvers; user directive 2026-12-19.

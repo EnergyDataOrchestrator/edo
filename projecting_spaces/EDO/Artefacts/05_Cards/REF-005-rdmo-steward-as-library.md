@@ -3,7 +3,7 @@ id: "REF-005 — rdmo-steward as library: exporters, variants, preview, seed and
 type: task
 priority: medium
 assignee: "@me"
-status: backlog
+status: in-progress
 epic: "Pigeon steward interface ([[Pigeon Context Map]] §7, Phase 2–3; facade first)"
 created: 2026-12-19
 tags:
@@ -60,6 +60,10 @@ tags:
 - **Decision (2026-12-19):** facade first; CLI→library conversions tracked in REF cards ([[Pigeon Context Map]] §7 Phase 2, §9 decision 5).
 - **Decision (2026-12-19):** Questionary Wizard lives on socket-ux; Pigeon reaches it only when socket-ux is present (§9 decision 7). Do not move wizard UX into `rdmo-steward`.
 - Idempotence, dry-run, preview semantics and existing CLI text contracts must be preserved.
+
+## Progress (2026-12-19)
+- **Done:** most capability modules already expose library functions (`exporters.py`, `variants.py`, `preview.py`, `seed.py`, `dropin.py`, `creation.py`, `feasibility.py`); the `edo-infra install-exporter` redirect to `rdmo_steward.exporters` landed (infrastructure commit `1400b86`, see [[REF-004-edo-infra-as-library]]).
+- **Still open:** scattered module-specific exception classes exist (`RdmoAttributesError`, `PatternCatalogueError`, `MappingInspectorError`, `ScaffoldError`, `PatternInterviewError`, `SpecError`, `TransformationPreviewError`) but there is no unified `RdmoStewardError` hierarchy; `README.md` does not yet document a public library API vs CLI mapping; `cli.py` still contains logic/printing; library-API tests not yet added. Done Means not yet met.
 
 ## Traceability
 - [[Pigeon Context Map]] §2 (Exporter & Questionary Admin, Project Capture), §5 (steps 02, 06/07, 09), §6, §7 Phase 2–3, §9 decisions 3, 5, 7 · [[Pigeon DDD]] §1.2–1.4, §3 · [[Steward-Workflow-and-Pigeon]] §2–§3.

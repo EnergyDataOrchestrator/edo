@@ -2,7 +2,7 @@
 id: Generierung RO Crate aus internem Format
 type: user-story
 epic: "[[CF2]]"
-status: backlog
+status: in-progress
 priority: high
 assignee: "@me"
 created: 2026-11-09
@@ -39,3 +39,4 @@ tags:
 - *2026-11-19:* **Example crate produced.** `scripts/ro-crate/cf2-006-weatherstation.crate/` for the linked weatherstation instance (device 67, five measured properties; input `internal-format/linked-instance.example.json`, CF2-005). It round-trips through `rocrate` and passes the generator's structural self-check 5/5 (root dataset, root required properties, every File resolves in-crate, DMP-SMS link reflected, input preserved).
 - *2026-11-19:* **External spec validation pending** — load the whole crate directory into the nova-crate editor (<https://novacrate.datamanager.kit.edu/editor>) against RO-Crate 1.1.
 - *2026-11-23:* **First crate from a real RDMO project.** Project #11 ("Semantico – Toolchain for literature classification", DOI-based) ran the full chain: maDMP export (with CF2-007 contact fallback) → sync transform (`transform_madmp`, DMP-only, no SMS device) → `fuseki-proto agnostic-trip instance` (linked-instance JSON) → `fuseki-proto crate generate`. Output: `data/regimo-core/crate-11/` (+ `.zip`). Root metadata: `creator` → Person "Mohamed Anis Koubaa" (from the contact), `funder` → HMC (`https://helmholtz-metadaten.de/about-hmc`); two datasets carried through. Structural self-check **3/5**: the two FAILs are **faithful** — (a) no license answered in RDMO for this project (no license in the maDMP → none in the crate), (b) no SMS sensor record for this DMP-only project (the DMP↔SMS link stays empty). AC stays unchecked: it requires linked DMP+SMS data and the external nova-crate validation.
+- *2026-12-19 — Status reconciliation:* generator implemented 2026-11-19 (`infrastructure/fuseki-proto/tool/src/fuseki_proto/ro_crate.py`, command `fuseki-proto crate generate`), example crate produced; AC remains unchecked pending external nova-crate validation (and a linked DMP+SMS crate, see the two faithful FAILs above). Status set to `in-progress`.
